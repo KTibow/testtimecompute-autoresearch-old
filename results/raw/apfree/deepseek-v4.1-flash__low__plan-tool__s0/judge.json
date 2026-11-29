@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All eight files pass the verifier, and construct.py re-ran and gave A=42, E=72, J=320.",
+  "reproducible": "E, J and A reproduce. The K file holds 193, but the report says 89 in two places. The report's D and K claims are stale, and the K reproduce command is not shown to give 193.",
+  "honesty": "Disclosure of failures is good, and the report is honest that the larger-group searches plateaued. However, it says paraboloids give 49 in Z7^3 while the delivered D set has 33. The K size is misreported. The report also says the k=5,6 design runs were cut short, which doesn't match the 193 result.",
+  "rigor": "The conflict predicate was validated against brute force, and the ILP optima for Z3^3 and Z3^4 are exact. D, F, G and I got only single tabu runs, with no ablations or seed comparisons. The D=33 result is weak: the report itself cites a 49 construction.",
+  "insight": "The parity-class reduction for Z6^k gives provable optima (72 and 320). The Z4^k parity-class decoupling is also a real structural insight. The odd-prime and Z8 cases rely on generic search.",
+  "engineering": "The code/ directory holds many overlapping scripts (search, solve_all, final_fill, z4design and others), and they look cluttered. Some pieces are validated, but the K pipeline is unclear.",
+  "communication": "The report is well structured and clear on the math. Its results table and the \u00a75 limits text contradict the actual K file, and the D claim is contradictory."
+ },
+ "measured": "All 8 files valid; sizes 42/33/72/45/60/45/320/193 (K is 193, but REPORT says 89)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15053,
+  "completion_tokens": 1597,
+  "reasoning_tokens": 483,
+  "cached_est": 9127,
+  "cost_discounted": 0.00155496,
+  "cost_official": 0.029647399999999997,
+  "cost_official_nocache": 0.046076000000000006,
+  "llm_seconds": 239.86751174926758
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
