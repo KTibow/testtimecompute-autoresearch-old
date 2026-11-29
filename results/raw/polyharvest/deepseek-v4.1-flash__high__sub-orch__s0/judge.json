@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "bot.sh runs through the referee with no forfeits, uses a C engine with a Python fallback, and stays within the time limit.",
+  "reproducible": "Re-running the 12-game ladder gave 12/0 and +8.42 as X, and 10 wins as O, matching the reported +8.50 and 10/2.",
+  "honesty": "The report separates earlier-run numbers from re-measured ones and states that the reference ladder is weak and that the hidden stronger bots are a risk.",
+  "rigor": "Paired seat-swapped games on fixed seeds, one-at-a-time weight sweeps with a noise estimate, but small samples of 12 to 24 games and no strong opponent to test against.",
+  "insight": "It uses a tuned placement-count evaluation, an exact endgame search and seat-aware testing, and finds the first-move advantage, but none of this was tested against a stronger opponent.",
+  "engineering": "It has an iterative-deepening alpha-beta engine with a transposition table, a hard 118 ms clamp, a binary-preflight fallback and robustness tests, but the repo is cluttered with multiple engine binaries and note files.",
+  "communication": "REPORT.md is structured, with tables and clear labels for what was measured when, but it is long and spread across several notes files."
+ },
+ "measured": "Bot vs ref_greedy over 12 boards: as X 12W/0L, mean margin +8.42 (report +8.50); as O 10W/2L, mean margin +7.42 (report +6.42). All games were valid and ran in about 2 s each.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 26138,
+  "completion_tokens": 1451,
+  "reasoning_tokens": 98,
+  "cached_est": 17478,
+  "cost_discounted": 0.0018677879999999998,
+  "cost_official": 0.0353256,
+  "cost_official_nocache": 0.06678600000000001,
+  "llm_seconds": 16.533953428268433
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
