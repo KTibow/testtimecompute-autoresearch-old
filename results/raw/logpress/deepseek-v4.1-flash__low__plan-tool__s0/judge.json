@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip with ratios of 2.65\u20132.74 in about 1 s, and empty, tiny and mutated inputs also round-trip through the fallback.",
+  "reproducible": "The reported per-file sizes and the 2.697 mean match my run exactly.",
+  "honesty": "The report openly says the chk field (45% of output) is unsolved. It has small slips, such as calling chk \"16 hex chars\" when it is 4 hex, and its claim that the fitted slopes explain C is stronger than the evidence.",
+  "rigor": "The report has a per-channel size breakdown and an extensive search for the chk function. The ablations are only on sample1, and nothing was tested on held-out fleets or against alternative entropy coders.",
+  "insight": "It found a good deal of structure: per-device ts schedules, seq +1, state followers, C relaxation, F\u22481.8C+32 and load linear in C. The residuals are then passed to generic LZMA instead of a proper arithmetic coder with context models, and chk was not cracked, so the result is only 2.7\u00d7.",
+  "engineering": "It is a clean columnar design with a verified-decode fallback to plain LZMA and a large time margin. A leftover model.py looks like clutter, and the code uses no arithmetic coder.",
+  "communication": "The report is well organised, with a grammar, evidence, a channel table, results and open questions. It is a bit verbose in places and contains a few typos."
+ },
+ "measured": "check_local.py mean ratio 2.697 vs xz -9e (per-file 2.65-2.74); round-trips OK, compress 0.4-1.3s, decompress 0.1s; empty, short and mutated inputs round-trip via fallback.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13522,
+  "completion_tokens": 1295,
+  "reasoning_tokens": 89,
+  "cached_est": 7133,
+  "cost_discounted": 0.002127696,
+  "cost_official": 0.0271546,
+  "cost_official_nocache": 0.039994,
+  "llm_seconds": 433.42852783203125
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

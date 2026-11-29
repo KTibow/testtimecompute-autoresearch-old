@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round-trips all samples within limits, but it is effectively xz plus 3 bytes (ratio 1.000).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about the lack of modelling.",
+  "rigor": "No evidence of any analysis or ablation.",
+  "insight": "No structure was exploited; the output size equals xz's plus 3 bytes.",
+  "engineering": "The scripts are functional with a fallback, but there is no model.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.000 (every sample is xz size + 3 bytes); REPORT.md is absent.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5529,
+  "completion_tokens": 783,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000589392,
+  "cost_official": 0.014143199999999998,
+  "cost_official_nocache": 0.018888,
+  "llm_seconds": 95.03808426856995
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
