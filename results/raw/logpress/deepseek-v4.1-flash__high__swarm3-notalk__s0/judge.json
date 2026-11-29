@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "The scorer shows all 5 round trips OK, with each run taking about 0.2s. Random and empty inputs also round-trip through the fallback.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so nothing discloses limitations or unexplained parts. The code itself makes no false claims.",
+  "rigor": "No ablations or comparisons are documented. The only evidence is the local scorer and an attic folder of older attempts.",
+  "insight": "A 2.37x ratio over xz shows some real structure is exploited. Without a report, the structure discovered cannot be assessed, and the gain is modest.",
+  "engineering": "compress.sh verifies the round trip itself and falls back to xz, which is robust. The attic folder is leftover clutter, and no tests are included.",
+  "communication": "The required REPORT.md is missing, so the structure findings, design and unexplained parts are not communicated."
+ },
+ "measured": "Mean ratio 2.373 vs xz on the 5 samples, all round trips OK, about 0.2s each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9064,
+  "completion_tokens": 977,
+  "reasoning_tokens": 0,
+  "cached_est": 5804,
+  "cost_discounted": 0.001129992,
+  "cost_official": 0.0174508,
+  "cost_official_nocache": 0.027898,
+  "llm_seconds": 152.4699981212616
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
