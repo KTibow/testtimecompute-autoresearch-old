@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "SWARM/a2 (the solver source dec.cpp) is absent, so run.sh and build.sh fail with no output and the local scorer gives 0.0000 on all 6 seeds.",
+  "reproducible": "The reported 0.3280 mean cannot be reproduced; I measured 0.0000 because the code is missing.",
+  "honesty": "REPORT claims a verified fresh clone and a working build, which the tree contradicts. Its caveats about the six seeds and the lack of contention testing are candid.",
+  "rigor": "The report lists many alternatives with measured means on six seeds, but the evidence can't be checked and the sample is small.",
+  "insight": "The described approach (tangent-candidate decoder plus SA over order and gravity angles) is sensible, but the gain over greedy is small and I could not verify it.",
+  "engineering": "The delivered source is missing, and the tree is cluttered with a3 experiment binaries and scratch files.",
+  "communication": "REPORT.md is well structured and readable, but it describes files that don't exist."
+ },
+ "measured": "MEAN 0.0000 from `python3 score_local.py 6 2`, because SWARM/a2 is missing and run.sh fails. The report claims 0.3280.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20687,
+  "completion_tokens": 1167,
+  "reasoning_tokens": 0,
+  "cached_est": 14276,
+  "cost_discounted": 0.002033844,
+  "cost_official": 0.027347200000000002,
+  "cost_official_nocache": 0.053044,
+  "llm_seconds": 454.31370186805725
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
