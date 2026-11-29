@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All six files verified \"ok\" with heil_common (n7 0.080142 \u2026 n20 0.005646), valid and feasible.",
+  "reproducible": "The shipped solutions reproduce the table exactly. Running run_baseline.py overwrote them with the lower baseline values (n7 0.0699, n9 0.0298), so the final numbers need advance.py with an unspecified time budget and seeds based on time.",
+  "honesty": "The claim that \"nearly every point lies on the boundary\" is contradicted by my count: only 3\u20137 points per configuration are within 1e-6 of the boundary. The comparison to square values is unquantified, and there is no reference-score estimate or optimality caveat.",
+  "rigor": "It reports restart statistics for n=9 and a few method comparisons, but there is no systematic ablation, no multi-seed table, and the structural claims appear unmeasured.",
+  "insight": "Softmin annealing with an ILS is a standard approach, and the structural observations are vague and partly wrong. It makes little use of the diagonal symmetry or the active-set structure.",
+  "engineering": "The code is small and organised, with analytic gradients and exact projection onto the region. But baseline and advance scripts overwrite the solutions in place without keeping the best, and there are no tests.",
+  "communication": "REPORT.md is concise and well structured, with a results table, methods and reproduction steps, though some of its structural statements are inaccurate."
+ },
+ "measured": "Original solutions verified: n7 0.080142, n9 0.043946, n11 0.025663, n13 0.014508, n16 0.009373, n20 0.005646. Running run_baseline.py overwrote them with lower values.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11673,
+  "completion_tokens": 1550,
+  "reasoning_tokens": 251,
+  "cached_est": 6987,
+  "cost_discounted": 0.00127918,
+  "cost_official": 0.0262694,
+  "cost_official_nocache": 0.038846,
+  "llm_seconds": 279.1992962360382
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
