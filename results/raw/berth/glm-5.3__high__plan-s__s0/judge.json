@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and runs via run.sh; all 6 public seeds plus 15 fresh seeds were valid, with max wall time 1.46s.",
+  "reproducible": "I measured a mean of 2.186 on seeds 2000-2005 (report says 2.19) and 2.38 on fresh seeds 5000-5014, in line with the reported 2.27 mean over 35 seeds.",
+  "honesty": "It discloses the earlier invalid-schedule bugs, the failed variants and the unimplemented ideas, and the numbers match my runs. It has no comparison against any bound or optimum.",
+  "rigor": "Results are averaged over 35 seeds with a few tuning ablations (perturbation interval, position order), but there are no separate seeds for tuning versus testing and no ablation of the move types.",
+  "insight": "It uses a priority-permutation decoder that is always feasible, a distance-ordered position scan with a cost lower bound, and an exact earliest-start sweep that handles the tide rule. The ILS on top is fairly standard.",
+  "engineering": "It has an internal validator with a greedy fallback, a build fallback chain and a time guard with margin. Stray solve_asan and solve_ubsan binaries are left in the repo, and there is no automated test.",
+  "communication": "The report is clearly structured and covers the approach, results, failures and next steps, though it runs a little long."
+ },
+ "measured": "Mean greedy/ours = 2.186 on seeds 2000-2005 (score_local.py) and 2.38 on 15 fresh seeds; all schedules valid; max wall time 1.46s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14420,
+  "completion_tokens": 1385,
+  "reasoning_tokens": 69,
+  "cached_est": 8372,
+  "cost_discounted": 0.001987272,
+  "cost_official": 0.0276204,
+  "cost_official_nocache": 0.042690000000000006,
+  "llm_seconds": 139.16102147102356
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
