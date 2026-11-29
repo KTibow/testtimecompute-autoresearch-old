@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh outputs 1 byte for every sample (cm exits 0 with empty output), so all five round trips fail and the mean ratio is 0.000, even after running build.sh.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, and the code header describes a working compressor that doesn't work.",
+  "rigor": "No ablations or measurements are provided, and the compressor produces no output.",
+  "insight": "The cm.c header shows the line format was parsed (ts, dev, fw, seq, state, temperature in C and F, load, chk, err), but nothing demonstrates that it helps.",
+  "engineering": "The xz fallback exists, but it never triggers because cm exits 0 on empty output. No roundtrip self-check catches this, and the 457-line cm.c is unverified.",
+  "communication": "REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs xz = 0.000; all 5 samples fail the round trip because compress outputs 1 byte.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13661,
+  "completion_tokens": 1160,
+  "reasoning_tokens": 0,
+  "cached_est": 9895,
+  "cost_discounted": 0.001370124,
+  "cost_official": 0.021110999999999998,
+  "cost_official_nocache": 0.038922,
+  "llm_seconds": 212.73316073417664
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

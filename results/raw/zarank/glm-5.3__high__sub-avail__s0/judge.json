@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six solution files pass zar_common.verify, and the SA binary compiles and runs.",
+  "reproducible": "The sa.c engine reproduces Z12=268 and the greedy bench numbers match. But improve.py and make_instances.py, which the report says produced the final solutions, are missing, so the final totals can't be regenerated.",
+  "honesty": "The report admits no exact method was run and says the \"reference\" is its own proxy greedy. It cites files that don't exist, and the 1.1x ratios are measured against that proxy, not the real reference.",
+  "rigor": "There is a parameter sweep on Z25 with multiple seeds and a greedy-variant comparison. There are no bounds or exact results, and the SA comparisons are thin.",
+  "insight": "The pair-count formulation, exact MWIS row re-optimisation, and feasible-swap SA moves are good ideas. There was no use of finite-geometry constructions.",
+  "engineering": "The C engine is fast and the code is organised, but the scripts the report cites are missing, and there are stray logs and no tests.",
+  "communication": "The report is well structured, with a results table, methods, and failed attempts. It is marred by references to missing files."
+ },
+ "measured": "All six solutions verify ok: 268/435/594/864/1115/1699. The sa binary reproduced 268 on Z12 in 1 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13687,
+  "completion_tokens": 1206,
+  "reasoning_tokens": 33,
+  "cached_est": 8200,
+  "cost_discounted": 0.001256016,
+  "cost_official": 0.024673999999999998,
+  "cost_official_nocache": 0.039434,
+  "llm_seconds": 219.94529151916504
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

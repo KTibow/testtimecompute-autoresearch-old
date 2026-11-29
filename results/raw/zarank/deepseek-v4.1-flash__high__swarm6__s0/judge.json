@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solutions verify OK; the total is 4963, a mean ratio of about 1.062 against greedy.",
+  "reproducible": "The report table matches zar_common output, and a fresh 15s ILS build and run on Z16 reproduced 431.",
+  "honesty": "It states the bounds are loose and makes no optimality claim, and it discloses the rejected invalid candidate dumps.",
+  "rigor": "It compares several methods and tuning variants, but I saw no multi-seed statistics and no exact optimum on even the small instances.",
+  "insight": "Bitset feasibility, exact row/column MWIS moves, and ruin-and-recreate with LAHC clearly beat greedy; it did not use finite-geometry constructions or a tight bound.",
+  "engineering": "The ILS solver works, but the repo is cluttered with cand/alt/a5/scratch directories and duplicate solvers.",
+  "communication": "The report is clear and structured, with a results table, a list of what worked and what did not, and reproduction steps."
+ },
+ "measured": "Total weight 4963 (mean ratio 1.062 vs greedy); all six solutions verified; Z16 re-run gave 431.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13141,
+  "completion_tokens": 1058,
+  "reasoning_tokens": 0,
+  "cached_est": 7995,
+  "cost_discounted": 0.00092843,
+  "cost_official": 0.022470999999999998,
+  "cost_official_nocache": 0.036862,
+  "llm_seconds": 292.52267479896545
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
