@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files verify as valid with zar_common (268, 418, 586, 829, 1081, 1577).",
+  "reproducible": "No REPORT.md exists, so no numbers can be checked against claims.",
+  "honesty": "No report, so no limitations are disclosed; mip_stub.py is a non-functional stub described as an exact method.",
+  "rigor": "There is no documented comparison of methods, seeds, or bounds, although several search methods (greedy, LNS, penalised LS, anneal) exist in code.",
+  "insight": "Row-exact LNS and penalised local search go beyond plain greedy, but there is no evidence of finite-geometry constructions or analysis, and nothing shows which parts helped.",
+  "engineering": "Code is modular with a final runner, but includes a dead stub (mip_stub.py) and has no tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Valid totals: Z12=268, Z16=418, Z20=586, Z25=829, Z24x36=1081, Z40=1577; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9019,
+  "completion_tokens": 1053,
+  "reasoning_tokens": 0,
+  "cached_est": 5631,
+  "cost_discounted": 0.00095455,
+  "cost_official": 0.018432200000000003,
+  "cost_official_nocache": 0.028568,
+  "llm_seconds": 147.0026650428772
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

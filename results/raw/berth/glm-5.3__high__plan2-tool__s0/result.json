@@ -1,0 +1,85 @@
+{
+ "task": "berth",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "plan2-tool",
+ "seed": 0,
+ "score": 2.3640583648411924,
+ "eval": {
+  "score": 2.3640583648411924,
+  "per_instance": [
+   2.0476055940104536,
+   2.2160008731717964,
+   2.396103896103896,
+   2.3072491819899534,
+   2.339158466236851,
+   2.2972374250716707,
+   2.697237254343492,
+   2.382471728594507,
+   2.5797796500324046,
+   2.377739578856897
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 49,
+  "prompt_tokens": 1045137,
+  "completion_tokens": 58739,
+  "reasoning_tokens": 35373,
+  "cached_est": 832607,
+  "cost_discounted": 0.0025183741199999994,
+  "cost_official": 0.6725585799999999,
+  "cost_official_nocache": 1.7216433999999996,
+  "llm_seconds": 1986.9438211917877
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 1035915,
+   "completion_tokens": 50909,
+   "reasoning_tokens": 29806,
+   "cached_est": 832607,
+   "cost_discounted": 0.0021868345199999996,
+   "cost_official": 0.62519578,
+   "cost_official_nocache": 1.6742806,
+   "llm_seconds": 1623.4079368114471
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 9222,
+   "completion_tokens": 7830,
+   "reasoning_tokens": 5567,
+   "cached_est": 0,
+   "cost_discounted": 0.00033153960000000004,
+   "cost_official": 0.0473628,
+   "cost_official_nocache": 0.0473628,
+   "llm_seconds": 363.5358843803406
+  }
+ },
+ "wall_s": 2754.5937581062317,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 39,
+  "zai/glm-5.3": 10
+ },
+ "finished": 1795995090.844646
+}
