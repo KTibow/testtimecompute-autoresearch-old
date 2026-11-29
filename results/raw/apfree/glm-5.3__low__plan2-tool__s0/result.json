@@ -1,0 +1,80 @@
+{
+ "task": "apfree",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "plan2-tool",
+ "seed": 0,
+ "score": 1.1408654827107931,
+ "eval": {
+  "score": 1.1408654827107931,
+  "sizes": {
+   "A_4x4x4x4": 30,
+   "D_7x7x7": 49,
+   "E_6x6x6": 72,
+   "F_3x3x3x4x4": 64,
+   "G_8x8x8": 67,
+   "I_5x5x5x5": 55,
+   "J_6x6x6x6": 288,
+   "K_4x4x4x4x4x4": 126
+  },
+  "msgs": {
+   "A_4x4x4x4": "ok",
+   "D_7x7x7": "ok",
+   "E_6x6x6": "ok",
+   "F_3x3x3x4x4": "ok",
+   "G_8x8x8": "ok",
+   "I_5x5x5x5": "ok",
+   "J_6x6x6x6": "ok",
+   "K_4x4x4x4x4x4": "ok"
+  }
+ },
+ "usage": {
+  "calls": 49,
+  "prompt_tokens": 1037156,
+  "completion_tokens": 58002,
+  "reasoning_tokens": 36102,
+  "cached_est": 861667,
+  "cost_discounted": 0.0025651389199999996,
+  "cost_official": 0.6215267799999998,
+  "cost_official_nocache": 1.7072271999999997,
+  "llm_seconds": 2069.8800966739655
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 1026212,
+   "completion_tokens": 54628,
+   "reasoning_tokens": 35088,
+   "cached_est": 861667,
+   "cost_discounted": 0.00235961332,
+   "cost_official": 0.5913595799999998,
+   "cost_official_nocache": 1.67706,
+   "llm_seconds": 1727.6967661380768
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 10944,
+   "completion_tokens": 3374,
+   "reasoning_tokens": 1014,
+   "cached_est": 0,
+   "cost_discounted": 0.00020552560000000004,
+   "cost_official": 0.030167199999999998,
+   "cost_official_nocache": 0.030167199999999998,
+   "llm_seconds": 342.1833305358887
+  }
+ },
+ "wall_s": 2414.984526157379,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 38,
+  "zai/glm-5.3": 11
+ },
+ "finished": 1795996550.4657416
+}
