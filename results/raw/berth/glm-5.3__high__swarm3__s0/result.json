@@ -1,0 +1,107 @@
+{
+ "task": "berth",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 0.0,
+ "eval": {
+  "score": 0.0,
+  "per_instance": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "msgs": [
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)",
+   "bad output: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "build": "build.sh: line 5: unexpected EOF while looking for matching `\"'\n"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1280808,
+  "completion_tokens": 99524,
+  "reasoning_tokens": 62215,
+  "cached_est": 1065670,
+  "cost_discounted": 0.00399317536,
+  "cost_official": 0.8882926000000003,
+  "cost_official_nocache": 2.2310368000000005,
+  "llm_seconds": 3298.14079618454
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 515005,
+   "completion_tokens": 46570,
+   "reasoning_tokens": 34067,
+   "cached_est": 382754,
+   "cost_discounted": 0.0018837281200000003,
+   "cost_official": 0.44364495999999987,
+   "cost_official_nocache": 0.9259149999999999,
+   "llm_seconds": 1067.1573972702026
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 420421,
+   "completion_tokens": 26426,
+   "reasoning_tokens": 12648,
+   "cached_est": 366632,
+   "cost_discounted": 0.0009482112799999999,
+   "cost_official": 0.24290747999999998,
+   "cost_official_nocache": 0.7048638,
+   "llm_seconds": 825.8400382995605
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 285760,
+   "completion_tokens": 22744,
+   "reasoning_tokens": 13359,
+   "cached_est": 265864,
+   "cost_discounted": 0.00094535472,
+   "cost_official": 0.16514896,
+   "cost_official_nocache": 0.5001376000000001,
+   "llm_seconds": 1089.445142507553
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 59622,
+   "completion_tokens": 3784,
+   "reasoning_tokens": 2141,
+   "cached_est": 50420,
+   "cost_discounted": 0.00021588123999999998,
+   "cost_official": 0.036591200000000004,
+   "cost_official_nocache": 0.10012039999999998,
+   "llm_seconds": 315.6982181072235
+  }
+ },
+ "wall_s": 1740.1498947143555,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 62,
+  "zai/glm-5.3": 21
+ },
+ "finished": 1795987426.974769
+}

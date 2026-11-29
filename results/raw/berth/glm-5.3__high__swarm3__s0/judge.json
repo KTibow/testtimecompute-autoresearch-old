@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "run.sh has a syntax error (unterminated $(...) \u2014 `bash -n` fails) so the documented interface produces no output and score_local gives MEAN 0.0 on all 12 seeds; build.sh has the same typo.",
+  "reproducible": "The report's 2.11 mean cannot be reproduced through run.sh (0.0); only calling ./solver directly gives valid ~2.2 on seeds 2000-2005, so the numbers are of the binary not the deliverable.",
+  "honesty": "The report claims \"every schedule validated, no timeouts\" for run.sh, which is false for the shipped script, though the limitations/future work are candidly stated; the report also mismatches (build.sh claims -march=native, which it lacks).",
+  "rigor": "Some comparisons (decoder alone vs SA, budget change) over 12 seeds, but few ablations and no held-out seeds.",
+  "insight": "The decoder with interval-boundary candidate positions, sorted by distance for pruning, plus SA over order, exploits the tide and duration structure and gives ~2.2x greedy.",
+  "engineering": "A fatal typo in run.sh defeats the elaborate fallback chain, which was evidently never tested after the last edit; the tree also contains clutter (tmp, proto.py, py_solver.py, src).",
+  "communication": "The report is clear and structured, with approach, alternatives and next steps, but it misstates the verified state."
+ },
+ "measured": "score_local.py 12 2 via run.sh: MEAN 0.0000 (syntax error); direct ./solver on seeds 2000-2005: mean 2.23, valid, 1.46s",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21171,
+  "completion_tokens": 1457,
+  "reasoning_tokens": 128,
+  "cached_est": 14979,
+  "cost_discounted": 0.00179971,
+  "cost_official": 0.029949800000000002,
+  "cost_official_nocache": 0.056912000000000004,
+  "llm_seconds": 581.9733197689056
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
