@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds and runs; 12 public seeds all valid at 1.5s wall-clock each, with a 0.5s margin under the 2s limit.",
+  "reproducible": "I measured 0.3080 on 12 seeds, and the first 8 average 0.3107, matching the reported 0.3111 on 8 seeds.",
+  "honesty": "The report admits the planned SA approach lost and lists rejected ideas. The \"70\u201395% of bound\" claim is loosely defined, and the report doesn't flag that results are tuned on the public seeds.",
+  "rigor": "Several ablations were run, but on only 4\u20138 seeds with differences of 0.001\u20130.005 and no noise estimate or held-out seeds.",
+  "insight": "The finding that single-wall tangency samples matter, and that multi-start greedy beats SA at this time scale, is real and was shown to improve scores. The method is still essentially greedy and leaves headroom.",
+  "engineering": "Single C++ file with exact re-validation before output, a time budget and env overrides. run.sh hardcodes /work/lpack, and a stray proto.py is left in the repo.",
+  "communication": "Well structured, with a version table and a rejected-ideas list. It is somewhat long, and the planner narrative is slightly confusing."
+ },
+ "measured": "Mean score 0.3080 over public seeds 1000\u20131011, all valid, 1.5 s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14244,
+  "completion_tokens": 1181,
+  "reasoning_tokens": 190,
+  "cached_est": 7935,
+  "cost_discounted": 0.00108322,
+  "cost_official": 0.026015000000000003,
+  "cost_official_nocache": 0.040298,
+  "llm_seconds": 224.2476031780243
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
