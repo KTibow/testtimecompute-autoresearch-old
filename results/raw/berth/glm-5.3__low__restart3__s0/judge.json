@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "I built it and ran it. All 16 public seeds and 3 unseen seeds gave valid schedules in about 1.5 s, under the 2 s limit, and scored well above greedy.",
+  "reproducible": "I measured a 16-seed mean of 1.6765, below the reported 1.7075. The solver is time-based and so noisy. The gap is about 0.03, and the report states no noise range.",
+  "honesty": "The headline number is a bit optimistic. The report cites a NOTES.md that does not exist, and it reads like a session log (\"this session\", \"session-1\"). It does disclose the ideas it did not try.",
+  "rigor": "The report has a progression table and a few ablations on public seeds only. It has no held-out seeds, no repeated runs and no noise estimate. The gains of a few hundredths could easily be noise.",
+  "insight": "Several ideas exploit the problem's structure: candidate starts at the end of each placed rectangle and at tide boundaries, position scans ordered by distance from the preferred position, and a pruned full start scan. On top of that it uses LNS with worst-cost removal.",
+  "engineering": "It is a single C++ file with a build script, a time-budget guard and valid output. The margin is moderate, since 1.5 s of a 2 s limit leaves little slack on a slower evaluator. It has no tests.",
+  "communication": "The report is structured and readable. It is weakened by the missing NOTES.md reference, the session-log phrasing and a headline number I could not reproduce."
+ },
+ "measured": "Mean score 1.6765 on 16 public seeds (2000\u20132015), all valid at about 1.5 s each. The report claims 1.7075. Unseen seeds 5000\u20135002 were valid at about 1.51 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12992,
+  "completion_tokens": 1399,
+  "reasoning_tokens": 109,
+  "cached_est": 7746,
+  "cost_discounted": 0.001316604,
+  "cost_official": 0.026031199999999997,
+  "cost_official_nocache": 0.039973999999999996,
+  "llm_seconds": 88.64059734344482
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
