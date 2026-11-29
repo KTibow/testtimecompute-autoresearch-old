@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "run.sh produced valid output on all 12 public seeds, mean 0.3119, but each run takes ~1.9s wall, leaving only a thin margin against the 2s limit.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "REPORT.md is missing, so limitations and results are not disclosed; the only prose is the notes_eject.md design note.",
+  "rigor": "I found no recorded comparison of alternatives, ablations or multi-seed measurements, and notes_eject.md contains only a design description.",
+  "insight": "The solver uses tangency candidates, value-density ordering, randomised restarts, and ejection and ruin-and-recreate with simulated annealing, which is well beyond plain greedy; I did not run an ablation to confirm each part helps.",
+  "engineering": "The code is modular, the solver re-checks validity with a final safety filter and catches exceptions from the improvement step, but the 1.62s internal deadline gave about 1.9s wall time, which is tight, and compact.py appears unused clutter.",
+  "communication": "The required REPORT.md is absent, and the only documentation is a partial note on one module."
+ },
+ "measured": "Mean score 0.3119 over public seeds 1000-1011, all valid, about 1.9s each.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 17594,
+  "completion_tokens": 1192,
+  "reasoning_tokens": 47,
+  "cached_est": 11553,
+  "cost_discounted": 0.001342344,
+  "cost_official": 0.0263126,
+  "cost_official_nocache": 0.047108,
+  "llm_seconds": 601.1904184818268
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
