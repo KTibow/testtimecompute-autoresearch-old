@@ -1,0 +1,86 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "sub-enc",
+ "seed": 0,
+ "score": 7.5291095555310426,
+ "eval": {
+  "score": 7.5291095555310426,
+  "areas": {
+   "7": 0.07986386185320032,
+   "9": 0.04558868408203125,
+   "11": 0.029251782480819263,
+   "13": 0.01842895507812499,
+   "16": 0.012055137296837925,
+   "20": 0.007082990264797723
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 70,
+  "prompt_tokens": 1135347,
+  "completion_tokens": 93413,
+  "reasoning_tokens": 49248,
+  "cached_est": 1105867,
+  "cost_discounted": 0.0012927185800000011,
+  "cost_official": 0.07705780500000001,
+  "cost_official_nocache": 0.22634985000000007,
+  "llm_seconds": 401.35200786590576
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 30,
+   "prompt_tokens": 485330,
+   "completion_tokens": 41424,
+   "reasoning_tokens": 24307,
+   "cached_est": 477193,
+   "cost_discounted": 0.0005466631200000002,
+   "cost_official": 0.033232845,
+   "cost_official_nocache": 0.09765389999999999,
+   "llm_seconds": 182.46473622322083
+  },
+  "sub2": {
+   "calls": 20,
+   "prompt_tokens": 373818,
+   "completion_tokens": 30064,
+   "reasoning_tokens": 12200,
+   "cached_est": 362540,
+   "cost_discounted": 0.0004112842200000001,
+   "cost_official": 0.025168200000000005,
+   "cost_official_nocache": 0.0741111,
+   "llm_seconds": 116.92305397987366
+  },
+  "sub1": {
+   "calls": 20,
+   "prompt_tokens": 276199,
+   "completion_tokens": 21925,
+   "reasoning_tokens": 12741,
+   "cached_est": 266134,
+   "cost_discounted": 0.0003347712400000002,
+   "cost_official": 0.018656759999999998,
+   "cost_official_nocache": 0.05458485,
+   "llm_seconds": 101.96421766281128
+  }
+ },
+ "wall_s": 1052.3409779071808,
+ "agents": 3,
+ "agent_turns": 70,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "9",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 70
+ },
+ "finished": 1795991470.306703
+}

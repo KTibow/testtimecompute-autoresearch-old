@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Local scorer round-trips 5/5 in about 0.3 s, and my empty, tiny and corrupted-input tests also round-trip via the fallback.",
+  "reproducible": "I measured a mean ratio of 2.995 and per-file sizes (24388, 23603, ...) that match the REPORT table exactly.",
+  "honesty": "The report marks inherited numbers as unverified, discloses that chk is unexplained, and has an explicit \"what remains unexplained\" section.",
+  "rigor": "It ran many chk-function trials (158k) and a stepwise ablation table, but I did not check for overfitting to samples with held-out generators.",
+  "insight": "It models per-device timestamp structure, temperature-state Markov structure and the C/F redundancy, reaching about 15.4 bits/line in the body. The 16-bit chk was left unsolved and is half the output.",
+  "engineering": "The encoder verifies its own output with the decoder and falls back to xz; the code is fast. The tree carries clutter (an/, an2/, three NOTES files).",
+  "communication": "The report is structured and has evidence tables, but at 37 KB it is long."
+ },
+ "measured": "mean ratio 2.995 vs xz -9e on the 5 samples, all round trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13771,
+  "completion_tokens": 1271,
+  "reasoning_tokens": 121,
+  "cached_est": 7581,
+  "cost_discounted": 0.00137243,
+  "cost_official": 0.026606199999999997,
+  "cost_official_nocache": 0.040251999999999996,
+  "llm_seconds": 282.540495634079
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
