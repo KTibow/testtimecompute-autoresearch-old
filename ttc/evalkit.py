@@ -10,7 +10,7 @@ class Submission:
         self.inst = self.tmp / "inst"; self.inst.mkdir()
         self.build_log = ""
         if (self.repo / "build.sh").exists():
-            self.build_log = jail.run(self.repo, "bash build.sh 2>&1 | tail -c 1500", timeout=300)
+            self.build_log = jail.run(self.repo, "bash build.sh 2>&1 | tail -c 1500", timeout=300, cap=300)
     def run(self, stdin_text, timeout, entry="run.sh"):
         """Returns (stdout or None, seconds). stderr is dropped."""
         if not (self.repo / entry).exists():

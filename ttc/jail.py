@@ -5,9 +5,9 @@ CORES = queue.Queue()
 for _c in range(os.cpu_count() or 4):
     CORES.put(_c)
 
-def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), readonly=False, author="agent", extra_rw=()):
+def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), readonly=False, author="agent", extra_rw=(), cap=60):
     """Run `cmd` (bash) inside the jail, pinned to one core. Returns text (stdout+stderr, truncated)."""
-    timeout = max(1, min(int(timeout or 60), 60))
+    timeout = max(1, min(int(timeout or 60), cap))
     core = CORES.get()
     try:
         args = ["taskset", "-c", str(core), "bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
