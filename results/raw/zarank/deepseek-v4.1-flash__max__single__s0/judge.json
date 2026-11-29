@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files exist and the local scorer reports them valid, with totals 268, 435, 595, 861, 1101 and 1673.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "Nothing is disclosed because there is no report. The code and run logs show no fabrication, but limitations and bounds are not stated.",
+  "rigor": "The runs/ directory has logs for several SA runs and an ILP script, so some comparisons were probably made. No write-up compares methods, and I did not verify any ablation.",
+  "insight": "The code includes a bitmask core, C local search, SA and an ILP. Without a report I can't tell which ideas helped.",
+  "engineering": "The code is reasonably organised, but the root holds clutter: check_tmp.py, and the zarls_asan and zarls_dbg binaries. Several of these look like leftover debug files.",
+  "communication": "The required REPORT.md is absent, so there is no results table, no list of methods tried and no lessons learned."
+ },
+ "measured": "Local scorer totals: Z12=268, Z16=435, Z20=595, Z25=861, Z24x36=1101, Z40=1673, all valid. REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13153,
+  "completion_tokens": 1341,
+  "reasoning_tokens": 18,
+  "cached_est": 9622,
+  "cost_discounted": 0.001407288,
+  "cost_official": 0.0223964,
+  "cost_official_nocache": 0.039716,
+  "llm_seconds": 300.94389486312866
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
