@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Decompression crashes with a traceback and check_local.py reports roundtrip FAILED on all 5 samples (mean ratio 0.000).",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "There is no report, and no disclosure that the round trip is broken.",
+  "rigor": "No ablations are documented, and the submission fails its own round-trip check.",
+  "insight": "The compressed size (about 27 KB against about 72 KB for xz) hints at some modelling, but it is unverifiable because decoding fails.",
+  "engineering": "The decoder crashes, there is no safe fallback, and a stray model.py sits at the top level.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: round trip FAILED on all 5 samples (compressed about 27 KB vs xz about 72 KB, but decompression crashes). REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8961,
+  "completion_tokens": 923,
+  "reasoning_tokens": 0,
+  "cached_est": 5787,
+  "cost_discounted": 0.000813288,
+  "cost_official": 0.016735399999999998,
+  "cost_official_nocache": 0.027152,
+  "llm_seconds": 448.99823546409607
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,137 @@
+{
+ "task": "polyharvest",
+ "model": "claude-haiku-5.5",
+ "effort": "high",
+ "adapt": "single",
+ "seed": 0,
+ "score": 0.5,
+ "eval": {
+  "score": 0.5,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '3 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '0 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '4 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '5 4'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '5 4'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '2 5'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '2 5'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '1 4'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '2 2'",
+    "forfeit": "X"
+   }
+  ],
+  "wins": 6,
+  "forfeits": 12,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 34,
+  "prompt_tokens": 652762,
+  "completion_tokens": 41581,
+  "reasoning_tokens": 23637,
+  "cached_est": 643828,
+  "cost_discounted": 0.01838628733,
+  "cost_official": 0.028122179999999997,
+  "cost_official_nocache": 0.08606670000000001,
+  "llm_seconds": 3233.8357949256897
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 34,
+   "prompt_tokens": 652762,
+   "completion_tokens": 41581,
+   "reasoning_tokens": 23637,
+   "cached_est": 643828,
+   "cost_discounted": 0.01838628733,
+   "cost_official": 0.028122179999999997,
+   "cost_official_nocache": 0.08606670000000001,
+   "llm_seconds": 3233.8357949256897
+  }
+ },
+ "wall_s": 4005.683641433716,
+ "agents": 1,
+ "agent_turns": 34,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "cc/claude-haiku-5-5": 34
+ },
+ "finished": 1795992053.5492172
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solutions verify OK with zar_common (268/431/588/857/1095/1647), beating my own weight-desc greedy by about 3\u20138%.",
+  "reproducible": "Five of six totals match the report, and the bounds script reproduces. The report gives Z20 as 584 but the file scores 588, and my greedy tie-breaking gives different reference numbers.",
+  "honesty": "The report says the penalty annealing failed, the plateaus, the loose bound and that nothing was proven beyond Z12. It has a stale Z20 figure and refers to a missing SWARM/STATUS.md file.",
+  "rigor": "It compares several approaches and gives a bound and a MILP interval for Z12. It has no systematic multi-seed statistics or ablation tables, and it didn't prove optimality beyond Z12.",
+  "insight": "It identifies the column-pair budget structure and uses it for the cheap-cell destroy move and a degree-profile DP bound. It adds exact single-row reoptimisation and blocker-swap polish. It did not try finite-geometry seeding.",
+  "engineering": "Strict-feasibility LNS with incremental bookkeeping and verify-before-write is sound. The repo has several overlapping solver files (lns, lns2, lns_milp, solvers/) and no single entry point or tests.",
+  "communication": "The report is clear, with a results table, a method list and next steps. It has duplicated section numbering, mixed agent labels and the Z20 inconsistency."
+ },
+ "measured": "Mean of weight/greedy \u2248 1.06 (the report's own ratios). Weights are 268/431/588/857/1095/1647, all valid.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20723,
+  "completion_tokens": 1696,
+  "reasoning_tokens": 116,
+  "cached_est": 14770,
+  "cost_discounted": 0.0017218199999999998,
+  "cost_official": 0.03182,
+  "cost_official_nocache": 0.058406,
+  "llm_seconds": 307.724125623703
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
