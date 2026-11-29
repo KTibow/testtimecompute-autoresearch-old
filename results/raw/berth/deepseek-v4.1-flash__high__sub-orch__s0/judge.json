@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Built and ran score_local on 10 seeds; all valid, about 1.4 s each, mean 2.158 against greedy.",
+  "reproducible": "Per-seed costs match the report within run-to-run noise (seed 2000 gives 4612 in both; the first 6 seeds average about 2.10 against the report's 2.0937).",
+  "honesty": "Discloses timing nondeterminism, the lack of a trustworthy lower bound, and an earlier bug that silently fell back to greedy.",
+  "rigor": "Benchmarked over 40 seeds with tracked variants and extra edge-case and fuzz checks, but no optimality gap exists. I did not re-run the variant comparisons.",
+  "insight": "Uses a list-scheduling decoder with tide-aware start search, multi-start priority rules and LNS, giving about 2.2x over greedy.",
+  "engineering": "C solver with a Python fallback, a wall-clock deadline, and fuzz and check tools. The 1.36 s runtime leaves reasonable but not large headroom.",
+  "communication": "Structured and informative report, though long."
+ },
+ "measured": "Mean score 2.158 over seeds 2000-2009, all valid, about 1.4 s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15513,
+  "completion_tokens": 1114,
+  "reasoning_tokens": 0,
+  "cached_est": 8361,
+  "cost_discounted": 0.00138128,
+  "cost_official": 0.0271162,
+  "cost_official_nocache": 0.042165999999999995,
+  "llm_seconds": 163.69158267974854
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

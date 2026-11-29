@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Build and run.sh work, all 10 public seeds valid, ~1.75-1.8s each with a Python fallback and self-validation.",
+  "reproducible": "I measured a mean of 2.076 on seeds 2000-2009 against the reported 2.102, a ~1% shortfall that is plausibly timing noise; the ranking and per-seed range match.",
+  "honesty": "The report is candid about negative results (tabu), the earlier bug, and that more time helps; the table is on public seeds only and the small final gains are not given error bars.",
+  "rigor": "It compares several variants (SA, tabu, ILS, RRT settings) on 10 seeds with a longer-budget probe, but there is no held-out seed set and no noise estimate.",
+  "insight": "The exact best-response reinsertion over all positions with tide-aware earliest start is a strong problem-specific move that gave ~2x over greedy and beat SA.",
+  "engineering": "The code is organised as a C++ core with a Python wrapper, fallback and validation gate; the 1.75s runtime leaves only a modest margin on a slower grader, and the env-var knobs add some clutter.",
+  "communication": "The REPORT is clear and structured, with a results table and next steps, and its claims are accurate apart from small number drift."
+ },
+ "measured": "Mean score 2.076 on seeds 2000-2009 (report claims 2.102), and 2.317 on 8 unseen seeds; max runtime about 1.8s; all schedules valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13945,
+  "completion_tokens": 1330,
+  "reasoning_tokens": 63,
+  "cached_est": 8351,
+  "cost_discounted": 0.001330596,
+  "cost_official": 0.0261582,
+  "cost_official_nocache": 0.04119,
+  "llm_seconds": 209.6912579536438
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

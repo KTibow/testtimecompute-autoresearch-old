@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Ran score_local and a fresh build.sh; all valid, ~1.6s per instance, mean 2.02\u20132.05.",
+  "reproducible": "Reported 2.05 on seeds 2000-2005 matches my 2.02/2.05 runs, per-seed scores match.",
+  "honesty": "Claims are accurate and fallback disclosed, but there is no discussion of the limitations or of the thin 0.4s time margin on a slower grader.",
+  "rigor": "Ablations were mostly run on the Python prototype with small differences (1.919 vs 1.916) and no noise estimate, and the C++ result was not ablated. Only 15 instances were tested.",
+  "insight": "The candidate positions flush against rectangle edges, the tide-aware earliest start, and LNS with related-ship destroy are well-suited to the problem, and the report includes a cost breakdown.",
+  "engineering": "It has a C++ solver, a Python fallback, an anytime design and a build script. The repo is cluttered with proto*.py files, and the 1.55s deadline leaves a modest margin.",
+  "communication": "The report is concise, structured and accurate, with clear approach and results sections but few next steps."
+ },
+ "measured": "Mean score 2.02 on seeds 2000-2005 with the committed binary and 2.05 after a fresh rebuild; all valid, ~1.6s each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13332,
+  "completion_tokens": 1127,
+  "reasoning_tokens": 93,
+  "cached_est": 7914,
+  "cost_discounted": 0.00097087,
+  "cost_official": 0.0236888,
+  "cost_official_nocache": 0.037934,
+  "llm_seconds": 140.77782034873962
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

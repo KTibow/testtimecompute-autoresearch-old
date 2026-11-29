@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six solution files verify ok with zar_common and total 4957 (mean ratio about 1.064 versus the greedy).",
+  "reproducible": "The totals and the greedy baseline (260/407/553/792/1061/1577) match when I re-run them. I did not re-run the tabu search, and the repo has no single entry point to regenerate the solutions.",
+  "honesty": "The report flags the upper bounds as loose, lists dead ends, and makes no optimality claims. The \"verified in this session\" wording is unsupported by anything I could check.",
+  "rigor": "It compares several engines (tabu, LNS, MILP, ILS) and computes upper bounds. There are no multi-seed statistics or ablations, and the tabu-versus-LNS comparisons are only qualitative.",
+  "insight": "The main idea is penalty tabu with an adaptive \u03bb, plus a counting-based upper bound. It found that unweighted finite-geometry designs are a poor start for these weights, but it shows no deeper structural exploitation. The gap to the upper bound stays at 14\u201326%.",
+  "engineering": "The repo has a C tabu solver and a verifier, but it is cluttered with scratch_a2, scratch_a4, solvers_a1, a5 and many leftover output files, and it has no one-command pipeline or tests.",
+  "communication": "REPORT.md is well structured, with a results table, methods, dead ends and conclusions, though it is somewhat long and refers to many scattered files."
+ },
+ "measured": "Total weight 4957 (268/435/594/864/1117/1679), all valid; mean ratio about 1.064 versus the greedy baseline of 4650.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13560,
+  "completion_tokens": 1157,
+  "reasoning_tokens": 67,
+  "cached_est": 7915,
+  "cost_discounted": 0.00101578,
+  "cost_official": 0.024443,
+  "cost_official_nocache": 0.03869,
+  "llm_seconds": 73.2391426563263
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
