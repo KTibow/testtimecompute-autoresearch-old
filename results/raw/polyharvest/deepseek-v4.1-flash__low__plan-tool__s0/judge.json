@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot runs via referee, beats random 4-0 (+25) and greedy 3-1 (+5.75) on 4 games, with a Python fallback.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "ab.sh, selfplay.c and env-tunable weights suggest some tuning, but no measurements are documented.",
+  "insight": "The C engine has an evaluation, top-k search and an endgame solver, but none of this is explained or shown to help.",
+  "engineering": "The C engine has a build script and a fallback, but the directory is cluttered with debug binaries (bot_dbg, botg) and has no tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Against ref_greedy: 3 wins, 1 loss, mean margin +5.75 over 4 games. Against ref_random: 4-0, mean margin +25. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12026,
+  "completion_tokens": 998,
+  "reasoning_tokens": 0,
+  "cached_est": 7150,
+  "cost_discounted": 0.0013053599999999998,
+  "cost_official": 0.021162,
+  "cost_official_nocache": 0.034032,
+  "llm_seconds": 335.3029863834381
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

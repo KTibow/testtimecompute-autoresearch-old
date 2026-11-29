@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "compress.sh exceeds the 10 s limit on every sample (it was still running after 60 s), so the local check reports roundtrip FAILED and a ratio of 0.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or results.",
+  "rigor": "Many probe scripts (probe2\u20136, crc_probe, gfsolve) suggest exploration, but no measured comparisons are documented.",
+  "insight": "The scripts hint at CRC and GF probing, but none of it is shown to work end to end.",
+  "engineering": "The tree is cluttered with probe scripts, the compressor is far too slow, and no fallback or timing safety is evident.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: compress timed out on all 5 samples (more than 10 s each, more than 60 s on sample1).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8797,
+  "completion_tokens": 872,
+  "reasoning_tokens": 0,
+  "cached_est": 5803,
+  "cost_discounted": 0.0006790119999999999,
+  "cost_official": 0.0158686,
+  "cost_official_nocache": 0.026314,
+  "llm_seconds": 33.31485843658447
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
