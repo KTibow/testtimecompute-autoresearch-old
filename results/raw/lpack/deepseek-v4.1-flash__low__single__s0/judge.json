@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "It builds, runs through run.sh, and every output was valid in 22 instances. Max wall time was 1.36s, inside the 2s limit.",
+  "reproducible": "The report claims ~0.310 on the public seeds, but I measured 0.294 on seeds 1000-1009, about 5% lower. The unseen seeds gave 0.30, so the claim is only roughly right.",
+  "honesty": "The report lists failed approaches with numbers and labels the knapsack figure a loose bound. The headline score is slightly inflated, and the ~84% of bound claim leans on it.",
+  "rigor": "It compares several alternatives (LNS, ejection, compaction, tangent placement, push dynamics) with numbers. The report gives no multi-seed variance and no held-out evaluation, and the final shipped greedy is not ablated against its own variants.",
+  "insight": "It uses a distance-field greedy, largest-first ordering and multiple ordering rules. Most of the advanced attempts gave no gain, so the final method is mostly a randomised greedy.",
+  "engineering": "It has a strict final feasibility filter and a time budget with margin, and build.sh is simple. The source keeps dead experimental code behind env flags (COMPACT, DBG).",
+  "communication": "The report is clear, structured and concise, and it explains what was tried and why it failed. It does not suggest next steps, and the headline number is slightly off."
+ },
+ "measured": "Local scorer on seeds 1000-1009: mean 0.2938, all outputs valid, 1.4s each. On 12 unseen seeds (5000-5011): mean 0.3015, max wall time 1.36s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13017,
+  "completion_tokens": 1367,
+  "reasoning_tokens": 0,
+  "cached_est": 7759,
+  "cost_discounted": 0.00109186,
+  "cost_official": 0.0257378,
+  "cost_official_nocache": 0.039704,
+  "llm_seconds": 101.84522914886475
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
