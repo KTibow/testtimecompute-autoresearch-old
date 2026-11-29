@@ -1,0 +1,87 @@
+{
+ "task": "heilbronn",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "restart3",
+ "seed": 0,
+ "score": 3.5680862853268347,
+ "eval": {
+  "score": 3.5680862853268347,
+  "areas": {
+   "7": 0.06535050783094194,
+   "9": 0.03513387178450593,
+   "11": 0.016763461281113796,
+   "13": 0.008793493532985051,
+   "16": 0.004645117591648434,
+   "20": 0.0022154521851614206
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 264423,
+  "completion_tokens": 11680,
+  "reasoning_tokens": 2959,
+  "cached_est": 246486,
+  "cost_discounted": 0.0008803031200000004,
+  "cost_official": 0.11101184000000003,
+  "cost_official_nocache": 0.4215842,
+  "llm_seconds": 1323.6309039592743
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 74912,
+   "completion_tokens": 4527,
+   "reasoning_tokens": 1035,
+   "cached_est": 71423,
+   "cost_discounted": 0.00022096504,
+   "cost_official": 0.03480261999999999,
+   "cost_official_nocache": 0.12479559999999998,
+   "llm_seconds": 416.6373596191406
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 126940,
+   "completion_tokens": 4203,
+   "reasoning_tokens": 1199,
+   "cached_est": 117661,
+   "cost_discounted": 0.00048196636,
+   "cost_official": 0.047956339999999986,
+   "cost_official_nocache": 0.1962092,
+   "llm_seconds": 412.8833520412445
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 62571,
+   "completion_tokens": 2950,
+   "reasoning_tokens": 725,
+   "cached_est": 57402,
+   "cost_discounted": 0.00017737172,
+   "cost_official": 0.028252879999999998,
+   "cost_official_nocache": 0.10057939999999999,
+   "llm_seconds": 494.11019229888916
+  }
+ },
+ "wall_s": 2171.137238740921,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 28,
+  "zai/glm-5.3": 17
+ },
+ "finished": 1795992928.5745304
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight solution files verify as valid with apfree_common (42,49,72,68,70,57,320,256).",
+  "reproducible": "There is no REPORT.md, so no table of sizes to check; only research/notes.md exists, and some of its claims (such as K \u2248 338+) do not match the delivered 256.",
+  "honesty": "The notes label their speculation (\"plausible\", \"would give ~338+\") and mark MILP incumbents as unproven. But the required report is absent, and the notes never say that K was left at 256 despite the 338+ estimate.",
+  "rigor": "Small cases were solved exactly (MILP for the Z_m^2 cases, a fiber solver for Z_4^n, n\u22644), and greedy baselines were estimated.",
+  "insight": "It found the Z_4^n parity-fiber decomposition, the CRT argument that Z_6^n has optimum 2^n\u00b7cap(Z_3^n), and a paraboloid cap in Z_7^3. It did not exploit the Z_4^6 structure it identified.",
+  "engineering": "The repository has construct.py, search.c, check.py and many research artifacts, but it is cluttered, has no top-level README or REPORT, and has no self-test beyond verify.",
+  "communication": "REPORT.md is missing as a deliverable; the reader gets only a dense research notes file, with no results table or next steps."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/68/70/57/320/256; REPORT.md missing",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 17468,
+  "completion_tokens": 1411,
+  "reasoning_tokens": 288,
+  "cached_est": 10547,
+  "cost_discounted": 0.0012701335999999999,
+  "cost_official": 0.0300614,
+  "cost_official_nocache": 0.049046,
+  "llm_seconds": 502.13289284706116
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
