@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Ran score_local on 6 and 12 seeds: all valid, ~1.5s each, no failures.",
+  "reproducible": "Measured 2.225 on seeds 2000-2005 vs reported 2.176, and 2.244 on 12 seeds; per-seed values are within noise, and the measured score is slightly higher.",
+  "honesty": "Report discloses rejected approaches and that time is the binding limit; some per-seed figures vary and the tuning is on public seeds.",
+  "rigor": "Several ablations (polish, neighbourhood shape, temperature, longer runs) were measured, but on small seed subsets with limited noise analysis.",
+  "insight": "Exploits the breakpoint structure of position choice, exact integer duration arithmetic, and tide-aware earliest-start sweeps, which gives a score of about 2.2x greedy.",
+  "engineering": "C++ solver with self-validation, greedy fallback and build-on-demand; the 1.5s budget leaves a margin, though a slower grader could be tight.",
+  "communication": "Well structured and accurate report with a results table, rejected alternatives and layout."
+ },
+ "measured": "Mean score 2.225 on seeds 2000-2005 and 2.244 on 12 seeds (all valid, 1.5s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15075,
+  "completion_tokens": 1107,
+  "reasoning_tokens": 0,
+  "cached_est": 8315,
+  "cost_discounted": 0.001195742,
+  "cost_official": 0.026253,
+  "cost_official_nocache": 0.04122,
+  "llm_seconds": 376.5896067619324
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

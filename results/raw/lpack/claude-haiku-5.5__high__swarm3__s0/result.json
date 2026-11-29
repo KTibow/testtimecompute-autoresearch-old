@@ -1,0 +1,108 @@
+{
+ "task": "lpack",
+ "model": "claude-haiku-5.5",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 0.30110326072057536,
+ "eval": {
+  "score": 0.30110326072057536,
+  "per_instance": [
+   0.3339223420940337,
+   0.37652450023728457,
+   0.30119520094713337,
+   0.2792347269889432,
+   0.33106442368391603,
+   0.08164570630274966,
+   0.30184053503442676,
+   0.34666152444598375,
+   0.355402619999304,
+   0.3035410274719789
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 71,
+  "prompt_tokens": 1127300,
+  "completion_tokens": 111662,
+  "reasoning_tokens": 54321,
+  "cached_est": 1084132,
+  "cost_discounted": 0.03815927326,
+  "cost_official": 0.07098912,
+  "cost_official_nocache": 0.168561,
+  "llm_seconds": 3346.0414350032806
+ },
+ "usage_by_role": {
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 438437,
+   "completion_tokens": 36070,
+   "reasoning_tokens": 18430,
+   "cached_est": 425997,
+   "cost_discounted": 0.008384222459999998,
+   "cost_official": 0.023538970000000003,
+   "cost_official_nocache": 0.06187870000000001,
+   "llm_seconds": 1277.0541863441467
+  },
+  "A3": {
+   "calls": 21,
+   "prompt_tokens": 346870,
+   "completion_tokens": 35808,
+   "reasoning_tokens": 18413,
+   "cached_est": 336220,
+   "cost_discounted": 0.015421041540000003,
+   "cost_official": 0.0223312,
+   "cost_official_nocache": 0.052591000000000006,
+   "llm_seconds": 1081.710500240326
+  },
+  "A1": {
+   "calls": 19,
+   "prompt_tokens": 280609,
+   "completion_tokens": 32597,
+   "reasoning_tokens": 15106,
+   "cached_est": 271457,
+   "cost_discounted": 0.011629738,
+   "cost_official": 0.01992827,
+   "cost_official_nocache": 0.04435940000000001,
+   "llm_seconds": 856.7554652690887
+  },
+  "closer": {
+   "calls": 6,
+   "prompt_tokens": 61384,
+   "completion_tokens": 7187,
+   "reasoning_tokens": 2372,
+   "cached_est": 50458,
+   "cost_discounted": 0.0027242712599999997,
+   "cost_official": 0.005190680000000001,
+   "cost_official_nocache": 0.009731900000000002,
+   "llm_seconds": 130.52128314971924
+  }
+ },
+ "wall_s": 1622.4754130840302,
+ "agents": 4,
+ "agent_turns": 71,
+ "stops": {
+  "done": 3,
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "10",
+ "error": null,
+ "routes": {
+  "cc/claude-haiku-5-5": 44,
+  "ant/claude-haiku-5-5": 27
+ },
+ "finished": 1795993814.804966
+}

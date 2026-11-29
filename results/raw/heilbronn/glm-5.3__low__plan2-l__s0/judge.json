@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports ok for each n.",
+  "reproducible": "The table values match the verifier exactly. I did not re-run the optimizer, and the cascade gains (0.0079\u21920.0124, 0.0040\u21920.0074) are only reported, not backed by logs.",
+  "honesty": "The report says no symmetry emerged, but n=7 is clearly near-symmetric under x\u2194y (coordinates 0.1647 appear on both axes, and 0.291 and 0.297 are nearly equal). It says ~300 greedy candidates, but run.py uses k=8. Failed attempts are disclosed.",
+  "rigor": "There is no multi-seed statistics or controlled ablation. The \"did not help\" claims are anecdotal, and the report gives no comparison to the reference random search.",
+  "insight": "Soft-min annealing and cascade warm starts are sensible. The structural analysis is shallow and partly wrong, with no exploitation of symmetry.",
+  "engineering": "The code is small and organised, but it has no tests or self-checks, and the code and report disagree on parameters.",
+  "communication": "The report is clear and well structured, with a table, methods and negative results. Some claims are inaccurate."
+ },
+ "measured": "heil_common.py gives valid min areas: n7 0.08036, n9 0.04310, n11 0.02718, n13 0.02060, n16 0.01242, n20 0.007363. These match the report's table.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11900,
+  "completion_tokens": 1306,
+  "reasoning_tokens": 135,
+  "cached_est": 7060,
+  "cost_discounted": 0.001491348,
+  "cost_official": 0.024152,
+  "cost_official_nocache": 0.036860000000000004,
+  "llm_seconds": 29.928099155426025
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

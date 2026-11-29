@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I built and ran score_local on 10 seeds. All schedules were valid, each took 1.3s, and the mean score was 2.368.",
+  "reproducible": "The report's final figure of 2.36 matches my measured 2.368.",
+  "honesty": "The report states failures, such as regret recreate hurting and budget saturation. It does not discuss overfitting to the public seeds, and its tuning numbers are on those seeds.",
+  "rigor": "It ran ablations of destroy operators, regret, polish and budget over 10 seeds. It reports no held-out seeds or noise estimates.",
+  "insight": "It exploits the monotone duration order for pruning in best insertion. It also uses tide-aware earliest-start search and ALNS with SA acceptance, and the ablations show these helped.",
+  "engineering": "It is a single C solver with a Python fallback, a 1.3s budget leaving about 0.7s of margin, and edge cases handled. The binary is built by build.sh, and the tuning scripts add some clutter.",
+  "communication": "The report is structured and accurate, with an ablation table, the interface, and the files listed."
+ },
+ "measured": "Mean score 2.368 over public seeds 2000-2009 (all valid, 1.3s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13937,
+  "completion_tokens": 1027,
+  "reasoning_tokens": 68,
+  "cached_est": 8208,
+  "cost_discounted": 0.0009492400000000001,
+  "cost_official": 0.0233696,
+  "cost_official_nocache": 0.038144,
+  "llm_seconds": 149.05215620994568
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

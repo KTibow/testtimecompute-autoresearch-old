@@ -1,0 +1,259 @@
+{
+ "task": "alqblitz",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "sub-orch",
+ "seed": 0,
+ "score": 0.9854309702039536,
+ "eval": {
+  "score": 0.9854309702039536,
+  "games": [
+   {
+    "opp": "ref_bot.py random",
+    "side": "X",
+    "margin": 24,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py random",
+    "side": "O",
+    "margin": 23,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "X",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "O",
+    "margin": 18,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 13,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 13,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 12,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 17,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 16,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 10,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 12,
+  "forfeits": 0,
+  "build": "build.sh: compiling /work/csrc/alq.c -> /tmp/alquerque/alq with gcc\nbuild.sh: built /tmp/alquerque/alq\n"
+ },
+ "usage": {
+  "calls": 246,
+  "prompt_tokens": 4143091,
+  "completion_tokens": 208306,
+  "reasoning_tokens": 97611,
+  "cached_est": 3977494,
+  "cost_discounted": 0.003666275800000003,
+  "cost_official": 0.20948555999999985,
+  "cost_official_nocache": 0.7464472499999997,
+  "llm_seconds": 962.0097186565399
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 29,
+   "prompt_tokens": 604202,
+   "completion_tokens": 24747,
+   "reasoning_tokens": 8140,
+   "cached_est": 587927,
+   "cost_discounted": 0.00044064132000000026,
+   "cost_official": 0.026108355,
+   "cost_official_nocache": 0.1054785,
+   "llm_seconds": 125.068434715271
+  },
+  "sub2": {
+   "calls": 20,
+   "prompt_tokens": 274100,
+   "completion_tokens": 12307,
+   "reasoning_tokens": 2787,
+   "cached_est": 265591,
+   "cost_discounted": 0.00024577198000000003,
+   "cost_official": 0.012644415,
+   "cost_official_nocache": 0.0484992,
+   "llm_seconds": 58.60861039161682
+  },
+  "sub1": {
+   "calls": 20,
+   "prompt_tokens": 305953,
+   "completion_tokens": 25206,
+   "reasoning_tokens": 15178,
+   "cached_est": 296916,
+   "cost_discounted": 0.0003490875200000002,
+   "cost_official": 0.020932889999999992,
+   "cost_official_nocache": 0.06101654999999999,
+   "llm_seconds": 107.50005173683167
+  },
+  "sub3": {
+   "calls": 19,
+   "prompt_tokens": 382361,
+   "completion_tokens": 20208,
+   "reasoning_tokens": 3725,
+   "cached_est": 369479,
+   "cost_discounted": 0.00031408128000000004,
+   "cost_official": 0.019599285,
+   "cost_official_nocache": 0.06947895,
+   "llm_seconds": 75.36798930168152
+  },
+  "sub4": {
+   "calls": 20,
+   "prompt_tokens": 335761,
+   "completion_tokens": 32703,
+   "reasoning_tokens": 22392,
+   "cached_est": 327539,
+   "cost_discounted": 0.0004306036600000003,
+   "cost_official": 0.025768185,
+   "cost_official_nocache": 0.06998594999999999,
+   "llm_seconds": 150.384206533432
+  },
+  "sub6": {
+   "calls": 20,
+   "prompt_tokens": 321349,
+   "completion_tokens": 21499,
+   "reasoning_tokens": 9623,
+   "cached_est": 308063,
+   "cost_discounted": 0.00033196308000000007,
+   "cost_official": 0.019513245000000002,
+   "cost_official_nocache": 0.06110175000000001,
+   "llm_seconds": 93.30856156349182
+  },
+  "sub5": {
+   "calls": 20,
+   "prompt_tokens": 425876,
+   "completion_tokens": 23843,
+   "reasoning_tokens": 11542,
+   "cached_est": 405872,
+   "cost_discounted": 0.00038181666000000006,
+   "cost_official": 0.023394479999999995,
+   "cost_official_nocache": 0.0781872,
+   "llm_seconds": 95.09087991714478
+  },
+  "sub8": {
+   "calls": 20,
+   "prompt_tokens": 372118,
+   "completion_tokens": 8188,
+   "reasoning_tokens": 4954,
+   "cached_est": 352210,
+   "cost_discounted": 0.00022608738,
+   "cost_official": 0.013182149999999998,
+   "cost_official_nocache": 0.0607305,
+   "llm_seconds": 50.67525672912598
+  },
+  "sub7": {
+   "calls": 20,
+   "prompt_tokens": 347331,
+   "completion_tokens": 9747,
+   "reasoning_tokens": 4713,
+   "cached_est": 331247,
+   "cost_discounted": 0.00024561256,
+   "cost_official": 0.013229504999999997,
+   "cost_official_nocache": 0.05794785,
+   "llm_seconds": 53.74288845062256
+  },
+  "sub9": {
+   "calls": 18,
+   "prompt_tokens": 225595,
+   "completion_tokens": 5927,
+   "reasoning_tokens": 1625,
+   "cached_est": 212432,
+   "cost_discounted": 0.0001908511,
+   "cost_official": 0.00871713,
+   "cost_official_nocache": 0.037395450000000004,
+   "llm_seconds": 38.24389863014221
+  },
+  "sub10": {
+   "calls": 20,
+   "prompt_tokens": 186870,
+   "completion_tokens": 7272,
+   "reasoning_tokens": 2609,
+   "cached_est": 174567,
+   "cost_discounted": 0.00022923656,
+   "cost_official": 0.008827155,
+   "cost_official_nocache": 0.0323937,
+   "llm_seconds": 39.484459400177
+  },
+  "sub11": {
+   "calls": 20,
+   "prompt_tokens": 361575,
+   "completion_tokens": 16659,
+   "reasoning_tokens": 10323,
+   "cached_est": 345651,
+   "cost_discounted": 0.00028052270000000003,
+   "cost_official": 0.017568765,
+   "cost_official_nocache": 0.06423165,
+   "llm_seconds": 74.53448128700256
+  }
+ },
+ "wall_s": 1783.9933865070343,
+ "agents": 12,
+ "agent_turns": 246,
+ "stops": {
+  "max_turns": 8,
+  "done": 4
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "8",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 246
+ },
+ "finished": 1795995014.3258495
+}
