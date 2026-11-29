@@ -1,0 +1,96 @@
+{
+ "task": "lpack",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "restart3",
+ "seed": 0,
+ "score": 0.3026175195787736,
+ "eval": {
+  "score": 0.3026175195787736,
+  "per_instance": [
+   0.3332199564611901,
+   0.37671041295639385,
+   0.3011274332569633,
+   0.28316704587463853,
+   0.33447526312657533,
+   0.08164570630274966,
+   0.30699093841888897,
+   0.3461396648718431,
+   0.356922297800711,
+   0.30577647671778185
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 362652,
+  "completion_tokens": 26530,
+  "reasoning_tokens": 11371,
+  "cached_est": 321791,
+  "cost_discounted": 0.00158575728,
+  "cost_official": 0.2189881400000001,
+  "cost_official_nocache": 0.6244447999999999,
+  "llm_seconds": 1506.7670271396637
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 114431,
+   "completion_tokens": 13824,
+   "reasoning_tokens": 7374,
+   "cached_est": 93241,
+   "cost_discounted": 0.0007364526800000001,
+   "cost_official": 0.10354534000000001,
+   "cost_official_nocache": 0.221029,
+   "llm_seconds": 551.5266644954681
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 135360,
+   "completion_tokens": 8213,
+   "reasoning_tokens": 2721,
+   "cached_est": 125820,
+   "cost_discounted": 0.00056464956,
+   "cost_official": 0.06710799999999997,
+   "cost_official_nocache": 0.22564120000000001,
+   "llm_seconds": 509.42329502105713
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 112861,
+   "completion_tokens": 4493,
+   "reasoning_tokens": 1276,
+   "cached_est": 102730,
+   "cost_discounted": 0.00028465504000000003,
+   "cost_official": 0.04833479999999999,
+   "cost_official_nocache": 0.1777746,
+   "llm_seconds": 445.8170676231384
+  }
+ },
+ "wall_s": 2029.5991551876068,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "5",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 34,
+  "zai/glm-5.3": 11
+ },
+ "finished": 1795990923.0326824
+}
