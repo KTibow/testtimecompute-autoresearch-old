@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Builds and runs; valid on all instances, ~1.45s wall time.",
+  "reproducible": "Public mean 0.3277 matches the reported 0.3276; seeds 3000-3009 gave 0.2846, consistent with the reported 0.2966 on 3000-3019.",
+  "honesty": "Limitations are disclosed, including the single-instance beta comparison and unmeasured headroom; the budget margin is modest.",
+  "rigor": "Only a temperature sweep and a weak beta comparison were run; there were few real ablations of the moves, and the noise level was not quantified.",
+  "insight": "Ruin-and-recreate with exact tangency candidates is sound, but there is no use of the r^2.5 structure beyond the greedy ordering, and the search is slow.",
+  "engineering": "C core with a Python fallback, a build script and a validity tolerance; some helper scripts (sweep.py, tune.py) are extra clutter.",
+  "communication": "The report is concise and clear, with a results table and next steps."
+ },
+ "measured": "0.3277 mean on public seeds 1000-1005, all valid, 1.4s each; 0.2846 on seeds 3000-3009",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12155,
+  "completion_tokens": 1126,
+  "reasoning_tokens": 0,
+  "cached_est": 7556,
+  "cost_discounted": 0.0011352699999999999,
+  "cost_official": 0.0219692,
+  "cost_official_nocache": 0.035570000000000004,
+  "llm_seconds": 103.27561950683594
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
