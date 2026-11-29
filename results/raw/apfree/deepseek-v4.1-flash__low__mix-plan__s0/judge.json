@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "I ran apfree_common.py and all eight files verify ok.",
+  "reproducible": "The sizes I measured match the report's table exactly.",
+  "honesty": "The report never says how far the results are from known optima. It does not flag that J=288 is below the 320 you get from Z_2^4 \u00d7 the 20-element cap set in Z_3^4. It also doesn't mention constr.py. Its failed-attempts section is honest, though.",
+  "rigor": "The only comparison is against a greedy baseline. There are no ablations of ILS vs repair, no multi-seed statistics, and no comparison to product constructions.",
+  "insight": "The exact incremental cost function handles even moduli well. The report misses the obvious product construction with Z_2 factors and the 20-cap in Z_3^4, which gives a larger J. Its attempt at structure in Z_4^n failed.",
+  "engineering": "The C engine has self-checks and a driver that verifies before overwriting a solution. The repo is cluttered with compiled binaries and debug files (dbg*, engine*) and has an undocumented constr.py.",
+  "communication": "The report is clear and well structured, with a table and a method description. It lacks a next-steps section and any comparison to known bounds."
+ },
+ "measured": "All 8 files valid; sizes 42/34/72/68/70/56/288/336 match the report exactly.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7992,
+  "completion_tokens": 1210,
+  "reasoning_tokens": 334,
+  "cached_est": 2882,
+  "cost_discounted": 0.00090362,
+  "cost_official": 0.022896399999999997,
+  "cost_official_nocache": 0.028083999999999998,
+  "llm_seconds": 73.79137539863586
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
