@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Compiled engine ran through the referee with no forfeits or timeouts across 18 games, and it has fallbacks.",
+  "reproducible": "My runs match the report: random +23 against reported +23.3, and greedy +3.8 against reported +2.3 to +4.8.",
+  "honesty": "The report admits noisy and near-even comparisons, and its table shows the mob and PVS results as mixed; it does not mention that the margin over greedy is small.",
+  "rigor": "Ablations were run head-to-head on both colours with 8-14 games each, but samples are small and several conclusions are within noise.",
+  "insight": "It uses iterative-deepening alpha-beta in C, with exact terminal margins near game end, and a hang-penalty evaluation that was tuned, but the evaluation is simple.",
+  "engineering": "It is a single C engine with a TTable, a conservative 100 ms deadline and fallbacks; bot.sh depends on /tmp and a committed binary, and there are no unit tests.",
+  "communication": "The report is structured, with a results table, bug notes and future work."
+ },
+ "measured": "vs greedy: 4-0-2 (+3.8) and 6-0-2 (+3.75) over 8 games; vs random 4-0 (+23). All moves valid, no forfeits.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22505,
+  "completion_tokens": 1369,
+  "reasoning_tokens": 76,
+  "cached_est": 15921,
+  "cost_discounted": 0.0019062100000000002,
+  "cost_official": 0.030042199999999998,
+  "cost_official_nocache": 0.0587,
+  "llm_seconds": 908.3731949329376
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

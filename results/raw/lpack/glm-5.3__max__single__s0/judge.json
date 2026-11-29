@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Ran the local scorer on 12 seeds: all valid, about 1.4s each, mean 0.318. However there is no build.sh, so the prebuilt binary is what gets run.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "With no report, no limitations or results are disclosed. The only disclosure is a few code comments.",
+  "rigor": "No documented comparisons are delivered. The tree has bench.py and gen2.py, but no results or ablations.",
+  "insight": "The solver uses corner-tangency greedy placement with several cost heuristics, randomized restarts and ruin-and-recreate local search. That is reasonable but not explained or shown to help.",
+  "engineering": "The C++ uses a time limit of 1.35s, a collision grid and an epsilon margin. But there is no build.sh, a precompiled binary is relied on, and scratch files (tmp/) are left in the tree.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3182 on public seeds 1000-1011 (all valid, ~1.4s per instance)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10354,
+  "completion_tokens": 1025,
+  "reasoning_tokens": 0,
+  "cached_est": 6196,
+  "cost_discounted": 0.0007204336,
+  "cost_official": 0.019805200000000002,
+  "cost_official_nocache": 0.030958,
+  "llm_seconds": 667.8025307655334
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

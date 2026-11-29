@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "The local scorer reports roundtrip FAILED on all 5 samples. I confirmed this directly: decompressed output differs from the original at byte 2.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced, and the measured mean ratio is 0.",
+  "honesty": "There is no report disclosing anything. The compressor ships a broken round trip while its compress.sh is written as if it were safe.",
+  "rigor": "No ablations or documented comparisons exist. The compressed sizes (about 29k against xz's 72k) suggest some modelling was done, but the output is unverified because it does not decode.",
+  "insight": "The compressed sizes are roughly 2.4x smaller than xz, which hints at real modelling. That is undocumented and unusable because decoding is broken.",
+  "engineering": "The xz fallback is only chosen on size, and compress.sh never verifies the round trip, so the fallback cannot catch the decode bug. decompress.sh calls ./tlz by a relative path, which breaks when run from another directory.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 0.000 (round trip failed on all 5 samples; compressed sizes about 28-30 KB against xz's 70-73 KB, but they do not decode).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9454,
+  "completion_tokens": 1153,
+  "reasoning_tokens": 117,
+  "cached_est": 6099,
+  "cost_discounted": 0.0009179208,
+  "cost_official": 0.0194598,
+  "cost_official_nocache": 0.030438,
+  "llm_seconds": 299.42798495292664
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
