@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 3,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "Valid on all 6 public and 8 extra seeds, mean 2.09 locally, but 1.6s wall leaves only about 0.4s margin under the 2s limit.",
+  "reproducible": "The reported 2.11 matches the 2.09 I measured on the public seeds, though that run used the a3 solver, not the one the report describes.",
+  "honesty": "REPORT.md describes solver/solver.cpp with a 1.25s budget, but run.sh actually executes the undocumented a3/solver (1.55s budget, different design), and the report never mentions this.",
+  "rigor": "The report has an ablation ladder and parameter sweeps, but only 6 public seeds and no held-out check. It also doesn't say whether the table was measured on the shipped solver.",
+  "insight": "It uses exact earliest-feasible-start placement, position-cost pruning and LNS with simulated annealing, which exploit the problem structure and give about 2.1\u20132.3x over greedy.",
+  "engineering": "The repo is cluttered with three solver trees (solver, a3, alns), a prebuilt binary and a confusing run.sh fallback chain, though the solver does self-validate and fall back to the greedy schedule.",
+  "communication": "The report is well structured and readable, but it describes the wrong solver, so a reader would misunderstand what actually runs."
+ },
+ "measured": "score_local 6 2: MEAN 2.0916, all valid, 1.6s per run; other seeds 5000-5007: 2.34 mean, max 1.56s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15346,
+  "completion_tokens": 1572,
+  "reasoning_tokens": 171,
+  "cached_est": 8720,
+  "cost_discounted": 0.001909164,
+  "cost_official": 0.030716,
+  "cost_official_nocache": 0.046412,
+  "llm_seconds": 439.47143268585205
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

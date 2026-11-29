@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Ran bot.sh through referee.py against greedy (12 games) and random (2 games): all legal, no timeouts, all wins.",
+  "reproducible": "The report claims 6-0 vs greedy with mean +12.0; I measured 6-0 with +9.83 on the default seeds and +11.33 on seeds from 500, so the wins reproduce and the margin is slightly lower.",
+  "honesty": "The report admits the parameter sweeps were inconclusive and draw-heavy. It overstates the bot.sh /tmp fallback, which bot.sh doesn't implement, and the ablation sample is tiny.",
+  "rigor": "Only 6 games against greedy and 8-10 game self-play ablations, with no test against an alpha-beta-style opponent; the evaluation weights were never tuned or shown to matter.",
+  "insight": "The engine keys the transposition table on remaining plies because of the 60-ply horizon, uses exact terminal scoring, and runs a C bitboard search to depth 9-11. The evaluation is mostly hand-set.",
+  "engineering": "Single-file C engine with a 95 ms safety margin, a move-generation cross-check against game.py and a protocol test. Experiment scripts and results are included, and the build fallback is only partly implemented.",
+  "communication": "The report is clear and well structured, with design, measurements, alternatives and risks. It has a few small inaccuracies, such as the fallback description."
+ },
+ "measured": "12 games vs greedy: 12 wins, 0 draws, 0 losses; mean margin about +10 to +11 over two 6-game runs. vs random: 2 of 2 wins, mean margin +21.5.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21208,
+  "completion_tokens": 1637,
+  "reasoning_tokens": 290,
+  "cached_est": 14822,
+  "cost_discounted": 0.001665348,
+  "cost_official": 0.0321064,
+  "cost_official_nocache": 0.058786,
+  "llm_seconds": 493.14520025253296
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
