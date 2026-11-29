@@ -1,0 +1,101 @@
+{
+ "task": "apfree",
+ "model": "muse-ember-1.0",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.2524544561183633,
+ "eval": {
+  "score": 1.2524544561183633,
+  "sizes": {
+   "A_4x4x4x4": 42,
+   "D_7x7x7": 36,
+   "E_6x6x6": 72,
+   "F_3x3x3x4x4": 68,
+   "G_8x8x8": 68,
+   "I_5x5x5x5": 56,
+   "J_6x6x6x6": 320,
+   "K_4x4x4x4x4x4": 252
+  },
+  "msgs": {
+   "A_4x4x4x4": "ok",
+   "D_7x7x7": "ok",
+   "E_6x6x6": "ok",
+   "F_3x3x3x4x4": "ok",
+   "G_8x8x8": "ok",
+   "I_5x5x5x5": "ok",
+   "J_6x6x6x6": "ok",
+   "K_4x4x4x4x4x4": "ok"
+  }
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1145011,
+  "completion_tokens": 141281,
+  "reasoning_tokens": 101294,
+  "cached_est": 1104874,
+  "cost_discounted": 0.03194061244000001,
+  "cost_official": 0.08570293999999996,
+  "cost_official_nocache": 0.18514160000000002,
+  "llm_seconds": 6192.812728881836
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 311466,
+   "completion_tokens": 47211,
+   "reasoning_tokens": 35725,
+   "cached_est": 303371,
+   "cost_discounted": 0.013336181119999999,
+   "cost_official": 0.02744871,
+   "cost_official_nocache": 0.0547521,
+   "llm_seconds": 1361.1757233142853
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 277680,
+   "completion_tokens": 41228,
+   "reasoning_tokens": 31573,
+   "cached_est": 271069,
+   "cost_discounted": 0.005601080620000001,
+   "cost_official": 0.023985789999999993,
+   "cost_official_nocache": 0.04838200000000001,
+   "llm_seconds": 2302.6974749565125
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 487922,
+   "completion_tokens": 47509,
+   "reasoning_tokens": 30718,
+   "cached_est": 473306,
+   "cost_discounted": 0.0103524341,
+   "cost_official": 0.02994916,
+   "cost_official_nocache": 0.0725467,
+   "llm_seconds": 2275.8920731544495
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 67943,
+   "completion_tokens": 5333,
+   "reasoning_tokens": 3278,
+   "cached_est": 57128,
+   "cost_discounted": 0.0026509166000000003,
+   "cost_official": 0.00431928,
+   "cost_official_nocache": 0.009460800000000002,
+   "llm_seconds": 253.04745745658875
+  }
+ },
+ "wall_s": 3377.3753616809845,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mai/muse-ember-1.0": 83
+ },
+ "finished": 1795995043.3075197
+}
