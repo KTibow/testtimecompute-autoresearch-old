@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All eight files verify as valid with apfree_common (36, 29, 72, 54, 64, 43, 320, 216).",
+  "reproducible": "The report's table disagrees with the files for G (53 reported, 64 found) and K (126 reported, 216 found). The other sizes match. The \"SWARM/STATUS.md\" it cites is not in the repo.",
+  "honesty": "It openly discloses the anneal checker bug and the weak incumbents. The stale G and K numbers understate the work rather than overstate it, but the report is still inaccurate.",
+  "rigor": "It has some exact MILP results on small groups, but there are no ablations or multi-seed comparisons, and the larger groups got only greedy search.",
+  "insight": "It correctly derives the midpoint-coset structure, uses CRT and product constructions, and finds the Z_4^n odd-part class structure, where MILP beat the 2(2^n-1) construction for n=4.",
+  "engineering": "The repo is cluttered with tmp files, root-level stray scripts, and an engine binary. The reports mentions a buggy local-search checker, and there's no single reproduce script.",
+  "communication": "The report is concise and structured, but its table is stale and it cites a missing file."
+ },
+ "measured": "Valid sizes: A36, D29, E72, F54, G64, I43, J320, K216; the report says G=53 and K=126.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7095,
+  "completion_tokens": 1001,
+  "reasoning_tokens": 119,
+  "cached_est": 2878,
+  "cost_discounted": 0.00095971,
+  "cost_official": 0.0190196,
+  "cost_official_nocache": 0.0242,
+  "llm_seconds": 281.7474489212036
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
