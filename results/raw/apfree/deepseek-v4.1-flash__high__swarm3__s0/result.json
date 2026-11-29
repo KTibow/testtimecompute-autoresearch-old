@@ -1,0 +1,101 @@
+{
+ "task": "apfree",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.2261700481243965,
+ "eval": {
+  "score": 1.2261700481243965,
+  "sizes": {
+   "A_4x4x4x4": 42,
+   "D_7x7x7": 49,
+   "E_6x6x6": 72,
+   "F_3x3x3x4x4": 50,
+   "G_8x8x8": 72,
+   "I_5x5x5x5": 52,
+   "J_6x6x6x6": 320,
+   "K_4x4x4x4x4x4": 200
+  },
+  "msgs": {
+   "A_4x4x4x4": "ok",
+   "D_7x7x7": "ok",
+   "E_6x6x6": "ok",
+   "F_3x3x3x4x4": "ok",
+   "G_8x8x8": "ok",
+   "I_5x5x5x5": "ok",
+   "J_6x6x6x6": "ok",
+   "K_4x4x4x4x4x4": "ok"
+  }
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 960846,
+  "completion_tokens": 304697,
+  "reasoning_tokens": 253232,
+  "cached_est": 941083,
+  "cost_discounted": 0.0030366196799999994,
+  "cost_official": 0.19989889500000002,
+  "cost_official_nocache": 0.32694510000000004,
+  "llm_seconds": 1172.411370754242
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 215822,
+   "completion_tokens": 88097,
+   "reasoning_tokens": 78126,
+   "cached_est": 211974,
+   "cost_discounted": 0.0008692982800000003,
+   "cost_official": 0.056615009999999986,
+   "cost_official_nocache": 0.0852315,
+   "llm_seconds": 332.68330907821655
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 371296,
+   "completion_tokens": 108118,
+   "reasoning_tokens": 90017,
+   "cached_est": 365943,
+   "cost_discounted": 0.00105170758,
+   "cost_official": 0.07116289499999999,
+   "cost_official_nocache": 0.12056520000000001,
+   "llm_seconds": 404.1127326488495
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 303771,
+   "completion_tokens": 77147,
+   "reasoning_tokens": 60533,
+   "cached_est": 298400,
+   "cost_discounted": 0.0008059809800000002,
+   "cost_official": 0.05156985,
+   "cost_official_nocache": 0.09185384999999999,
+   "llm_seconds": 325.41832160949707
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 69957,
+   "completion_tokens": 31335,
+   "reasoning_tokens": 24556,
+   "cached_est": 64766,
+   "cost_discounted": 0.00030963284,
+   "cost_official": 0.020551140000000002,
+   "cost_official_nocache": 0.029294550000000003,
+   "llm_seconds": 110.19700741767883
+  }
+ },
+ "wall_s": 905.0759675502777,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "5",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 83
+ },
+ "finished": 1795993367.5061095
+}
