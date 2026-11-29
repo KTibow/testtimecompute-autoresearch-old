@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran score_local on 30 seeds and every instance was valid, at 1.4s each.",
+  "reproducible": "I measured a mean of 0.3064 on seeds 1000-1029, matching the reported 0.3066 and 0.3050.",
+  "honesty": "The report is accurate and notes headroom and the instances capped by total value. The \"70-85% of bound\" claim comes from a heuristic bound, and the report doesn't make clear that it is not tight.",
+  "rigor": "The report gives an incremental ladder of scores and one 20-seed A/B on the grid candidates. Several ablations are tuned on the public seeds only, there is no held-out check, and noise levels aren't reported.",
+  "insight": "It combines tangency candidates, including the notch corner, with grid fill, several placement strategies, and annealed LNS with spatial ruin. It does not use continuous optimisation.",
+  "engineering": "The C solver is a single file with a 1.4s internal deadline and a lazy compile fallback in run.sh. The validator's exact tolerances are mirrored. There are no tests, and a stray diag.py is left in the repo.",
+  "communication": "REPORT.md is concise and well structured, covering approach, ablation ladder, results and next steps."
+ },
+ "measured": "Mean score 0.3064 on public seeds 1000-1029, all valid, 1.4s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12505,
+  "completion_tokens": 1085,
+  "reasoning_tokens": 60,
+  "cached_est": 7613,
+  "cost_discounted": 0.0013783438,
+  "cost_official": 0.022156600000000002,
+  "cost_official_nocache": 0.03586,
+  "llm_seconds": 90.34052085876465
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
