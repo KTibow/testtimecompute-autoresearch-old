@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and runs valid on all 18 instances tested, ~1.61s each, under the 2s limit.",
+  "reproducible": "Public seeds 2000-2005 gave 2.248, matching the report's 2.24; other seeds averaged 2.52 and the ~2.32 claim is plausible.",
+  "honesty": "Report is candid about failed variants and the lack of exact bounds, and its numbers match; there are no obvious overclaims, but little discussion of noise or overfitting.",
+  "rigor": "It ran a progressive ablation table (rules, local search, lower-bound abort, locality moves, budget), but on a small set of seeds with no variance estimate.",
+  "insight": "The permutation decoder with candidate positions flush against placed ships, tide-aware start times, an exact integer duration formula and a suffix lower-bound abort all fit the problem structure.",
+  "engineering": "It has a C solver, an in-process validator with a greedy fallback, a build step with compile and Python fallbacks, and a 0.4s time margin. exp.py is extra clutter.",
+  "communication": "REPORT.md is structured and clear, with an algorithm description, a results table and a failures section."
+ },
+ "measured": "Public seeds 2000-2005 mean 2.248 (all valid, 1.6s each); seeds 5000-5011 mean 2.519, max wall time 1.614s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14102,
+  "completion_tokens": 1340,
+  "reasoning_tokens": 0,
+  "cached_est": 8366,
+  "cost_discounted": 0.001356084,
+  "cost_official": 0.026545199999999998,
+  "cost_official_nocache": 0.041604,
+  "llm_seconds": 25.270212173461914
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
