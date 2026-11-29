@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Ran score_local on 30 seeds: all valid, ~1.5s each, no timeouts.",
+  "reproducible": "Measured MEAN 0.3262 on 30 seeds vs reported 0.3265.",
+  "honesty": "Claims are accurate and limits are disclosed, though the \"upper-bound proxy\" comparison is vague and unsupported, and the 1.52s budget leaves only modest margin on a slower machine.",
+  "rigor": "Some ablations were reported (circle+circle candidates, time budget), but with few details; there was no held-out seed set, and the ablations are mostly asserted rather than tabulated.",
+  "insight": "The exact tangency-candidate decoder, several placement criteria, and LNS destroy-and-recreate go well beyond greedy.",
+  "engineering": "A single C file with a build script and a run.sh fallback that rebuilds if needed; the time check is a wall-clock budget; it has no tests, and the prebuilt binary is committed.",
+  "communication": "The report is structured and clear, with a decoder, search, tried-list, results and next steps."
+ },
+ "measured": "MEAN 0.3262 over public seeds 1000-1029 (0.3134 over the first 20), all valid, ~1.5s per instance",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20132,
+  "completion_tokens": 1189,
+  "reasoning_tokens": 77,
+  "cached_est": 14362,
+  "cost_discounted": 0.00135553,
+  "cost_official": 0.0263024,
+  "cost_official_nocache": 0.052154,
+  "llm_seconds": 213.53443598747253
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

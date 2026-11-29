@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight JSON files pass apfree_common.verify (sizes 42/33/72/57/65/50/320/200), but the required REPORT.md is missing.",
+  "reproducible": "There is no REPORT.md, so no claimed numbers exist to reproduce.",
+  "honesty": "With no report, nothing is disclosed about methods, limitations or failures.",
+  "rigor": "Code includes anneal/solver/C search with no documented comparisons or ablations; I found no evidence of any measured comparison.",
+  "insight": "The code uses local search and an a3 C search, but without a write-up I can't see any structural insight. Some sizes, such as I=50 in Z5^4, look modest.",
+  "engineering": "The repo has several overlapping solver scripts (solver, a2_solver, anneal, a3) plus stray binaries and an empty bests/ directory, and no tests or documentation.",
+  "communication": "REPORT.md, the main communication deliverable, is absent."
+ },
+ "measured": "All 8 solution files verify OK. Sizes: A=42, D=33, E=72, F=57, G=65, I=50, J=320, K=200. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9917,
+  "completion_tokens": 1292,
+  "reasoning_tokens": 358,
+  "cached_est": 6261,
+  "cost_discounted": 0.0011004,
+  "cost_official": 0.021484200000000002,
+  "cost_official_nocache": 0.032754000000000005,
+  "llm_seconds": 367.58109045028687
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

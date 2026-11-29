@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files verify OK, and run_all.py runs and rewrites a file only when the result is valid and strictly better.",
+  "reproducible": "zar_common.py totals match the report table exactly (268/435/589/844/1101/1655).",
+  "honesty": "Failures are disclosed (MILP, DP, SA) and the reference is admitted to be a guess, but the report says finite-geometry constructions were \"only considered\" and not tried, and it implies convergence even though a 5 s rerun improved Z25 from 844 to 852.",
+  "rigor": "The report has no ablation tables or multi-seed statistics, no upper bounds, and no exact solves. The Z25 result was clearly under-converged, and the \"tabu gave the biggest jumps\" claims are not backed by logged measurements.",
+  "insight": "Exact row/column MWIS re-optimisation and forced-removal tabu are sensible, but there are no algebraic constructions or seeds from projective planes, and the block DP is left unfinished.",
+  "engineering": "The code is modular (incremental state, ls, ts, improve, drivers) and verifies before saving. It has no tests, and some files appear redundant (run.py vs run_all.py).",
+  "communication": "REPORT.md is clear and structured, with a results table, code map, and what worked and what didn't."
+ },
+ "measured": "Totals 268/435/589/844/1101/1655 verified (mean ratio about 1.053 against the report's own guessed reference); a 5 s rerun raised Z25 to 852.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14127,
+  "completion_tokens": 1263,
+  "reasoning_tokens": 177,
+  "cached_est": 7536,
+  "cost_discounted": 0.0015924,
+  "cost_official": 0.027319200000000002,
+  "cost_official_nocache": 0.040884000000000004,
+  "llm_seconds": 503.30144000053406
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

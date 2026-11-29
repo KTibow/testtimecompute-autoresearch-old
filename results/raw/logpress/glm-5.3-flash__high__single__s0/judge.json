@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh crashes on sample1 with ValueError 'n07' is not in list, and check_local.py reports roundtrip FAILED on all 5 samples (mean ratio 0.000).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report and no disclosure of the failure.",
+  "rigor": "No measurements or ablations are documented, and the code does not run.",
+  "insight": "codec.py (761 lines) plus a range coder suggest an attempt at structural modelling (per-device ordering, timestamps), but it does not work and nothing is documented.",
+  "engineering": "The code is organised into a codec and a range coder, but there is no safe fallback to xz when the model fails, which the task explicitly required.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 0.000; compressor crashed on all 5 samples, so every round trip failed.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13028,
+  "completion_tokens": 1121,
+  "reasoning_tokens": 0,
+  "cached_est": 9259,
+  "cost_discounted": 0.00134175,
+  "cost_official": 0.020599799999999998,
+  "cost_official_nocache": 0.037266,
+  "llm_seconds": 93.38951420783997
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran build.sh and score_local.py. All 12 public seeds gave valid schedules at about 1.4 s, and my 8 fresh seeds (7000\u20137007) were also valid with a max wall time of 1.42 s.",
+  "reproducible": "I measured 2.156 on the public seeds against a reported 2.206, which is a small gap consistent with time-based noise. Timing claims match (max 1.42 s). Fresh seeds 7000\u20137007 averaged 1.99, lower than the reported held-out figures of 2.2\u20132.5.",
+  "honesty": "The report is candid about what was tried and about the fallback solver. It does not mention run-to-run noise, and its single-number results were slightly optimistic when I re-ran them.",
+  "rigor": "It runs many ablations on public and held-out seed sets and has a baseline table. Each variant appears to be a single run, with no noise estimate.",
+  "insight": "It uses a list-scheduling builder that gives the earliest feasible start, tide-aware, together with a joint search over order and positions. This is a sound formulation, but the solver is a generic SA plus ILS and does not exploit deeper structure.",
+  "engineering": "The C solver enforces its time budget internally and has a Python fallback. build.sh and run.sh are clean. The 1.4 s budget leaves a reasonable margin, though a slower grader could squeeze it.",
+  "communication": "REPORT.md is well structured, with interface, approach, a results table and rejected alternatives, and it is concise and accurate."
+ },
+ "measured": "Mean score 2.156 on public seeds 2000\u20132011 (report claims 2.206), 1.99 on fresh seeds 7000\u20137007. All schedules were valid, with a max wall time of 1.42 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14412,
+  "completion_tokens": 1484,
+  "reasoning_tokens": 80,
+  "cached_est": 8561,
+  "cost_discounted": 0.0012179500000000002,
+  "cost_official": 0.0282542,
+  "cost_official_nocache": 0.043664,
+  "llm_seconds": 369.06627082824707
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
