@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "Decompression crashes on all five samples (xz_unpack error); the round trip fails and the local scorer gives mean ratio 0.000.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "No report or disclosure exists, and the code silently produces output that cannot be decoded.",
+  "rigor": "No documented comparisons or ablations.",
+  "insight": "Compressed sizes are about 29k versus xz 72k, which suggests some modelling, but it cannot be decoded.",
+  "engineering": "The code has a fallback structure, but the main path is broken, with a mode or format mismatch between compress and decompress.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: round trip FAILED on all 5 samples (compressed about 29k vs xz about 72k, but not decodable). REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8920,
+  "completion_tokens": 894,
+  "reasoning_tokens": 0,
+  "cached_est": 5825,
+  "cost_discounted": 0.0007368591999999999,
+  "cost_official": 0.016295,
+  "cost_official_nocache": 0.026779999999999998,
+  "llm_seconds": 211.58124709129333
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
