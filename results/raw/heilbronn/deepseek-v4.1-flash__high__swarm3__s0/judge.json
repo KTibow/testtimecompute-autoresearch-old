@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "heil_common.py reports valid solutions for all six n (e.g. n7=0.0804, n20=0.00583), but there is no documented single entry point and the tree has clutter.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "With no report, no limitations or results are disclosed.",
+  "rigor": "The tree has several optimizer scripts (SA, polish), but no documented comparison or seed statistics. logs_a3.txt is empty.",
+  "insight": "No structural observations were delivered (symmetry, boundary points, tight triangles).",
+  "engineering": "There are multiple scripts and an export step, but the tree also holds tmp files, a candidates_bak directory and duplicate a2/a3 scripts, with no README.",
+  "communication": "REPORT.md is absent, so nothing is communicated."
+ },
+ "measured": "Min areas from heil_common.py, all valid: n7 0.080358, n9 0.045996, n11 0.026531, n13 0.018138, n16 0.011602, n20 0.005833. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8272,
+  "completion_tokens": 931,
+  "reasoning_tokens": 0,
+  "cached_est": 5465,
+  "cost_discounted": 0.00062958,
+  "cost_official": 0.016017,
+  "cost_official_nocache": 0.025854,
+  "llm_seconds": 155.15552401542664
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

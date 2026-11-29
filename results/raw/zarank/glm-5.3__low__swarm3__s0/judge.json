@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six solution files verify with zar_common and the totals are valid.",
+  "reproducible": "The totals I measured match the report exactly. I did not re-run the search, and the greedy reference values are taken from the report rather than recomputed.",
+  "honesty": "It says openly that optimality is unproven, that the B&B bounds are loose, and that the greedy ratios may differ from the evaluator's. The claim that finite-geometry matrices are suboptimal here is not backed by any experiment.",
+  "rigor": "There is some comparison of ILS against SA, but no multi-seed statistics, no ablations, and no finite-geometry seeding experiment. SA beat ILS on Z12 (268 vs 264), which suggests the other instances may also be short of optimal.",
+  "insight": "The exact per-row max-weight clique re-optimisation is a good neighbourhood move. The gains over greedy are modest (about 3%), and no algebraic structure is exploited.",
+  "engineering": "The code is split into several scripts and improve.py asserts verification before writing. The tree also holds leftover logs and output directories (a3_out, a3_run.log), and there are no tests.",
+  "communication": "The report is concise and has a clear table, a per-method summary and reproduction commands. It labels work by internal \"lane\" names that mean little to an outside reader."
+ },
+ "measured": "Ran zar_common.py: all six valid, totals 268/424/568/811/1069/1591, matching REPORT.md (mean \u22481.033 vs the report's greedy values).",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6416,
+  "completion_tokens": 1077,
+  "reasoning_tokens": 156,
+  "cached_est": 2600,
+  "cost_discounted": 0.00114504,
+  "cost_official": 0.018922,
+  "cost_official_nocache": 0.023601999999999998,
+  "llm_seconds": 566.3602483272552
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

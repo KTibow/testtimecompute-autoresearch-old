@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "I ran score_local.py on 12 seeds. 11 of them scored 0 because a circle lay outside the container (e.g. seed 1000 has a circle at x=12.25 with r=1.41 in a W=12.664 box). The mean was 0.0205.",
+  "reproducible": "There is no REPORT.md, so there are no claimed numbers to reproduce.",
+  "honesty": "There is no report, so nothing discloses that the solver produces invalid placements.",
+  "rigor": "Scripts such as ablate.py, sweep.py and longrun.py exist, but I saw no documented results. The final output fails validation on most instances.",
+  "insight": "The repository has a C solver and a pure-Python fallback, but I found no demonstrated benefit from either, and the output is mostly invalid.",
+  "engineering": "The code runs in about 1.3 s, which is within the limit, and it has a fallback path. It does not check its own output against the validator, so it emits infeasible placements. The directory also holds clutter and no report.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean local score 0.0205 over seeds 1000-1011; 11 of 12 instances were invalid (score 0), and the one valid instance scored 0.2461.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15843,
+  "completion_tokens": 1310,
+  "reasoning_tokens": 124,
+  "cached_est": 11047,
+  "cost_discounted": 0.0011209599999999998,
+  "cost_official": 0.024901399999999997,
+  "cost_official_nocache": 0.044786,
+  "llm_seconds": 486.4742226600647
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
