@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "Bot runs via referee with no forfeits and beat ref_greedy 4/4 locally.",
+  "reproducible": "Re-run on new seeds gave 12W/0L, +9.25 margin vs ref_greedy, consistent with the reported +8.15/+8.62.",
+  "honesty": "Claims are mostly accurate and noise is flagged, but the report is framed as handoff \"A2 contributions\" and refers to a deep engine that is not integrated. No results against stronger bots are given.",
+  "rigor": "Several ablations were run (1-ply vs 2-ply, beam size, weights) but with small samples of about 20 pairs. Only ref_greedy and ref_random were used as opponents, and nothing was tested against a deeper searcher.",
+  "insight": "Useful findings: depth beats eval tuning, and an exact endgame solver. But the main search is a shallow Python 2-ply, and a C++ engine was left unused.",
+  "engineering": "Solver fallback and timing margins are sound. But the repo is cluttered with unused engine.cpp/engine, bot_mcts and other bot variants, and the bot depends on build.sh having compiled the solver.",
+  "communication": "The report is clear, structured and has a results table, but it contains handoff chatter and mentions an engine that isn't part of the final bot."
+ },
+ "measured": "12W/0D/0L vs ref_greedy, mean margin +9.25 (6 pairs, seeds 900-905); 4/4 wins on seeds 100-101.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23964,
+  "completion_tokens": 1377,
+  "reasoning_tokens": 100,
+  "cached_est": 16586,
+  "cost_discounted": 0.00190356,
+  "cost_official": 0.0318432,
+  "cost_official_nocache": 0.061698,
+  "llm_seconds": 87.3667540550232
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

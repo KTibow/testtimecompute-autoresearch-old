@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds, all public and 10 fresh seeds valid, about 1.5s wall each, which is inside the 2s limit.",
+  "reproducible": "I measured 2.135 against the reported 2.1847. The solver is time-based so some drift is expected, but the report is slightly optimistic.",
+  "honesty": "The report discloses the hard seeds, the earlier segfault, the time-limit trade-off and a negative result. The small score gap is not explained.",
+  "rigor": "It has temperature and time-limit sweeps over 20 seeds and some ablations. It is less clear that it guards against tuning on the public seeds, and fresh seeds score lower (2.05).",
+  "insight": "The exact single-ship insertion with breakpoint candidates and unimodal duration is a real structural insight. The SA/LNS on top of it gives roughly 2x the greedy score.",
+  "engineering": "The C++ solver validates its own schedule, has a fallback, a self-building run.sh, and a 0.5s safety margin. The repo also holds a few small eval scripts.",
+  "communication": "The report is structured and clear, with approach, alternatives and verification sections."
+ },
+ "measured": "score_local 6 2 \u2192 MEAN 2.135 (report: 2.1847); 10 unseen seeds 7000-7009 \u2192 mean 2.05, all valid, max wall 1.51s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14286,
+  "completion_tokens": 1322,
+  "reasoning_tokens": 44,
+  "cached_est": 8589,
+  "cost_discounted": 0.0016341240000000003,
+  "cost_official": 0.0263318,
+  "cost_official_nocache": 0.041791999999999996,
+  "llm_seconds": 160.57241797447205
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

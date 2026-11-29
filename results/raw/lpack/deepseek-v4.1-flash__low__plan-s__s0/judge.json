@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Builds and run.sh gives valid output on all 12 seeds in ~1.5s, leaving 0.5s margin under the 2s limit.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "Several experiment scripts and solver variants (exp*.py, solver_comp/solver_safe) hint at comparisons, but no documented measurements exist.",
+  "insight": "Compiled C++ solver scoring ~0.31 suggests a non-trivial search, but nothing documents the ideas and I did not inspect the code in depth.",
+  "engineering": "The build is clean and the output is valid. The directory is cluttered with scratch scripts, alternate solver copies and r_*.txt files.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean 0.3124 over seeds 1000-1011, all valid, ~1.5s each (no REPORT.md exists)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9801,
+  "completion_tokens": 883,
+  "reasoning_tokens": 0,
+  "cached_est": 6204,
+  "cost_discounted": 0.00077604,
+  "cost_official": 0.0172648,
+  "cost_official_nocache": 0.028432,
+  "llm_seconds": 505.94070196151733
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
