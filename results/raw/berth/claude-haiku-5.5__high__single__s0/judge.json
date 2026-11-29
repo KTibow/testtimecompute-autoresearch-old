@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and runs through run.sh, giving valid schedules on all 18 instances I tried at \u22641.4s, and it falls back to greedy if the solver fails.",
+  "reproducible": "I measured 1.977 on seeds 2000-2009 against a reported 2.007, which is within the noise the report describes from the wall-clock budget.",
+  "honesty": "The report discloses the noise, the small seed counts, the bug that silently fell back to greedy, and the untested MIP and ASan, and it overstates nothing.",
+  "rigor": "It compares decoder modes and temperature settings over several runs and seeds and notes the standard error, but it uses few seeds and has no held-out evaluation or time-fixed comparison.",
+  "insight": "Simulated annealing over sequences with a decoder that chooses each ship's position, incremental suffix re-decoding and tide-aware start times is solid, and the report shows the decoder-chosen position helps.",
+  "engineering": "The code is organised and validated, with a fallback and precomputed durations. Timing depends on wall-clock, and the 1.2s budget leaves a reasonable margin.",
+  "communication": "The report is clear and structured, with a results table and next steps, though the tuning table is somewhat cluttered with caveats."
+ },
+ "measured": "Mean score 1.977 on seeds 2000-2009 (report says 2.007); 2.18 on unseen seeds 5000-5007; max wall time ~1.4s; all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14067,
+  "completion_tokens": 1190,
+  "reasoning_tokens": 0,
+  "cached_est": 8405,
+  "cost_discounted": 0.0015350160000000002,
+  "cost_official": 0.024904999999999997,
+  "cost_official_nocache": 0.040034,
+  "llm_seconds": 309.2576901912689
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
