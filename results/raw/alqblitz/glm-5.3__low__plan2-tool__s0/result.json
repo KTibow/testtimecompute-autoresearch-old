@@ -1,0 +1,149 @@
+{
+ "task": "alqblitz",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "plan2-tool",
+ "seed": 0,
+ "score": 0.8109477371391829,
+ "eval": {
+  "score": 0.8109477371391829,
+  "games": [
+   {
+    "opp": "ref_bot.py random",
+    "side": "X",
+    "margin": 24,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py random",
+    "side": "O",
+    "margin": 23,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "X",
+    "margin": 13,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "O",
+    "margin": 7,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 17,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 14,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": -6,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 10,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 49,
+  "prompt_tokens": 617913,
+  "completion_tokens": 23114,
+  "reasoning_tokens": 5210,
+  "cached_est": 587215,
+  "cost_discounted": 0.0012645591200000001,
+  "cost_official": 0.22688890000000003,
+  "cost_official_nocache": 0.9667798000000001,
+  "llm_seconds": 1392.7335641384125
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 606682,
+   "completion_tokens": 20176,
+   "reasoning_tokens": 4355,
+   "cached_est": 587215,
+   "cost_discounted": 0.0010754680000000004,
+   "cost_official": 0.19823829999999998,
+   "cost_official_nocache": 0.9381292000000001,
+   "llm_seconds": 1122.143961429596
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 11231,
+   "completion_tokens": 2938,
+   "reasoning_tokens": 855,
+   "cached_est": 0,
+   "cost_discounted": 0.00018909112000000002,
+   "cost_official": 0.028650600000000002,
+   "cost_official_nocache": 0.028650600000000002,
+   "llm_seconds": 270.5896027088165
+  }
+ },
+ "wall_s": 1456.8311986923218,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 31,
+  "zai/glm-5.3": 18
+ },
+ "finished": 1795993824.9149327
+}
