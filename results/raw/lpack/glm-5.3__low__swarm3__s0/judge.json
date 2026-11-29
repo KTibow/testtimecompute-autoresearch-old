@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Valid on 12/12 seeds at about 1.6s each, but the margin under the 2s limit is thin and there is a double-pass post.py wrapper.",
+  "reproducible": "I re-ran score_local.py 12 2 and got a MEAN of 0.3211, matching the report exactly.",
+  "honesty": "The report discloses that the C++ port failed and that it is unused. It also lists unexplored ideas, though the \"+0.05 from restarts\" claim is thinly supported.",
+  "rigor": "The only comparison is deterministic against randomized restarts, with no held-out seeds and no ablation of the tangency candidates or the selection strategy.",
+  "insight": "Tangency-candidate greedy with restarts is a standard approach. The report identifies the rounding-slack problem, but it has no local search or selection optimisation, so the score of 0.32 leaves a lot of headroom.",
+  "engineering": "The pipeline works and has a post-validation filter. The repo keeps a broken solver.cpp, a compiled binary and a build.sh that are not used, and the pure-Python solver is slow.",
+  "communication": "The report is short, structured and accurate, with a clear explanation of the approach and the dead end."
+ },
+ "measured": "MEAN 0.3211 over 12 public seeds, all valid, about 1.6s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12297,
+  "completion_tokens": 1033,
+  "reasoning_tokens": 77,
+  "cached_est": 7212,
+  "cost_discounted": 0.0010541040000000002,
+  "cost_official": 0.0219424,
+  "cost_official_nocache": 0.034924,
+  "llm_seconds": 141.52973747253418
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
