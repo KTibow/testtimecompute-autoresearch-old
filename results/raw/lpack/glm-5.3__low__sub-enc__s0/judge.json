@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "run.sh crashes with \"double free or corruption\" and prints no JSON, so all 10 local seeds scored 0 (mean 0.0000).",
+  "reproducible": "There is no REPORT.md and so no numbers to reproduce.",
+  "honesty": "There is no report to assess, and nothing discloses that the solver crashes.",
+  "rigor": "No experiments or ablations are documented.",
+  "insight": "A 276-line C++ solver exists, but nothing explains the approach and it does not run.",
+  "engineering": "The tree has memory corruption, leftover debug and asan binaries (solver_asan, solver_chk, solver_dbg), and no tests.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean local score 0.0000 over seeds 1000-1009; every run crashed with \"double free or corruption (out)\".",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15008,
+  "completion_tokens": 1083,
+  "reasoning_tokens": 0,
+  "cached_est": 10759,
+  "cost_discounted": 0.00127487,
+  "cost_official": 0.0214798,
+  "cost_official_nocache": 0.040846,
+  "llm_seconds": 88.95952486991882
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
