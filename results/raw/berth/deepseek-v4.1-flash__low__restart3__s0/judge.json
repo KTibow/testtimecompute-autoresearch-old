@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "build.sh compiles, run.sh gives valid schedules on all 18 instances I ran, and wall time is about 1.5 s against the 2 s limit.",
+  "reproducible": "I measured 1.877 against the claimed 1.904. The gap is within the noise of a time-budgeted search, and the per-seed values are close to the report's.",
+  "honesty": "The report says plainly that the search is not converged and that the budget is capped by timeout risk. It has some muddled claims, such as the 30 s line and the \"previous session\" baseline, but nothing looks fabricated.",
+  "rigor": "It compares construction-only, the SA temperature sweep and budget variants. It uses only 6 public seeds with no held-out set or variance estimate, and the other ideas (the 11 insertion orders, the ruin types) have no ablation.",
+  "insight": "The insertion decoder uses critical positions and exact earliest-start calculation that respects tides. It also combines LNS with SA, which clearly beats greedy at about 1.9x.",
+  "engineering": "It uses a C solver with a Python fallback, a hand-rolled JSON parser and a wall-clock budget with margin. The repo has leftover experiment scripts (exp_*.py, ev.py), and the compiled binary solver sits in the tree.",
+  "communication": "The report is structured and concise, with a method description, a results table and next steps. A few sentences are confusing, such as the 30 s remark."
+ },
+ "measured": "Local scorer mean 1.877 on seeds 2000-2005 (the report claims 1.904). On 12 unseen seeds the mean was 2.07, with a max wall time of 1.47 s and all schedules valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12911,
+  "completion_tokens": 1424,
+  "reasoning_tokens": 112,
+  "cached_est": 7971,
+  "cost_discounted": 0.001542528,
+  "cost_official": 0.0257142,
+  "cost_official_nocache": 0.040062,
+  "llm_seconds": 423.5996572971344
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

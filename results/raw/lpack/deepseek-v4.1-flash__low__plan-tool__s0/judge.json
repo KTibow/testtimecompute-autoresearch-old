@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "run.sh/build.sh work, and all 12 public seeds gave valid output at \u22641.5s, under the 2s limit.",
+  "reproducible": "I measured a mean of 0.3238 on seeds 1000\u20131011, and per-seed scores match the report's 0.309/0.301/0.307/0.344/0.378/0.344 (to within about 0.003).",
+  "honesty": "The report discloses failed approaches and the fallback score. The claim that the knapsack-bound ratio is 0.87\u20130.99, and so selection is near-optimal, is loosely supported. I did not check it.",
+  "rigor": "It has an ablation table across versions and a held-out seed range (1000\u20131023), but the gains between versions are small and the report doesn't quantify noise.",
+  "insight": "It uses tangent-candidate greedy in descending-radius order, ruin-and-recreate and eviction insertion, and it notes that value density scales as \u221ar. The scores plateau near 0.33, so there is little evidence of a stronger packing method.",
+  "engineering": "It has a C solver with a monotonic-clock budget, an internal validity filter, a Python fallback and a non-fatal build. The 1.45s budget leaves a modest margin on a slower grader.",
+  "communication": "The report is structured and clear, with a results table and a list of what failed. It is slightly cluttered with experiment env-var details."
+ },
+ "measured": "Mean score 0.3238 over public seeds 1000\u20131011, all valid, ~1.5s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13795,
+  "completion_tokens": 1121,
+  "reasoning_tokens": 83,
+  "cached_est": 8218,
+  "cost_discounted": 0.0017464199999999998,
+  "cost_official": 0.0240076,
+  "cost_official_nocache": 0.0388,
+  "llm_seconds": 231.776136636734
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
