@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I built it and ran score_local on 12 seeds. All schedules were valid, each took about 1.2 s, and the mean score was 2.27.",
+  "reproducible": "My 2.2664 mean is close to the reported 2.2885, and the report itself says runs vary by about \u00b10.02 and cites a 2.2565 run. The per-seed scores match within that noise.",
+  "honesty": "The report discloses run-to-run noise, the earlier timing bug, and failed alternatives. Some of its comparisons come from the Python prototype rather than the final C solver.",
+  "rigor": "It compared several variants and budget settings, and it checked fresh seeds 3100\u20133109 and 3000\u20133029 as well as the public ones. There is no systematic ablation of the SA moves in C.",
+  "insight": "It uses a bitmask time-occupancy model, contact-position candidates with a lower-bound cutoff, and SA over insertion order. This more than doubles the greedy's score.",
+  "engineering": "The C solver has an internal validator, a safety net that keeps the cheapest candidate, a Python fallback, and about 0.8 s of timing margin. The code is long (816 lines) but organised.",
+  "communication": "The report is structured and accurate, covering the algorithm, budgets, results, failures and next steps. It is somewhat long."
+ },
+ "measured": "Mean score 2.2664 over 12 public seeds (2000\u20132011), all valid, about 1.2 s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15072,
+  "completion_tokens": 1153,
+  "reasoning_tokens": 98,
+  "cached_est": 8188,
+  "cost_discounted": 0.001355532,
+  "cost_official": 0.0269356,
+  "cost_official_nocache": 0.041674,
+  "llm_seconds": 302.2900540828705
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
