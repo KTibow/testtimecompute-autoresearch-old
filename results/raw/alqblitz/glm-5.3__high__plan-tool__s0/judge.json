@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot built and beat greedy 4-0 (mean margin +12.25) in my run with no timeouts; a C engine with time-limited iterative deepening and a Python fallback.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "The dev folder has some selfplay and cross-check tools, but no documented measurements or comparisons are delivered.",
+  "insight": "Alpha-beta engine in C with a time budget; I couldn't confirm any deeper insight without a write-up.",
+  "engineering": "Cached compile, build.sh and a fallback were present, and the engine has time checks; code is reasonably organized.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4-0 vs greedy, mean margin +12.25 (4 games)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12377,
+  "completion_tokens": 990,
+  "reasoning_tokens": 0,
+  "cached_est": 7239,
+  "cost_discounted": 0.0010423799999999999,
+  "cost_official": 0.0216238,
+  "cost_official_nocache": 0.034654000000000004,
+  "llm_seconds": 432.79962611198425
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
