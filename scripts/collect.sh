@@ -8,3 +8,9 @@ for b in g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15; do
   git archive origin/claude/ttc-$b results/raw 2>/dev/null | tar x --skip-old-files --wildcards '*judge.json' 2>/dev/null
 done
 echo "$(date +%H:%M) cells: $(find results/raw -name result.json | wc -l)/456  judged: $(find results/raw -name judge.json | wc -l)"
+# keep the collected results committed and pushed on the current branch
+git add results/raw >/dev/null 2>&1 && git commit -qm "Grid results: $(find results/raw -name result.json | wc -l) cells
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QJhRzaPB36U8c6kQDGtnUJ" >/dev/null 2>&1 && git push -q 2>/dev/null
+true
