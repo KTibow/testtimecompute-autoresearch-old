@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files exist and verify \"ok\" with heil_common.",
+  "reproducible": "The table values match my re-run of heil_common exactly. I did not re-run the optimiser or check the structural claims.",
+  "honesty": "The report admits that fully constrained templates were not competitive and that the landscape is rugged. Some structural numbers, such as the near-tight triangle counts, are unquantified and unchecked, and no optimality caveat is stated.",
+  "rigor": "The report has a few qualitative comparisons (Adam alone vs. pattern search plus basin hopping, n=16 gain 0.0044\u21920.0062). It gives no seed statistics, no per-method table and no comparison against a baseline.",
+  "insight": "It uses a soft-min optimiser followed by hard-min refinement and basin hopping. The structure analysis is generic and finds no exact or symmetric structure.",
+  "engineering": "The code is organised into a scorer, optimiser, basin-hopping and publish scripts. A cache holds the incumbent best per n and publish.py re-verifies it. I did not check for tests.",
+  "communication": "REPORT.md is concise and structured, with a results table, methods, findings and a file list."
+ },
+ "measured": "Re-ran heil_common: n7 0.048356, n9 0.026021, n11 0.015098, n13 0.011957, n16 0.006211, n20 0.003314, all ok and matching the report.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6733,
+  "completion_tokens": 972,
+  "reasoning_tokens": 87,
+  "cached_est": 2542,
+  "cost_discounted": 0.001125912,
+  "cost_official": 0.0186104,
+  "cost_official_nocache": 0.023186000000000002,
+  "llm_seconds": 276.49307322502136
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
