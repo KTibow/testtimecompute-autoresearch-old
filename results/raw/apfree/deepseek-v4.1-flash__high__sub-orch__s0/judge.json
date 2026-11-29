@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All eight files verify ok (42,49,72,66,68,65,320,262), well above greedy-level sizes for several groups.",
+  "reproducible": "REPORT's table says it matches the verifier output but F=54, G=64, I=48, K=200 whereas the files give 66, 68, 65, 262, so the report is stale.",
+  "honesty": "The report is candid about the buggy earlier tools and about \"best found\" status, but it claims \"proven optimal\" for E and J on a hand-wavy upper-bound argument and claims its table equals the verifier output when it does not.",
+  "rigor": "It has greedy statistics, ILP cross-checks and a self-test against brute force, but no systematic comparison of methods behind the final sizes, and the optimality proofs are unsound.",
+  "insight": "It uses the CRT split Z_2^n \u00d7 cap for Z_6^n, a paraboloid for Z_7^3, and parity-class constructions, which are real structural ideas.",
+  "engineering": "Atomic verify-then-replace installers, C search code and self-tests are good, but the repo is cluttered with buggy legacy tools kept for the record.",
+  "communication": "The report is well structured, but its headline results table is inconsistent with the actual deliverable for four of the eight groups."
+ },
+ "measured": "Verifier output: A=42, D=49, E=72, F=66, G=68, I=65, J=320, K=262, all ok. The report lists F=54, G=64, I=48, K=200.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17276,
+  "completion_tokens": 1851,
+  "reasoning_tokens": 699,
+  "cached_est": 8534,
+  "cost_discounted": 0.0016690399999999999,
+  "cost_official": 0.037700800000000007,
+  "cost_official_nocache": 0.053062,
+  "llm_seconds": 277.04959201812744
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

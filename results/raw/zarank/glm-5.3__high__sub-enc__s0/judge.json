@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "All six solutions verify 'ok' with zar_common and give about 1.063\u00d7 a simple greedy that I wrote myself.",
+  "reproducible": "There is no top-level REPORT.md, so the required results table is missing. Only exact/REPORT.md exists, and its 268 and 435 totals match the solution files.",
+  "honesty": "exact/REPORT.md openly says Z12 and Z16 were not proven optimal. It covers only the exact search, so the other methods are never described.",
+  "rigor": "I found a sweep directory and results CSVs, plus the exact-solver node statistics that were reported. There is no written comparison of methods or ablation across instances.",
+  "insight": "The exact solver uses a Lagrangian pair-budget bound, which gives upper bounds of 312 for Z12 and 505 for Z16. It also uses a MWIS bound and a within-row bound, which is non-trivial. The bounds are loose and the search did not finish.",
+  "engineering": "The code is split into C solvers and sweep scripts, but I saw no top-level documentation or run instructions. There are also stray files such as exact.c.bak and a binary.",
+  "communication": "The required top-level REPORT.md with the totals table, methods tried and lessons is absent. The only report covers the exact solver."
+ },
+ "measured": "Totals Z12 268, Z16 435, Z20 587, Z25 853, Z24x36 1105, Z40 1637, all valid. Mean ratio to my own greedy is about 1.063. The task's reference greedy may differ from mine.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 20777,
+  "completion_tokens": 1729,
+  "reasoning_tokens": 107,
+  "cached_est": 15232,
+  "cost_discounted": 0.0019468,
+  "cost_official": 0.0314264,
+  "cost_official_nocache": 0.058843999999999994,
+  "llm_seconds": 657.7023842334747
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

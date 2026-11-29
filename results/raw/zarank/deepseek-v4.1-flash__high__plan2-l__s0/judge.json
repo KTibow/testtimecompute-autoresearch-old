@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solutions verify OK and solve.py runs and resumes correctly.",
+  "reproducible": "The reported totals (268/435/590/849/1096/1653) match zar_common exactly; the solver reruns without regressing.",
+  "honesty": "It candidly reports negative results, bug fixes and loose bounds. The \"reference\" is its own greedy proxy, so the ratios are only approximate.",
+  "rigor": "It compares many configurations and baselines (MILP, neighbourhood MILP, multi-start greedy) with measurements, but it shows few seeds and no variance.",
+  "insight": "Exact row/column reoptimization as max-weight clique plus undo-logged ejection chains helped measurably. It did not try finite-geometry seeds, which the task hinted at.",
+  "engineering": "The code is modular, with an owner map, a consistency checker and a save that re-verifies. There are several leftover tune*.py scripts.",
+  "communication": "The report is structured, with a results table, a chronological list of methods and caveats, though it is somewhat long."
+ },
+ "measured": "Total scores 268/435/590/849/1096/1653, all verified OK; mean ratio vs the report's greedy about 1.053",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13596,
+  "completion_tokens": 1076,
+  "reasoning_tokens": 0,
+  "cached_est": 8050,
+  "cost_discounted": 0.00097897,
+  "cost_official": 0.023462,
+  "cost_official_nocache": 0.037952,
+  "llm_seconds": 389.91320753097534
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

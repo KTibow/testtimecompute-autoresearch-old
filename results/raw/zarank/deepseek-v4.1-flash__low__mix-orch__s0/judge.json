@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All six solutions verify OK; ratios vs reference 1.031,1.069,1.065,1.076,1.047,1.063 (mean \u22481.058).",
+  "reproducible": "No REPORT.md so no claims can be reproduced; only a baseline_results.txt exists, and it is stale.",
+  "honesty": "There is no report, so no limitations are disclosed; bounds.txt describes bounds but gives no gap statement for the final solutions.",
+  "rigor": "Several methods exist (exact, MIP LNS, row-exact ILS, bounds scripts), but no comparisons or ablations are documented.",
+  "insight": "It uses the pair-packing formulation, knapsack and LP bounds, row-exact coordinate ascent and MIP LNS, which go beyond plain greedy.",
+  "engineering": "The code is resumable and verifies before writing, but the tree is cluttered with _a2, _scratch and _z12 debug directories and has no tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Valid on all 6; totals 268/435/589/852/1111/1677; mean ratio \u22481.058 vs reference greedy; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9886,
+  "completion_tokens": 1053,
+  "reasoning_tokens": 0,
+  "cached_est": 5715,
+  "cost_discounted": 0.000817424,
+  "cost_official": 0.020014999999999998,
+  "cost_official_nocache": 0.030302,
+  "llm_seconds": 235.12597370147705
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

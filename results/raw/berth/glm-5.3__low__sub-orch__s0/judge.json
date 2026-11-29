@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "score_local.py on 30 seeds gave all 30 valid outputs at 0.8\u20130.9 s each, well under the 2 s limit, and the solver falls back to the greedy schedule on error.",
+  "reproducible": "I measured a mean of 1.5901 on seeds 2000\u20132029, inside the reported 1.575\u20131.595 range. The report's later \"fresh run\" figure of 1.558 is also within the noise of its time-based budget.",
+  "honesty": "The report discloses run-to-run variance, the failed C port and the rejected alternatives. It has some sloppy and inconsistent wording, such as the 1.4876 vs 1.5325 generalization numbers on different seed sets, and I did not re-run those.",
+  "rigor": "It compares LNS budget splits, full-scan against edge-candidate placement, and a C port, over 10\u201330 seeds, and it checks held-out seeds. It does not run multiple repeats with confidence intervals.",
+  "insight": "Restricting candidate positions to rectangle edges, pref and the quay ends, and pushing deep ships to the next tide window, gave a faster and better construction. Ruin-and-recreate then added a clear further gain, from 1.51 to 1.59.",
+  "engineering": "The solver is a single clean Python file with an internal exact validator, a fallback to the greedy schedule and a time safety margin. The exp/ and exp2/ directories add clutter, and the run is time-based and therefore non-deterministic.",
+  "communication": "The report is structured with algorithm, results and rejected alternatives. It has a few garbled sentences, such as the deliverables bullet and the multistart description, and some redundancy."
+ },
+ "measured": "Mean score 1.5901 over seeds 2000\u20132029 (all 30 valid, about 0.8 s per instance)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13674,
+  "completion_tokens": 1172,
+  "reasoning_tokens": 38,
+  "cached_est": 8185,
+  "cost_discounted": 0.001769736,
+  "cost_official": 0.024335,
+  "cost_official_nocache": 0.039068000000000006,
+  "llm_seconds": 385.8910219669342
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

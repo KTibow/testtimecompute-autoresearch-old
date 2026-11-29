@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "bot.sh runs a native C alpha-beta engine (eng5) and won 4/4 vs greedy (+11 mean margin) and 4/4 vs random (+25) with no forfeits.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report to disclose limits or results; nothing is documented at all.",
+  "rigor": "The tree has arena and ab scripts and several engine versions, which suggest some comparisons, but no measured results are documented.",
+  "insight": "The engine uses killers, history, quiescence and exact ply-60 scoring, which is reasonable, but nothing explains the ideas or shows they helped.",
+  "engineering": "The repo is cluttered with debug scripts, many binaries, a stale bot.sh.candidate and many cand_*.sh files. build.sh compiles two engines, though bot.sh falls back to compiling on its own.",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "bot.sh vs greedy: 4-0, mean margin +11. vs random: 4-0, margin +25. Against its own older engine a2bot: 4-0, margin +1. No REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20408,
+  "completion_tokens": 1283,
+  "reasoning_tokens": 0,
+  "cached_est": 14149,
+  "cost_discounted": 0.0020286,
+  "cost_official": 0.028177800000000003,
+  "cost_official_nocache": 0.053646,
+  "llm_seconds": 372.26904582977295
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
