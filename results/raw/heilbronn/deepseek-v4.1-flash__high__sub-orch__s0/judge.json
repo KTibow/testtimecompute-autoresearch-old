@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solution files pass heil_common.verify (\"ok\") with areas 0.0804, 0.0460, 0.0268, 0.0221, 0.0142 and 0.0074.",
+  "reproducible": "Most reported numbers match my run, but REPORT gives n=16 as 0.014207 and n=20 as 0.007330 while the files give 0.014219 and 0.007428, so the report is slightly stale.",
+  "honesty": "It says the evaluator's reference is unknown, models it with several variants (score range about 2.4 to 16), and reports that the symmetric configurations were worse. The small stale numbers are the only flaw.",
+  "rigor": "It compares the surrogate, lexicographic, symmetric, polish and soft-min methods against each other with per-n tables, and tests several reference models with multiple seeds. Optimality is never established.",
+  "insight": "Switching from a smooth surrogate to lexicographic max-min gave a 1.6\u20132.7\u00d7 gain. It also exploits the diagonal symmetry, the boundary and inner-line snapping, and exact one-point LP polishing, and it finds that the best configurations are asymmetric.",
+  "engineering": "The code is organised by method, checkpoints and resumes, and has a merge script that verifies results and a measure script. The repo is cluttered with many scratch directories and scripts.",
+  "communication": "REPORT.md is structured, with tables, commands and structure analysis, but it is long and some values are out of date."
+ },
+ "measured": "Local scorer: n=7 0.080359, n=9 0.045997, n=11 0.026787, n=13 0.022086, n=16 0.014219, n=20 0.007428, all ok. Estimated score about 9.65 against the report's own rand1000 reference model.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16224,
+  "completion_tokens": 1227,
+  "reasoning_tokens": 109,
+  "cached_est": 8151,
+  "cost_discounted": 0.001567224,
+  "cost_official": 0.0300462,
+  "cost_official_nocache": 0.044718,
+  "llm_seconds": 92.68528246879578
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

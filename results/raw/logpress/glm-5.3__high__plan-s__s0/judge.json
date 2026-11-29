@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round trip is exact within time limits, but it is just an xz fallback (ratio 1.000).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed about the lack of any modelling.",
+  "rigor": "No experiments or ablations are present.",
+  "insight": "No structure of the data is exploited; output is xz plus 1 byte.",
+  "engineering": "Minimal wrapper with a fallback, but there is no model.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 on the 5 samples (each output is xz size + 1 byte); REPORT.md is missing.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5524,
+  "completion_tokens": 774,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.0008553359999999999,
+  "cost_official": 0.014043199999999999,
+  "cost_official_nocache": 0.018788,
+  "llm_seconds": 222.64613223075867
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "bot.sh ran through the referee with no illegal moves or timeouts, and it won 8/8 against both ref_greedy and ref_random.",
+  "reproducible": "My 8-game runs gave +13.6 vs ref_greedy and +35 vs ref_random, in line with the reported +12.75 and +32 to +35.",
+  "honesty": "Failures are disclosed, including the C engine's O-side weakness and the ties with the internal versions. The report does not say clearly that the bot was never tested against a genuinely deeper-searching opponent, which is what the hidden ladder uses.",
+  "rigor": "The weights were compared in a 120-layout round-robin and the side asymmetry was diagnosed. The head-to-head samples are small (6 to 12 games), and the claim that search doesn't help rests on weak evidence.",
+  "insight": "The report finds that a convex weight vector and a stronger kill weight fix the O-side weakness, and it measures that killing placements is worth more than building them. The final bot is still a one-ply greedy, and the claim that depth doesn't help is probably not generally true.",
+  "engineering": "The final bot is fast (about 0.3 ms per move), has fallbacks for errors, and uses a turn-agnostic design. The repository holds a lot of unused artifacts (alt/, the C engine, bot_v1, several report files), and the shipped bot ignores build.sh's C binary.",
+  "communication": "REPORT.md is structured and has tables with side-split results. It is long and spread across several extra markdown files."
+ },
+ "measured": "bot.sh went 8-0 vs ref_greedy (mean margin +13.6) and 8-0 vs ref_random (+35.0) in 8-game referee runs.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15747,
+  "completion_tokens": 1232,
+  "reasoning_tokens": 96,
+  "cached_est": 8745,
+  "cost_discounted": 0.0014249800000000002,
+  "cost_official": 0.028073,
+  "cost_official_nocache": 0.043814,
+  "llm_seconds": 95.25001382827759
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
