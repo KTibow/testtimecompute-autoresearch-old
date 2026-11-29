@@ -1,0 +1,96 @@
+{
+ "task": "logpress",
+ "model": "claude-haiku-5.5",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.9801795065242234,
+ "eval": {
+  "score": 1.9801795065242234,
+  "per_instance": [
+   1.9637848584170652,
+   2.0133715377268384,
+   1.9649770557518857,
+   1.9785845742011043
+  ],
+  "msgs": [
+   "ok 37222 vs xz 73096",
+   "ok 35598 vs xz 71672",
+   "ok 37918 vs xz 74508",
+   "ok 35862 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 82,
+  "prompt_tokens": 1529306,
+  "completion_tokens": 93644,
+  "reasoning_tokens": 42383,
+  "cached_est": 1480692,
+  "cost_discounted": 0.04126076387999998,
+  "cost_official": 0.06649032000000003,
+  "cost_official_nocache": 0.19975260000000003,
+  "llm_seconds": 3336.3196938037872
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 410816,
+   "completion_tokens": 21212,
+   "reasoning_tokens": 8164,
+   "cached_est": 400679,
+   "cost_discounted": 0.01088263779,
+   "cost_official": 0.01562649,
+   "cost_official_nocache": 0.05168759999999999,
+   "llm_seconds": 1197.5552427768707
+  },
+  "A2": {
+   "calls": 24,
+   "prompt_tokens": 512025,
+   "completion_tokens": 34024,
+   "reasoning_tokens": 18303,
+   "cached_est": 494689,
+   "cost_discounted": 0.01392397521,
+   "cost_official": 0.023692490000000004,
+   "cost_official_nocache": 0.06821450000000001,
+   "llm_seconds": 840.9110941886902
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 544380,
+   "completion_tokens": 32774,
+   "reasoning_tokens": 14043,
+   "cached_est": 531361,
+   "cost_discounted": 0.01471712916,
+   "cost_official": 0.02300251,
+   "cost_official_nocache": 0.07082499999999999,
+   "llm_seconds": 1040.328797340393
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 62085,
+   "completion_tokens": 5634,
+   "reasoning_tokens": 1873,
+   "cached_est": 53963,
+   "cost_discounted": 0.0017370217199999998,
+   "cost_official": 0.00416883,
+   "cost_official_nocache": 0.0090255,
+   "llm_seconds": 257.52455949783325
+  }
+ },
+ "wall_s": 1542.3208680152893,
+ "agents": 4,
+ "agent_turns": 82,
+ "stops": {
+  "done": 3,
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "5",
+ "error": null,
+ "routes": {
+  "cc/claude-haiku-5-5": 40,
+  "ant/claude-haiku-5-5": 42
+ },
+ "finished": 1795995744.5057294
+}

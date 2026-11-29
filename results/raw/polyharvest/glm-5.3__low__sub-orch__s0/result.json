@@ -1,0 +1,219 @@
+{
+ "task": "polyharvest",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "sub-orch",
+ "seed": 0,
+ "score": 0.6268863242903073,
+ "eval": {
+  "score": 0.6268863242903073,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 30,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 41,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 14,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -5,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 11,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -1,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 8,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 139,
+  "prompt_tokens": 1224014,
+  "completion_tokens": 52273,
+  "reasoning_tokens": 15302,
+  "cached_est": 1150623,
+  "cost_discounted": 0.0036213349600000013,
+  "cost_official": 0.49383582000000004,
+  "cost_official_nocache": 1.9436208,
+  "llm_seconds": 3776.8543832302094
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 11,
+   "prompt_tokens": 95295,
+   "completion_tokens": 6691,
+   "reasoning_tokens": 1109,
+   "cached_est": 85186,
+   "cost_discounted": 0.00067394068,
+   "cost_official": 0.05551903999999999,
+   "cost_official_nocache": 0.16285339999999998,
+   "llm_seconds": 387.98315954208374
+  },
+  "sub1": {
+   "calls": 18,
+   "prompt_tokens": 183001,
+   "completion_tokens": 9392,
+   "reasoning_tokens": 2179,
+   "cached_est": 174164,
+   "cost_discounted": 0.0004540156,
+   "cost_official": 0.07807956,
+   "cost_official_nocache": 0.29752619999999996,
+   "llm_seconds": 441.1066529750824
+  },
+  "sub2": {
+   "calls": 16,
+   "prompt_tokens": 97432,
+   "completion_tokens": 6602,
+   "reasoning_tokens": 495,
+   "cached_est": 91717,
+   "cost_discounted": 0.00039326888,
+   "cost_official": 0.04989018,
+   "cost_official_nocache": 0.16545359999999998,
+   "llm_seconds": 307.21175503730774
+  },
+  "sub3": {
+   "calls": 20,
+   "prompt_tokens": 212160,
+   "completion_tokens": 7292,
+   "reasoning_tokens": 3627,
+   "cached_est": 199779,
+   "cost_discounted": 0.00051214648,
+   "cost_official": 0.07738726,
+   "cost_official_nocache": 0.3291088,
+   "llm_seconds": 672.42551612854
+  },
+  "sub4": {
+   "calls": 20,
+   "prompt_tokens": 154608,
+   "completion_tokens": 3810,
+   "reasoning_tokens": 1797,
+   "cached_est": 143695,
+   "cost_discounted": 0.00035335984000000003,
+   "cost_official": 0.05215950000000001,
+   "cost_official_nocache": 0.23321519999999996,
+   "llm_seconds": 591.4454216957092
+  },
+  "sub5": {
+   "calls": 20,
+   "prompt_tokens": 106598,
+   "completion_tokens": 1611,
+   "reasoning_tokens": 396,
+   "cached_est": 101168,
+   "cost_discounted": 0.00022883404000000003,
+   "cost_official": 0.028853919999999998,
+   "cost_official_nocache": 0.15632559999999998,
+   "llm_seconds": 633.7087213993073
+  },
+  "sub6": {
+   "calls": 20,
+   "prompt_tokens": 299712,
+   "completion_tokens": 15424,
+   "reasoning_tokens": 5034,
+   "cached_est": 286968,
+   "cost_discounted": 0.0007748018,
+   "cost_official": 0.12588272000000003,
+   "cost_official_nocache": 0.4874624,
+   "llm_seconds": 589.2893509864807
+  },
+  "sub7": {
+   "calls": 14,
+   "prompt_tokens": 75208,
+   "completion_tokens": 1451,
+   "reasoning_tokens": 665,
+   "cached_est": 67946,
+   "cost_discounted": 0.00023096764,
+   "cost_official": 0.026063640000000003,
+   "cost_official_nocache": 0.1116756,
+   "llm_seconds": 153.68380546569824
+  }
+ },
+ "wall_s": 4823.1050157547,
+ "agents": 8,
+ "agent_turns": 139,
+ "stops": {
+  "done": 3,
+  "max_turns": 3,
+  "deadline": 2
+ },
+ "uncommitted_files_at_end": "2",
+ "agent_commits": "6",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 86,
+  "zai/glm-5.3": 53
+ },
+ "finished": 1795996380.0738854,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

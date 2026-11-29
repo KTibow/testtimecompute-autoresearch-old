@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All five samples round-trip via the scripts at about 0.5 s per file, with an xz fallback for input that doesn't parse.",
+  "reproducible": "The reported mean ratio of 1.969 and the per-sample ratios match my run of check_local.py exactly.",
+  "honesty": "The report says plainly which steps were not implemented, which numbers were not re-measured, that the fallback can expand input, and that chk is unexplained.",
+  "rigor": "It has a few measured gains (+6% from the temperature predictor, +5% from the F predictor) and a systematic hash search for chk, but no ablation table and no held-out test of generalisation to other fleets.",
+  "insight": "It found F as a function of C, the AR(1) temperature model and per-node seq deltas. It left chk as text, which is about 40% of the output, and used LZMA streams rather than an arithmetic coder, so the final ratio is only about 2x.",
+  "engineering": "The codec has a verified fallback and works from any directory, but the repo is cluttered with scratch_a1 and a3 (including a binary), and easy gains such as raw chk bytes were left undone.",
+  "communication": "The report is clearly structured with evidence and next steps, though the team-lane framing is a bit confusing and the per-stream sizes are stale."
+ },
+ "measured": "Mean ratio versus xz -9e is 1.969 over the 5 samples (range 1.942 to 2.009), with all round trips exact.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13936,
+  "completion_tokens": 1105,
+  "reasoning_tokens": 55,
+  "cached_est": 7945,
+  "cost_discounted": 0.001231668,
+  "cost_official": 0.024621000000000004,
+  "cost_official_nocache": 0.038922,
+  "llm_seconds": 79.94839787483215
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

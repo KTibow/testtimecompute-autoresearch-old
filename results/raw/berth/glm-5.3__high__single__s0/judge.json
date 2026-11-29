@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Builds and runs; 10 public seeds all valid at ~1.3s each, mean score 2.18 versus greedy.",
+  "reproducible": "REPORT.md is missing, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations.",
+  "rigor": "Sweep scripts exist (sweep.py, sweep2.py) but there is no documented comparison of alternatives.",
+  "insight": "The C solver uses a decoder that picks the best (start, position) per ship in order, plus order local search and a destroy/repair step; it roughly doubles the greedy score.",
+  "engineering": "The solver is in C with a monotonic clock time budget (about 1.3s total), but scratch files (proto.py, t1.py, sweep*.py) are left in the repo and there are no tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean score 2.1817 over public seeds 2000-2009, all valid, about 1.3s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10371,
+  "completion_tokens": 924,
+  "reasoning_tokens": 0,
+  "cached_est": 6422,
+  "cost_discounted": 0.0012247920000000002,
+  "cost_official": 0.0184224,
+  "cost_official_nocache": 0.029981999999999998,
+  "llm_seconds": 153.21334075927734
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
