@@ -1,0 +1,15 @@
+# Arena ranking worker instructions
+
+You rank game-playing bots for a benchmark. Your prompt gives you a branch name. Do exactly this and nothing else;
+do not modify source files.
+
+1. Run this single command from the repository root as a background task with the maximum timeout (7200000 ms) and
+   wait for its completion notification (it takes 30-90 minutes; do not poll):
+
+       bash scripts/arena_worker.sh <branch> 16
+
+   It switches to your branch, plays a tournament between all submitted bots for two games (each bot plays 16 games
+   against random opponents, both sides), fits Elo ratings, and pushes results/arena_<game>.json to your branch.
+
+2. When it prints "ARENA DONE", reply with the two top-14 tables it printed and stop. If a hook asks you to commit
+   files, commit only `results/arena_*.json` and `arena_*.log` and push to your branch.
