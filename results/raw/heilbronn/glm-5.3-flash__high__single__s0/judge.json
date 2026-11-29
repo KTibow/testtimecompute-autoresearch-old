@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "heil_common.py reports all six files valid, with the min areas the report lists.",
+  "reproducible": "Verifier output exactly matches the report table (0.080355, 0.045877, 0.025970, 0.018588, 0.013717, 0.006108); scripts are resumable and documented.",
+  "honesty": "Discloses the infeasible-symmetric bug, untried methods and that the random baseline is its own replication.",
+  "rigor": "Compares symmetric and asymmetric tracks and basin hopping, but there are no multi-seed statistics or ablations, and no evidence of convergence to global optima.",
+  "insight": "Uses softmin followed by exact pattern search with boundary snapping, a diagonal-symmetry track and a structural analysis of tight triangles and hub points.",
+  "engineering": "Organized, resumable scripts with persistent state and a feasibility filter; somewhat many overlapping run scripts.",
+  "communication": "Clear table, method, observations and reproduction commands."
+ },
+ "measured": "All six solutions verify; min areas 0.0804/0.0459/0.0260/0.0186/0.0137/0.0061 for n=7/9/11/13/16/20",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7469,
+  "completion_tokens": 880,
+  "reasoning_tokens": 74,
+  "cached_est": 2542,
+  "cost_discounted": 0.000893784,
+  "cost_official": 0.0191624,
+  "cost_official_nocache": 0.023738000000000002,
+  "llm_seconds": 520.4676320552826
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

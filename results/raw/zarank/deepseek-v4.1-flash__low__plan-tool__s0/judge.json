@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solutions verify ok with zar_common (268/435/591/854/1113/1664), mean ratio about 1.069 against the greedy reference.",
+  "reproducible": "Greedy baselines and bounds reproduce exactly. A fresh 8s main2 run on Z20 gave 582 against the committed 591, which fits the report's note that the solutions were accumulated over ~50 CPU-minutes of runs. The candidate files that produced them are missing.",
+  "honesty": "The report states that the MILP failed, that tabu was weak, and that the bound gap is large. It does not mention main3, main4 or solve, and it does not say the solutions are not proven optimal.",
+  "rigor": "The comparisons are only loosely quantified (tabu vs MWIS on a single instance, no ablation of LNS vs the sweep, no seed variance). The MILP was tried on Z12 only, and finite-geometry starting points were not tried.",
+  "insight": "Row-wise exact MWIS, using the fact that each column pair is owned by at most one row, is a real structural insight. It is combined with LNS and SA, but algebraic constructions, which the task hints at, were not used.",
+  "engineering": "The repo has several leftover solver variants (main3, main4, solve, tabu) and committed binaries. Candidate files are missing and there are no tests. The pipeline from solve_all.py to pick.py is reasonable.",
+  "communication": "The REPORT is clear and well structured, with a results table, bounds, methods and reproduction steps. It is slightly inaccurate about where the candidate files live and about which solvers were used."
+ },
+ "measured": "All six solutions verify; totals 268/435/591/854/1113/1664, mean ratio \u22481.069 vs greedy; a fresh 8s Z20 run gave 582 vs the committed 591.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20047,
+  "completion_tokens": 1604,
+  "reasoning_tokens": 146,
+  "cached_est": 14174,
+  "cost_discounted": 0.00135563,
+  "cost_official": 0.030620799999999997,
+  "cost_official_nocache": 0.056134,
+  "llm_seconds": 356.88714814186096
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
