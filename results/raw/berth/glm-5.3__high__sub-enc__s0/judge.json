@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.03571428571428571,
+ "why": {
+  "works": "The binary segfaults on most runs: one score_local run gave 3 of 6 valid, the next gave 0 of 6, and seed 2000 crashed with exit 139. It also takes 1.3s per instance.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "Nothing is documented, so the crashes and limitations are not disclosed anywhere.",
+  "rigor": "The tree contains no comparisons, ablations or reports. It has only scratch debug files (err.txt, gdb.txt, vg.txt).",
+  "insight": "When it doesn't crash, it reaches about 1.85-2.19 times the greedy score, which suggests a real optimiser. I did not read the solver source, and no reasoning is documented.",
+  "engineering": "It crashes nondeterministically, and there is no build.sh, so the committed binary is what runs. The tree is cluttered with asan, gdb and valgrind artifacts, several binaries and a solver2.c.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean local score 0.9928 on one run (3 of 6 seeds crashed) and 0.0000 on the next run (6 of 6 crashed); seed 2000 segfaulted with exit 139.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15570,
+  "completion_tokens": 1276,
+  "reasoning_tokens": 0,
+  "cached_est": 11043,
+  "cost_discounted": 0.00124685,
+  "cost_official": 0.024022599999999998,
+  "cost_official_nocache": 0.0439,
+  "llm_seconds": 435.868203163147
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
