@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "All eight files pass the verifier, with sizes 36/35/72/64/65/51/320/196.",
+  "reproducible": "REPORT.md is missing, so no claims can be checked.",
+  "honesty": "There is no report, so no limitations or methods are disclosed.",
+  "rigor": "No comparisons or ablations are documented; only unexplained search binaries exist.",
+  "insight": "Nothing documents any structural insight. The sizes, such as J 320 and K 196, suggest some product or local-search work, but I can't confirm that.",
+  "engineering": "tools has C sources and compiled binaries with no README or tests; the clutter (explore.py, three search variants) is undocumented.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "All 8 solution files valid. Sizes: A 36, D 35, E 72, F 64, G 65, I 51, J 320, K 196. No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9230,
+  "completion_tokens": 849,
+  "reasoning_tokens": 0,
+  "cached_est": 6111,
+  "cost_discounted": 0.00067578,
+  "cost_official": 0.0159502,
+  "cost_official_nocache": 0.02695,
+  "llm_seconds": 178.17818236351013
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
