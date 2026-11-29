@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files verify with zar_common (268/435/589/851/1091/1661).",
+  "reproducible": "The reported totals match what the local scorer prints. The incumbents come from resumable state and time-sliced runs, so a fresh run may not land on exactly the same numbers.",
+  "honesty": "The report is mostly candid about the failed MILP and the heuristic nature of the results. The bounds paragraph is sloppy: it contains \"z(12)=?..\" and an unsupported claim of being at or above the classical extremal counts.",
+  "rigor": "The MWIS solver was brute-force tested on 600 random graphs. There are no multi-seed comparisons, no ablation tables, and no real upper bounds or exact results on the small instances.",
+  "insight": "Exact row/column MWIS resets inside iterated local search is a sound approach. It uses no finite-geometry or projective-plane seeds, though the task points to them, and gains over the greedy reference are only 2\u20135%.",
+  "engineering": "The code is modular (mwis, core, localsearch), re-verifies candidates before saving, and resumes from saved state. Some leftover scripts remain, such as the MILP one.",
+  "communication": "The report is clear and structured, with a results table and a method section. The bounds paragraph is garbled."
+ },
+ "measured": "Verified totals: Z12 268, Z16 435, Z20 589, Z25 851, Z24x36 1091, Z40 1661, all valid.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6840,
+  "completion_tokens": 994,
+  "reasoning_tokens": 87,
+  "cached_est": 2606,
+  "cost_discounted": 0.00087504,
+  "cost_official": 0.0189292,
+  "cost_official_nocache": 0.023620000000000002,
+  "llm_seconds": 34.95589065551758
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

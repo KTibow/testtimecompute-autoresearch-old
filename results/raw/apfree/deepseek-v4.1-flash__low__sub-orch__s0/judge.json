@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "All eight files pass apfree_common.verify (42/49/72/68/72/65/320/304), and the selftest passes.",
+  "reproducible": "There is no REPORT.md, so there is no central table of claims to check. The per-agent reports are stale: F_REPORT says 66 but the saved file has 68.",
+  "honesty": "The per-group notes (for example F_REPORT) state their limitations and say no optimum is proven. The required report is missing, though, and the F report's number is out of date.",
+  "rigor": "The search directory shows exhaustive, MILP and proof scripts for A, D and E, plus SA and ILS comparisons for F. This is real comparative work, but I did not re-run it.",
+  "insight": "The notes use the parity-coset structure for even moduli and the Z3^3 and Z4^2 cap maxima. They also include proof and exhaustive attempts for the small groups.",
+  "engineering": "There is a shared lib, a selftest and a conventions file. The search/ directory is cluttered with about 180 files, including many best_*.txt dumps, and the _rw directory is unexplained.",
+  "communication": "The required top-level REPORT.md is absent. The findings are scattered across several per-agent reports in search/."
+ },
+ "measured": "All 8 solution files verify OK, with sizes A=42, D=49, E=72, F=68, G=72, I=65, J=320, K=304. There is no top-level REPORT.md.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 21473,
+  "completion_tokens": 1398,
+  "reasoning_tokens": 185,
+  "cached_est": 16217,
+  "cost_discounted": 0.001545216,
+  "cost_official": 0.0277354,
+  "cost_official_nocache": 0.056926,
+  "llm_seconds": 403.35777950286865
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

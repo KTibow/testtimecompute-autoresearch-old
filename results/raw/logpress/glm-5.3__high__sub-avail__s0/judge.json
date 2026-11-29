@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip works within limits, but the output is xz plus one byte, so the ratio is 1.000.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about structure, results or limitations.",
+  "rigor": "No comparisons or ablations are shown, and the compressor is just an xz fallback.",
+  "insight": "No structure is exploited, and the measured ratio is 1.000 against xz.",
+  "engineering": "The scripts run and have a fallback, but they contain no actual model.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e on the 5 samples = 1.000 (output = xz size + 1 byte). The round trip is OK for all five.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5564,
+  "completion_tokens": 811,
+  "reasoning_tokens": 0,
+  "cached_est": 2644,
+  "cost_discounted": 0.0010247,
+  "cost_official": 0.0144788,
+  "cost_official_nocache": 0.019238,
+  "llm_seconds": 168.22625160217285
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
