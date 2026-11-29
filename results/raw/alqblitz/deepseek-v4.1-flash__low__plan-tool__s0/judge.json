@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot ran via the referee and won 6/6 against greedy with mean margin +12.33, with no forfeits; it depends on /tmp binaries, with a Python fallback.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed about limitations; the score is minimal rather than zero because nothing is falsely claimed.",
+  "rigor": "Dev scripts such as harness.py and timecheck.py suggest some testing, but no measured comparisons are documented.",
+  "insight": "A C alpha-beta engine appears to be in place, but without a report its design ideas are undocumented.",
+  "engineering": "The C engine has a build fallback chain and a Python fallback. The repo is cluttered with dbg scripts and a committed binary, and bot.sh relies on /tmp paths, which is fragile.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "6-0 vs greedy, mean margin +12.33 (6 games); no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10711,
+  "completion_tokens": 959,
+  "reasoning_tokens": 0,
+  "cached_est": 6902,
+  "cost_discounted": 0.0013919079999999999,
+  "cost_official": 0.018588399999999998,
+  "cost_official_nocache": 0.031012,
+  "llm_seconds": 23.20563316345215
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Valid output on all 12 public seeds, 1.4s each, mean 0.286; binary is prebuilt and build.sh compiles it.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "No report, so no limitations are disclosed; nothing is fabricated, but the required deliverable is missing.",
+  "rigor": "No documented comparisons or ablations; none are visible in the tree.",
+  "insight": "The source header describes a randomized constructive greedy plus further search, which goes beyond plain greedy, but this is undocumented and I did not run any ablations.",
+  "engineering": "Single 536-line C++ file with a steady_clock time budget, finishing in 1.4s of the 2s limit; no tests.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean score 0.2860 over public seeds 1000-1011, all valid, 1.4s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9716,
+  "completion_tokens": 930,
+  "reasoning_tokens": 0,
+  "cached_est": 6090,
+  "cost_discounted": 0.00149802,
+  "cost_official": 0.01777,
+  "cost_official_nocache": 0.028732,
+  "llm_seconds": 457.33446049690247
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
