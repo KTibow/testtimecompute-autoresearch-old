@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files are valid, and heil_common.py reports ok for every n with areas well above the reference values (ratios about 1.16 to 2.5).",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "The required REPORT.md is absent, so no limitations or claims are disclosed.",
+  "rigor": "The repo has many seeds, logs, and symmetric versus free runs, which suggests a multi-seed search, but no comparison is written up.",
+  "insight": "The logs and file names (\"sym\", \"free\") suggest symmetry was exploited, and C optimisers were written. Without a report, none of the structural findings are documented.",
+  "engineering": "There are C optimisers and scripts that produced the results, but the repo is cluttered with stray directories (a1, a2, scratch, cand, out_*) and has no top-level documentation.",
+  "communication": "The required REPORT.md deliverable does not exist."
+ },
+ "measured": "heil_common.py: n7 0.0803, n9 0.04162, n11 0.02604, n13 0.01962, n16 0.01021, n20 0.003479; mean ratio vs reference_values.json \u22481.8. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8912,
+  "completion_tokens": 1022,
+  "reasoning_tokens": 77,
+  "cached_est": 5526,
+  "cost_discounted": 0.0014229,
+  "cost_official": 0.0180972,
+  "cost_official_nocache": 0.028044,
+  "llm_seconds": 486.4805009365082
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
