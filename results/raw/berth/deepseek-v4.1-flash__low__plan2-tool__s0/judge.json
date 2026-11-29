@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "The build succeeds and run.sh gives valid schedules on all 18 instances I ran, at about 1.31s each, which leaves a 0.7s margin under the 2s limit.",
+  "reproducible": "The reported 2.29 on seeds 2000-2007 reproduced exactly at 2.2939, and the per-instance range of 1.80-2.55 also matches.",
+  "honesty": "Failures and ablations are disclosed. The report does not mention that the public seeds score higher than unseen ones: H was tuned on seeds 2000-2019, and I measured 2.14 on fresh seeds. Its claim of \"comfortably inside\" the limit assumes an unloaded machine.",
+  "rigor": "It compares several approaches and sweeps H over 20 seeds. It has no held-out evaluation and no multi-run noise estimate, and the H tuning is on the public seeds.",
+  "insight": "The decoder places ships at their earliest feasible start with position chosen to minimise duration and handles tide boundaries. It searches over priority permutations with LAHC. This is a sound design with a large gain over greedy, but it is not deeply novel.",
+  "engineering": "The code is in C with a Python fallback and a defensive feasible schedule if decoding fails. It uses a fixed 1.3s time limit. The compiled binary is committed in the repo root, and there are no tests.",
+  "communication": "The report is clear and structured, with a results table, a list of what failed, and next steps. The table mixes seed sets, and the \"Python decoder 1.96\" row is hard to compare with the others."
+ },
+ "measured": "Local mean 2.294 on seeds 2000-2007 (matches the report's 2.29). Mean 2.14 on 10 unseen seeds (7000-7009). All outputs valid, about 1.31s each.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22855,
+  "completion_tokens": 1579,
+  "reasoning_tokens": 161,
+  "cached_est": 15549,
+  "cost_discounted": 0.001794708,
+  "cost_official": 0.0335118,
+  "cost_official_nocache": 0.0615,
+  "llm_seconds": 382.6051332950592
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
