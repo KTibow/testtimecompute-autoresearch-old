@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Valid output on all 20 public and 15 fresh seeds with a mean of about 1.9, and the empty instance works, but wall times reach 1.6 s against the 2 s limit.",
+  "reproducible": "Re-running score_local.py on 20 seeds gave 1.9036 against the claimed 1.9056, and 15 unseen seeds gave 1.959.",
+  "honesty": "The report claims a max wall time of 1.30 s and a 35% margin, but I measured up to 1.6 s (about 20% margin). It does mention a rejected approach and a bug, though.",
+  "rigor": "The report has an ablation table, but the rows use differing seed counts (6, 12 and 20), no variance is reported, and there is no held-out evaluation.",
+  "insight": "It combines earliest-feasible-start insertion that handles the tide windows and position-dependent durations, with multiple orderings, local search and LNS, roughly doubling the greedy's score.",
+  "engineering": "The code is a compact single file with deadline checks, but the time margin is thin under load, the budget is a fixed 1.15 s with no start-up allowance, and there are no tests.",
+  "communication": "The report is concise and well structured, with an approach description and a table, though some of its numbers are inaccurate."
+ },
+ "measured": "Mean score 1.9036 on public seeds 2000-2019 (1.959 on 15 unseen seeds); max wall time 1.6 s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12555,
+  "completion_tokens": 1359,
+  "reasoning_tokens": 48,
+  "cached_est": 7725,
+  "cost_discounted": 0.001255608,
+  "cost_official": 0.024794999999999998,
+  "cost_official_nocache": 0.0387,
+  "llm_seconds": 424.2871763706207
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
