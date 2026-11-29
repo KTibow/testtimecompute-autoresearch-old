@@ -1,0 +1,98 @@
+{
+ "task": "zarank",
+ "model": "muse-ember-1.0",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.0645076346338664,
+ "eval": {
+  "score": 1.0645076346338664,
+  "weights": {
+   "Z12": 268,
+   "Z16": 435,
+   "Z20": 588,
+   "Z25": 838,
+   "Z24x36": 1109,
+   "Z40": 1669
+  },
+  "msgs": {
+   "Z12": "ok",
+   "Z16": "ok",
+   "Z20": "ok",
+   "Z25": "ok",
+   "Z24x36": "ok",
+   "Z40": "ok"
+  }
+ },
+ "usage": {
+  "calls": 82,
+  "prompt_tokens": 951918,
+  "completion_tokens": 64415,
+  "reasoning_tokens": 32749,
+  "cached_est": 909314,
+  "cost_discounted": 0.01978573852,
+  "cost_official": 0.04556103999999999,
+  "cost_official_nocache": 0.12739930000000005,
+  "llm_seconds": 3988.254709482193
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 287542,
+   "completion_tokens": 19156,
+   "reasoning_tokens": 9276,
+   "cached_est": 278034,
+   "cost_discounted": 0.0027965994,
+   "cost_official": 0.013309140000000002,
+   "cost_official_nocache": 0.0383322,
+   "llm_seconds": 1036.7681276798248
+  },
+  "A2": {
+   "calls": 24,
+   "prompt_tokens": 289562,
+   "completion_tokens": 20986,
+   "reasoning_tokens": 13254,
+   "cached_est": 277995,
+   "cost_discounted": 0.007072502120000001,
+   "cost_official": 0.01442965,
+   "cost_official_nocache": 0.0394492,
+   "llm_seconds": 1435.584972858429
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 312993,
+   "completion_tokens": 21029,
+   "reasoning_tokens": 9644,
+   "cached_est": 301876,
+   "cost_discounted": 0.007977355,
+   "cost_official": 0.01464496,
+   "cost_official_nocache": 0.0418138,
+   "llm_seconds": 971.5734083652496
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 61821,
+   "completion_tokens": 3244,
+   "reasoning_tokens": 575,
+   "cached_est": 51409,
+   "cost_discounted": 0.001939282,
+   "cost_official": 0.00317729,
+   "cost_official_nocache": 0.0078041000000000004,
+   "llm_seconds": 544.3282005786896
+  }
+ },
+ "wall_s": 2449.0271711349487,
+ "agents": 4,
+ "agent_turns": 82,
+ "stops": {
+  "done": 3,
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "5",
+ "error": null,
+ "routes": {
+  "mai/muse-ember-1.0": 82
+ },
+ "finished": 1795993294.8896422
+}

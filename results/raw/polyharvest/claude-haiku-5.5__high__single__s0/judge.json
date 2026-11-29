@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Bot runs through referee, wins 4-0 vs ref_greedy (+12) and 4-0 vs ref_random (+36.5) with no illegal moves or timeouts.",
+  "reproducible": "My re-runs match the reported ranges (greedy ~+10 to +15, random ~+32 to +36), though the sample was small.",
+  "honesty": "Report openly discloses that self-play was misleading, that the weight difference is not significant, that the stronger bots were not tested, and that planned experiments were not run.",
+  "rigor": "It compares weight settings in self-play and against the reference, and it caught the self-play overfitting. But it uses only 6-8 games per cell, runs no ablation of search depth or TT, and has no test against stronger opponents.",
+  "insight": "The incremental live-placement evaluation with iterative-deepening alpha-beta is solid but standard; there is no opening or first-move analysis and no endgame solver.",
+  "engineering": "It is a C bot with a prebuilt binary, a compile fallback, a 90 ms deadline with a worst observed latency of 91 ms, and a timing script. exp/old.c is leftover clutter.",
+  "communication": "The report is clear and structured, with tables and explicit caveats."
+ },
+ "measured": "4-0 vs ref_greedy (mean margin +12.0) and 4-0 vs ref_random (+36.5) in my own referee runs",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15153,
+  "completion_tokens": 1166,
+  "reasoning_tokens": 48,
+  "cached_est": 9016,
+  "cost_discounted": 0.001265376,
+  "cost_official": 0.025737200000000002,
+  "cost_official_nocache": 0.041966,
+  "llm_seconds": 447.61963987350464
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

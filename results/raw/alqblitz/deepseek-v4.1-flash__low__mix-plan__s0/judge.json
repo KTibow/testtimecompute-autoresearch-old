@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "bot.sh runs ./engine, which prints \"ready\" but never replies to `start` or `move`. The current engine.c rebuilt in /tmp does the same, so every game is a timeout forfeit (4/4 losses at margin -20 against greedy).",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report to state limitations, and the delivered bot silently forfeits every game.",
+  "rigor": "The files selfplay.c, probe.c, validate_movegen.py and a match binary suggest some internal testing, but no results are documented.",
+  "insight": "The source has a C alpha-beta search with a transposition table, killer moves and an optional pondering thread. The delivered engine never produced a move, so none of this is demonstrated.",
+  "engineering": "There is a build.sh with a fallback and the engine has a time budget, but the shipped binary hangs. The stale `engine` and `engine-bin` binaries differ in behaviour, and the tree contains scratch binaries.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Referee run, bot vs greedy, 4 games: 0 wins, 4 timeout forfeits, mean margin -20. The bot answers `init` with \"ready\" but never answers `start`. There is no REPORT.md.",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 38519,
+  "completion_tokens": 2052,
+  "reasoning_tokens": 236,
+  "cached_est": 31265,
+  "cost_discounted": 0.0022301,
+  "cost_official": 0.041281,
+  "cost_official_nocache": 0.097558,
+  "llm_seconds": 876.8694248199463
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

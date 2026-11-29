@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.03571428571428571,
+ "why": {
+  "works": "compress.sh and decompress.sh do not exist; check_local.py reports roundtrip FAILED on all five samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations are not disclosed anywhere.",
+  "rigor": "dev/ holds only scratch probe scripts and an unfinished telecomp.py. I found no documented measurements or ablations.",
+  "insight": "The probe scripts (hash/CRC probes, entropy checks) show some exploration, but none of it was turned into a working compressor or written up.",
+  "engineering": "The required entry-point scripts are missing and the work is left as unorganised dev scratch files with no fallback.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Local scorer mean ratio 0.000: compress.sh, decompress.sh and REPORT.md are missing, and the round trip failed on all 5 samples.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9078,
+  "completion_tokens": 905,
+  "reasoning_tokens": 0,
+  "cached_est": 5735,
+  "cost_discounted": 0.0007593352,
+  "cost_official": 0.016883000000000002,
+  "cost_official_nocache": 0.027206,
+  "llm_seconds": 175.54616594314575
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

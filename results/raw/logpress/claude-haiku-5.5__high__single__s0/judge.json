@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples in about 1.5 s each. Random, empty and mutated-node inputs also round-trip, and a verified xz fallback is in place.",
+  "reproducible": "The per-file ratios and the 2.922 mean in REPORT.md match my re-run exactly. Compress time is slightly higher than the reported 0.8 s (I saw about 1.4 s).",
+  "honesty": "The report openly says chk is unexplained, that the constants were tuned on only the 5 samples, and that F is not an exact function of C. I did not check the claim that chk is not a known hash, so the unexplained status is taken on trust.",
+  "rigor": "It gives alpha sweeps, a failed-predictor comparison, and a broad search over hash and CRC candidates for chk. There is no held-out validation, and all tuning was done on the same 5 files.",
+  "insight": "It found real structure: per-node periods, the seq counter, the F-from-C relation, the load fit and a state Markov chain. But chk is still coded as 16 raw bits and makes up about half the output, which caps the ratio near 2.9.",
+  "engineering": "Single-file Python codec with a verified decode at compression time and layered fallbacks (structured, xz, stored). Raw-escape lines cover input that does not parse. There are no tests beyond check_local.py.",
+  "communication": "The report is structured, with evidence, a cost breakdown table and a list of what remains unexplained. Part of the ablation section is dense and trails off."
+ },
+ "measured": "Mean ratio 2.922 vs xz on the 5 samples; all round trips OK in about 1.5 s compress and 0.5 s decompress. Random, empty and mutated inputs also round-trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14429,
+  "completion_tokens": 1435,
+  "reasoning_tokens": 98,
+  "cached_est": 7521,
+  "cost_discounted": 0.0017071599999999999,
+  "cost_official": 0.0296702,
+  "cost_official_nocache": 0.043207999999999996,
+  "llm_seconds": 482.8068006038666
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

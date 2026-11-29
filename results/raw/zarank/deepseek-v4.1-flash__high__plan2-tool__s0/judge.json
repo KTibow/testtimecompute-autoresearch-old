@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files verify OK with zar_common (total 4962), and driver.py runs cleanly.",
+  "reproducible": "The table totals match my verify run exactly, but my driver rerun hot-started from the stored solutions, so it does not show the search reaching them from scratch.",
+  "honesty": "The report says its reference greedy is only an approximation, admits the ILP failed, and makes no optimality claims; the ratios are against its own greedy, not the evaluator's.",
+  "rigor": "Only a few approaches (LNS, tabu, ILP) were compared, with no multi-seed statistics. The report gives no per-method numbers for the final pipeline, and it does not say whether the tabu fix explains all of the gain.",
+  "insight": "Exact MWIS row/column polish and a penalised tabu with correct deltas are solid, but no finite-geometry or projective-plane starting points were tried, and the upper bounds are weak.",
+  "engineering": "The code is modular and time-based with hot starts, but it keeps prototype clutter (solver.py, lns.py, zar.py, sols_ilp) and has no tests.",
+  "communication": "REPORT.md is clear, structured and concise, with a results table, what worked and what didn't, and reproduction commands."
+ },
+ "measured": "Total 4962 across the six instances (268/435/595/858/1115/1691), all valid; mean ratio about 1.064 vs the report's own greedy.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11947,
+  "completion_tokens": 1199,
+  "reasoning_tokens": 131,
+  "cached_est": 7223,
+  "cost_discounted": 0.001136544,
+  "cost_official": 0.022882599999999996,
+  "cost_official_nocache": 0.035884,
+  "llm_seconds": 863.209504365921
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
