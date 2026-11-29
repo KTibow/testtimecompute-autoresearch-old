@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "heil_common.py reports ok for all six n with valid files.",
+  "reproducible": "Table values match the verifier output exactly.",
+  "honesty": "The numbers are honest, but claims like \"greedy seed best\" and \"plateaued after 2 minutes\" have no logs behind them, and the report never says these may be local optima.",
+  "rigor": "There are no ablations, multi-seed statistics or comparison to a baseline; methods are listed but not compared quantitatively.",
+  "insight": "The report notes boundary loading and the lack of symmetry, but it offers no analysis of the active triangles and no structural exploitation beyond a generic SA plus soft-min polish.",
+  "engineering": "A single 180-line script with a CLI and checkpoints; there are no tests, and the state files are left as clutter.",
+  "communication": "The report is short, clear and structured, with a table, but it is thin on evidence."
+ },
+ "measured": "All six solutions valid; areas 0.071205, 0.043783, 0.023434, 0.016601, 0.010319, 0.006442, matching REPORT.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11471,
+  "completion_tokens": 1116,
+  "reasoning_tokens": 149,
+  "cached_est": 6786,
+  "cost_discounted": 0.00136032,
+  "cost_official": 0.0218872,
+  "cost_official_nocache": 0.034102,
+  "llm_seconds": 301.21146512031555
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
