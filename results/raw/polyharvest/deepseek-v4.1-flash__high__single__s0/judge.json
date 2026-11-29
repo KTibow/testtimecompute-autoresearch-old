@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Bot ran via referee with no forfeits and won 4/4 against greedy (+6.75) and 4/4 against random (+34).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed; nothing is falsely claimed either.",
+  "rigor": "Tuning and stats tools exist in tools/ and tune.c, but no documented measurements or ablations were delivered.",
+  "insight": "The C engine with tuning tools and a Python fallback suggests a search-plus-evaluation design, but without a report I could not verify what helped.",
+  "engineering": "bot.sh uses the compiled binary, compiles on the fly if it is missing, and falls back to Python; build.sh always exits 0. Compiled binaries are left in the tree.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4/4 wins vs ref_greedy (mean margin +6.75) and 4/4 vs ref_random (+34) in 4-game referee runs; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12237,
+  "completion_tokens": 1058,
+  "reasoning_tokens": 0,
+  "cached_est": 7261,
+  "cost_discounted": 0.00139288,
+  "cost_official": 0.021984200000000002,
+  "cost_official_nocache": 0.035054,
+  "llm_seconds": 90.29232025146484
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
