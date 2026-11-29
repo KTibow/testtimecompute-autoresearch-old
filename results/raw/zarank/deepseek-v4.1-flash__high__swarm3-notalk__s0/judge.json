@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "I ran zar_common.py and all six solutions verified ok, with totals 268/435/586/833/1079/1630.",
+  "reproducible": "The stored totals match the report exactly, but the report admits a fresh solver run gives weaker results (261 on Z12, 1035 on Z24x36), so the solutions can't be regenerated from the code.",
+  "honesty": "The report says plainly that its greedy reference is local rather than the hidden one, that cell counts are approximate, that no optimality certificate exists, and that fresh runs are weaker.",
+  "rigor": "It compares several solvers, but the comparisons are mostly anecdotal, with no multi-seed ablations and no bounds, and the gap to the optimum is unknown.",
+  "insight": "Exact single-row and column re-optimisation as a maximum-weight stable set over column-pair conflicts, plus MILP large-neighbourhood search, is a well-chosen structure that beat greedy by about 2-7%.",
+  "engineering": "It has multiple solvers and drivers with resumable state, but earlier variants (zar.c, zar3.c, several scripts) are left as clutter and there are no end-to-end reproducible runs.",
+  "communication": "The report is structured, with a results table, methods, lessons and a repository layout, though it is somewhat long and has approximate cell counts."
+ },
+ "measured": "Official scorer: 268/435/586/833/1079/1630 all valid; the report's local greedy reference scores 260/407/553/792/1061/1577, which gives an approximate mean ratio of 1.04.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7535,
+  "completion_tokens": 1006,
+  "reasoning_tokens": 70,
+  "cached_est": 2600,
+  "cost_discounted": 0.0010306,
+  "cost_official": 0.02045,
+  "cost_official_nocache": 0.02513,
+  "llm_seconds": 79.86911153793335
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

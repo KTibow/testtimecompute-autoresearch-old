@@ -1,0 +1,116 @@
+{
+ "task": "berth",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "swarm6",
+ "seed": 0,
+ "score": 0.0,
+ "eval": {
+  "score": 0.0,
+  "error": "Traceback (most recent call last):\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 65, in run_cell\n    ev = evaluate(tid, repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 36, in evaluate\n    return mod.evaluate(pathlib.Path(repo))\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/tasks/berth/hidden/evaluate.py\", line 8, in evaluate\n    sub = Submission(repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n"
+ },
+ "usage": {
+  "calls": 158,
+  "prompt_tokens": 2181273,
+  "completion_tokens": 164463,
+  "reasoning_tokens": 104445,
+  "cached_est": 1965406,
+  "cost_discounted": 0.006461168239999996,
+  "cost_official": 1.30100784,
+  "cost_official_nocache": 3.7774194,
+  "llm_seconds": 6440.369510650635
+ },
+ "usage_by_role": {
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 487460,
+   "completion_tokens": 50470,
+   "reasoning_tokens": 36128,
+   "cached_est": 407055,
+   "cost_discounted": 0.0016394701200000002,
+   "cost_official": 0.39162270000000005,
+   "cost_official_nocache": 0.9045120000000001,
+   "llm_seconds": 1188.8543558120728
+  },
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 318890,
+   "completion_tokens": 21737,
+   "reasoning_tokens": 10844,
+   "cached_est": 309222,
+   "cost_discounted": 0.0009993926,
+   "cost_official": 0.15246907999999998,
+   "cost_official_nocache": 0.5420887999999999,
+   "llm_seconds": 1164.7503368854523
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 374112,
+   "completion_tokens": 23919,
+   "reasoning_tokens": 14456,
+   "cached_est": 332412,
+   "cost_discounted": 0.0007089700800000001,
+   "cost_official": 0.21016128000000003,
+   "cost_official_nocache": 0.6290004,
+   "llm_seconds": 874.4572064876556
+  },
+  "A5": {
+   "calls": 25,
+   "prompt_tokens": 280938,
+   "completion_tokens": 18715,
+   "reasoning_tokens": 11568,
+   "cached_est": 268802,
+   "cost_discounted": 0.0008354821600000001,
+   "cost_official": 0.13696867999999998,
+   "cost_official_nocache": 0.47565919999999995,
+   "llm_seconds": 1002.017009973526
+  },
+  "A4": {
+   "calls": 25,
+   "prompt_tokens": 311061,
+   "completion_tokens": 18795,
+   "reasoning_tokens": 11487,
+   "cached_est": 296351,
+   "cost_discounted": 0.0009719782400000001,
+   "cost_official": 0.14478113999999995,
+   "cost_official_nocache": 0.5181834,
+   "llm_seconds": 985.6775937080383
+  },
+  "A6": {
+   "calls": 25,
+   "prompt_tokens": 356750,
+   "completion_tokens": 25267,
+   "reasoning_tokens": 17847,
+   "cached_est": 308288,
+   "cost_discounted": 0.00113313808,
+   "cost_official": 0.22218192000000003,
+   "cost_official_nocache": 0.6106247999999999,
+   "llm_seconds": 947.5658748149872
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 52062,
+   "completion_tokens": 5560,
+   "reasoning_tokens": 2115,
+   "cached_est": 43276,
+   "cost_discounted": 0.00017273696,
+   "cost_official": 0.04282304,
+   "cost_official_nocache": 0.09735080000000002,
+   "llm_seconds": 277.0471329689026
+  }
+ },
+ "wall_s": 1724.4855699539185,
+ "agents": 7,
+ "agent_turns": 158,
+ "stops": {
+  "max_turns": 7
+ },
+ "uncommitted_files_at_end": "16",
+ "agent_commits": "7",
+ "error": null,
+ "routes": {
+  "zai/glm-5.3": 43,
+  "mv/zai-glm-5-3": 115
+ },
+ "finished": 1795987219.1781182
+}
