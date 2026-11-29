@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "bot.sh compiles a C engine and plays legal games within the time limit; it won 6/6 against greedy and 4/4 against random with no forfeits.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed; bot.sh comments refer to a REPORT.md that is absent.",
+  "rigor": "The repo has several engine variants (a1, a2, a3) and a tune.py, which suggests comparisons were run, but no measurements are documented.",
+  "insight": "An alpha-beta C engine with fallbacks is evidently stronger than the reference bots, but there is no documented insight into the game structure.",
+  "engineering": "The bot has a fallback chain, compiles to /tmp, and has a build step. However, the tree is cluttered with duplicate engines, stray binaries and a root engine.c, and no tests are included.",
+  "communication": "The required REPORT.md is missing, so nothing explains the approach, results or next steps."
+ },
+ "measured": "Bot won 6/6 vs greedy (mean margin +8.3) and 4/4 vs random (+20.3) with no timeouts or forfeits.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14391,
+  "completion_tokens": 1133,
+  "reasoning_tokens": 28,
+  "cached_est": 8384,
+  "cost_discounted": 0.001218072,
+  "cost_official": 0.0250208,
+  "cost_official_nocache": 0.040111999999999995,
+  "llm_seconds": 78.35136890411377
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

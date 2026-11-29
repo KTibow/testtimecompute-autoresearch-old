@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Decompression crashes with UnicodeDecodeError on sample1 and the local scorer reports roundtrip FAILED on all five samples, so the ratio is 0.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report; nothing discloses that the round trip fails.",
+  "rigor": "No evidence of ablations or a round-trip validation. The code does produce outputs about 40% smaller than xz, but they cannot be decoded.",
+  "insight": "Some modelling code exists (model, range coder) and the compressed sizes beat xz, but the structure discovered is undocumented and unusable because decoding fails.",
+  "engineering": "The code is organised into modules, but the decoder is broken, and the fallback and self-check that would have caught it are missing or ineffective.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Round trip FAILED on 5/5 samples (mean ratio 0.000); REPORT.md missing; the decoder raises UnicodeDecodeError.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8972,
+  "completion_tokens": 968,
+  "reasoning_tokens": 0,
+  "cached_est": 5814,
+  "cost_discounted": 0.0007885800000000001,
+  "cost_official": 0.017158800000000002,
+  "cost_official_nocache": 0.027624,
+  "llm_seconds": 139.02998566627502
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

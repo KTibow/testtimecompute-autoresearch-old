@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.03571428571428571,
+ "why": {
+  "works": "The local scorer reports \"roundtrip FAILED\" on all 5 samples, and decompress.sh crashes with an IndexError and writes empty output.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, and no limitations or failures are disclosed. The compressor fails the round trip.",
+  "rigor": "No ablations or comparisons are documented, and the round trip is not verified.",
+  "insight": "The compressed sizes (about 38 KB versus xz's 72 KB) hint at some modelling, but they are meaningless because decoding fails.",
+  "engineering": "The decoder crashes on every sample, there is no working fallback, and there are no self-checks. The only source is a single codec.py.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: round trip failed on 5 of 5 samples (compressed size about 0.53\u00d7 xz, but not decodable). REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8893,
+  "completion_tokens": 957,
+  "reasoning_tokens": 0,
+  "cached_est": 5824,
+  "cost_discounted": 0.000772392,
+  "cost_official": 0.0168728,
+  "cost_official_nocache": 0.027356,
+  "llm_seconds": 370.20847153663635
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "All six solution files are valid and heil_common.py reports ok for each n, but the n=16 and n=20 areas (9e-4, 4e-4) look weak.",
+  "reproducible": "The table values match heil_common output exactly, but optimize.py crashes with NameError (solve_n4 is used before it is defined), so the final method cannot be re-run.",
+  "honesty": "The report admits n=16 and n=20 are under-converged and that the random baseline was poor. It does not disclose that the script is broken, and the symmetry and tight-triangle observations are loosely supported.",
+  "rigor": "Some method comparisons are reported (single restarts, basin hopping with one sigma, elite pool). These are single runs with no seeds or statistics, and no reference baseline value is compared.",
+  "insight": "The soft-min annealing, exact polish and elite-pool basin hopping are sensible. The structural findings are generic, with no identified symmetry or active-constraint analysis.",
+  "engineering": "optimize.py has a NameError in main, and it contains several dead solver versions (solve_n, solve_n2, solve_n3). It has no tests.",
+  "communication": "The report is clear and structured, with a table, methods, observations and limitations."
+ },
+ "measured": "heil_common reports n7=0.031381, n9=0.017387, n11=0.004737, n13=0.003421, n16=0.000937, n20=0.000440, all valid. These match REPORT.md, but optimize.py crashes with NameError on a re-run.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12176,
+  "completion_tokens": 1269,
+  "reasoning_tokens": 89,
+  "cached_est": 7253,
+  "cost_discounted": 0.0014267759999999998,
+  "cost_official": 0.0239866,
+  "cost_official_nocache": 0.037042,
+  "llm_seconds": 638.9897718429565
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

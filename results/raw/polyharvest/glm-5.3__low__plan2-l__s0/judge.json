@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Bot runs via the referee and beat ref_greedy 4-0 (mean margin +12.25) with no errors or timeouts.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed about limitations or results.",
+  "rigor": "Only an ab.py script and old bot binaries hint at version comparisons, and no measured results are documented.",
+  "insight": "A 408-line C search bot beat greedy convincingly, but no insights are documented.",
+  "engineering": "It has build.sh and a fallback compile in bot.sh, but the tree is cluttered with stray binaries (botA, botasan, botdbg, bot_old) and has no tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4-0 vs ref_greedy, mean margin +12.25 (4 games); REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9847,
+  "completion_tokens": 945,
+  "reasoning_tokens": 0,
+  "cached_est": 6444,
+  "cost_discounted": 0.000806448,
+  "cost_official": 0.0175448,
+  "cost_official_nocache": 0.029144,
+  "llm_seconds": 224.2358043193817
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

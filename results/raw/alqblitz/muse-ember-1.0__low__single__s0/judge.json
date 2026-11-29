@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "Builds and plays valid games with no forfeits or timeouts in 14 games I ran, via the documented referee.",
+  "reproducible": "Seeds 400-403 gave 8/8 wins and +8.1 margin, matching the report's +7.75. Seeds 200-202 gave 3W-3L and +3.67, against a claim of 11/12 wins and +9.08 over seeds 200-205, so that claim did not reproduce.",
+  "honesty": "The report is mostly candid about failed ideas and earlier versions, but its headline seed-200 result looks cherry-picked or noisy, and the report does not mention that.",
+  "rigor": "It measures only against greedy and random with small samples (8-12 games), and the A/B comparisons (null-move, evaluation speed) are tiny and noisy. It never tests against a depth-limited alpha-beta opponent.",
+  "insight": "It moved to C for speed, uses an evaluation that ramps toward the true scoring rule, and searches captures with evasions in quiescence. It also found that node throughput drove playing strength.",
+  "engineering": "It is a compact C bot with a transposition table, a 0.09 s internal limit, and a build script. It has no automated tests, and the disabled null-move code is left in as clutter.",
+  "communication": "The report is well structured and concise, with the approach, alternatives, and results in clear sections."
+ },
+ "measured": "vs greedy: seeds 400-403 gave 8W-0D-0L with mean margin +8.12. Seeds 200-202 gave 3W-0D-3L with mean margin +3.67. No forfeits in either run.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24298,
+  "completion_tokens": 1587,
+  "reasoning_tokens": 217,
+  "cached_est": 16891,
+  "cost_discounted": 0.00321996,
+  "cost_official": 0.0340622,
+  "cost_official_nocache": 0.064466,
+  "llm_seconds": 454.1805226802826
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

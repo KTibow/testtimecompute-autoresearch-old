@@ -1,0 +1,139 @@
+{
+ "task": "polyharvest",
+ "model": "muse-ember-1.0",
+ "effort": "low",
+ "adapt": "single",
+ "seed": 0,
+ "score": 0.7524652896260615,
+ "eval": {
+  "score": 0.7524652896260615,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 50,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 30,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 15,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 10,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 25,
+  "prompt_tokens": 323577,
+  "completion_tokens": 16433,
+  "reasoning_tokens": 6068,
+  "cached_est": 315067,
+  "cost_discounted": 0.003851048000000001,
+  "cost_official": 0.012218169999999999,
+  "cost_official_nocache": 0.04057420000000001,
+  "llm_seconds": 1810.3174030780792
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 25,
+   "prompt_tokens": 323577,
+   "completion_tokens": 16433,
+   "reasoning_tokens": 6068,
+   "cached_est": 315067,
+   "cost_discounted": 0.003851048000000001,
+   "cost_official": 0.012218169999999999,
+   "cost_official_nocache": 0.04057420000000001,
+   "llm_seconds": 1810.3174030780792
+  }
+ },
+ "wall_s": 2032.4869587421417,
+ "agents": 1,
+ "agent_turns": 25,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mai/muse-ember-1.0": 25
+ },
+ "finished": 1795994965.8148606,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

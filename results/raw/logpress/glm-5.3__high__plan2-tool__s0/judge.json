@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "The local scorer shows exact round trips on all 5 samples in under 0.5 s. Random and empty inputs also round-trip, so a fallback exists.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The exp/ directory has a few scratch search scripts, but no documented ablations or held-out evaluation.",
+  "insight": "A 2.15x ratio over xz shows some real modelling, but the gain is modest and none of the discovered structure is documented.",
+  "engineering": "The code is compact (telem.py, 263 lines) and has a fallback. exp/ scratch files are left in, and there is no build script or tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio 2.154 vs xz on the 5 samples. All round trips OK, under 0.5 s each. Random and empty input also round-trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8968,
+  "completion_tokens": 974,
+  "reasoning_tokens": 19,
+  "cached_est": 5881,
+  "cost_discounted": 0.00065561,
+  "cost_official": 0.0170902,
+  "cost_official_nocache": 0.027676,
+  "llm_seconds": 155.9547679424286
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
