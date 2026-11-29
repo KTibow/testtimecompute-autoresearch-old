@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Round trip is OK within limits on all 5 samples, but the output is xz plus 1 byte on every file (mean ratio 1.000), so it silently falls back and no gain is delivered.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report disclosing that the model path fails; the model.py docstring describes a column model and refers to a REPORT.md that is missing.",
+  "rigor": "The a3/ directory has some check scripts, but there are no documented measurements or ablations, and the final result equals the baseline.",
+  "insight": "The docstring shows some structure was found (ts deltas, seq continuity, F derived from C, per-device deltas), but it did not produce any gain over xz.",
+  "engineering": "The fallback and self-verification design is safe and fast, but the model path evidently fails or doesn't win, and the a3/ clutter of check scripts is left behind.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.000 on the 5 samples (output is xz size + 1 byte each); no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9349,
+  "completion_tokens": 979,
+  "reasoning_tokens": 28,
+  "cached_est": 5788,
+  "cost_discounted": 0.000614724,
+  "cost_official": 0.018069599999999998,
+  "cost_official_nocache": 0.028488,
+  "llm_seconds": 145.2551188468933
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
