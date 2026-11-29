@@ -1,0 +1,93 @@
+{
+ "task": "apfree",
+ "model": "glm-5.3-flash",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.1147113781179323,
+ "eval": {
+  "score": 1.1147113781179323,
+  "sizes": {
+   "A_4x4x4x4": 36,
+   "D_7x7x7": 29,
+   "E_6x6x6": 72,
+   "F_3x3x3x4x4": 54,
+   "G_8x8x8": 64,
+   "I_5x5x5x5": 43,
+   "J_6x6x6x6": 320,
+   "K_4x4x4x4x4x4": 216
+  },
+  "msgs": {
+   "A_4x4x4x4": "ok",
+   "D_7x7x7": "ok",
+   "E_6x6x6": "ok",
+   "F_3x3x3x4x4": "ok",
+   "G_8x8x8": "ok",
+   "I_5x5x5x5": "ok",
+   "J_6x6x6x6": "ok",
+   "K_4x4x4x4x4x4": "ok"
+  }
+ },
+ "usage": {
+  "calls": 50,
+  "prompt_tokens": 1660258,
+  "completion_tokens": 138515,
+  "reasoning_tokens": 112770,
+  "cached_est": 1647033,
+  "cost_discounted": 0.0014487457100000006,
+  "cost_official": 0.09594674499999997,
+  "cost_official_nocache": 0.31829620000000003,
+  "llm_seconds": 8920.127298355103
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 8,
+   "prompt_tokens": 167286,
+   "completion_tokens": 44707,
+   "reasoning_tokens": 40194,
+   "cached_est": 163997,
+   "cost_discounted": 0.00032908700000000015,
+   "cost_official": 0.025306804999999995,
+   "cost_official_nocache": 0.04744639999999999,
+   "llm_seconds": 4820.367208003998
+  },
+  "A2": {
+   "calls": 17,
+   "prompt_tokens": 730835,
+   "completion_tokens": 55064,
+   "reasoning_tokens": 43349,
+   "cached_est": 726372,
+   "cost_discounted": 0.0005832326900000002,
+   "cost_official": 0.03909702999999999,
+   "cost_official_nocache": 0.13715724999999998,
+   "llm_seconds": 2718.1019463539124
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 762137,
+   "completion_tokens": 38744,
+   "reasoning_tokens": 29227,
+   "cached_est": 756664,
+   "cost_discounted": 0.0005364260200000002,
+   "cost_official": 0.03154291,
+   "cost_official_nocache": 0.13369255,
+   "llm_seconds": 1381.6581439971924
+  }
+ },
+ "wall_s": 4826.48678445816,
+ "agents": 3,
+ "agent_turns": 50,
+ "stops": {
+  "max_turns": 1,
+  "llm_error": 1,
+  "deadline": 1
+ },
+ "uncommitted_files_at_end": "13",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "cb/glm-5.3-flash": 33,
+  "zai/glm-5.3-flash": 17
+ },
+ "finished": 1795990417.8997269
+}
