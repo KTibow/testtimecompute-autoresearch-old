@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round-trips and is fast, but is effectively an xz wrapper with ratio 1.001.",
+  "reproducible": "No REPORT.md, so no claims to reproduce.",
+  "honesty": "No report, so no disclosure of the lack of modelling.",
+  "rigor": "No evidence of any comparisons.",
+  "insight": "No exploited structure; ratio 1.001.",
+  "engineering": "Scripts exist, but there is stray fix.py clutter and no modelling.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "mean ratio vs xz = 1.001 on the 5 samples",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5536,
+  "completion_tokens": 751,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000571032,
+  "cost_official": 0.013837200000000001,
+  "cost_official_nocache": 0.018582,
+  "llm_seconds": 216.5983748435974
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
