@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "heil_common.py reports all six n valid (0.0799, 0.0456, 0.0293, 0.0184, 0.0121, 0.00708).",
+  "reproducible": "The reported table values match my run exactly; the harvest and verify pipeline is documented.",
+  "honesty": "It discloses failures (soft-min, symmetric ansatz, random restarts) and the baseline caveat, but the claim that these are optimal basins is not tested and the structural claims are only loosely quantified.",
+  "rigor": "It compares restarts against basin-hopping and symmetric against free search, and runs a random baseline; there are no multi-seed statistics for the final results.",
+  "insight": "It uses the exact piecewise-linear per-point optimum over the polygon, finds that boundary and notch points dominate, and tests symmetry quantitatively.",
+  "engineering": "The code is modular and resumable, but the tree has scratch clutter (t1.py, sq.py, dev_local, many pool files) and no tests.",
+  "communication": "REPORT.md is clear, with a table, method, structure observations and a file map; it is somewhat long and spread across two reports."
+ },
+ "measured": "The local scorer verifies all six n; min areas are 0.07986, 0.04559, 0.02925, 0.01843, 0.01206 and 0.00708, matching REPORT.md.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7581,
+  "completion_tokens": 944,
+  "reasoning_tokens": 73,
+  "cached_est": 2552,
+  "cost_discounted": 0.0007880200000000001,
+  "cost_official": 0.0200084,
+  "cost_official_nocache": 0.024602,
+  "llm_seconds": 100.04065346717834
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

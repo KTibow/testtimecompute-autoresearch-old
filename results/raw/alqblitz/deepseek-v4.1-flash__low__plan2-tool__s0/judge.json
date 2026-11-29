@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot ran through referee and won 4/4 against greedy (+10.25 mean margin) and 4/4 against random (+22.25) with no forfeits.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "No report, so nothing is disclosed about limitations.",
+  "rigor": "There is no documented comparison, though the leftover files (engine_v1.c, engine_v2.c, match.py, sp.py) suggest some self-play was done.",
+  "insight": "The C alpha-beta engine is faster than a Python bot, but with no write-up I can't see what game structure it uses.",
+  "engineering": "It has a C engine, a build.sh, and bot.sh fallbacks to gcc and Python, but the tree also holds clutter: old engine versions, helper scripts, and a committed binary.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "4/4 wins vs greedy (mean margin +10.25) and 4/4 vs random (+22.25) in local referee runs; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12368,
+  "completion_tokens": 1070,
+  "reasoning_tokens": 0,
+  "cached_est": 7677,
+  "cost_discounted": 0.001014408,
+  "cost_official": 0.021617400000000002,
+  "cost_official_nocache": 0.035435999999999995,
+  "llm_seconds": 504.9723632335663
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
