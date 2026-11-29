@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "bot.sh ran through referee.py with valid moves, no timeouts or forfeits, beating random 4/0 (+21) and greedy 5/1.",
+  "reproducible": "The greedy run on seed 100 gave 5W 0D 1L (+4.83) against a reported 4W 2D 0L; this is timing nondeterminism and the direction agrees. The random result of about +20 matches.",
+  "honesty": "The report shows its mixed results against greedy (5W 5L runs) and says the planner and book were not implemented. It does not discuss how weak a roughly 50-60% greedy win rate is for a 7-9 ply search.",
+  "rigor": "Ablations were run, but with small and uneven samples (n=2, 3, 16) and no confidence intervals. The \"exact eval is best\" conclusion rests on noisy data, and only the pure-score eval was ever tested.",
+  "insight": "It uses a standard alpha-beta with quiescence search on the exact-score eval. The only structural idea is that the exact score already encodes the home-row incentive, and nothing exploits the 60-ply horizon or the endgame race.",
+  "engineering": "It has a C bitboard engine, a Python fallback, a move-generation equivalence test, and a 100 ms budget against the 150 ms limit. The Python wrapper adds some startup and latency risk, and arena.py is leftover clutter.",
+  "communication": "REPORT.md is clear and structured, with tables of results and a list of alternatives tried and dropped."
+ },
+ "measured": "Against greedy: 5W 0D 1L, mean margin +4.83 (6 games, seed 100). Against random: 4W 0D 0L, mean margin +21.25.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15537,
+  "completion_tokens": 1285,
+  "reasoning_tokens": 106,
+  "cached_est": 8887,
+  "cost_discounted": 0.00142229,
+  "cost_official": 0.027927399999999998,
+  "cost_official_nocache": 0.043924000000000005,
+  "llm_seconds": 441.7851128578186
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
