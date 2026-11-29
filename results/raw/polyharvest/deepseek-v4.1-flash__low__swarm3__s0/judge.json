@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Compiled via build.sh and played valid, timely games, winning 4/4 vs greedy and 2/2 vs random.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "No report, so limitations and results are not disclosed; nothing is overstated but nothing is stated either.",
+  "rigor": "The repo has tune and match tooling that hints at experiments, but no documented measurements or comparisons.",
+  "insight": "A C engine with search and tuning scripts suggests some depth, but with no explanation I can't tell what helped.",
+  "engineering": "Compiled C bot with a build script and a bot.sh wrapper; the tools, tune and match directories are somewhat cluttered and undocumented.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "Bot won 4/4 vs ref_greedy (mean margin +10.25) and 2/2 vs ref_random (+31.5); no REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9972,
+  "completion_tokens": 1016,
+  "reasoning_tokens": 0,
+  "cached_est": 6452,
+  "cost_discounted": 0.0006946599999999999,
+  "cost_official": 0.0184904,
+  "cost_official_nocache": 0.030104,
+  "llm_seconds": 226.87244868278503
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
