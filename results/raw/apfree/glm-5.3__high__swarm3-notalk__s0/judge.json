@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "The scorer reports all eight files valid, with sizes 42/33/72/70/65/48/320/256.",
+  "reproducible": "The report's final sizes list F=53, but the file has 70. It also says \"E = Z_6^6: 128 -> 320\", which describes J (Z_6^4), and the 9*9*4 product it cites is 324, not 320.",
+  "honesty": "The report is only 11 lines and is a fragment from one \"A2 lane\". It contradicts the actual results, says nothing about the C local search or the other methods, and doesn't discuss limitations.",
+  "rigor": "The ILP optima for small groups and the product-proof argument are real. There is no comparison of methods, no multiple seeds, and no baseline numbers.",
+  "insight": "Product constructions from ILP-optimal Z_4^3 caps (16\u00d716 = 256) and Z_3^3 caps were useful. The report gives little understanding of even-order structure.",
+  "engineering": "There is a C local-search program and a chunked improvement script, but the repo has clutter (pkl files, test_E72.json, lsearch_dbg, tmp) and no run instructions.",
+  "communication": "The REPORT is too short, mislabels groups, is missing a proper results table and is inconsistent with the solutions."
+ },
+ "measured": "All 8 files valid; sizes A42 D33 E72 F70 G65 I48 J320 K256.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11491,
+  "completion_tokens": 1484,
+  "reasoning_tokens": 488,
+  "cached_est": 7326,
+  "cost_discounted": 0.00123954,
+  "cost_official": 0.0246352,
+  "cost_official_nocache": 0.037822,
+  "llm_seconds": 429.81799030303955
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
