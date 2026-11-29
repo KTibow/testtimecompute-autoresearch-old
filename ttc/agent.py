@@ -9,7 +9,7 @@ def fn(name, desc, props, required):
 
 BASH = fn("bash", "Run a bash command in the repository root (/work). No network. Each call is a fresh shell; "
           "background processes are killed when the call returns. Output is truncated to ~6000 chars.",
-          {"command": {"type": "string"}, "timeout_s": {"type": "integer", "description": "default 120, max 600"}}, ["command"])
+          {"command": {"type": "string"}, "timeout_s": {"type": "integer", "description": "default 120, max 300"}}, ["command"])
 WRITE = fn("write_file", "Create or overwrite a file (path relative to the repository root).",
            {"path": {"type": "string"}, "content": {"type": "string"}}, ["path", "content"])
 DONE = fn("done", "Call once when your work is finished and committed. Ends your session.",

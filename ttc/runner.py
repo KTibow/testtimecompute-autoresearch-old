@@ -8,17 +8,17 @@ from .strategies import STRATEGIES
 from . import jail
 
 ADAPTS = {
-    "single":        ("single",    dict(turns=60)),
-    "restart3":      ("restart",   dict(k=3, turns=25)),
-    "plan-s":        ("preplan",   dict(ideas=4, matches=6, evolve=0, turns=60)),
-    "plan-l":        ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=60)),
-    "plan-tool":     ("plantool",  dict(ideas=4, matches=6, turns=60)),
-    "sub-avail":     ("subagents", dict(level="available", turns=50, sub_turns=30)),
-    "sub-enc":       ("subagents", dict(level="encouraged", turns=40, sub_turns=30)),
-    "sub-orch":      ("subagents", dict(level="orchestrator", turns=40, sub_turns=30)),
-    "swarm3":        ("swarm",     dict(n=3, turns=40)),
-    "swarm6":        ("swarm",     dict(n=6, turns=40)),
-    "swarm3-notalk": ("swarm",     dict(n=3, turns=40, talk=False)),
+    "single":        ("single",    dict(turns=40)),
+    "restart3":      ("restart",   dict(k=3, turns=15)),
+    "plan-s":        ("preplan",   dict(ideas=4, matches=6, evolve=0, turns=40)),
+    "plan-l":        ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40)),
+    "plan-tool":     ("plantool",  dict(ideas=4, matches=6, turns=40)),
+    "sub-avail":     ("subagents", dict(level="available", turns=40, sub_turns=20)),
+    "sub-enc":       ("subagents", dict(level="encouraged", turns=30, sub_turns=20)),
+    "sub-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20)),
+    "swarm3":        ("swarm",     dict(n=3, turns=25, closer_turns=8)),
+    "swarm6":        ("swarm",     dict(n=6, turns=25, closer_turns=8)),
+    "swarm3-notalk": ("swarm",     dict(n=3, turns=25, closer_turns=8, talk=False)),
 }
 RUNS = ROOT / "runs"
 WALL_CAP = 50 * 60
@@ -76,13 +76,15 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tasks", required=True); ap.add_argument("--models", required=True)
+    ap.add_argument("--tasks", default=""); ap.add_argument("--models", default=""); ap.add_argument("--cells", default="")
     ap.add_argument("--efforts", default="low"); ap.add_argument("--adapts", default="single")
     ap.add_argument("--seeds", default="0"); ap.add_argument("--par", type=int, default=6); ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
-    cells = [(t, m, e, ad, int(s)) for s in a.seeds.split(",") for t in a.tasks.split(",") for ad in a.adapts.split(",")
+    cells = [] if a.cells else [(t, m, e, ad, int(s)) for s in a.seeds.split(",") for t in a.tasks.split(",") for ad in a.adapts.split(",")
              for m in a.models.split(",") for e in a.efforts.split(",") if e in MODELS[m]["efforts"]]
     import random; random.Random(1).shuffle(cells)
+    if a.cells:
+        cells = [(l.split()[0], l.split()[1], l.split()[2], l.split()[3], int(l.split()[4])) for l in open(a.cells) if l.strip()]
     print(f"{len(cells)} cells", flush=True)
     def go(c):
         t0 = time.time()

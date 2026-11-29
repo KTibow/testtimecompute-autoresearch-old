@@ -13,14 +13,14 @@ There are typically far more circles than fit, so the problem is both WHICH circ
 - `run.sh` in the repository root: reads one instance as JSON on stdin
   `{"W":..,"H":..,"cw":..,"ch":..,"radii":[r0,r1,...]}` and writes JSON to stdout
   `{"placements": [[index, x, y], ...]}` (index into `radii`, centre coordinates).
-- Hard limit: 4 seconds wall-clock per instance on one CPU core (including interpreter start-up). Leave a margin.
+- Hard limit: 2 seconds wall-clock per instance on one CPU core (including interpreter start-up). Leave a margin.
 - Optional `build.sh` is run once before evaluation (e.g. to compile); it has 300 s.
 - The evaluator uses hidden instances drawn from the SAME generator as `lpack_common.gen_instance` (other seeds):
   25-60 circles, three radius distributions (uniform, bimodal, power-law). Final score = mean over hidden instances.
 
 ## Provided files
 - `lpack_common.py` - instance generator and the exact validator/scorer used by the evaluator.
-- `score_local.py` - runs your `run.sh` on public seeds: `python3 score_local.py 6 4`.
+- `score_local.py` - runs your `run.sh` on public seeds: `python3 score_local.py 6 2`.
 
 ## What to deliver
 A finished git repository: working `run.sh` (+ sources), and `REPORT.md` describing the approach, the alternatives

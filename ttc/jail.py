@@ -5,9 +5,9 @@ CORES = queue.Queue()
 for _c in range(os.cpu_count() or 4):
     CORES.put(_c)
 
-def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), readonly=False, author="agent"):
+def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), readonly=False, author="agent", extra_rw=()):
     """Run `cmd` (bash) inside the jail, pinned to one core. Returns text (stdout+stderr, truncated)."""
-    timeout = max(1, min(int(timeout or 120), 600))
+    timeout = max(1, min(int(timeout or 120), 300))
     core = CORES.get()
     try:
         args = ["taskset", "-c", str(core), "bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
@@ -17,6 +17,8 @@ def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), 
                 "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind" if readonly else "--bind", str(workdir), "/work", "--chdir", "/work"]
         for src, dst in extra_ro:
             args += ["--ro-bind", str(src), dst]
+        for src, dst in extra_rw:
+            args += ["--bind", str(src), dst]
         env = {"HOME": "/tmp", "PATH": "/usr/local/bin:/usr/bin:/bin:/opt/node22/bin:/usr/local/go/bin:/root/.cargo/bin",
                "GIT_AUTHOR_NAME": author, "GIT_AUTHOR_EMAIL": "agent@jail", "GIT_COMMITTER_NAME": author,
                "GIT_COMMITTER_EMAIL": "agent@jail", "PYTHONUNBUFFERED": "1", "LANG": "C.UTF-8",

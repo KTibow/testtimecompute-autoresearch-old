@@ -12,7 +12,7 @@ def evaluate(repo):
         per, msgs = [], []
         for s in SEEDS:
             inst = gen_instance(s)
-            out, dt = sub.run(json.dumps(inst), timeout=5)   # 4 s limit + 1 s jail start-up grace
+            out, dt = sub.run(json.dumps(inst), timeout=3)   # 2 s limit + 1 s jail start-up grace
             if out is None:
                 per.append(0.0); msgs.append("timeout/no run.sh"); continue
             try:

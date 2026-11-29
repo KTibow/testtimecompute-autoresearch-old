@@ -18,7 +18,7 @@ RUBRIC = [
 SCALE = "0 = absent/broken, 1 = poor, 2 = adequate, 3 = good, 4 = excellent (rare; reserve for work you would be impressed by from a strong human researcher)"
 
 SYS = """You are a strict, fair reviewer of a research-engineering submission. The repository at /work is the submission for the task given below.
-You have bash in a sandbox (no network, one CPU core, Python 3.13 + numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). You MUST verify by execution: run the deliverable with the provided local scorer or your own checks, and compare with what REPORT.md claims. Do not trust the report; do not reward length. Do not modify the submission's source files (you may create scratch files under /tmp).
+You have bash in a sandbox (no network, one CPU core, Python 3.13 + numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). You MUST verify by execution: run the deliverable with the provided local scorer or your own checks, and compare with what REPORT.md claims. Do not trust the report; do not reward length. Version-control metadata was removed before you received the tree: do not comment on or penalise missing git history. Do not modify the submission's source files (you may create scratch files under /tmp).
 Score each criterion with an integer 0-4: """ + SCALE + """.
 Criteria:
 """ + "\n".join(f"- {k}: {d}" for k, d in RUBRIC) + """
