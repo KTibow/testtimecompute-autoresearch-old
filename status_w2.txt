@@ -1,0 +1,42 @@
+Sun Nov 29 20:47:04 UTC 2026
+1
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package bubblewrap.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 56372 files and directories currently installed.)
+Preparing to unpack .../bubblewrap_0.9.0-1ubuntu0.3_amd64.deb ...
+Unpacking bubblewrap (0.9.0-1ubuntu0.3) ...
+Setting up bubblewrap (0.9.0-1ubuntu0.3) ...
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+[worker] 20:11 done=1 of 57
+[worker] 20:19 done=1 of 57
+[worker] 20:27 done=1 of 57
+[worker] 20:35 done=1 of 57
+[worker] 20:43 done=1 of 57
+---
+hint: 'HEAD:refs/heads/claude/ttc-w2'?
+error: failed to push some refs to 'https://github.com/KTibow/testtimecompute-autoresearch'
+error: The destination you provided is not a full refname (i.e.,
+starting with "refs/"). We tried to guess what you meant by:
+
+- Looking for a ref that matches 'claude/ttc-w2' on the remote side.
+- Checking if the <src> being pushed ('HEAD')
+  is a ref in "refs/{heads,tags}/". If so we add a corresponding
+  refs/{heads,tags}/ prefix on the remote side.
+
+Neither worked, so we gave up. You must fully qualify the ref.
+hint: The <src> part of the refspec is a commit object.
+hint: Did you mean to create a new branch by pushing to
+hint: 'HEAD:refs/heads/claude/ttc-w2'?
+error: failed to push some refs to 'https://github.com/KTibow/testtimecompute-autoresearch'
+---
+?? runs_worker.out
+?? status_w2.txt
+65e605e results: grid2.txt 1
+628d85a Add four tasks (berth, heilbronn, zarank, alqblitz), 8-shard grid, incremental worker sync
+fe1a48d Add mixed-model strategies and full grid shards
+origin	https://github.com/KTibow/testtimecompute-autoresearch (fetch)
+origin	https://github.com/KTibow/testtimecompute-autoresearch (push)
+hint: The <src> part of the refspec is a commit object.
+hint: Did you mean to create a new branch by pushing to
+hint: 'HEAD:refs/heads/claude/ttc-w2'?
+error: failed to push some refs to 'https://github.com/KTibow/testtimecompute-autoresearch'
