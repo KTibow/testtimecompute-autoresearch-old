@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files pass the exact verifier when I run apfree_common.py (sizes 42, 49, 72, 66, 68, 58, 320, 322).",
+  "reproducible": "The sizes in the REPORT table match the verifier output exactly. I did not re-run the searches, and the report's SWARM/STATUS.md log is not in the tree.",
+  "honesty": "The report is open about the search groups being seed-dependent and about discarded approaches. However, \"provably optimal\" for Z_6^n rests on a sketchy argument that I did not confirm. It also cites a file (SWARM/STATUS.md) that is missing, and it calls 322 \"best published\" without a source.",
+  "rigor": "Several methods were compared, including exact clique search for Z_4^n and a product baseline. The local-search groups (A, F, G, I) had no systematic seed or ablation statistics, and the optimality claims were not independently checked.",
+  "insight": "It uses real structure: the CRT split for Z_6^n with cap sets, the paraboloid for Z_7^3, a ball-plus-code construction for Z_4^6, and a parity-class reformulation of Z_4^n. G, I, F and A rely on plain local search.",
+  "engineering": "The tree is cluttered with many experimental scripts, binaries and draft files, and it has no single entry point to regenerate everything. The code does produce verified outputs.",
+  "communication": "The REPORT is clear and structured, with a table, methods and a what-worked section. It has a typo in the J row name and a reference to a missing file."
+ },
+ "measured": "All 8 solutions valid; sizes A42 D49 E72 F66 G68 I58 J320 K322",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8578,
+  "completion_tokens": 1625,
+  "reasoning_tokens": 645,
+  "cached_est": 2878,
+  "cost_discounted": 0.00142001,
+  "cost_official": 0.0282256,
+  "cost_official_nocache": 0.033406,
+  "llm_seconds": 235.08769512176514
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

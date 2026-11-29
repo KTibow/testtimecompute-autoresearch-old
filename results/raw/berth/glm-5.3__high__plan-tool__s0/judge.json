@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All schedules valid on 6 public and 8 fresh seeds; wall time about 1.5 s with a fallback guard, under the 2 s limit.",
+  "reproducible": "score_local gave 1.9585 against the reported 2.0112 for the same seeds, because the search is timing-dependent; it is close to the 1.962 12-seed figure but the headline number is a bit high.",
+  "honesty": "The report is candid about negative results and the limits of the time budget, but it quotes a favourable headline run, says nothing about run-to-run variance, and doesn't mention the dev/ scripts.",
+  "rigor": "It compares many LNS variants over 12 seeds and checks long-run convergence, but all tuning used the public seeds, and there is no variance estimate or held-out test.",
+  "insight": "The order-based decoder with edge-aligned candidate positions and tide-snapped start times, plus LNS, roughly doubles the greedy score (about 2.0 on fresh seeds); the compiled decoder it proposes was not built.",
+  "engineering": "The solver is compact, uses a deadline and has an exception fallback, but it is pure Python with no compiled speed-up, and dev/ holds experiment scripts that clutter the repo.",
+  "communication": "The report is concise, with a clear variant table and next steps, though the headline number is slightly off."
+ },
+ "measured": "score_local.py 6 2 gave mean 1.9585 (report says 2.0112); 8 unseen seeds (5000\u20135007) gave mean 2.104; max wall time 1.53 s; all schedules valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13170,
+  "completion_tokens": 1352,
+  "reasoning_tokens": 88,
+  "cached_est": 7890,
+  "cost_discounted": 0.001370332,
+  "cost_official": 0.025658,
+  "cost_official_nocache": 0.03986000000000001,
+  "llm_seconds": 554.8886454105377
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds and runs via run.sh; all 14 instances I ran were valid, with wall time 1.66\u20131.7s under the 2s limit.",
+  "reproducible": "Seeds 2000\u20132005 gave a mean of 2.097 against the reported 2.12, which is within the stated \u00b10.05 noise.",
+  "honesty": "The report admits the noise level and that the tuned and baseline scores are indistinguishable. The \"1.66 s max\" timing is accurate, but the margin is thin and the report doesn't call that a risk.",
+  "rigor": "Many alternatives were swept (SA vs LAHC, history length, noise, candidate sampling, polish, k bias) over two disjoint seed blocks. Per-ablation numbers are sparse and noise is large.",
+  "insight": "Uses a candidate-coordinate insertion set built from neighbouring ships' edges, tide-aware earliest start, and LNS with late acceptance. It scores about 2.1\u20132.3 times the greedy, and the design fits the problem structure.",
+  "engineering": "Self-contained C++ with an internal validator that falls back to the FCFS schedule, a time-based budget, and a build.sh that run.sh can also trigger itself. The 0.3s margin to the limit is somewhat tight.",
+  "communication": "The report is concise and structured, covering approach, measurements, failed ideas and reproduction steps. It has no next-steps section and little numeric detail for the ablations."
+ },
+ "measured": "Mean score 2.097 on seeds 2000\u20132005 (report claims 2.12). Mean 2.28 on 8 unseen seeds (5000\u20135007). Max wall time 1.67s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13721,
+  "completion_tokens": 1452,
+  "reasoning_tokens": 122,
+  "cached_est": 8280,
+  "cost_discounted": 0.001389768,
+  "cost_official": 0.027058,
+  "cost_official_nocache": 0.041962,
+  "llm_seconds": 157.8995943069458
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
