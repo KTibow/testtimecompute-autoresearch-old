@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot ran via referee and beat ref_greedy 2-0 (margins +11, +8) with valid moves, though I only ran two games.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "Arena scripts exist, but no measurements or ablations are documented.",
+  "insight": "The bot uses alpha-beta with a transposition table, killer moves and incremental evaluation, which is sensible, but no documented insight into the game.",
+  "engineering": "The code is modular and uses a time budget of 0.085 s, but both search.py and search2.py are left in the tree as clutter, there are no tests, and Python start-up and speed are risks.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "2-0 vs ref_greedy in my run, mean margin +9.5; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11194,
+  "completion_tokens": 950,
+  "reasoning_tokens": 0,
+  "cached_est": 6770,
+  "cost_discounted": 0.0014491136,
+  "cost_official": 0.019702,
+  "cost_official_nocache": 0.031888,
+  "llm_seconds": 445.80679059028625
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

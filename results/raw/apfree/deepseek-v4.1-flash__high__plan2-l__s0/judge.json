@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All eight files verify with the official verifier, and run.py re-ran tabu on D_7x7x7 and returned 48.",
+  "reproducible": "The table sizes match the verifier output, and the D_7x7x7 tabu re-run reproduced 48; the other searches were not re-run.",
+  "honesty": "The report admits that search beat constructions and that J and K got little time. Its baseline column is its own greedy rather than the task's reference.",
+  "rigor": "The incremental counter was checked against brute force and small groups were calibrated with an ILP. Methods were not compared systematically across seeds, and A and E equal plain greedy.",
+  "insight": "The parity-fiber characterisation is correct but was never used to build sets, so the results come from plain tabu search.",
+  "engineering": "The C engine uses a clean incremental conflict-count representation, run.py only overwrites a solution after re-verifying it with the official verifier, and the logs are kept. The code compiles with warnings.",
+  "communication": "REPORT.md is clear and structured, with a results table, methods, limitations and reproduction steps."
+ },
+ "measured": "Official verifier: all 8 valid, sizes 42/48/72/67/71/65/320/320; D re-run gave 48",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14338,
+  "completion_tokens": 1077,
+  "reasoning_tokens": 105,
+  "cached_est": 8656,
+  "cost_discounted": 0.00122422,
+  "cost_official": 0.0238652,
+  "cost_official_nocache": 0.039446,
+  "llm_seconds": 207.27351808547974
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

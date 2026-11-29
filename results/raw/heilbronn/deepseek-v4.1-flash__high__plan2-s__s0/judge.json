@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid, and heil_common.py prints ok for each n.",
+  "reproducible": "The values from my run match the REPORT.md table exactly, and the stored reference_random.json matches the reference column.",
+  "honesty": "The report discloses the discarded variant, the two bugs, and the unfinished long runs. However, \"almost all points on the boundary\" is not supported for n=13: I counted only 2 of 13 points exactly on the boundary at tight tolerance. For n=7 I counted 6 against the report's 5.",
+  "rigor": "It compares the baseline with LP ascent and checks the LP independently, but there are no multi-seed statistics or symmetry ablation numbers, and the structure claims are anecdotal.",
+  "insight": "The per-point exact LP block ascent is a strong, non-obvious idea that rests on areas being affine in a single point and the L splitting into two convex rectangles.",
+  "engineering": "The code is organised into a C searcher, a driver, an export script and an LP check. Some clutter remains, such as the heil and heil2 directories and a discarded heil.c.",
+  "communication": "The report is clear and structured, with a results table, the method, and what was left unfinished. Some of its structural claims are loose."
+ },
+ "measured": "heil_common.py: all six valid; areas 0.08036, 0.04435, 0.02525, 0.01311, 0.007174, 0.003492; the report's claimed ratio vs the local random reference is about 4.97",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12572,
+  "completion_tokens": 1276,
+  "reasoning_tokens": 147,
+  "cached_est": 7712,
+  "cost_discounted": 0.00101527,
+  "cost_official": 0.0240224,
+  "cost_official_nocache": 0.037904,
+  "llm_seconds": 423.43755078315735
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
