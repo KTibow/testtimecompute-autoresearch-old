@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I built it and ran it on 12 public and 15 held-out seeds. Every schedule was valid and each run took about 1.4s.",
+  "reproducible": "I measured a mean of 2.2276 on the 12 public seeds, matching the reported 2.23. Held-out seeds 7000-7014 gave 2.21.",
+  "honesty": "The report discloses the reverted attempts and the risks. It does not say that the 1.4s deadline leaves only a moderate margin if the evaluator's CPU is slower. I did not re-run the Python fallback's 1.91.",
+  "rigor": "The report compares several versions on the public seeds, but there are no held-out seeds, no repeated runs for noise, and no formal ablation of the position candidates or the move types.",
+  "insight": "It notes that duration is piecewise-constant in position with breakpoints at placed-ship edges, so a small set of candidate positions is enough. It also searches over permutations with a decoder that is valid by construction.",
+  "engineering": "The C solver is fast, validity is guaranteed by the decoder, and there is a Python fallback. The JSON parser is hand-rolled and fragile, and the 1.4s deadline is wall-clock only.",
+  "communication": "The report is concise and structured, with a results table and a list of what failed."
+ },
+ "measured": "Mean score 2.2276 on public seeds 2000-2011 and 2.21 on held-out seeds 7000-7014. All outputs were valid, at about 1.4s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13083,
+  "completion_tokens": 1370,
+  "reasoning_tokens": 0,
+  "cached_est": 7805,
+  "cost_discounted": 0.001309044,
+  "cost_official": 0.025817,
+  "cost_official_nocache": 0.039866,
+  "llm_seconds": 348.4264190196991
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
