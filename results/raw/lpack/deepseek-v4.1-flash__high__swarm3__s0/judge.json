@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Built and ran: all outputs valid, about 1.2s per instance against the 2s limit, with no failures on public seeds or on 10 fresh seeds.",
+  "reproducible": "The reported mean of 0.3046 reproduced as 0.3028 on seeds 1000-1005, and I measured 0.301 on fresh seeds 5000-5009.",
+  "honesty": "Numbers are accurate and limits such as weak uniform instances and unfinished LNS are disclosed. However, the report references a SWARM/STATUS.md that does not exist.",
+  "rigor": "It compared solvers over 20 seeds with a fractional-knapsack upper bound and reported a per-distribution breakdown; ablations of individual components are limited.",
+  "insight": "The growth-relaxation approach sweeps the target-set area fraction and adds a gap-fill step. It also diagnoses tolerance pitfalls in tangency constructions. Scores around 0.30 against a bound of about 0.4 leave headroom.",
+  "engineering": "The solver stops on a 1.2s wall-clock budget and has a build fallback. The repo is cluttered with abandoned solvers, compiled binaries, and a stray solver.c and dev folder.",
+  "communication": "The report is structured and clear with its results, alternatives and layout, though a dangling reference and some clutter detract."
+ },
+ "measured": "0.3028 mean on public seeds 1000-1005; 0.3015 on fresh seeds 5000-5009; max wall time 1.22s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14281,
+  "completion_tokens": 1378,
+  "reasoning_tokens": 0,
+  "cached_est": 8564,
+  "cost_discounted": 0.00115563,
+  "cost_official": 0.0269268,
+  "cost_official_nocache": 0.042342000000000005,
+  "llm_seconds": 182.23852252960205
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

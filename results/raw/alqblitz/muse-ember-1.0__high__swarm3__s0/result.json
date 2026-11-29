@@ -1,0 +1,170 @@
+{
+ "task": "alqblitz",
+ "model": "muse-ember-1.0",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 0.5,
+ "eval": {
+  "score": 0.5,
+  "games": [
+   {
+    "opp": "ref_bot.py random",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '2 4 0 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_bot.py random",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '2 3 2 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '3 3 2 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '3 0 3 1'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '2 3 0 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '2 3 0 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '4 4 2 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '3 1 4 1'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '4 3 2 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '4 2 4 0'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": -30,
+    "why": "illegal reply '4 4 2 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 30,
+    "why": "illegal reply '4 0 2 2'",
+    "forfeit": "X"
+   }
+  ],
+  "wins": 6,
+  "forfeits": 12,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1307534,
+  "completion_tokens": 62602,
+  "reasoning_tokens": 33350,
+  "cached_est": 1249047,
+  "cost_discounted": 0.023096297380000005,
+  "cost_official": 0.049640170000000004,
+  "cost_official_nocache": 0.1620544,
+  "llm_seconds": 4803.944346904755
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 379062,
+   "completion_tokens": 27661,
+   "reasoning_tokens": 16714,
+   "cached_est": 367537,
+   "cost_discounted": 0.009855232599999998,
+   "cost_official": 0.018658370000000004,
+   "cost_official_nocache": 0.0517367,
+   "llm_seconds": 1215.5188069343567
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 401910,
+   "completion_tokens": 23190,
+   "reasoning_tokens": 9087,
+   "cached_est": 386143,
+   "cost_discounted": 0.006632435600000002,
+   "cost_official": 0.017033130000000004,
+   "cost_official_nocache": 0.051786000000000006,
+   "llm_seconds": 956.5375626087189
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 465722,
+   "completion_tokens": 9809,
+   "reasoning_tokens": 6526,
+   "cached_est": 445306,
+   "cost_discounted": 0.0048704989999999995,
+   "cost_official": 0.011399159999999998,
+   "cost_official_nocache": 0.05147670000000001,
+   "llm_seconds": 1816.17298412323
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 60840,
+   "completion_tokens": 1942,
+   "reasoning_tokens": 1023,
+   "cached_est": 50061,
+   "cost_discounted": 0.00173813018,
+   "cost_official": 0.0025495099999999996,
+   "cost_official_nocache": 0.0070550000000000005,
+   "llm_seconds": 815.7149932384491
+  }
+ },
+ "wall_s": 2980.601064682007,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mai/muse-ember-1.0": 83
+ },
+ "finished": 1795990678.8181925
+}

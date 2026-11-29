@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "The engine segfaults on its second move, so every referee game ended in a forfeit (0/4 vs greedy, 0/4 vs random, margin -30 each).",
+  "reproducible": "There is no REPORT.md, so no numbers exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, and a crashing bot is submitted without any note.",
+  "rigor": "No measurements or comparisons are provided.",
+  "insight": "The engine is written in C, which suggests an attempt at search, but nothing could be shown to work and nothing is documented.",
+  "engineering": "build.sh and bot.sh are sensible, but the engine segfaults, and stray binaries (engine_asan, engine_dbg) are left in the repo.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "0 wins in 8 games against the reference bots (4 vs greedy, 4 vs random); the engine segfaults on its second move and every game is a forfeit.",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 23905,
+  "completion_tokens": 1726,
+  "reasoning_tokens": 90,
+  "cached_est": 19948,
+  "cost_discounted": 0.00135567,
+  "cost_official": 0.0291636,
+  "cost_official_nocache": 0.06506999999999999,
+  "llm_seconds": 501.4580283164978
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

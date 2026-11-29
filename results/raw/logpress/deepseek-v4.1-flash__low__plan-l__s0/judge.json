@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round-trips all 5 samples in ~1s with a fallback; random and empty inputs round-trip; mean ratio 1.92 is modest.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unexplained parts.",
+  "rigor": "There is no documented ablation or hidden-set generalization evidence.",
+  "insight": "Ratio 1.92 vs xz suggests some structure was modelled, but chk and other fields were likely not fully cracked, and none of it is documented.",
+  "engineering": "A single 641-line codec.py with a try/except fallback and thin shell wrappers; no tests and no build script.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.921 across the 5 samples; all round trips OK; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9165,
+  "completion_tokens": 1014,
+  "reasoning_tokens": 0,
+  "cached_est": 5897,
+  "cost_discounted": 0.00111204,
+  "cost_official": 0.0178554,
+  "cost_official_nocache": 0.02847,
+  "llm_seconds": 306.45103335380554
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
