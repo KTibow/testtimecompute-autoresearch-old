@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All six solution files are valid under heil_common (e.g. n7 0.0804, n20 0.00503), and the optimisation code exists, but the required REPORT.md is missing.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "Nothing is disclosed because no report exists; there is also nothing overstated.",
+  "rigor": "The code (multistart, pattern search, LP polish, SA, symmetric search) and the logs suggest several methods were tried, but there is no written comparison.",
+  "insight": "The code includes an LP polish and symmetry-restricted search, but no observations about structure are written down.",
+  "engineering": "The code is split sensibly into modules, with a driver that saves only verified configurations.",
+  "communication": "REPORT.md is absent, so no table, methods or structure discussion was delivered."
+ },
+ "measured": "Min areas from heil_common: n7 0.080357, n9 0.043740, n11 0.024301, n13 0.017570, n16 0.009640, n20 0.005026; all valid. REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8606,
+  "completion_tokens": 994,
+  "reasoning_tokens": 33,
+  "cached_est": 5460,
+  "cost_discounted": 0.0010001728,
+  "cost_official": 0.017324,
+  "cost_official_nocache": 0.027152,
+  "llm_seconds": 289.2889177799225
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
