@@ -1,0 +1,157 @@
+"""Test-time-compute adaptations. Each takes a Ctx and a spec dict and drives agents until the repo is final."""
+import threading, time, json
+from .agent import Agent, fn
+from . import ideas, jail
+
+CORE = """You are an autonomous research engineer working alone in a sandboxed Linux repository at /work (no network).
+Available: bash, Python 3.13 (numpy, scipy, sympy, networkx, pandas), gcc/g++, rustc/cargo, go, node. One CPU core per command.
+Your goal is the best possible final result on the task, delivered as a finished git repository:
+- the deliverable follows the task's interface contract EXACTLY (a hidden evaluator will run it; a broken interface scores zero);
+- REPORT.md states what you tried, what worked, what did not, and your measured results (only claims you actually verified);
+- everything is committed to git (small, meaningful commits) before you call `done`.
+Work iteratively: get a correct simple baseline committed early, measure with the provided local tools, then improve. Budget: {turns} tool-using turns."""
+
+def task_prompt(ctx):
+    return "<task>\n" + ctx.task_text + "\n</task>\n\nThe task files are already in /work. Begin."
+
+def single(ctx, spec):
+    turns = spec.get("turns", 60)
+    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(task_prompt(ctx))
+
+def restart(ctx, spec):
+    """Control from 'Swarms do not yet raise the roof': one agent, budget split into k sequential fresh sessions."""
+    k, turns = spec.get("k", 3), spec.get("turns", 30)
+    for i in range(k):
+        sys = CORE.format(turns=turns) + f"""
+
+This is session {i + 1} of {k}. Each session starts with a fresh memory; the repository is the only thing that persists.
+{'Earlier sessions already worked on this: FIRST read NOTES.md, REPORT.md and `git log --stat` to see the state, then continue improving the result rather than starting over.' if i else ''}
+Before calling done, update NOTES.md: current state, measured scores, dead ends, and the most promising next step for the next session."""
+        Agent(ctx, f"s{i + 1}", sys, max_turns=turns).loop(task_prompt(ctx))
+
+def preplan(ctx, spec):
+    ranked, log = ideas.tournament(ctx, ctx.task_text, spec.get("ideas", 4), spec.get("matches", 6), spec.get("evolve", 0))
+    (ctx.logdir / "plan.json").write_text(json.dumps(dict(ranked=ranked, log=log), indent=1))
+    turns = spec.get("turns", 60)
+    plan = ideas.render(ranked, 2) if ranked else "(planning produced nothing)"
+    prompt = task_prompt(ctx) + f"""
+
+A planning committee generated {len(ranked)} candidate approaches and ranked them by an Elo tournament of pairwise debates. The top two:
+
+{plan}
+
+Execute the rank-1 plan (borrowing from rank 2 where it helps). The planners could not run code: if measurements contradict the plan, trust the measurements and adapt."""
+    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(prompt)
+
+def plantool(ctx, spec):
+    turns, n, m = spec.get("turns", 60), spec.get("ideas", 4), spec.get("matches", 6)
+    state = {"calls": 0}
+    def brainstorm(args, agent):
+        if state["calls"] >= spec.get("max_calls", 4):
+            return "brainstorm budget exhausted; proceed with what you have."
+        state["calls"] += 1
+        q = str(args.get("question", ""))[:6000]
+        ranked, log = ideas.tournament(ctx, ctx.task_text, n, m, 0, extra=f"\nThe engineer currently asks:\n<question>\n{q}\n</question>\nAnswer that question in the context of the task.\n", role=f"brainstorm{state['calls']}", seed=state["calls"])
+        return f"{len(ranked)} ideas generated and ranked by Elo tournament ({len(log)} pairwise debates). Top 3:\n\n" + ideas.render(ranked, 3)
+    tool = fn("brainstorm", "Ask an idea committee: several independent thinkers each propose an approach to your question, the proposals "
+              "are ranked by an Elo tournament of pairwise debates, and you get the top 3. They see the task but NOT your repository, so include "
+              "relevant findings/measurements in the question. Use it for the initial strategy and whenever you are stuck or plateauing.",
+              {"question": {"type": "string"}}, ["question"])
+    sys = CORE.format(turns=turns) + "\nYou also have a `brainstorm` tool (idea committee with Elo-ranked proposals). Call it before committing to an overall approach, and again when progress stalls."
+    Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
+
+SUB_SYS = """You are a subagent working in a shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node).
+A lead agent delegated one piece of a larger task to you. Do exactly that piece, verify it, commit your files (`git add <your files> && git commit`; if .git/index.lock exists, wait a second and retry), then call `done` with a precise report: what you built, measured numbers, file paths, problems. Other subagents may be editing other files concurrently: do not touch files outside your assignment. Budget: {turns} turns."""
+
+DELEG = {
+    "available": "\nYou also have a `delegate` tool that hands a self-contained piece of work to a subagent with its own fresh context.",
+    "encouraged": "\nYou have a `delegate` tool that hands a self-contained piece of work to a subagent with its own fresh context. Use it actively: delegate "
+                  "well-scoped implementation, experiments, alternative approaches and verification to subagents, several in parallel (multiple `delegate` calls in one turn run "
+                  "concurrently) when the pieces touch different files. Keep for yourself: understanding the task, decomposition, integration, final checks.",
+    "orchestrator": "\nYou are the LEAD and you do not write code or run experiments yourself: you only have read-only `inspect` (bash on a read-only view of the repo), "
+                    "and `delegate`. Delegate essentially all work - baseline, improvements, alternative approaches, measurement, report writing, commits - to subagents, several in "
+                    "parallel when the pieces touch different files (multiple `delegate` calls in one turn run concurrently). Your job: decomposition, precise briefs, "
+                    "reading results, deciding what to do next, and making sure the final repository is complete and committed.",
+}
+
+def subagents(ctx, spec):
+    level, turns, sub_turns = spec.get("level", "available"), spec.get("turns", 40), spec.get("sub_turns", 30)
+    n = {"k": 0}
+    def delegate(args, agent):
+        with ctx.lock:
+            n["k"] += 1; k = n["k"]
+        if k > spec.get("max_subs", 12):
+            return "delegation budget exhausted."
+        brief = str(args.get("task", ""))
+        sub = Agent(ctx, f"sub{k}", SUB_SYS.format(turns=sub_turns), max_turns=sub_turns)
+        ctx.event(kind="delegate", n=k, brief=brief[:1500])
+        out = sub.loop(f"Overall task (for context only):\n<task>\n{ctx.task_text}\n</task>\n\nYour assignment from the lead:\n<assignment>\n{brief}\n</assignment>")
+        return f"[subagent sub{k} finished after {sub.turns} turns, stop={sub.stop_reason}]\n{out}"[:6000]
+    dtool = fn("delegate", "Hand a self-contained assignment to a subagent. It shares the repository but starts with NO memory of your conversation: the brief must "
+               "contain everything needed (goal, files to create/modify, interfaces, how to verify, what to report back). Returns the subagent's final report.",
+               {"task": {"type": "string"}}, ["task"])
+    extra = {"delegate": (dtool, delegate)}
+    base = ("bash", "write_file")
+    if level == "orchestrator":
+        itool = fn("inspect", "Run a bash command on a READ-ONLY view of the repository (cat, ls, git log, running existing scripts that do not write files).",
+                   {"command": {"type": "string"}, "timeout_s": {"type": "integer"}}, ["command"])
+        extra["inspect"] = (itool, lambda a, ag: jail.run(ctx.workdir, str(a.get("command", "")), timeout=a.get("timeout_s") or 120, readonly=True))
+        base = ()
+    Agent(ctx, "lead", CORE.format(turns=turns) + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base).loop(task_prompt(ctx))
+
+SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.
+{coord}
+Git: one shared working tree. Commit only your own files (`git add <paths> && git commit -m ...`); if .git/index.lock exists, wait a second and retry. Never run destructive git commands (reset --hard, checkout ., clean, rebase) and never delete or rewrite a peer's files; to change the shared deliverable file, first make sure your version measures BETTER than the current one with the local scorer, then replace it in one commit and announce it.
+Budget: {turns} turns each. When your lane is finished and you have nothing left that would improve the team's result, write your handoff and call `done`."""
+
+COORD_TALK = """Coordination works through two shared media:
+1. The BOARD (tools `board_post`; new posts from peers are shown to you automatically after each of your turns). Posts are short, tagged, and are information, not orders:
+   CLAIM <lane> - you are taking a lane of work (claims are social and expire if you go silent; before duplicating a claimed lane, pick another)
+   RESULT - a measured number with the command or commit that produced it        WRONG - a correction to an earlier post or wiki line, with evidence
+   DEAD_END - something that did not work and why (one line)                      PROPOSE - a decision you will act on unless someone objects on the board soon
+   NOTE - anything else worth one line. No greetings, no acknowledgements.
+2. The WIKI: the directory SWARM/ in the repo. SWARM/STATUS.md is the single page a newcomer reads first: current best deliverable + its measured score, lanes and owners, CONFIRMED findings (with evidence), DEAD ENDS, NEXT ideas. Append to it as you learn things; correct wrong lines explicitly instead of silently deleting them.
+Protocol: read SWARM/STATUS.md and the board -> CLAIM a lane nobody holds (prefer the hardest valuable one; different approaches to the core problem are good lanes, so are a solid baseline, a test/benchmark harness, and verification of the leading result) -> work, measure -> post RESULT / DEAD_END and update STATUS.md -> repeat. At most two agents should work on the same thing. Before `done`, add a handoff section to SWARM/STATUS.md (state, open questions, next step)."""
+
+COORD_NOTALK = """You have NO communication channel with your peers: no message board, and you must not create one (do not leave notes for other agents in files). You can only see the repository itself (files and git log) to infer what others have done. Choose work that is unlikely to duplicate what a peer is doing, and check `git log` regularly."""
+
+def swarm(ctx, spec):
+    n, turns, talk = spec.get("n", 3), spec.get("turns", 40), spec.get("talk", True)
+    board, cursors, block = [], {}, threading.Lock()
+    if talk:
+        (ctx.workdir / "SWARM").mkdir(exist_ok=True)
+        (ctx.workdir / "SWARM" / "STATUS.md").write_text("# STATUS (shared wiki page - read first, keep current)\n\n## Best deliverable so far\n(none yet)\n\n## Lanes and owners\n\n## CONFIRMED (with evidence)\n\n## DEAD ENDS\n\n## NEXT ideas\n\n## Handoffs\n")
+    TAGS = ["CLAIM", "RESULT", "WRONG", "DEAD_END", "PROPOSE", "NOTE"]
+    def mk(name):
+        def post(args, agent):
+            tag = str(args.get("tag", "NOTE")).upper()
+            if tag not in TAGS:
+                return f"rejected: tag must be one of {TAGS}"
+            with block:
+                board.append(dict(t=time.time(), by=name, tag=tag, text=str(args.get("text", ""))[:600]))
+            ctx.event(kind="board", by=name, tag=tag, text=str(args.get("text", ""))[:600])
+            return "posted"
+        def unread():
+            with block:
+                c = cursors.get(name, 0); new = [b for b in board[c:] if b["by"] != name]; cursors[name] = len(board)
+            if not new:
+                return None
+            return "[board - new posts]\n" + "\n".join(f"{b['by']} {b['tag']}: {b['text']}" for b in new[-30:])
+        tool = fn("board_post", "Post one short tagged message to the shared board (visible to all peers).",
+                  {"tag": {"type": "string", "enum": TAGS}, "text": {"type": "string", "description": "<= 600 chars"}}, ["tag", "text"])
+        return ({"board_post": (tool, post)}, unread) if talk else ({}, None)
+    def go(i):
+        name = f"A{i + 1}"
+        time.sleep(i * spec.get("stagger", 12))
+        extra, unread = mk(name)
+        sys = SWARM_SYS.format(name=name, n=n, turns=turns, coord=COORD_TALK if talk else COORD_NOTALK)
+        Agent(ctx, name, sys, max_turns=turns, extra_tools=extra, pre_turn=unread).loop(task_prompt(ctx))
+    ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    (ctx.logdir / "board.json").write_text(json.dumps(board, indent=1))
+    # closer: one fresh short session to make sure the shared repo is actually a finished deliverable
+    sys = CORE.format(turns=spec.get("closer_turns", 12)) + f"\nA team of {n} agents has just finished working on this repository. You are the closer: do NOT start new research. Verify the deliverable obeys the interface contract and runs, pick the best-measured version if several exist, make REPORT.md accurate and complete, commit, call done."
+    if time.time() < ctx.deadline:
+        Agent(ctx, "closer", sys, max_turns=spec.get("closer_turns", 12)).loop(task_prompt(ctx))
+
+STRATEGIES = dict(single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)

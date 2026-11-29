@@ -1,0 +1,100 @@
+"""Run (task x model x effort x adaptation x seed) cells. Usage:
+  python3 -m ttc.runner --tasks t1,t2 --models deepseek-v4.1-flash --efforts low,high --adapts single,swarm3 --par 8"""
+import argparse, json, shutil, time, traceback, importlib.util, pathlib, threading, concurrent.futures as cf, collections
+from .config import ROOT, MODELS
+from .llm import Meter, summarize
+from .agent import Ctx
+from .strategies import STRATEGIES
+from . import jail
+
+ADAPTS = {
+    "single":        ("single",    dict(turns=60)),
+    "restart3":      ("restart",   dict(k=3, turns=25)),
+    "plan-s":        ("preplan",   dict(ideas=4, matches=6, evolve=0, turns=60)),
+    "plan-l":        ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=60)),
+    "plan-tool":     ("plantool",  dict(ideas=4, matches=6, turns=60)),
+    "sub-avail":     ("subagents", dict(level="available", turns=50, sub_turns=30)),
+    "sub-enc":       ("subagents", dict(level="encouraged", turns=40, sub_turns=30)),
+    "sub-orch":      ("subagents", dict(level="orchestrator", turns=40, sub_turns=30)),
+    "swarm3":        ("swarm",     dict(n=3, turns=40)),
+    "swarm6":        ("swarm",     dict(n=6, turns=40)),
+    "swarm3-notalk": ("swarm",     dict(n=3, turns=40, talk=False)),
+}
+RUNS = ROOT / "runs"
+WALL_CAP = 50 * 60
+
+def load_task(tid):
+    d = ROOT / "tasks" / tid
+    return d, (d / "task.md").read_text()
+
+def evaluate(tid, repo):
+    spec = importlib.util.spec_from_file_location(f"eval_{tid}", ROOT / "tasks" / tid / "hidden" / "evaluate.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod.evaluate(pathlib.Path(repo))
+
+def cell_dir(tid, model, effort, adapt, seed):
+    return RUNS / tid / f"{model}__{effort}__{adapt}__s{seed}"
+
+def run_cell(tid, model, effort, adapt, seed=0, force=False):
+    out = cell_dir(tid, model, effort, adapt, seed)
+    if (out / "result.json").exists() and not force:
+        return json.loads((out / "result.json").read_text())
+    if out.exists():
+        shutil.rmtree(out)
+    repo, logs = out / "repo", out / "logs"
+    logs.mkdir(parents=True)
+    tdir, text = load_task(tid)
+    shutil.copytree(tdir / "public", repo)
+    jail.git_init(repo)
+    meter = Meter(logs / "llm_calls.jsonl")
+    ctx = Ctx(repo, meter, model, effort, logs, time.time() + WALL_CAP, text)
+    t0, err = time.time(), None
+    strat, spec = ADAPTS[adapt]
+    try:
+        STRATEGIES[strat](ctx, dict(spec))
+    except Exception:
+        err = traceback.format_exc()[-2000:]
+    wall = time.time() - t0
+    dirty = jail.run(repo, "git status --porcelain | wc -l").strip()
+    ncommits = jail.run(repo, "git rev-list --count HEAD").strip()
+    jail.run(repo, "git add -A && git commit -qm 'harness: auto-commit of uncommitted work at end of run'", author="harness")
+    try:
+        ev = evaluate(tid, repo)
+    except Exception:
+        ev = dict(score=0.0, error=traceback.format_exc()[-1500:])
+    by_role = collections.defaultdict(list)
+    for c in meter.calls:
+        by_role[c["role"].split(":")[0]].append(c)
+    ends = [e for e in ctx.events if e["kind"] == "agent_end"]
+    res = dict(task=tid, model=model, effort=effort, adapt=adapt, seed=seed, score=ev.get("score", 0.0), eval=ev,
+               usage=meter.totals(), usage_by_role={k: summarize(v) for k, v in by_role.items()}, wall_s=wall,
+               agents=len(ends), agent_turns=sum(e["turns"] for e in ends), stops=collections.Counter(e["stop"].split(":")[0] for e in ends),
+               uncommitted_files_at_end=dirty, agent_commits=ncommits, error=err,
+               routes=collections.Counter(c["route"] for c in meter.calls), finished=time.time())
+    (out / "result.json").write_text(json.dumps(res, indent=1))
+    return res
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tasks", required=True); ap.add_argument("--models", required=True)
+    ap.add_argument("--efforts", default="low"); ap.add_argument("--adapts", default="single")
+    ap.add_argument("--seeds", default="0"); ap.add_argument("--par", type=int, default=6); ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    cells = [(t, m, e, ad, int(s)) for s in a.seeds.split(",") for t in a.tasks.split(",") for ad in a.adapts.split(",")
+             for m in a.models.split(",") for e in a.efforts.split(",") if e in MODELS[m]["efforts"]]
+    import random; random.Random(1).shuffle(cells)
+    print(f"{len(cells)} cells", flush=True)
+    def go(c):
+        t0 = time.time()
+        try:
+            r = run_cell(*c, force=a.force)
+            u = r["usage"]
+            print(f"{'/'.join(map(str, c)):70s} score={r['score']:.4f} calls={u['calls']} off=${u['cost_official']:.4f} disc=${u['cost_discounted']:.4f} "
+                  f"turns={r['agent_turns']} wall={r['wall_s']:.0f}s err={bool(r['error'])} {r['eval'].get('error', '')[:80] if isinstance(r['eval'].get('error'), str) else ''}", flush=True)
+        except Exception:
+            print("CELL CRASH", c, traceback.format_exc()[-800:], flush=True)
+    with cf.ThreadPoolExecutor(a.par) as ex:
+        list(ex.map(go, cells))
+
+if __name__ == "__main__":
+    main()

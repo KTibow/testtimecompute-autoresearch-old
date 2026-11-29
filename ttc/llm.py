@@ -1,0 +1,149 @@
+"""Thin InferHub chat client: pinned routes, strict reasoning tiers, streaming, full token ledger."""
+import os, json, time, random, threading, urllib.request, urllib.error, uuid
+from .config import MODELS, CACHE_READ_RATIO, key
+
+URL = "https://api.inferhub.dev/v1/chat/completions"
+
+ERRORS = []
+ERRLOG = os.environ.get('TTC_ERRLOG', '/home/user/testtimecompute-autoresearch/runs/llm_errors.jsonl')
+
+class Meter:
+    """Accumulates every LLM call of one run. Thread-safe."""
+    def __init__(self, path=None):
+        self.calls, self.lock, self.path = [], threading.Lock(), path
+    def add(self, rec):
+        with self.lock:
+            self.calls.append(rec)
+            if self.path:
+                with open(self.path, "a") as f:
+                    f.write(json.dumps(rec) + "\n")
+    def totals(self):
+        with self.lock:
+            return summarize(self.calls)
+
+def summarize(calls):
+    t = dict(calls=len(calls), prompt_tokens=0, completion_tokens=0, reasoning_tokens=0, cached_est=0,
+             cost_discounted=0.0, cost_official=0.0, cost_official_nocache=0.0, llm_seconds=0.0)
+    for c in calls:
+        for k in t:
+            if k != "calls":
+                t[k] += c.get(k, 0)
+    return t
+
+class Session:
+    """One conversation thread: keeps a session id for cache affinity and estimates the cacheable prefix."""
+    def __init__(self, model, effort, meter, role="main"):
+        assert model in MODELS, model
+        self.model, self.effort, self.meter, self.role = model, effort, meter, role
+        self.sid = uuid.uuid4().hex
+        self.prev_total = 0  # prompt+completion tokens of previous call == ideal cached prefix of the next
+        self.last_prompt_tokens = 0
+
+    def chat(self, messages, tools=None, max_tokens=32000, timeout=900):
+        cfg = MODELS[self.model]
+        body = {"model": None, "messages": messages, "max_tokens": max_tokens, "stream": True,
+                "stream_options": {"include_usage": True}}
+        if tools:
+            body["tools"] = tools
+        if self.effort:
+            body["reasoning_effort"] = self.effort
+        last_err = None
+        t0 = time.time()
+        ri, routes = 0, cfg["routes"]
+        for attempt in range(40):
+            route = routes[ri % len(routes)]
+            body["model"] = route
+            try:
+                msg, usage, served = _stream(body, self.sid, timeout)
+                if not msg.get("content") and not msg.get("tool_calls"):
+                    raise RuntimeError("empty completion")
+                break
+            except Exception as e:  # noqa
+                last_err = f"{type(e).__name__}: {str(e)[:300]}"
+                ERRORS.append((time.time(), route, last_err))
+                try:
+                    with open(ERRLOG, "a") as f:
+                        f.write(json.dumps([time.time(), route, self.role, last_err[:200]]) + "\n")
+                except Exception:
+                    pass
+                if os.environ.get("TTC_DEBUG"):
+                    print("[llm]", route, last_err[:200], flush=True)
+                if "unsupported_reasoning_effort" in last_err and ri == 0:
+                    raise
+                ri += 1  # rotate to the next same-model route, backing off (retries count against the shared account rpm limit)
+                if "requests per minute" in last_err:
+                    time.sleep(20 + 20 * random.random())
+                else:
+                    time.sleep(min(40, 2 + 1.5 * ri) * (0.6 + 0.8 * random.random()))
+        else:
+            raise RuntimeError(f"LLM failed after retries: {last_err}")
+        pin, pout = cfg["official"]
+        pt, ct = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+        det = usage.get("completion_tokens_details") or {}
+        cached_est = min(self.prev_total, pt)
+        rec = dict(ts=time.time(), role=self.role, model=self.model, effort=self.effort, route=served or route,
+                   prompt_tokens=pt, completion_tokens=ct, reasoning_tokens=det.get("reasoning_tokens", 0) or 0,
+                   cached_reported=(usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0,
+                   cached_est=cached_est, cost_discounted=usage.get("cost", 0) or 0,
+                   cost_official=((pt - cached_est) * pin + cached_est * pin * CACHE_READ_RATIO + ct * pout) / 1e6,
+                   cost_official_nocache=(pt * pin + ct * pout) / 1e6,
+                   llm_seconds=time.time() - t0, attempts=attempt + 1)
+        self.prev_total, self.last_prompt_tokens = pt + ct, pt
+        self.meter.add(rec)
+        return msg
+
+def _stream(body, sid, timeout):
+    req = urllib.request.Request(URL, json.dumps(body).encode(), {
+        "Authorization": "Bearer " + key(), "Content-Type": "application/json",
+        "X-Session-Id": sid, "X-InferHub-Reasoning-Mode": "strict", "X-InferHub-Sticky-Wait": "5"})
+    content, reasoning, tcs, usage, served = [], [], {}, {}, None
+    deadline = time.time() + timeout
+    try:
+        resp = urllib.request.urlopen(req, timeout=100)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read()[:300].decode('utf8', 'replace')}")
+    with resp:
+        served = resp.headers.get("X-Inferhub-Model")
+        for raw in resp:
+            if time.time() > deadline:
+                raise TimeoutError("stream deadline")
+            line = raw.decode("utf8", "replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                ch = json.loads(data)
+            except Exception:
+                continue
+            if ch.get("error"):
+                raise RuntimeError("stream error: " + json.dumps(ch["error"])[:300])
+            if ch.get("usage"):
+                usage = ch["usage"]
+            for c in ch.get("choices") or []:
+                d = c.get("delta") or {}
+                if d.get("content"):
+                    content.append(d["content"])
+                r = d.get("reasoning_content") or d.get("reasoning")
+                if isinstance(r, str):
+                    reasoning.append(r)
+                for tc in d.get("tool_calls") or []:
+                    slot = tcs.setdefault(tc.get("index", 0), {"id": None, "type": "function", "function": {"name": "", "arguments": ""}})
+                    if tc.get("id"):
+                        slot["id"] = tc["id"]
+                    f = tc.get("function") or {}
+                    if f.get("name"):
+                        slot["function"]["name"] += f["name"]
+                    if f.get("arguments"):
+                        slot["function"]["arguments"] += f["arguments"]
+    if not usage:
+        raise RuntimeError("no usage in stream")
+    msg = {"role": "assistant", "content": "".join(content)}
+    if reasoning:
+        msg["reasoning_content"] = "".join(reasoning)
+    if tcs:
+        msg["tool_calls"] = [tcs[i] for i in sorted(tcs)]
+        for i, tc in enumerate(msg["tool_calls"]):
+            tc["id"] = tc["id"] or f"call_{uuid.uuid4().hex[:12]}"
+    return msg, usage, served

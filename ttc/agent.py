@@ -1,0 +1,150 @@
+"""Generic tool-using agent loop (bash / write_file / done + pluggable extra tools)."""
+import json, time, threading, pathlib
+from .llm import Session
+from . import jail
+
+def fn(name, desc, props, required):
+    return {"type": "function", "function": {"name": name, "description": desc,
+            "parameters": {"type": "object", "properties": props, "required": required}}}
+
+BASH = fn("bash", "Run a bash command in the repository root (/work). No network. Each call is a fresh shell; "
+          "background processes are killed when the call returns. Output is truncated to ~6000 chars.",
+          {"command": {"type": "string"}, "timeout_s": {"type": "integer", "description": "default 120, max 600"}}, ["command"])
+WRITE = fn("write_file", "Create or overwrite a file (path relative to the repository root).",
+           {"path": {"type": "string"}, "content": {"type": "string"}}, ["path", "content"])
+DONE = fn("done", "Call once when your work is finished and committed. Ends your session.",
+          {"summary": {"type": "string", "description": "what you did, key results, anything unfinished"}}, ["summary"])
+
+class Ctx:
+    """Shared state of one benchmark run."""
+    def __init__(self, workdir, meter, model, effort, logdir, deadline, task_text):
+        self.workdir, self.meter, self.model, self.effort = pathlib.Path(workdir), meter, model, effort
+        self.logdir, self.deadline, self.task_text = pathlib.Path(logdir), deadline, task_text
+        self.events, self.lock = [], threading.Lock()
+        self.agent_count = 0
+    def event(self, **kw):
+        kw["ts"] = time.time()
+        with self.lock:
+            self.events.append(kw)
+            with open(self.logdir / "events.jsonl", "a") as f:
+                f.write(json.dumps(kw) + "\n")
+
+class Agent:
+    def __init__(self, ctx, name, system, max_turns=50, extra_tools=None, base_tools=("bash", "write_file"),
+                 pre_turn=None, model=None, effort=None):
+        self.ctx, self.name, self.max_turns = ctx, name, max_turns
+        self.sess = Session(model or ctx.model, effort or ctx.effort, ctx.meter, role=name)
+        self.extra = extra_tools or {}          # name -> (schema, callable(args, agent) -> str)
+        self.tools = [t for t in (BASH, WRITE) if t["function"]["name"] in base_tools] + [v[0] for v in self.extra.values()] + [DONE]
+        self.msgs = [{"role": "system", "content": system}]
+        self.pre_turn = pre_turn                # callable() -> str|None, text appended to the latest tool result
+        self.turns, self.summary, self.stop_reason = 0, None, None
+        with ctx.lock:
+            ctx.agent_count += 1
+        self.log = open(ctx.logdir / f"agent_{name}.jsonl", "a")
+
+    def _log(self, m):
+        self.log.write(json.dumps(m) + "\n"); self.log.flush()
+
+    def _tool(self, name, args):
+        ctx = self.ctx
+        if name == "bash" and "bash" in [t["function"]["name"] for t in self.tools]:
+            ctx.event(kind="bash", agent=self.name, cmd=str(args.get("command", ""))[:2000])
+            return jail.run(ctx.workdir, str(args.get("command", "")), timeout=args.get("timeout_s") or 120, author=self.name)
+        if name == "write_file" and "write_file" in [t["function"]["name"] for t in self.tools]:
+            rel = str(args.get("path", "")).lstrip("/")
+            if rel.startswith("work/"):
+                rel = rel[5:]
+            p = (ctx.workdir / rel).resolve()
+            if not str(p).startswith(str(ctx.workdir.resolve()) + "/"):
+                return "error: path escapes repository"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(str(args.get("content", "")))
+            ctx.event(kind="write", agent=self.name, path=rel, n=len(str(args.get("content", ""))))
+            return f"wrote {rel} ({len(str(args.get('content', '')))} chars)"
+        if name in self.extra:
+            return self.extra[name][1](args, self)
+        return f"error: unknown tool {name}"
+
+    def _compact(self):
+        if self.sess.last_prompt_tokens < 110_000:
+            return
+        for m in self.msgs[2:-14]:
+            if m["role"] == "tool" and len(m["content"]) > 300:
+                m["content"] = m["content"][:200] + "\n[older output elided by harness]"
+            if m["role"] == "assistant":
+                m.pop("reasoning_content", None)
+        self.sess.prev_total = 0
+
+    def loop(self, prompt):
+        self.msgs.append({"role": "user", "content": prompt})
+        self._log(self.msgs[0]); self._log(self.msgs[1])
+        idle = 0
+        while True:
+            if self.turns >= self.max_turns:
+                self.stop_reason = "max_turns"; break
+            if time.time() > self.ctx.deadline:
+                self.stop_reason = "deadline"; break
+            self._compact()
+            try:
+                msg = self.sess.chat(self.msgs, tools=self.tools)
+            except Exception as e:
+                self.stop_reason = f"llm_error: {str(e)[:200]}"; break
+            self.turns += 1
+            self.msgs.append(msg); self._log(msg)
+            calls = msg.get("tool_calls") or []
+            if not calls:
+                idle += 1
+                if idle >= 2:
+                    self.stop_reason = "no_tool_calls"; self.summary = msg.get("content"); break
+                self.msgs.append({"role": "user", "content": "[harness] Continue using the tools; when the work is finished and committed, call the done tool."})
+                continue
+            idle = 0
+            parsed = []
+            for tc in calls:
+                try:
+                    a = json.loads(tc["function"]["arguments"] or "{}")
+                    if not isinstance(a, dict):
+                        raise ValueError("arguments must be an object")
+                except Exception as e:
+                    a = {"__error__": f"error: could not parse tool arguments as JSON ({e})"}
+                parsed.append((tc, a))
+            results = [None] * len(parsed)
+            def work(i):
+                tc, a = parsed[i]
+                n = tc["function"]["name"]
+                try:
+                    results[i] = a["__error__"] if "__error__" in a else ("__done__" if n == "done" else self._tool(n, a))
+                except Exception as e:
+                    results[i] = f"error: tool crashed: {type(e).__name__}: {e}"
+            par = [i for i, (tc, _) in enumerate(parsed) if tc["function"]["name"] in ("delegate",)]
+            ths = [threading.Thread(target=work, args=(i,)) for i in par]
+            [t.start() for t in ths]
+            for i in range(len(parsed)):
+                if i not in par:
+                    work(i)
+            [t.join() for t in ths]
+            finished = False
+            for (tc, a), r in zip(parsed, results):
+                if r == "__done__":
+                    finished, self.summary, r = True, str(a.get("summary", "")), "ok"
+                self.msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": str(r)})
+            if finished:
+                self.stop_reason = "done"; self._log(self.msgs[-1]); break
+            note = []
+            left = self.max_turns - self.turns
+            if left in (10, 4, 1):
+                note.append(f"[harness] You have {left} turn(s) left. Make sure the deliverable works, commit, then call done.")
+            if self.ctx.deadline - time.time() < 150:
+                note.append("[harness] Time is almost up: commit now and call done.")
+            if self.pre_turn:
+                extra = self.pre_turn()
+                if extra:
+                    note.append(extra)
+            if note:
+                self.msgs[-1]["content"] += "\n\n" + "\n".join(note)
+            for m in self.msgs[-len(parsed):]:
+                self._log(m)
+        self.ctx.event(kind="agent_end", agent=self.name, turns=self.turns, stop=self.stop_reason)
+        self.log.close()
+        return self.summary or f"[agent stopped: {self.stop_reason}; no summary]"
