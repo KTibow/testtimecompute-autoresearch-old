@@ -65,7 +65,8 @@ def plantool(ctx, spec):
               "are ranked by an Elo tournament of pairwise debates, and you get the top 3. They see the task but NOT your repository, so include "
               "relevant findings/measurements in the question. Use it for the initial strategy and whenever you are stuck or plateauing.",
               {"question": {"type": "string"}}, ["question"])
-    sys = CORE.format(turns=turns) + "\nYou also have a `brainstorm` tool (idea committee with Elo-ranked proposals). Call it before committing to an overall approach, and again when progress stalls."
+    sys = CORE.format(turns=turns) + ("\nYou also have a `brainstorm` tool (an idea committee whose proposals are ranked by an Elo tournament). "
+          "Your first action after reading the task files must be a `brainstorm` call for the overall strategy; call it again whenever progress stalls or you face a design decision with several plausible options.")
     Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
 
 SUB_SYS = """You are a subagent working in a shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node).
