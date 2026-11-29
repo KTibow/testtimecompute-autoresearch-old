@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "bot.sh ran through referee.py with no forfeits or timeouts, and it beat greedy 6\u20130.",
+  "reproducible": "I got 6\u20130 vs greedy at +9.83, in line with the reported +7.8 to +9.5. I got 2W 3D 1L vs A2 where the report has 1W 3D 2L, which is within noise for parity.",
+  "honesty": "The report calls the eval-term A/Bs inconclusive and says the engine is at parity with A2. It never explains the odd A1/A2/A3 references, and the claim that A3 is \"depth 7\" is unverified.",
+  "rigor": "Sample sizes are small, with 4\u201312 games per comparison. It does A/B the eval terms against each other, but it finds no significant differences and makes no tuning gains.",
+  "insight": "The one real insight is returning exact final points at no-move nodes and at the 60-ply horizon, and turning off TT cutoffs late in the game. The rest is standard alpha-beta plus quiescence, and the eval is near-trivial.",
+  "engineering": "It is a C engine with a TT, a 0.11 s soft limit, and a fallback chain (binary, then gcc, then Python). The repo has leftover clutter: bin_a2, src_a2, pybot.py and the tuning tools.",
+  "communication": "The report is structured, with tables and a clear list of limitations. It includes some confusing internal agent names (A1/A2/A3)."
+ },
+ "measured": "6-0 vs greedy (mean margin +9.83); 2W 3D 1L (+0.33) vs the A2 engine",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23410,
+  "completion_tokens": 1394,
+  "reasoning_tokens": 69,
+  "cached_est": 16375,
+  "cost_discounted": 0.002380488,
+  "cost_official": 0.031285,
+  "cost_official_nocache": 0.06076,
+  "llm_seconds": 386.7231214046478
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
