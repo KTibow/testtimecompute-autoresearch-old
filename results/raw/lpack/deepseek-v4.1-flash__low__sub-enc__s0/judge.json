@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "run.sh produced valid output on all 8 public seeds in about 1.3 s each, under the 2 s limit. The margin is moderate.",
+  "reproducible": "There is no top-level REPORT.md, so no key claims exist to reproduce. The only report is expB/REPORT_B.md, which covers an experiment branch.",
+  "honesty": "The required REPORT.md is missing, so the deliverable has no top-level disclosure of limitations. The expB report is candid about noise, but it doesn't describe the submitted solver.",
+  "rigor": "expB/REPORT_B.md compares criteria, noise levels and restarts over 30 seeds. The submitted tangency solver has no ablation I could find.",
+  "insight": "The submitted solver is a tangency-based placement. The expB experiments show some understanding, such as coarse grids being enough and restarts saturating. The final score of about 0.327 is only modestly above the 0.310 baseline.",
+  "engineering": "main.py checks feasibility with the evaluator's own predicate and returns an empty placement if the check fails. The repository is cluttered with scratch directories (expA, expB, expC) and try/exp files in src.",
+  "communication": "The required REPORT.md is absent. A reader has to dig through experiment directories to understand the approach."
+ },
+ "measured": "Mean score 0.3267 over public seeds 1000-1007, all valid, about 1.3 s per instance. No REPORT.md at the repository root.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15541,
+  "completion_tokens": 1257,
+  "reasoning_tokens": 0,
+  "cached_est": 10144,
+  "cost_discounted": 0.001419456,
+  "cost_official": 0.0253928,
+  "cost_official_nocache": 0.043651999999999996,
+  "llm_seconds": 432.7199339866638
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

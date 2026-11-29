@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "check_local.py reports \"roundtrip FAILED\" on all 5 samples. decompress.sh raises a traceback in codec.py's _decode, so the score is 0.",
+  "reproducible": "REPORT.md does not exist, so no reported numbers can be checked. The only available claim is that the compressed output is about 3x smaller than xz, and that is worthless because decompression fails.",
+  "honesty": "There is no REPORT.md, so nothing discloses that the round trip is broken. The findings files only describe the data model, not the failure.",
+  "rigor": "The analysis scripts (an1 to an11) and the findings files show real measurement of the data. There are no ablations of the compressor, and there is no round-trip validation or fallback.",
+  "insight": "The findings notes identify per-device fixed emission periods in a merged stream. The size of about 23KB suggests the model captures real structure, but none of it works end to end.",
+  "engineering": "The decompressor crashes and there is no safe fallback. The repository also has analysis scripts left in the root and no build step or tests.",
+  "communication": "The required REPORT.md is missing. Only informal findings_*.md files exist."
+ },
+ "measured": "Mean ratio 0.000: the round trip failed on all 5 samples. The compressed size is about 23.3KB against about 72KB for xz, but the decompressor crashes.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9349,
+  "completion_tokens": 1062,
+  "reasoning_tokens": 0,
+  "cached_est": 5899,
+  "cost_discounted": 0.00078604,
+  "cost_official": 0.0186998,
+  "cost_official_nocache": 0.029318,
+  "llm_seconds": 342.2439091205597
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

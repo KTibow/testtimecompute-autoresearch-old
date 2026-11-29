@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common, with sizes 42/33/72/64/69/57/320/296, though some look modest (e.g. D 33 and I 57 are near greedy levels).",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce, and the scripts are not documented.",
+  "honesty": "There is no report disclosing methods, limitations or failures; the only write-up is a notes file about the math.",
+  "rigor": "No comparisons, ablations or multi-seed results are documented; the repo has only leftover scripts and a small s_test.txt.",
+  "insight": "NOTES_MATH.md gives a correct, useful parity-class characterization of AP-freeness for even moduli, used in search2.c, but there is no evidence of constructions that exploited it; the notes themselves call an earlier value of 194 \"very far from optimal\".",
+  "engineering": "The code has compiled binaries and scratch files (s_test.txt, run.py and run2.py, search and search2 and solve) and no tests or README, so the pipeline that produced the solutions is unclear.",
+  "communication": "The required REPORT.md deliverable (size table, methods, lessons) is absent."
+ },
+ "measured": "All 8 files valid; sizes A42 D33 E72 F64 G69 I57 J320 K296 (sum 953). No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11014,
+  "completion_tokens": 1132,
+  "reasoning_tokens": 80,
+  "cached_est": 6345,
+  "cost_discounted": 0.00141711,
+  "cost_official": 0.021927000000000002,
+  "cost_official_nocache": 0.033348,
+  "llm_seconds": 12.297052383422852
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

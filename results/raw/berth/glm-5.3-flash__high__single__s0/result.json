@@ -1,0 +1,76 @@
+{
+ "task": "berth",
+ "model": "glm-5.3-flash",
+ "effort": "high",
+ "adapt": "single",
+ "seed": 0,
+ "score": 2.18130295418307,
+ "eval": {
+  "score": 2.18130295418307,
+  "per_instance": [
+   1.7848787095185321,
+   2.0983928479148366,
+   2.2715680239204996,
+   2.0414695808187897,
+   2.0857791225416036,
+   2.2500319081046585,
+   2.3595365640961754,
+   2.187082900786,
+   2.4969263580479235,
+   2.237363526081682
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 39,
+  "prompt_tokens": 1221548,
+  "completion_tokens": 39670,
+  "reasoning_tokens": 23212,
+  "cached_est": 1213364,
+  "cost_discounted": 0.0005983506800000003,
+  "cost_official": 0.039263059999999995,
+  "cost_official_nocache": 0.20306719999999998,
+  "llm_seconds": 2131.4929146766663
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 39,
+   "prompt_tokens": 1221548,
+   "completion_tokens": 39670,
+   "reasoning_tokens": 23212,
+   "cached_est": 1213364,
+   "cost_discounted": 0.0005983506800000003,
+   "cost_official": 0.039263059999999995,
+   "cost_official_nocache": 0.20306719999999998,
+   "llm_seconds": 2131.4929146766663
+  }
+ },
+ "wall_s": 2623.176201105118,
+ "agents": 1,
+ "agent_turns": 39,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "1",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "zai/glm-5.3-flash": 5,
+  "cb/glm-5.3-flash": 34
+ },
+ "finished": 1795988117.8442192,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

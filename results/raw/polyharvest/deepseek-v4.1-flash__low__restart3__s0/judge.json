@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Bot runs through the referee with valid moves, beats ref_greedy 6-0 and ref_random 2-0 locally, and stays within a 0.105 s budget.",
+  "reproducible": "My ref_greedy run gave 6-0 with mean margin +14.67, inside the reported +12.8 to +15.2. The ref_random games were also large wins (+30.5 over 2 games vs the reported +40.3, within noise).",
+  "honesty": "It openly reports the failed v2 experiment and gives small sample sizes, but it never says it didn't test against stronger opponents.",
+  "rigor": "Samples are tiny (6-8 games), the F weights were never tuned, there are no ablations beyond the TT and no self-play, and no stronger opponent was used.",
+  "insight": "The evaluation is a sensible live-placement potential with exact terminal scores, but there is no study of opening, parity or first-move structure and no learned or tuned evaluation.",
+  "engineering": "It has a fast incremental Rust negamax with a transposition table, a time-safe fallback chain in bot.sh and a Python fallback. The leftover .bak file is minor clutter.",
+  "communication": "The report is clear and structured, with a results table, dead ends and next steps, though it is brief."
+ },
+ "measured": "6-0-0 vs ref_greedy, mean margin +14.67 (6 games); 2-0 vs ref_random, mean margin +30.5 (2 games)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13278,
+  "completion_tokens": 1134,
+  "reasoning_tokens": 59,
+  "cached_est": 8075,
+  "cost_discounted": 0.001959696,
+  "cost_official": 0.023361,
+  "cost_official_nocache": 0.037896,
+  "llm_seconds": 691.8502759933472
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

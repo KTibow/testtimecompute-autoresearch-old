@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "run.sh runs in about 1.6s and the output is valid. But on 4 of 12 public seeds (1001, 1003, 1007, 1008, 1010 also scored 0.0000) it prints an empty placements list, so the mean is only 0.12.",
+  "reproducible": "There is no REPORT.md, so no claimed numbers exist to reproduce.",
+  "honesty": "There is no report, so limitations and the empty-output failures are not disclosed anywhere.",
+  "rigor": "bench.py, bench2.py and several solver drafts suggest some experimentation. There is no documented comparison or measurement.",
+  "insight": "A C++ solver with a time-limit loop exists, but the results show no demonstrated gain, and some instances return nothing at all.",
+  "engineering": "The build script is fine. The tree has clutter (solver_dbg, solver_draft.cpp, inst1000.json), and the solver silently returns empty output on some inputs. solver_bin is referenced but not produced.",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "Local scorer on seeds 1000-1011 gave mean 0.1235. Four of the 12 instances got 0 because the output was an empty placement list. A separate run on seeds 5000-5014 gave a mean of about 0.205.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15437,
+  "completion_tokens": 1555,
+  "reasoning_tokens": 76,
+  "cached_est": 11398,
+  "cost_discounted": 0.00135282,
+  "cost_official": 0.025907600000000003,
+  "cost_official_nocache": 0.04642400000000001,
+  "llm_seconds": 359.4532446861267
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

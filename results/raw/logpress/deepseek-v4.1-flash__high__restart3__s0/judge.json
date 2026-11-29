@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Round trip is exact and within limits, but the model path crashes with an IndexError in predict() on every sample, so the output is just the LZMA fallback and the ratio is 1.000.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce. The only measured result is the 1.000 ratio.",
+  "honesty": "There is no report, and the codec docstring points to a REPORT.md that does not exist. The code also describes a working model that never actually runs, because the exception is swallowed silently.",
+  "rigor": "The ana/ and tools/ directories show some exploration, such as CRC cracking attempts, but no ablations or measured gains were delivered. The crash shows the model was never run end to end.",
+  "insight": "The docstring identifies real structure: per-node seq increments, F derived from C, load linear in C, and fw determined by node. None of it produces any gain in the delivered state.",
+  "engineering": "The fallback path is safe and the code is organised. The encoder has an unhandled edge-case bug on the first line of each node's history, and a bare except hides it, so the failure is never reported.",
+  "communication": "REPORT.md, a required deliverable, is missing entirely."
+ },
+ "measured": "Mean ratio vs xz = 1.000 on all 5 samples (every file uses the LZMA fallback, one byte larger than xz)",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 21464,
+  "completion_tokens": 1429,
+  "reasoning_tokens": 60,
+  "cached_est": 15863,
+  "cost_discounted": 0.00164572,
+  "cost_official": 0.0286646,
+  "cost_official_nocache": 0.057218,
+  "llm_seconds": 234.06073188781738
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

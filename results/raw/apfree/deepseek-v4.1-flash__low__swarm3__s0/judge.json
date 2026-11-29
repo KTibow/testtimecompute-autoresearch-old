@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight solution files pass apfree_common.verify (42/49/72/64/68/55/320/279), and the C search code is present. The deliverable itself works.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce. STATUS_add.md quotes older sizes (D=34, J=288, K=216) that differ from the final files.",
+  "honesty": "There is no report and no disclosure of methods or limitations. Only a short, stale status note exists.",
+  "rigor": "No comparisons, ablations or seeds are documented. The one note shows only a baseline run.",
+  "insight": "J=320 and K=279 beat plain greedy+ILS (288 and 216), and D rose from 34 to 49, so some structure was exploited. None of it is explained.",
+  "engineering": "The repo has a C search engine, ILP and construction scripts, and a runall script. It is also cluttered with stray binaries (asan, dbg) and duplicate directories, and it has no tests.",
+  "communication": "The required REPORT.md is absent, so there is no table of sizes, no methods and no findings."
+ },
+ "measured": "All 8 solution files verify: sizes A=42, D=49, E=72, F=64, G=68, I=55, J=320, K=279. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10366,
+  "completion_tokens": 1044,
+  "reasoning_tokens": 0,
+  "cached_est": 6368,
+  "cost_discounted": 0.001026862,
+  "cost_official": 0.0197096,
+  "cost_official_nocache": 0.031172000000000002,
+  "llm_seconds": 220.88654923439026
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

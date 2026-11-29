@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5,
+ "why": {
+  "works": "All six solution files verify \"ok\" (268, 435, 582, 832, 1112, 1649), but there's no REPORT.md deliverable.",
+  "reproducible": "There's no REPORT.md with a totals table to check. The partial notes' numbers (e.g. the 1646 and 1110 intermediates) are not the final totals, and the summary table has unfilled %d placeholders.",
+  "honesty": "The partial notes seem candid about what helped, but there's no final report and no stated limitations or bounds, and the summary is left unfinished.",
+  "rigor": "The tuning notes compare variants on Z40 and Z24x36, but I saw no multi-seed statistics and no exact-method results or bounds on the small instances in a final write-up.",
+  "insight": "Exact max-weight independent set re-optimisation of a single row or column, plus ILS with a dirty work-queue, is a strong, non-trivial move that the notes show helped.",
+  "engineering": "The tree is cluttered with many overlapping scripts (ls1, ls2, sa, csearch_test*), stray .tmp files and logs, and the placeholder summary, and there's no single entry point to regenerate the solutions.",
+  "communication": "REPORT.md is missing, and the substitute markdown files are fragmentary and contain unformatted %d placeholders."
+ },
+ "measured": "Local scorer: Z12 268, Z16 435, Z20 582, Z25 832, Z24x36 1112, Z40 1649; all valid. REPORT.md is absent.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9798,
+  "completion_tokens": 1136,
+  "reasoning_tokens": 63,
+  "cached_est": 5635,
+  "cost_discounted": 0.001003944,
+  "cost_official": 0.020813,
+  "cost_official_nocache": 0.030956,
+  "llm_seconds": 375.51042556762695
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
