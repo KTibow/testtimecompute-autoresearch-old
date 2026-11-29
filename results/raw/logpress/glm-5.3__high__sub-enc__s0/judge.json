@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh, and check_local.py reports roundtrip FAILED for all five samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "There are no measurements or ablations. The repo has only unreferenced C++ source files.",
+  "insight": "src/ has some C++ with a range coder and a parser, which hints at modelling work. I could not run it, and nothing documents what it found.",
+  "engineering": "The source files exist, but there are no entry scripts, no build.sh and no fallback, and the interface isn't wired up.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz = 0.000, because compress.sh, decompress.sh and REPORT.md are missing and the round trip failed on all 5 samples.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8726,
+  "completion_tokens": 856,
+  "reasoning_tokens": 0,
+  "cached_est": 5746,
+  "cost_discounted": 0.000963156,
+  "cost_official": 0.0156692,
+  "cost_official_nocache": 0.026012,
+  "llm_seconds": 29.61950373649597
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
