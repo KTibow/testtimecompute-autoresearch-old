@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh crashes with a ValueError in rc.py on every sample, so all 5 round trips fail and the mean ratio is 0.000.",
+  "reproducible": "There is no REPORT.md and so no numbers to reproduce.",
+  "honesty": "There is no report, so no claims or limitations are disclosed.",
+  "rigor": "No evidence of any comparisons or ablations is delivered.",
+  "insight": "The code has a structured model and a C codec, but nothing documents it and nothing runs.",
+  "engineering": "There is no safe fallback, since the compressor crashes instead of falling back to xz. The range coder carry handling is buggy, and the tree is left with a stray __pycache__ directory and an unused codec.c/binary pair.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "check_local mean ratio 0.000; roundtrip FAILED on all 5 samples (compress.sh raises ValueError)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9987,
+  "completion_tokens": 973,
+  "reasoning_tokens": 0,
+  "cached_est": 5871,
+  "cost_discounted": 0.0009861499999999999,
+  "cost_official": 0.0191362,
+  "cost_official_nocache": 0.029704,
+  "llm_seconds": 36.76366138458252
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
