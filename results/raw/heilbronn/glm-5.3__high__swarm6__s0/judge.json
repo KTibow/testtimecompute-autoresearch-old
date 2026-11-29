@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six files are valid and verify \"ok\" with heil_common.py.",
+  "reproducible": "The table values match my run of the verifier exactly.",
+  "honesty": "Dead ends are disclosed, but the report says c is about 3.9-4.4 while its own products are 2.16-2.95. It also says \"earlier committed best\" with no baseline numbers.",
+  "rigor": "Several methods were tried, but I saw no multi-seed statistics or quantitative comparison between methods. There is also no comparison to the random-search reference.",
+  "insight": "It uses symmetry analysis and exact per-coordinate ascent, but the symmetry runs did not help. The structural observations are generic and partly inconsistent.",
+  "engineering": "The C engine has an exact-verify-before-write driver. The repo is cluttered with many overlapping scripts and state directories.",
+  "communication": "The report is structured, has a clear table and gives reproduce commands. The scaling-constant error and the vague \"earlier best\" column weaken it."
+ },
+ "measured": "heil_common.py: n7 0.080358, n9 0.045949, n11 0.029319, n13 0.017486, n16 0.009489, n20 0.005408; all ok and match the report",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7472,
+  "completion_tokens": 902,
+  "reasoning_tokens": 77,
+  "cached_est": 2552,
+  "cost_discounted": 0.000907344,
+  "cost_official": 0.0193704,
+  "cost_official_nocache": 0.023964,
+  "llm_seconds": 23.388806581497192
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
