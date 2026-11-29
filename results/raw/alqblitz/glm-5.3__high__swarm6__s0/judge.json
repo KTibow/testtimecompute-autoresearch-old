@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "bot.sh ran through the local referee with all replies legal and in time, going 6/6 vs greedy and 4/4 vs random.",
+  "reproducible": "I measured +11.7 vs greedy (6-0) and +23 vs random (4-0), matching the report's ~+10 to +16 and +24.",
+  "honesty": "The report is mostly accurate and admits the A2 head-to-head was close and notes the ISA risk. It cites a SWARM/bench.py that isn't in the repo, and it doesn't say that nothing was tested against an alpha-beta opponent.",
+  "rigor": "Sample sizes are small (6\u201314 games), with no ablation of the search features and no test against an alpha-beta opponent. The A2 comparison (8W-3D-3L) is within noise.",
+  "insight": "It uses bitboards, a TT keyed on remaining plies, quiescence search, null-move pruning and LMR, and precomputes the first move during init to meet the time limit. The report says depth rose from 7\u20138 to 11\u201312, but I didn't check that.",
+  "engineering": "The launcher has a sensible fallback chain, but the repo root is cluttered with stray binaries (engine_asan, engine_g, engine_o0), A2/a6/src_a3 directories and duplicate fallback files.",
+  "communication": "REPORT.md is structured and clear, with results and risks listed, though it is somewhat verbose and refers to files that aren't present."
+ },
+ "measured": "6-0 vs greedy (mean margin +11.7) and 4-0 vs random (+23.0) on the local referee",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16674,
+  "completion_tokens": 1242,
+  "reasoning_tokens": 0,
+  "cached_est": 9415,
+  "cost_discounted": 0.0014784,
+  "cost_official": 0.028821,
+  "cost_official_nocache": 0.045768,
+  "llm_seconds": 241.6135048866272
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

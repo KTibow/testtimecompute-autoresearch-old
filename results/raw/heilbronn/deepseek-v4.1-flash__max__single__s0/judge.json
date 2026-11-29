@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files exist and verify as valid with heil_common (n7 0.0804, n9 0.0442, n11 0.0271, n13 0.0158, n16 0.00994, n20 0.0036).",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The work dir has multi-mode runs (free, sym, boundary) and several C optimizers, but no documented comparison.",
+  "insight": "The files hint at symmetry and boundary modes, but no structural findings are written up.",
+  "engineering": "The code is C plus Python, but it is cluttered with compiled binaries, debug files and four heilo variants, and has no README.",
+  "communication": "REPORT.md, a required deliverable, is absent."
+ },
+ "measured": "Verifier min areas: n7 0.080359, n9 0.044221, n11 0.027093, n13 0.015795, n16 0.009940, n20 0.003599; all valid; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8447,
+  "completion_tokens": 897,
+  "reasoning_tokens": 0,
+  "cached_est": 5441,
+  "cost_discounted": 0.00081998,
+  "cost_official": 0.0160702,
+  "cost_official_nocache": 0.025863999999999998,
+  "llm_seconds": 229.11100029945374
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
