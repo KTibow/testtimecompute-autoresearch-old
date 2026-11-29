@@ -1,6 +1,7 @@
 #!/bin/bash
 # Merge packed results from worker/helper branches (and local runs/) into results/raw on this branch.
 cd "$(dirname "$0")/.."
+python3 scripts/reeval.py >/dev/null 2>&1
 python3 scripts/pack.py >/dev/null
 for b in g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15; do
   git fetch -q origin claude/ttc-$b 2>/dev/null || continue

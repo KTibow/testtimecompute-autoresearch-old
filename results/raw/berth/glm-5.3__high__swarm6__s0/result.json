@@ -4,10 +4,34 @@
  "effort": "high",
  "adapt": "swarm6",
  "seed": 0,
- "score": 0.0,
+ "score": 2.2190761054427597,
  "eval": {
-  "score": 0.0,
-  "error": "Traceback (most recent call last):\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 65, in run_cell\n    ev = evaluate(tid, repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 36, in evaluate\n    return mod.evaluate(pathlib.Path(repo))\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/tasks/berth/hidden/evaluate.py\", line 8, in evaluate\n    sub = Submission(repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n"
+  "score": 2.2190761054427597,
+  "per_instance": [
+   1.9564043730597922,
+   2.0549595141700405,
+   2.234042553191489,
+   2.2987740483952432,
+   2.1647040351703564,
+   2.172129127649088,
+   2.6541479820627805,
+   2.2238558395536456,
+   2.2746285714285714,
+   2.1571150097465885
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
  },
  "usage": {
   "calls": 158,
@@ -112,5 +136,7 @@
   "zai/glm-5.3": 43,
   "mv/zai-glm-5-3": 115
  },
- "finished": 1795987219.1781182
+ "finished": 1795987219.1781182,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
 }
