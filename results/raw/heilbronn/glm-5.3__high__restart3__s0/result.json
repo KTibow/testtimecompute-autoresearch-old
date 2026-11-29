@@ -1,0 +1,87 @@
+{
+ "task": "heilbronn",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "restart3",
+ "seed": 0,
+ "score": 6.55753351512551,
+ "eval": {
+  "score": 6.55753351512551,
+  "areas": {
+   "7": 0.08035662239291773,
+   "9": 0.04599706700646558,
+   "11": 0.024833378851518387,
+   "13": 0.018893004229313993,
+   "16": 0.00959109398671849,
+   "20": 0.0056243050351815795
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 411299,
+  "completion_tokens": 41752,
+  "reasoning_tokens": 23861,
+  "cached_est": 374880,
+  "cost_discounted": 0.00196233996,
+  "cost_official": 0.28717859999999995,
+  "cost_official_nocache": 0.7595273999999999,
+  "llm_seconds": 1826.6806163787842
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 103760,
+   "completion_tokens": 18087,
+   "reasoning_tokens": 12349,
+   "cached_est": 89663,
+   "cost_discounted": 0.00087217928,
+   "cost_official": 0.11187142,
+   "cost_official_nocache": 0.22484679999999999,
+   "llm_seconds": 709.3929653167725
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 104050,
+   "completion_tokens": 5883,
+   "reasoning_tokens": 2518,
+   "cached_est": 96318,
+   "cost_discounted": 0.00037578488,
+   "cost_official": 0.050194520000000006,
+   "cost_official_nocache": 0.17155520000000002,
+   "llm_seconds": 544.2285912036896
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 203489,
+   "completion_tokens": 17782,
+   "reasoning_tokens": 8994,
+   "cached_est": 188899,
+   "cost_discounted": 0.0007143758000000001,
+   "cost_official": 0.12511266000000001,
+   "cost_official_nocache": 0.36312539999999993,
+   "llm_seconds": 573.0590598583221
+  }
+ },
+ "wall_s": 2789.9092679023743,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "12",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 39,
+  "zai/glm-5.3": 6
+ },
+ "finished": 1795991001.022016
+}
