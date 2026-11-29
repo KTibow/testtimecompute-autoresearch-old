@@ -1,0 +1,172 @@
+{
+ "task": "polyharvest",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "swarm3-notalk",
+ "seed": 0,
+ "score": 0.8205456541293134,
+ "eval": {
+  "score": 0.8205456541293134,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 44,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 32,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 11,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 5,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 7,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 6,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 11,
+  "forfeits": 0,
+  "build": "built /tmp/ph_engine\n"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 907873,
+  "completion_tokens": 103588,
+  "reasoning_tokens": 70583,
+  "cached_est": 880503,
+  "cost_discounted": 0.001404138240000001,
+  "cost_official": 0.07946584500000005,
+  "cost_official_nocache": 0.19833375,
+  "llm_seconds": 494.4941244125366
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 254947,
+   "completion_tokens": 32675,
+   "reasoning_tokens": 23992,
+   "cached_est": 249614,
+   "cost_discounted": 0.0004458717800000004,
+   "cost_official": 0.02414916,
+   "cost_official_nocache": 0.05784705,
+   "llm_seconds": 143.85841822624207
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 310984,
+   "completion_tokens": 36228,
+   "reasoning_tokens": 22188,
+   "cached_est": 305020,
+   "cost_discounted": 0.0004678095800000002,
+   "cost_official": 0.027206699999999997,
+   "cost_official_nocache": 0.06838440000000001,
+   "llm_seconds": 167.3154740333557
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 275718,
+   "completion_tokens": 30673,
+   "reasoning_tokens": 21930,
+   "cached_est": 268734,
+   "cost_discounted": 0.0004095406800000003,
+   "cost_official": 0.023482409999999995,
+   "cost_official_nocache": 0.05976149999999999,
+   "llm_seconds": 153.85760688781738
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 66224,
+   "completion_tokens": 4012,
+   "reasoning_tokens": 2473,
+   "cached_est": 57135,
+   "cost_discounted": 8.091620000000001e-05,
+   "cost_official": 0.004627575,
+   "cost_official_nocache": 0.012340799999999999,
+   "llm_seconds": 29.46262526512146
+  }
+ },
+ "wall_s": 531.3990426063538,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "6",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 83
+ },
+ "finished": 1795992933.2682416,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

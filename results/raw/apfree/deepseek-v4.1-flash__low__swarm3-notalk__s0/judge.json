@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files verify ok with the exact verifier, and the sizes match the report.",
+  "reproducible": "The table sizes match what I measured; I did not re-run the generator, which depends on cap files in work_a1.",
+  "honesty": "The report admits some unverified hypotheses, but it calls the paraboloid \"optimal-ish\" and \"meeting the q\u00b2 bound\". That bound applies to collinear-free caps, not 3-AP-free sets, and the claim is shaky for D and I. It also presents the sizes as near-optimal without comparing them to known bounds.",
+  "rigor": "The exact Z_4^k optimisation is solid. D=49 and I=50 look weak for 3-AP-free sets, since the paraboloid is a stricter cap condition than needed. Little local search was done on D and I, and G is only a greedy result of 65 with no baseline comparison.",
+  "insight": "The CRT splitting for Z_6^k and the Z_4 sheet theorem with exact maximisation are real structural insights; they give J=320 and A=42.",
+  "engineering": "The repo is cluttered with leftover artefacts (a2, a3, work_a1, src), and the generator script depends on intermediate files. The self-verification before writing is good.",
+  "communication": "The report is clearly structured, with a table, theorems and a file layout. It has some muddled passages, such as the Z_8 note and the closing section."
+ },
+ "measured": "Ran apfree_common.py: all 8 files valid, sizes A=42, D=49, E=72, F=54, G=65, I=50, J=320, K=256, matching REPORT.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8812,
+  "completion_tokens": 1505,
+  "reasoning_tokens": 551,
+  "cached_est": 2878,
+  "cost_discounted": 0.0010424704,
+  "cost_official": 0.0274936,
+  "cost_official_nocache": 0.032674,
+  "llm_seconds": 87.0294337272644
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

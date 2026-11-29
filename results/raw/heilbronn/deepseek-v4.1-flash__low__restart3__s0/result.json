@@ -1,0 +1,86 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "restart3",
+ "seed": 0,
+ "score": 6.530422428407852,
+ "eval": {
+  "score": 6.530422428407852,
+  "areas": {
+   "7": 0.07892544773011251,
+   "9": 0.0396938775510204,
+   "11": 0.02360000000000001,
+   "13": 0.017999999999999995,
+   "16": 0.010937499999999982,
+   "20": 0.005624999999999991
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 441860,
+  "completion_tokens": 46833,
+  "reasoning_tokens": 29165,
+  "cached_est": 420335,
+  "cost_discounted": 0.0006688572200000006,
+  "cost_official": 0.037633574999999996,
+  "cost_official_nocache": 0.09437879999999998,
+  "llm_seconds": 296.63148498535156
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 119272,
+   "completion_tokens": 20009,
+   "reasoning_tokens": 9277,
+   "cached_est": 116919,
+   "cost_discounted": 0.00023992801999999999,
+   "cost_official": 0.014112135,
+   "cost_official_nocache": 0.029896199999999994,
+   "llm_seconds": 132.9064335823059
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 153381,
+   "completion_tokens": 16656,
+   "reasoning_tokens": 12127,
+   "cached_est": 145338,
+   "cost_discounted": 0.00024823479999999996,
+   "cost_official": 0.013380119999999999,
+   "cost_official_nocache": 0.03300075,
+   "llm_seconds": 110.87693357467651
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 169207,
+   "completion_tokens": 10168,
+   "reasoning_tokens": 7761,
+   "cached_est": 158078,
+   "cost_discounted": 0.00018069440000000002,
+   "cost_official": 0.010141319999999999,
+   "cost_official_nocache": 0.03148185,
+   "llm_seconds": 52.84811782836914
+  }
+ },
+ "wall_s": 1037.2869770526886,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 45
+ },
+ "finished": 1795992777.5286982
+}
