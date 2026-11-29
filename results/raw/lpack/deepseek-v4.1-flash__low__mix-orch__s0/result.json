@@ -1,0 +1,164 @@
+{
+ "task": "lpack",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "mix-orch",
+ "seed": 0,
+ "score": 0.3037012898003741,
+ "eval": {
+  "score": 0.3037012898003741,
+  "per_instance": [
+   0.3335589498152724,
+   0.3772881215397676,
+   0.3051860416219563,
+   0.2841353249769062,
+   0.33106442368391603,
+   0.08164570630274966,
+   0.3102144116523385,
+   0.34827297887756015,
+   0.357126924565617,
+   0.308520014967657
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "built /work/cpp/lpack\n"
+ },
+ "usage": {
+  "calls": 181,
+  "prompt_tokens": 2666956,
+  "completion_tokens": 192075,
+  "reasoning_tokens": 95451,
+  "cached_est": 2548333,
+  "cost_discounted": 0.004152063299999999,
+  "cost_official": 0.3667185950000003,
+  "cost_official_nocache": 1.27858955,
+  "llm_seconds": 1881.0445001125336
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 30,
+   "prompt_tokens": 546275,
+   "completion_tokens": 21173,
+   "reasoning_tokens": 10126,
+   "cached_est": 504752,
+   "cost_discounted": 0.00164046656,
+   "cost_official": 0.22195867999999996,
+   "cost_official_nocache": 0.8579462,
+   "llm_seconds": 1107.2231767177582
+  },
+  "sub2": {
+   "calls": 12,
+   "prompt_tokens": 158495,
+   "completion_tokens": 15213,
+   "reasoning_tokens": 2151,
+   "cached_est": 151082,
+   "cost_discounted": 0.00020906511999999999,
+   "cost_official": 0.01250598,
+   "cost_official_nocache": 0.03290205,
+   "llm_seconds": 58.31187582015991
+  },
+  "sub1": {
+   "calls": 20,
+   "prompt_tokens": 169893,
+   "completion_tokens": 25230,
+   "reasoning_tokens": 13957,
+   "cached_est": 166084,
+   "cost_discounted": 0.0003087119600000001,
+   "cost_official": 0.018200609999999996,
+   "cost_official_nocache": 0.040621950000000004,
+   "llm_seconds": 124.0941116809845
+  },
+  "sub4": {
+   "calls": 20,
+   "prompt_tokens": 315394,
+   "completion_tokens": 23587,
+   "reasoning_tokens": 13005,
+   "cached_est": 304305,
+   "cost_discounted": 0.00034839264000000004,
+   "cost_official": 0.020380125,
+   "cost_official_nocache": 0.061461299999999996,
+   "llm_seconds": 84.9329879283905
+  },
+  "sub3": {
+   "calls": 20,
+   "prompt_tokens": 329097,
+   "completion_tokens": 22220,
+   "reasoning_tokens": 10689,
+   "cached_est": 318911,
+   "cost_discounted": 0.00032843758000000007,
+   "cost_official": 0.019643564999999998,
+   "cost_official_nocache": 0.06269655,
+   "llm_seconds": 99.0974760055542
+  },
+  "sub5": {
+   "calls": 20,
+   "prompt_tokens": 258301,
+   "completion_tokens": 16854,
+   "reasoning_tokens": 12383,
+   "cached_est": 245525,
+   "cost_discounted": 0.00027461418,
+   "cost_official": 0.015711675,
+   "cost_official_nocache": 0.04885755,
+   "llm_seconds": 105.07944011688232
+  },
+  "sub6": {
+   "calls": 20,
+   "prompt_tokens": 453842,
+   "completion_tokens": 51229,
+   "reasoning_tokens": 28326,
+   "cached_est": 443706,
+   "cost_discounted": 0.00061275486,
+   "cost_official": 0.03891339,
+   "cost_official_nocache": 0.0988137,
+   "llm_seconds": 185.15965104103088
+  },
+  "sub7": {
+   "calls": 20,
+   "prompt_tokens": 157763,
+   "completion_tokens": 6349,
+   "reasoning_tokens": 2671,
+   "cached_est": 149702,
+   "cost_discounted": 0.00020464644,
+   "cost_official": 0.007264080000000001,
+   "cost_official_nocache": 0.027473849999999994,
+   "llm_seconds": 47.33222270011902
+  },
+  "sub8": {
+   "calls": 19,
+   "prompt_tokens": 277896,
+   "completion_tokens": 10220,
+   "reasoning_tokens": 2143,
+   "cached_est": 264266,
+   "cost_discounted": 0.00022497396000000002,
+   "cost_official": 0.01214049,
+   "cost_official_nocache": 0.047816399999999995,
+   "llm_seconds": 69.81355810165405
+  }
+ },
+ "wall_s": 3135.615574836731,
+ "agents": 9,
+ "agent_turns": 181,
+ "stops": {
+  "done": 2,
+  "max_turns": 7
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "7",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 23,
+  "mv/deepseek-v4-1-flash-1017": 151,
+  "zai/glm-5.3": 7
+ },
+ "finished": 1795995978.2047837
+}
