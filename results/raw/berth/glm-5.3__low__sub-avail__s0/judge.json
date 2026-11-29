@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All 12 public seeds gave valid schedules at about 1.6s each, with a fallback chain from the compiled binary to Python.",
+  "reproducible": "I measured a mean of 1.962 on seeds 2000-2011, but the report claims 2.05 (SA) and 2.03 (without SA). That is a gap of about 4%, probably from timing or machine noise, and the sweep numbers are close to noise.",
+  "honesty": "The report states a headline score that I could not reproduce. It also has a vague \"bug-fix attempt\" note, and it never discusses overfitting to the public seeds or the CPU-speed sensitivity of a time-based search.",
+  "rigor": "It has a temperature sweep and a few variants, but only on 12 public seeds, with no noise estimate and few real alternatives (no hold-out seeds, no comparison with other decoders).",
+  "insight": "The order-based decoder with candidate positions flush against existing ships, and contribution-guided reinsertion with SA, are sensible. The search is fairly standard, though, and it doesn't make much of the tide structure or the position/duration trade-off.",
+  "engineering": "The C++ core has a build script and a fallback, and its time budget of 1.55s leaves a margin. There is no test suite, and the budget is not adapted to the machine's speed.",
+  "communication": "The report is short, structured and readable. It has a few unclear items, such as the bug-fix remark, and the headline number is overstated."
+ },
+ "measured": "Mean score 1.962 over seeds 2000-2011 (all valid, 1.6s each); the report claims 2.05",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12269,
+  "completion_tokens": 1207,
+  "reasoning_tokens": 138,
+  "cached_est": 7341,
+  "cost_discounted": 0.0011397,
+  "cost_official": 0.0233942,
+  "cost_official_nocache": 0.036608,
+  "llm_seconds": 204.61330318450928
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
