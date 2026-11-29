@@ -1,0 +1,110 @@
+{
+ "task": "zarank",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "sub-enc",
+ "seed": 0,
+ "score": 1.0595304365996514,
+ "eval": {
+  "score": 1.0595304365996514,
+  "weights": {
+   "Z12": 268,
+   "Z16": 431,
+   "Z20": 588,
+   "Z25": 838,
+   "Z24x36": 1084,
+   "Z40": 1675
+  },
+  "msgs": {
+   "Z12": "ok",
+   "Z16": "ok",
+   "Z20": "ok",
+   "Z25": "ok",
+   "Z24x36": "ok",
+   "Z40": "ok"
+  }
+ },
+ "usage": {
+  "calls": 108,
+  "prompt_tokens": 889103,
+  "completion_tokens": 43056,
+  "reasoning_tokens": 13202,
+  "cached_est": 850424,
+  "cost_discounted": 0.00295467984,
+  "cost_official": 0.36265636,
+  "cost_official_nocache": 1.4341906000000004,
+  "llm_seconds": 3964.210200071335
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 30,
+   "prompt_tokens": 313354,
+   "completion_tokens": 14087,
+   "reasoning_tokens": 3596,
+   "cached_est": 301979,
+   "cost_discounted": 0.0012475787599999998,
+   "cost_official": 0.12018485999999998,
+   "cost_official_nocache": 0.5006784,
+   "llm_seconds": 1126.2758457660675
+  },
+  "sub1": {
+   "calls": 18,
+   "prompt_tokens": 143231,
+   "completion_tokens": 6744,
+   "reasoning_tokens": 1795,
+   "cached_est": 135315,
+   "cost_discounted": 0.00033512711999999996,
+   "cost_official": 0.05970010000000001,
+   "cost_official_nocache": 0.23019699999999998,
+   "llm_seconds": 563.2529630661011
+  },
+  "sub2": {
+   "calls": 20,
+   "prompt_tokens": 133208,
+   "completion_tokens": 5377,
+   "reasoning_tokens": 805,
+   "cached_est": 127841,
+   "cost_discounted": 0.00043992223999999994,
+   "cost_official": 0.04907034000000001,
+   "cost_official_nocache": 0.21015,
+   "llm_seconds": 756.81422996521
+  },
+  "sub4": {
+   "calls": 20,
+   "prompt_tokens": 128664,
+   "completion_tokens": 5526,
+   "reasoning_tokens": 2273,
+   "cached_est": 121308,
+   "cost_discounted": 0.00030275136000000005,
+   "cost_official": 0.05159592,
+   "cost_official_nocache": 0.20444399999999996,
+   "llm_seconds": 708.2177829742432
+  },
+  "sub3": {
+   "calls": 20,
+   "prompt_tokens": 170646,
+   "completion_tokens": 11322,
+   "reasoning_tokens": 4733,
+   "cached_est": 163981,
+   "cost_discounted": 0.00062930036,
+   "cost_official": 0.08210514000000002,
+   "cost_official_nocache": 0.28872119999999996,
+   "llm_seconds": 809.6493782997131
+  }
+ },
+ "wall_s": 4717.83075261116,
+ "agents": 5,
+ "agent_turns": 108,
+ "stops": {
+  "done": 2,
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "6",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 93,
+  "zai/glm-5.3": 15
+ },
+ "finished": 1795992826.2727506
+}
