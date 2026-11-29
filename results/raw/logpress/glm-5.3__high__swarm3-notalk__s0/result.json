@@ -1,0 +1,97 @@
+{
+ "task": "logpress",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "swarm3-notalk",
+ "seed": 0,
+ "score": 2.3926357967181717,
+ "eval": {
+  "score": 2.3926357967181717,
+  "per_instance": [
+   2.340420081967213,
+   2.443474703395609,
+   2.3813602659166455,
+   2.4052881355932203
+  ],
+  "msgs": [
+   "ok 31232 vs xz 73096",
+   "ok 29332 vs xz 71672",
+   "ok 31288 vs xz 74508",
+   "ok 29500 vs xz 70956"
+  ],
+  "build": "build.sh: round trips OK\n"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1307214,
+  "completion_tokens": 107444,
+  "reasoning_tokens": 62224,
+  "cached_est": 1194308,
+  "cost_discounted": 0.004866175800000001,
+  "cost_official": 0.7980251199999999,
+  "cost_official_nocache": 2.3028532,
+  "llm_seconds": 3712.068026304245
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 373788,
+   "completion_tokens": 19028,
+   "reasoning_tokens": 9772,
+   "cached_est": 357785,
+   "cost_discounted": 0.0013426797599999998,
+   "cost_official": 0.15621730000000003,
+   "cost_official_nocache": 0.6070264,
+   "llm_seconds": 1095.1963818073273
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 444784,
+   "completion_tokens": 40098,
+   "reasoning_tokens": 27080,
+   "cached_est": 400840,
+   "cost_discounted": 0.0013865608000000003,
+   "cost_official": 0.2940704,
+   "cost_official_nocache": 0.7991288000000001,
+   "llm_seconds": 1085.1294453144073
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 409083,
+   "completion_tokens": 28483,
+   "reasoning_tokens": 16600,
+   "cached_est": 368260,
+   "cost_discounted": 0.0012624335600000002,
+   "cost_official": 0.23403380000000001,
+   "cost_official_nocache": 0.6980413999999999,
+   "llm_seconds": 1133.9716646671295
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 79559,
+   "completion_tokens": 19835,
+   "reasoning_tokens": 8772,
+   "cached_est": 67423,
+   "cost_discounted": 0.00087450168,
+   "cost_official": 0.11370362,
+   "cost_official_nocache": 0.1986566,
+   "llm_seconds": 397.77053451538086
+  }
+ },
+ "wall_s": 1607.5595397949219,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "1",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 74,
+  "zai/glm-5.3": 9
+ },
+ "finished": 1795990577.412823,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

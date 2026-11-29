@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files exist and pass the verifier (sizes 42,33,72,53,64,49,124,199).",
+  "reproducible": "REPORT.md is missing, so there are no claimed numbers to reproduce.",
+  "honesty": "With no report, no limitations or methods are disclosed.",
+  "rigor": "The repo has several search scripts and logs (greedy, meta4, a C search), but no documented comparisons or ablations.",
+  "insight": "There are structured-construction and metasolve scripts, but no articulated structural findings. I did not check how much they helped.",
+  "engineering": "The code is organised into a C search plus Python drivers, but there are many ad-hoc scripts and logs, no tests, and no README or report.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "All 8 solution files verify valid; sizes 42/33/72/53/64/49/124/199 (A,D,E,F,G,I,J,K). No REPORT.md exists.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6034,
+  "completion_tokens": 984,
+  "reasoning_tokens": 234,
+  "cached_est": 2878,
+  "cost_discounted": 0.000713784,
+  "cost_official": 0.0167276,
+  "cost_official_nocache": 0.021908,
+  "llm_seconds": 28.451618909835815
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

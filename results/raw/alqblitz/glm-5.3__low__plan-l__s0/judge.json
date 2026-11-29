@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "Through referee.py the bot made an illegal first reply in every game against both greedy and random, with and without a rebuild, so it forfeited all 8 games I ran (\u221220 margin).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report at all, and the bot's failure is not disclosed anywhere.",
+  "rigor": "No measured comparisons or ablations are delivered; only leftover debug scripts (drive.py, parity.py, tr.py) are present.",
+  "insight": "The C source is a 376-line search bot, but it plays illegal moves, so nothing shows it works.",
+  "engineering": "bot.sh compiles the C source if needed and the bot starts and answers `init`, but its move output is illegal, and the repository holds a prebuilt binary plus scratch debug scripts.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "0 wins in 8 games vs random and greedy, all forfeits for an illegal reply (mean margin \u221220); no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21195,
+  "completion_tokens": 1227,
+  "reasoning_tokens": 74,
+  "cached_est": 14713,
+  "cost_discounted": 0.001421676,
+  "cost_official": 0.028176600000000003,
+  "cost_official_nocache": 0.05466,
+  "llm_seconds": 298.398051738739
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

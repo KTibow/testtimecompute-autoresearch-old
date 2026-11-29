@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Bot ran via referee and won 4/4 vs ref_greedy (mean margin +10.5) with no timeouts; build.sh printed an mv error, though the binary survived.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report, so no limitations or results are disclosed.",
+  "rigor": "Only stray scripts (ab, quickparam.py, verify.py) suggest some experiments, but no documented measurements exist.",
+  "insight": "The bot is a C alpha-beta engine that beats greedy convincingly, but no insights are documented.",
+  "engineering": "The C engine works and a fallback binary is committed, but the repo has clutter (dbg.py, show.py, engine.c and engine.cpp, debug files) and a buggy build.sh chain.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "4 games vs ref_greedy: 4 wins, mean margin +10.5; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9915,
+  "completion_tokens": 982,
+  "reasoning_tokens": 84,
+  "cached_est": 6478,
+  "cost_discounted": 0.00065909,
+  "cost_official": 0.0179896,
+  "cost_official_nocache": 0.02965,
+  "llm_seconds": 157.2374370098114
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

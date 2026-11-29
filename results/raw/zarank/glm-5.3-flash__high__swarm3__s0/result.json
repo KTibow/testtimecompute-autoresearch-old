@@ -1,0 +1,99 @@
+{
+ "task": "zarank",
+ "model": "glm-5.3-flash",
+ "effort": "high",
+ "adapt": "swarm3",
+ "seed": 0,
+ "score": 1.0661753210745244,
+ "eval": {
+  "score": 1.0661753210745244,
+  "weights": {
+   "Z12": 268,
+   "Z16": 435,
+   "Z20": 588,
+   "Z25": 850,
+   "Z24x36": 1106,
+   "Z40": 1665
+  },
+  "msgs": {
+   "Z12": "ok",
+   "Z16": "ok",
+   "Z20": "ok",
+   "Z25": "ok",
+   "Z24x36": "ok",
+   "Z40": "ok"
+  }
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 999031,
+  "completion_tokens": 55880,
+  "reasoning_tokens": 25236,
+  "cached_est": 971774,
+  "cost_discounted": 0.0010253767800000014,
+  "cost_official": 0.04660515999999999,
+  "cost_official_nocache": 0.17779464999999997,
+  "llm_seconds": 5195.93762421608
+ },
+ "usage_by_role": {
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 324911,
+   "completion_tokens": 18257,
+   "reasoning_tokens": 9014,
+   "cached_est": 319310,
+   "cost_discounted": 0.00029715921000000016,
+   "cost_official": 0.0147583,
+   "cost_official_nocache": 0.057865150000000004,
+   "llm_seconds": 1732.6947746276855
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 388036,
+   "completion_tokens": 23359,
+   "reasoning_tokens": 8949,
+   "cached_est": 383095,
+   "cost_discounted": 0.0003517137900000002,
+   "cost_official": 0.018167074999999998,
+   "cost_official_nocache": 0.06988490000000001,
+   "llm_seconds": 966.5799255371094
+  },
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 217312,
+   "completion_tokens": 10089,
+   "reasoning_tokens": 5289,
+   "cached_est": 212488,
+   "cost_discounted": 0.00027102053000000007,
+   "cost_official": 0.00895542,
+   "cost_official_nocache": 0.0376413,
+   "llm_seconds": 1051.5979173183441
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 68772,
+   "completion_tokens": 4175,
+   "reasoning_tokens": 1984,
+   "cached_est": 56881,
+   "cost_discounted": 0.00010548325,
+   "cost_official": 0.0047243649999999995,
+   "cost_official_nocache": 0.0124033,
+   "llm_seconds": 1445.0650067329407
+  }
+ },
+ "wall_s": 3608.1056084632874,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "done": 2,
+  "max_turns": 2
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "9",
+ "error": null,
+ "routes": {
+  "cb/glm-5.3-flash": 50,
+  "zai/glm-5.3-flash": 33
+ },
+ "finished": 1795990383.9700058
+}

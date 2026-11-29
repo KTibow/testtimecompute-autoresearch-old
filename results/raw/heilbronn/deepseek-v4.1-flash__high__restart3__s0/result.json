@@ -1,0 +1,86 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "restart3",
+ "seed": 0,
+ "score": 6.980503661738129,
+ "eval": {
+  "score": 6.980503661738129,
+  "areas": {
+   "7": 0.08035967251536577,
+   "9": 0.045997053049279486,
+   "11": 0.02678054751993235,
+   "13": 0.018178154542661952,
+   "16": 0.010610467101780888,
+   "20": 0.0063447664391713425
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 528143,
+  "completion_tokens": 66343,
+  "reasoning_tokens": 36035,
+  "cached_est": 506871,
+  "cost_discounted": 0.0008285446400000005,
+  "cost_official": 0.05059966500000001,
+  "cost_official_nocache": 0.11902725,
+  "llm_seconds": 275.50973868370056
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 154550,
+   "completion_tokens": 30083,
+   "reasoning_tokens": 15862,
+   "cached_est": 152260,
+   "cost_discounted": 0.00032687908000000003,
+   "cost_official": 0.0206772,
+   "cost_official_nocache": 0.04123229999999999,
+   "llm_seconds": 105.11423206329346
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 207032,
+   "completion_tokens": 20132,
+   "reasoning_tokens": 11040,
+   "cached_est": 196694,
+   "cost_discounted": 0.00027348264000000007,
+   "cost_official": 0.01658031,
+   "cost_official_nocache": 0.043134,
+   "llm_seconds": 96.92308688163757
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 166561,
+   "completion_tokens": 16128,
+   "reasoning_tokens": 9133,
+   "cached_est": 157917,
+   "cost_discounted": 0.00022818292,
+   "cost_official": 0.013342154999999996,
+   "cost_official_nocache": 0.034660949999999996,
+   "llm_seconds": 73.47241973876953
+  }
+ },
+ "wall_s": 1151.3725905418396,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "8",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 45
+ },
+ "finished": 1795989605.0057676
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds and runs via run.sh; all 18 runs I did were valid, \u22641.4s, and about 2.1\u20132.26 times better than greedy.",
+  "reproducible": "The 6-seed scorer gave 2.10 (seed 2005 scored 1.70) against a claimed 2.2 mean and a \"\u22651.8 on every seed\" minimum. Seeds 3000\u20133011 gave 2.26, so the overall magnitude holds, but the search is time-dependent and noisy.",
+  "honesty": "The report discloses dropped ideas and the budget convergence. It overstates the per-seed minimum, and some claims are loosely worded, such as \"committee quick-checks\" and \"every run under 1.8 s\".",
+  "rigor": "It compares several seed ranges, including a held-out range, and reports ablations such as budget length, noise level and the late-insertion move. Most ablations are described only in prose, with no tables.",
+  "insight": "It sweeps every integer position exactly in O(L\u00b7active), aligns deep-ship starts to high-tide windows, and combines GRASP multi-start with LNS and SA. This roughly doubles the greedy score.",
+  "engineering": "The C solver has an internal 1.35 s clock, a Python fallback and env-var knobs. A stray cfgtest.py is left in the repo, and the 1.35 s budget leaves only moderate margin on a slower grader.",
+  "communication": "The report is structured, with a method, a results table, failures and reproduction steps. It is somewhat verbose and uses internal jargon such as \"bet #\" and \"committee\"."
+ },
+ "measured": "Mean score about 2.10 on seeds 2000\u20132005 and 2.26 on seeds 3000\u20133011. All schedules were valid, with a max wall time of 1.4 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15409,
+  "completion_tokens": 1378,
+  "reasoning_tokens": 207,
+  "cached_est": 8279,
+  "cost_discounted": 0.00150774,
+  "cost_official": 0.0296958,
+  "cost_official_nocache": 0.044598,
+  "llm_seconds": 664.090722322464
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

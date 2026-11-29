@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "build.sh compiles the C solver and run.sh gave valid schedules on all 12 public seeds, with a mean score of 2.25 versus greedy 1.0. It also has a Python fallback.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or the approach.",
+  "rigor": "bench.py suggests some env-parameter comparisons on 12 seeds, but no ablations or results are documented anywhere.",
+  "insight": "The solver is a custom C search with a per-cell bitmask collision index and a precomputed duration table, and it scores well. Without a report, the ideas behind it can't be confirmed.",
+  "engineering": "The code is organised, with a build script, a fallback, and a time-limit check. The 1.7s runtime leaves only a modest margin against the 2s limit.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.2524 over 12 public seeds (2000-2011), all valid, about 1.7s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11203,
+  "completion_tokens": 996,
+  "reasoning_tokens": 60,
+  "cached_est": 6433,
+  "cost_discounted": 0.001273548,
+  "cost_official": 0.020786600000000002,
+  "cost_official_nocache": 0.032366,
+  "llm_seconds": 286.90069556236267
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
