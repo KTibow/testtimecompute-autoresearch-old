@@ -1,0 +1,1126 @@
+{
+"elo": {
+"REF_ab2": {
+"elo": 1167.4,
+"games": 16,
+"mean_margin": 2.4375,
+"forfeits": 0
+},
+"REF_ab4": {
+"elo": 1235.5,
+"games": 16,
+"mean_margin": 0.1875,
+"forfeits": 0
+},
+"REF_greedy": {
+"elo": 1115.1,
+"games": 16,
+"mean_margin": 0.125,
+"forfeits": 0
+},
+"REF_random": {
+"elo": 687.8,
+"games": 16,
+"mean_margin": -15.0,
+"forfeits": 0
+},
+"claude-haiku-5.5__low__single__s0": {
+"elo": 1606.8,
+"games": 16,
+"mean_margin": 11.875,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__high__plan-l__s0": {
+"elo": 1632.4,
+"games": 16,
+"mean_margin": 9.125,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__high__plan-s__s0": {
+"elo": 845.7,
+"games": 16,
+"mean_margin": -5.1875,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__high__restart3__s0": {
+"elo": 1405.7,
+"games": 16,
+"mean_margin": 1.875,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__high__sub-orch__s0": {
+"elo": 1566.4,
+"games": 16,
+"mean_margin": 10.75,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__high__swarm3__s0": {
+"elo": 705.0,
+"games": 16,
+"mean_margin": -17.4375,
+"forfeits": 0
+},
+"deepseek-v4.1-flash__low__swarm3-notalk__s0": {
+"elo": 313.8,
+"games": 16,
+"mean_margin": -20.0,
+"forfeits": 16
+},
+"deepseek-v4.1-flash__low__swarm3__s0": {
+"elo": 1407.6,
+"games": 16,
+"mean_margin": 5.5,
+"forfeits": 0
+},
+"glm-5.3__high__single__s0": {
+"elo": 1473.1,
+"games": 16,
+"mean_margin": 6.0,
+"forfeits": 0
+},
+"glm-5.3__high__sub-enc__s0": {
+"elo": 1434.7,
+"games": 16,
+"mean_margin": 8.0625,
+"forfeits": 1
+},
+"glm-5.3__high__swarm3-notalk__s0": {
+"elo": 1038.7,
+"games": 16,
+"mean_margin": -4.9375,
+"forfeits": 0
+},
+"glm-5.3__high__swarm6__s0": {
+"elo": 1564.1,
+"games": 16,
+"mean_margin": 6.625,
+"forfeits": 0
+}
+},
+"games": [
+{
+"x": "REF_greedy",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 2 4 2'"
+},
+{
+"x": "REF_ab2",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 12,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 3,
+"so": 24,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 0,
+"so": 23,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 5,
+"so": 4,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "REF_ab4",
+"sx": 6,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 16,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 0,
+"so": 25,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "REF_random",
+"sx": 20,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '1 2 1 0'"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "REF_ab4",
+"sx": 9,
+"so": 2,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 8,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 8,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 3,
+"so": 26,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 0,
+"so": 19,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "REF_ab2",
+"sx": 0,
+"so": 17,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 11,
+"so": 8,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "glm-5.3__high__single__s0",
+"sx": 7,
+"so": 17,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "REF_ab4",
+"sx": 5,
+"so": 23,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 9,
+"so": 4,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "REF_random",
+"sx": 24,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 2,
+"so": 14,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 0 4 0'"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "REF_ab2",
+"sx": 13,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 17,
+"so": 18,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 18,
+"so": 18,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 3,
+"so": 15,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "REF_ab4",
+"sx": 14,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "REF_ab2",
+"sx": 3,
+"so": 20,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 14,
+"so": 10,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 2 4 4'"
+},
+{
+"x": "REF_random",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 0,
+"so": 21,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 17,
+"so": 2,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "REF_ab4",
+"sx": 9,
+"so": 13,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "REF_ab2",
+"sx": 10,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 0,
+"so": 20,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 12,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "REF_random",
+"sx": 25,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 2 0 0'"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 14,
+"so": 13,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "REF_random",
+"sx": 12,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 6,
+"so": 5,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 6,
+"so": 17,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 3,
+"so": 26,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "glm-5.3__high__single__s0",
+"sx": 12,
+"so": 14,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 0,
+"so": 21,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "REF_greedy",
+"sx": 14,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 2 0 2'"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 12,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 0 4 2'"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 21,
+"so": 4,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "REF_greedy",
+"sx": 11,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 0,
+"so": 20,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 14,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 6,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 12,
+"so": 14,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 1 2 2'"
+},
+{
+"x": "REF_greedy",
+"o": "REF_ab4",
+"sx": 8,
+"so": 20,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 7,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "REF_ab2",
+"sx": 0,
+"so": 22,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 0,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 5,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 3,
+"so": 27,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 17,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "REF_greedy",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 4 4 4'"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "REF_ab2",
+"sx": 10,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 19,
+"so": 2,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "REF_random",
+"sx": 23,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 11,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 0,
+"so": 11,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 18,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 24,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "REF_greedy",
+"sx": 0,
+"so": 18,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 3 0 3'"
+},
+{
+"x": "REF_ab4",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 3,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 9,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 12,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 27,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 21,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 19,
+"so": 14,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 12,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "REF_greedy",
+"sx": 13,
+"so": 8,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 19,
+"so": 8,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 8,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 0,
+"so": 25,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 16,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 2 2 0'"
+},
+{
+"x": "REF_ab2",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 8,
+"so": 14,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 0,
+"so": 5,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "glm-5.3__high__sub-enc__s0",
+"sx": 0,
+"so": 22,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "REF_greedy",
+"sx": 10,
+"so": 4,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 11,
+"so": 10,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 18,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 10,
+"so": 11,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 3 0 3'"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "REF_random",
+"sx": 24,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 3,
+"so": 6,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab4",
+"o": "REF_greedy",
+"sx": 21,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "deepseek-v4.1-flash__low__swarm3__s0",
+"sx": 7,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-s__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 14,
+"so": 11,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 10,
+"so": 10,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "claude-haiku-5.5__low__single__s0",
+"sx": 0,
+"so": 18,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '4 2 4 4'"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 16,
+"so": 16,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_random",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 0,
+"so": 23,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 8,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "REF_ab2",
+"sx": 14,
+"so": 5,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__restart3__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 19,
+"so": 13,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "REF_ab4",
+"sx": 7,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__high__sub-orch__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 19,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 3,
+"so": 21,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"sx": 20,
+"so": 0,
+"forfeit": "O",
+"why": "illegal reply '2 0 4 2'"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__high__plan-l__s0",
+"sx": 16,
+"so": 17,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "REF_random",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '2 4 0 2'"
+},
+{
+"x": "deepseek-v4.1-flash__high__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 3,
+"so": 21,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_greedy",
+"o": "REF_ab4",
+"sx": 14,
+"so": 11,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 17,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm3-notalk__s0",
+"o": "glm-5.3__high__single__s0",
+"sx": 0,
+"so": 10,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__swarm6__s0",
+"o": "REF_ab2",
+"sx": 11,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 8,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3-notalk__s0",
+"o": "deepseek-v4.1-flash__high__plan-s__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "illegal reply '0 2 2 0'"
+},
+{
+"x": "REF_ab4",
+"o": "REF_greedy",
+"sx": 15,
+"so": 12,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "deepseek-v4.1-flash__low__swarm3__s0",
+"o": "glm-5.3__high__swarm6__s0",
+"sx": 9,
+"so": 11,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "REF_ab2",
+"o": "REF_random",
+"sx": 17,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "claude-haiku-5.5__low__single__s0",
+"o": "glm-5.3__high__swarm3-notalk__s0",
+"sx": 16,
+"so": 0,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__sub-enc__s0",
+"o": "deepseek-v4.1-flash__high__restart3__s0",
+"sx": 0,
+"so": 20,
+"forfeit": "X",
+"why": "timeout"
+},
+{
+"x": "deepseek-v4.1-flash__high__plan-l__s0",
+"o": "deepseek-v4.1-flash__high__swarm3__s0",
+"sx": 24,
+"so": 3,
+"forfeit": null,
+"why": "ok"
+},
+{
+"x": "glm-5.3__high__single__s0",
+"o": "deepseek-v4.1-flash__high__sub-orch__s0",
+"sx": 9,
+"so": 9,
+"forfeit": null,
+"why": "ok"
+}
+]
+}
