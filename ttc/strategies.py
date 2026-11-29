@@ -4,7 +4,7 @@ from .agent import Agent, fn
 from . import ideas, jail
 
 CORE = """You are an autonomous research engineer working alone in a sandboxed Linux repository at /work (no network).
-Available: bash, Python 3.13 (numpy, scipy, sympy, networkx, pandas), gcc/g++, rustc/cargo, go, node. One CPU core per command.
+Available: bash, Python 3.13 (numpy, scipy, sympy, networkx, pandas), gcc/g++, rustc/cargo, go, node. One CPU core and at most 60 seconds per command.
 Your goal is the best possible final result on the task, delivered as a finished git repository:
 - the deliverable follows the task's interface contract EXACTLY (a hidden evaluator will run it; a broken interface scores zero);
 - REPORT.md states what you tried, what worked, what did not, and your measured results (only claims you actually verified);
@@ -104,7 +104,7 @@ def subagents(ctx, spec):
     if level == "orchestrator":
         itool = fn("inspect", "Run a bash command on a READ-ONLY view of the repository (cat, ls, git log, running existing scripts that do not write files).",
                    {"command": {"type": "string"}, "timeout_s": {"type": "integer"}}, ["command"])
-        extra["inspect"] = (itool, lambda a, ag: jail.run(ctx.workdir, str(a.get("command", "")), timeout=a.get("timeout_s") or 120, readonly=True))
+        extra["inspect"] = (itool, lambda a, ag: jail.run(ctx.workdir, str(a.get("command", "")), timeout=a.get("timeout_s") or 60, readonly=True))
         base = ()
     lm, le = spec.get("lead") or (None, None)
     Agent(ctx, "lead", CORE.format(turns=turns) + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))

@@ -8,8 +8,9 @@ def fn(name, desc, props, required):
             "parameters": {"type": "object", "properties": props, "required": required}}}
 
 BASH = fn("bash", "Run a bash command in the repository root (/work). No network. Each call is a fresh shell; "
-          "background processes are killed when the call returns. Output is truncated to ~6000 chars.",
-          {"command": {"type": "string"}, "timeout_s": {"type": "integer", "description": "default 120, max 300"}}, ["command"])
+          "background processes are killed when the call returns. HARD LIMIT: 60 seconds of wall-clock per call (the command is killed after that), "
+          "so split long computations into resumable chunks that save their state to files. Output is truncated to ~6000 chars.",
+          {"command": {"type": "string"}, "timeout_s": {"type": "integer", "description": "default 60, max 60"}}, ["command"])
 WRITE = fn("write_file", "Create or overwrite a file (path relative to the repository root).",
            {"path": {"type": "string"}, "content": {"type": "string"}}, ["path", "content"])
 DONE = fn("done", "Call once when your work is finished and committed. Ends your session.",
@@ -49,8 +50,10 @@ class Agent:
     def _tool(self, name, args):
         ctx = self.ctx
         if name == "bash" and "bash" in [t["function"]["name"] for t in self.tools]:
-            ctx.event(kind="bash", agent=self.name, cmd=str(args.get("command", ""))[:2000])
-            return jail.run(ctx.workdir, str(args.get("command", "")), timeout=args.get("timeout_s") or 120, author=self.name)
+            t0 = time.time()
+            out = jail.run(ctx.workdir, str(args.get("command", "")), timeout=args.get("timeout_s") or 60, author=self.name)
+            ctx.event(kind="bash", agent=self.name, cmd=str(args.get("command", ""))[:2000], dur=round(time.time() - t0, 2), timed_out="[killed: timeout" in out[-60:])
+            return out
         if name == "write_file" and "write_file" in [t["function"]["name"] for t in self.tools]:
             rel = str(args.get("path", "")).lstrip("/")
             if rel.startswith("work/"):

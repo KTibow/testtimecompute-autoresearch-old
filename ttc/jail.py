@@ -7,7 +7,7 @@ for _c in range(os.cpu_count() or 4):
 
 def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), readonly=False, author="agent", extra_rw=()):
     """Run `cmd` (bash) inside the jail, pinned to one core. Returns text (stdout+stderr, truncated)."""
-    timeout = max(1, min(int(timeout or 120), 300))
+    timeout = max(1, min(int(timeout or 60), 60))
     core = CORES.get()
     try:
         args = ["taskset", "-c", str(core), "bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",

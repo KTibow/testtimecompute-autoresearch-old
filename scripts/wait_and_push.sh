@@ -1,0 +1,12 @@
+#!/bin/bash
+# Block until the detached worker finishes (or ~110 minutes pass), pushing committed results every 4 minutes.
+# usage: scripts/wait_and_push.sh <branch>
+cd "$(dirname "$0")/.."
+for k in $(seq 1 27); do
+  if grep -q "FINISHED" runs_worker.out 2>/dev/null || ! pgrep -f scripts/worker.sh >/dev/null; then break; fi
+  sleep 240
+  git push -q origin "HEAD:$1" 2>/dev/null
+done
+git add results/raw 2>/dev/null; git commit -qm "results" 2>/dev/null; git push -q origin "HEAD:$1" 2>/dev/null
+if grep -q "FINISHED" runs_worker.out 2>/dev/null || ! pgrep -f scripts/worker.sh >/dev/null; then echo "WORKER DONE"; else echo "STILL RUNNING - run this command again"; fi
+tail -2 runs_worker.out

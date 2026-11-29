@@ -24,7 +24,7 @@ ADAPTS = {
     "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),
 }
 RUNS = ROOT / "runs"
-WALL_CAP = 50 * 60
+WALL_CAP = 80 * 60
 
 def load_task(tid):
     d = ROOT / "tasks" / tid

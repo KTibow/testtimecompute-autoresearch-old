@@ -29,7 +29,7 @@ def judge_repo(task_text, repo, logdir, model="claude-sonnet-5.5", effort="mediu
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="judge_")); work = tmp / "repo"
     shutil.copytree(repo, work, ignore=shutil.ignore_patterns(".git", "SWARM", "NOTES.md", "__pycache__", "target"))
     meter = Meter(logdir / "judge_calls.jsonl")
-    ctx = Ctx(work, meter, model, effort, logdir, time.time() + 25 * 60, task_text)
+    ctx = Ctx(work, meter, model, effort, logdir, time.time() + 20 * 60, task_text)
     out = {}
     props = {k: {"type": "integer", "minimum": 0, "maximum": 4} for k, _ in RUBRIC}
     props.update({k + "_why": {"type": "string"} for k, _ in RUBRIC}); props["measured"] = {"type": "string"}
