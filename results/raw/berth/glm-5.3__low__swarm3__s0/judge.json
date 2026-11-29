@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "It builds and runs. Every output was valid and about 1.3 s per instance, under the 2 s limit. It beats greedy, but only modestly.",
+  "reproducible": "The report claims MEAN 1.6604, with per-seed scores such as 1.81 and 2.16. I measured 1.155 on the same seeds, with per-seed scores of 1.04\u20131.50. The claim doesn't reproduce.",
+  "honesty": "The headline score is badly overstated against what I measured. The report says \"commit 4975270\", but the shipped binary or source apparently doesn't match it. No discrepancy is disclosed.",
+  "rigor": "The report does list ablations on the 10 public seeds, such as WSPT starts and restarts. They are single-run and have no held-out seeds. The numbers also don't match what I measured.",
+  "insight": "The design is a sensible one: an order-plus-position decoder that handles the tide rule, with SA on top. The report identifies the O(n\u00b2) decode as the bottleneck. There is little problem-specific structure beyond that.",
+  "engineering": "The code is a working C++ solver with a safe fallback to greedy. The repo has clutter: solver.py, beam.py, fallback.py and sc_tmp.py. The fallback in run.sh calls beam.py, which differs from the fallback the report describes.",
+  "communication": "The report is well structured and short. Its key numbers are wrong, and its description of the fallback doesn't match run.sh."
+ },
+ "measured": "score_local.py 10 2 gave MEAN 1.1548 (report claims 1.6604). It ran valid at about 1.3 s per instance. On 12 unseen seeds the mean was 1.239.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12918,
+  "completion_tokens": 1460,
+  "reasoning_tokens": 37,
+  "cached_est": 7673,
+  "cost_discounted": 0.001564968,
+  "cost_official": 0.0266246,
+  "cost_official_nocache": 0.040436,
+  "llm_seconds": 449.44818353652954
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

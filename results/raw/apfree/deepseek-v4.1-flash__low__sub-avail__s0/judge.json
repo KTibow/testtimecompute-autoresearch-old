@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All eight files verify with apfree_common (sizes 42/34/64/68/66/55/256/199), but K is only the greedy baseline.",
+  "reproducible": "Delivered sizes match the report table. I did not rerun ils.py, and the report says an ILP reached E=72 while the delivered E is 64. That 72 set is not in the repo.",
+  "honesty": "The report openly says K was not improved and that the ILP and incremental engine did not drive the results. The \"baseline\" column is its own greedy runs, not the actual reference.",
+  "rigor": "It tried ILP against ILS, but I saw no multi-seed or ablation numbers. Several groups gain only a few elements over greedy.",
+  "insight": "The CRT/parity decomposition and the bound 2^k\u00b7cap(Z_3^k) for Z_6^4 are real structure, and J reaches 256 of the 320 bound. The other groups use only generic ILS, and the Z_4^k and Z_7 structure goes unused.",
+  "engineering": "The repo has several modules, including an engine.py that the report says is not on the critical path, plus a scratch directory. Results are re-verified before writing, but one group was left unfinished.",
+  "communication": "The report is clear and structured, with a table, methods and next steps. It carries some dead-end detail."
+ },
+ "measured": "All 8 files valid. Sizes: A 42, D 34, E 64, F 68, G 66, I 55, J 256, K 199. K is plain greedy.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7820,
+  "completion_tokens": 1190,
+  "reasoning_tokens": 275,
+  "cached_est": 2878,
+  "cost_discounted": 0.001051704,
+  "cost_official": 0.0223596,
+  "cost_official_nocache": 0.027540000000000002,
+  "llm_seconds": 757.043416261673
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
