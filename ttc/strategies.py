@@ -1,7 +1,7 @@
 """Test-time-compute adaptations. Each takes a Ctx and a spec dict and drives agents until the repo is final."""
 import threading, time, json
 from .agent import Agent, fn
-from . import ideas, jail
+from . import ideas, ideas2, jail
 
 CORE = """You are an autonomous research engineer working alone in a sandboxed Linux repository at /work (no network).
 Available: bash, Python 3.13 (numpy, scipy, sympy, networkx, pandas), gcc/g++, rustc/cargo, go, node. One CPU core and at most 60 seconds per command.
@@ -164,4 +164,47 @@ def swarm(ctx, spec):
     if time.time() < ctx.deadline:
         Agent(ctx, "closer", sys, max_turns=spec.get("closer_turns", 12)).loop(task_prompt(ctx))
 
-STRATEGIES = dict(single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
+def preplan2(ctx, spec):
+    pctx = _As(ctx, *spec["planner"]) if spec.get("planner") else ctx
+    ranked, axes, log = ideas2.tournament(pctx, ctx.task_text, spec.get("axes", 4), spec.get("options", 4), spec.get("matches", 24), spec.get("sharpen", 0),
+                                          files=ideas2.file_brief(ctx.workdir))
+    (ctx.logdir / "plan2.json").write_text(json.dumps(dict(ranked=ranked, axes=axes, log=log), indent=1))
+    turns = spec.get("turns", 40)
+    prompt = task_prompt(ctx)
+    if ranked:
+        prompt += f"""
+
+A planning committee broke the task into its {len(axes)} most consequential decisions, generated {len(ranked)} short competing bets, and ranked them by an Elo tournament of pairwise debates (each judged on expected gain over the obvious default):
+
+{ideas2.portfolio(ranked, axes)}
+
+How to use this: get the defaults working and committed first. Then work down the ranked bets: run a bet's quick check before investing in it, keep it only if your measurements confirm it, and drop it without regret otherwise. The committee could not run code: measurements beat rankings."""
+    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(prompt)
+
+def plantool2(ctx, spec):
+    turns = spec.get("turns", 40)
+    state = {"calls": 0}
+    def brainstorm(args, agent):
+        if state["calls"] >= spec.get("max_calls", 4):
+            return "brainstorm budget exhausted; proceed with what you have."
+        state["calls"] += 1
+        decision = str(args.get("decision", ""))[:1500]; default = str(args.get("current_approach", ""))[:1500]; ctxt = str(args.get("findings", ""))[:4000]
+        axis = dict(name="engineer's question", question=decision, default=default or "what the engineer is doing now")
+        extra = f"What the engineer has measured so far:\n<findings>\n{ctxt}\n</findings>\n" if ctxt else ""
+        ranked, axes, log = ideas2.tournament(ctx, ctx.task_text, n_options=spec.get("options", 6), n_matches=spec.get("matches", 8), fixed_axis=axis, extra=extra,
+                                              role=f"brainstorm{state['calls']}", seed=state["calls"])
+        if not ranked:
+            return "the committee produced nothing usable; proceed on your own judgement."
+        return f"{len(ranked)} distinct options generated and ranked by Elo tournament ({len(log)} pairwise debates), best first:\n" + "\n".join(
+            f"{k + 1}. **{d['title']}** (Elo {d['elo']:.0f}): {d['bet']}\n   quick check: {d['check']}" for k, d in enumerate(ranked[:4]))
+    tool = fn("brainstorm", "Ask an idea committee about ONE decision. Several independent thinkers propose short, genuinely different options that must beat your "
+              "current approach; the options are ranked by an Elo tournament of pairwise debates; you get the best four, each with a two-minute check. "
+              "They see the task but NOT your repository, so state the decision precisely and include your measurements.",
+              {"decision": {"type": "string", "description": "the single decision you face, one or two sentences"},
+               "current_approach": {"type": "string", "description": "what you do now / would do by default"},
+               "findings": {"type": "string", "description": "relevant measurements and observations so far"}}, ["decision", "current_approach"])
+    sys = CORE.format(turns=turns) + ("\nYou also have a `brainstorm` tool (an idea committee: short competing options for ONE decision, ranked by an Elo tournament). "
+          "Get a simple baseline working first, then call `brainstorm` on the decision that matters most for the score, and again when progress stalls. Test an option's quick check before investing in it.")
+    Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
+
+STRATEGIES = dict(preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)

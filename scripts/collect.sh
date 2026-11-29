@@ -3,12 +3,12 @@
 cd "$(dirname "$0")/.."
 python3 scripts/reeval.py >/dev/null 2>&1
 python3 scripts/pack.py >/dev/null
-for b in g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15; do
+for b in g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19 g20 g21 g22; do
   git fetch -q origin claude/ttc-$b 2>/dev/null || continue
   git archive origin/claude/ttc-$b results/raw 2>/dev/null | tar x --skip-old-files 2>/dev/null
   git archive origin/claude/ttc-$b results/raw 2>/dev/null | tar x --skip-old-files --wildcards '*judge.json' 2>/dev/null
 done
-echo "$(date +%H:%M) cells: $(find results/raw -name result.json | wc -l)/456  judged: $(find results/raw -name judge.json | wc -l)"
+echo "$(date +%H:%M) cells: $(find results/raw -name result.json | wc -l)/552  judged: $(find results/raw -name judge.json | wc -l)"
 # keep the collected results committed and pushed on the current branch
 git add results/raw >/dev/null 2>&1 && git commit -qm "Grid results: $(find results/raw -name result.json | wc -l) cells
 

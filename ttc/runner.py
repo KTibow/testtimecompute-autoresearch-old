@@ -19,6 +19,10 @@ ADAPTS = {
     "swarm3":        ("swarm",     dict(n=3, turns=25, closer_turns=8)),
     "swarm6":        ("swarm",     dict(n=6, turns=25, closer_turns=8)),
     "swarm3-notalk": ("swarm",     dict(n=3, turns=25, closer_turns=8, talk=False)),
+    # idea tournament v2: atomic bets on decision axes, judged against an explicit default (see ttc/ideas2.py)
+    "plan2-s":       ("preplan2",  dict(axes=3, options=3, matches=10, sharpen=0, turns=40)),
+    "plan2-l":       ("preplan2",  dict(axes=5, options=4, matches=30, sharpen=1, turns=40)),
+    "plan2-tool":    ("plantool2", dict(options=6, matches=8, turns=40)),
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
     "mix-plan":      ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40, planner=("glm-5.3", "high"))),
     "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),
