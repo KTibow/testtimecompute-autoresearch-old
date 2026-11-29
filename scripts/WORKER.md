@@ -5,6 +5,7 @@ following and nothing else. Do not modify source files. Never print, echo or com
 
 1. Start the worker detached from the repository root (it runs for a few hours and commits results under results/raw):
 
+       git checkout -B claude/ttc-gN        # required: pushes only succeed from a local branch with this name
        echo runs_worker.out >> .git/info/exclude
        INFERHUB_KEY=<key> nohup setsid bash scripts/worker.sh shards/gN.txt 6 claude/ttc-gN > runs_worker.out 2>&1 &
 
