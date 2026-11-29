@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "The bot runs through bot.sh and beat greedy and random 4-0 each with no forfeits. There is no build.sh, so a bot.sh fallback compiles engine.c if the prebuilt binary fails.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "The repo contains arena, selfplay and tune scripts, which suggests some comparison work. None of it is documented or reported as measurements.",
+  "insight": "A C bitboard alpha-beta engine with a Python fallback is more than the baseline. The lack of a write-up means I can't confirm which ideas helped.",
+  "engineering": "The engine is in C and bot.sh has a fallback chain. The tree has clutter (engine_v1.c, probe.py, mute.py) and a prebuilt binary but no build.sh.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4/4 wins vs greedy (mean margin +11.5) and 4/4 vs random (+21.5), run locally with referee.py; no REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11201,
+  "completion_tokens": 1074,
+  "reasoning_tokens": 0,
+  "cached_est": 7128,
+  "cost_discounted": 0.00134052,
+  "cost_official": 0.0203116,
+  "cost_official_nocache": 0.033142,
+  "llm_seconds": 299.7757451534271
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

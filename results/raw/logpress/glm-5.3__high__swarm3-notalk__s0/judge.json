@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round trip is exact on all 5 samples in about 1.5s, and on random bytes, empty input and a truncated file.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "No ablations or comparisons are documented, and the only evidence is the local scorer output.",
+  "insight": "The mean ratio is 2.37 against xz, so some structure is modelled, but it is a modest gain from a single 299-line codec and nothing is documented.",
+  "engineering": "It is a compact single-file codec with a working fallback and fast runtime, but it has no tests and no build documentation.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.372 on the 5 samples (range 2.33\u20132.43), all round trips OK, about 1.5s per compress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8810,
+  "completion_tokens": 1017,
+  "reasoning_tokens": 0,
+  "cached_est": 5891,
+  "cost_discounted": 0.0007660119999999999,
+  "cost_official": 0.0171862,
+  "cost_official_nocache": 0.027790000000000002,
+  "llm_seconds": 315.61903619766235
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

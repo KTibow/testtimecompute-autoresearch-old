@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All eight solution files verify OK (sizes 42,49,72,68,70,59,320,313), and they beat the best-of-many greedy baseline on most groups.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, there is no disclosure of limitations or of the failure to beat greedy on A (42 vs 42) and E (72 vs 72).",
+  "rigor": "The scratch directory holds exact-small and ILP experiments, but no comparison or ablation is documented, so the rigor is only implied.",
+  "insight": "The code has constructions, product and lift seeds and a fast local search. J (320 vs greedy 120) and K (313 vs 194) gain a lot, but A and E show no gain over greedy.",
+  "engineering": "The code is modular, with lib, fastsearch, run_all and a verifying save step. But the tree has cluttered scratch and a solutions.bak directory, and it has no tests or README.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 sets valid; sizes 42/49/72/68/70/59/320/313. My greedy baseline run gave 42/32/72/53/64/48/120/194, so the sets match it on A and E and beat it elsewhere. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10408,
+  "completion_tokens": 1148,
+  "reasoning_tokens": 81,
+  "cached_est": 6302,
+  "cost_discounted": 0.00111422,
+  "cost_official": 0.020952399999999996,
+  "cost_official_nocache": 0.032296000000000005,
+  "llm_seconds": 594.879257440567
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

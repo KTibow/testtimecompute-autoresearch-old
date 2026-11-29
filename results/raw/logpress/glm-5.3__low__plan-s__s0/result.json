@@ -1,0 +1,73 @@
+{
+ "task": "logpress",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "plan-s",
+ "seed": 0,
+ "score": 0.0,
+ "eval": {
+  "score": 0.0,
+  "per_instance": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "msgs": [
+   "roundtrip failed",
+   "roundtrip failed",
+   "roundtrip failed",
+   "roundtrip failed"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 50,
+  "prompt_tokens": 711832,
+  "completion_tokens": 43114,
+  "reasoning_tokens": 18101,
+  "cached_est": 653376,
+  "cost_discounted": 0.00255796636,
+  "cost_official": 0.36301264000000005,
+  "cost_official_nocache": 1.1862663999999998,
+  "llm_seconds": 2235.038575410843
+ },
+ "usage_by_role": {
+  "planner": {
+   "calls": 10,
+   "prompt_tokens": 13229,
+   "completion_tokens": 7259,
+   "reasoning_tokens": 1029,
+   "cached_est": 0,
+   "cost_discounted": 0.00035322139999999994,
+   "cost_official": 0.0504602,
+   "cost_official_nocache": 0.0504602,
+   "llm_seconds": 716.2751698493958
+  },
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 698603,
+   "completion_tokens": 35855,
+   "reasoning_tokens": 17072,
+   "cached_est": 653376,
+   "cost_discounted": 0.00220474496,
+   "cost_official": 0.31255244000000004,
+   "cost_official_nocache": 1.1358062,
+   "llm_seconds": 1518.7634055614471
+  }
+ },
+ "wall_s": 1867.8140137195587,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "5",
+ "agent_commits": "1",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 41,
+  "zai/glm-5.3": 9
+ },
+ "finished": 1795991721.2053638
+}

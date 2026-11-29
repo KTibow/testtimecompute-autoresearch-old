@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip FAILED on all 5 samples when I ran check_local.py, so every ratio is 0.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, and the submission is broken.",
+  "rigor": "No ablations are documented, and the lossless check evidently was not passed.",
+  "insight": "The outputs for samples 1, 3, 4 and 5 are smaller than xz, which hints at some modelling. Because the round trip fails, none of it counts.",
+  "engineering": "The repo contains stray prof.py, and there is no fallback or verification. Sample 2 output is larger than xz.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: round trip FAILED on all 5 samples; REPORT.md is absent.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5539,
+  "completion_tokens": 888,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.0006535919999999999,
+  "cost_official": 0.0152132,
+  "cost_official_nocache": 0.019958,
+  "llm_seconds": 15.305538177490234
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

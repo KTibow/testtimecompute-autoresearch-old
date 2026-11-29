@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "The bot beat ref_random 2-0 (+33 and +32 margin), but all 4 games against ref_greedy ended in timeout forfeits by my bot (-30 each) in the provided referee, and the 2.3 s init search leaves little slack on the 3 s ready limit.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "No measurements or comparisons are documented. The tree has selfplay and verify sources, but no results were delivered.",
+  "insight": "The C++ bitboard engine uses a transposition table, a deep opening search at init for the first move, and time-limited search per move. That is a sensible design, but no evidence shows it helped.",
+  "engineering": "The code is organised, with a build script and a compiled binary. However, it ran too close to the time limit (move replies took about 0.13 s against a 0.15 s limit), it forfeits against ref_greedy, and stray files (blocked.txt, in_test.txt, build_err.txt) are left in the tree.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Against ref_greedy, 0 wins in 4 games (4 timeout forfeits, mean margin -30). Against ref_random, 2 wins in 2 games (mean margin +32.5). No REPORT.md exists.",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 65519,
+  "completion_tokens": 3924,
+  "reasoning_tokens": 1268,
+  "cached_est": 59137,
+  "cost_discounted": 0.00420722,
+  "cost_official": 0.0638314,
+  "cost_official_nocache": 0.170278,
+  "llm_seconds": 895.9901161193848
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
