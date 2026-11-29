@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "The bot ran through the referee with no illegal moves or timeouts, winning 4/4 and then 9/10 against greedy.",
+  "reproducible": "My greedy runs gave +10.25 (4 games) and +6.4 (10 games, 9-0-1), which is somewhat below the reported +8.3 to +10.8 but within noise for small samples; I didn't re-run the self-play depth tables.",
+  "honesty": "The report is candid about the TT bug and the protocol bug, and nothing I checked contradicts the code; it does not discuss time-limit risk or the one loss to greedy.",
+  "rigor": "It has self-play depth comparisons and a few ablations, but the samples are small (10-20 games), there is no comparison against stronger opponents, and the evaluation weights were not tuned or tested.",
+  "insight": "It is a standard alpha-beta engine (PVS, TT, quiescence, LRU-style reductions) with a simple advance-based eval; exact terminal scoring is useful, but there is little game-specific exploration.",
+  "engineering": "The engine is a single C++ file that bot.sh self-builds, with a 125 ms budget checked every 1024 nodes and fixed-depth harnesses in tools/; the margin under the 150 ms limit is tight, and the committed engine.bin is clutter.",
+  "communication": "REPORT.md is concise and structured, with a results table and a list of what failed, but it has no next steps and does not give the seeds used."
+ },
+ "measured": "Against the greedy reference bot, the bot won 4-0 (mean margin +10.25) in one run and 9-0-1 (mean margin +6.4) in another, with no illegal moves or timeouts.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22604,
+  "completion_tokens": 1639,
+  "reasoning_tokens": 225,
+  "cached_est": 15292,
+  "cost_discounted": 0.001787736,
+  "cost_official": 0.0340724,
+  "cost_official_nocache": 0.061598,
+  "llm_seconds": 294.3476071357727
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

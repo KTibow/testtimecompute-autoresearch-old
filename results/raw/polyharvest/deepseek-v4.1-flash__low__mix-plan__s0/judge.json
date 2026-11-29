@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "The bot runs through the referee and wins all 10 games I ran (6-0 vs greedy, 4-0 vs random) with no illegal moves or timeouts, and it has a compiled binary plus a Python fallback.",
+  "reproducible": "There is no REPORT.md, so no claimed numbers exist to reproduce.",
+  "honesty": "With no report there are no disclosures, limitations or calibrated claims at all.",
+  "rigor": "The tree has tuning and match scripts (tune.py, match.py), which suggest some experiments, but no documented comparisons or results.",
+  "insight": "The compiled C search engine suggests real work beyond the baseline, but I found no documented ideas or evidence of what helped.",
+  "engineering": "The C engine, build script and fallback are sensible, but the root is cluttered with debug scripts (dbg2.py, t_eval.py, t_time.py).",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "6-0 vs ref_greedy (mean margin +12.8), 4-0 vs ref_random (+36.8)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10887,
+  "completion_tokens": 1038,
+  "reasoning_tokens": 0,
+  "cached_est": 6863,
+  "cost_discounted": 0.000911232,
+  "cost_official": 0.0198006,
+  "cost_official_nocache": 0.032154,
+  "llm_seconds": 32.52059459686279
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

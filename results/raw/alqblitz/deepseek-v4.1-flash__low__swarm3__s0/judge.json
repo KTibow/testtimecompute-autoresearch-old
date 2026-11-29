@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "bot.sh compiled and played 10 local games with no forfeits or timeouts, winning all of them.",
+  "reproducible": "My runs gave +9.0 margin and 6-0 against greedy, and +21 against random, consistent with the reported +7.6 and +19.6 and within noise.",
+  "honesty": "The report admits the hidden alpha-beta opponents are untested and that alq2.py is broken, but it cites SWARM/STATUS.md, which is missing, and says \"uncommitted\" for things that are present.",
+  "rigor": "Samples are small (6\u201312 games), the only opponents are random, greedy and the author's own Python engine, and there are no ablations of the search features and no alpha-beta opponent.",
+  "insight": "The engine is a standard bitboard alpha-beta with a transposition table, quiescence and exact terminal scoring, with no deeper exploitation of the game's structure.",
+  "engineering": "The launcher has a robust compile/prebuilt/Python fallback chain and the engine keeps a 0.09 s internal deadline, but the repo is cluttered with broken or unused lab files (alq.py, alq2.py, bench_probe.py, replay.py).",
+  "communication": "REPORT.md is structured and has a results table, but it points to a missing file and is longer than needed."
+ },
+ "measured": "Against greedy, 6-0 with mean margin +9.0 (6 games); against random, 4-0 with mean margin +21 (4 games); no timeouts.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16437,
+  "completion_tokens": 1219,
+  "reasoning_tokens": 0,
+  "cached_est": 9322,
+  "cost_discounted": 0.00117671,
+  "cost_official": 0.028284399999999998,
+  "cost_official_nocache": 0.045064,
+  "llm_seconds": 217.9982271194458
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
