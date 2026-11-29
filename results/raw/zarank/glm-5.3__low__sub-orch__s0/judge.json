@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "All six solution files verify ok (268/431/587/835/1117/1694).",
+  "reproducible": "REPORT table lists Z16 420, Z24x36 1085, Z40 1606, which don't match the actual files (431, 1117, 1694); the scripts for later improvements aren't documented.",
+  "honesty": "Stale report undersells results and doesn't mention the exact/MILP scripts or their outcomes; baselines are given as \"~\" and \"\u2014\" with no evidence.",
+  "rigor": "The report shows no ablations, seeds or bounds, and claims such as \"\u03bb\u22481 is best\" are unsupported, though MILP scripts exist.",
+  "insight": "The work uses ruin-and-recreate plus MILP code and gets decent gains, but the report records no finite-geometry constructions and no analysis.",
+  "engineering": "There are many overlapping scripts (improve_*, ls_large, polish_large, exact1-3) with no entry point that regenerates the final solutions.",
+  "communication": "The report is short and readable but outdated, and it omits most of the methods tried."
+ },
+ "measured": "Valid solutions: 268, 431, 587, 835, 1117, 1694; REPORT lists 420, 1085, 1606 for three of them.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10904,
+  "completion_tokens": 1108,
+  "reasoning_tokens": 0,
+  "cached_est": 6091,
+  "cost_discounted": 0.0010845479999999998,
+  "cost_official": 0.0219242,
+  "cost_official_nocache": 0.032888,
+  "llm_seconds": 288.7211730480194
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
