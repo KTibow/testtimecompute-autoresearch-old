@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files verify ok with zar_common (268/431/592/849/1109/1693).",
+  "reproducible": "Totals match the report exactly and greedy runs; the LNS results are stochastic and no seeds or run logs for it are provided, and the UB claims could not be checked.",
+  "honesty": "The report flags the unverified upper bounds and the lack of optimality proofs, though it leaks internal \"SWARM/A2 lane\" references to files that aren't in the repo.",
+  "rigor": "It compares greedy, SA, LNS and MILP, but with single runs, no multi-seed statistics and no ablations.",
+  "insight": "It correctly finds that finite-geometry seeds are poor for skewed weights, and it uses exact MILP neighbourhood LNS on top of SA seeds, which gave about +7% over greedy.",
+  "engineering": "The code is split into tools, exact and a3, but it has scratch outputs, no single reproduce script, and no tests.",
+  "communication": "The report is concise and well structured, with a clear table, methods and open items."
+ },
+ "measured": "Mean ratio vs greedy \u22481.07 (268/431/592/849/1109/1693 vs greedy 264/401/542/778/1053/1557), all valid",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18053,
+  "completion_tokens": 1332,
+  "reasoning_tokens": 86,
+  "cached_est": 12989,
+  "cost_discounted": 0.001622688,
+  "cost_official": 0.0260458,
+  "cost_official_nocache": 0.049426,
+  "llm_seconds": 79.86151552200317
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

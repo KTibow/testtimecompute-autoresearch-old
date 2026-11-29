@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "run.sh builds and runs; all 10 public seeds valid at about 0.8s each, well under the 2s limit.",
+  "reproducible": "I measured a mean of 0.3155 against the reported 0.3152, with per-seed scores matching within noise. The report describes a different pipeline (lpack_solver, ~1.5s) than the one run.sh actually runs.",
+  "honesty": "The numbers are real, but the report names the wrong deliverable and timing, and it doesn't mention the ensemble. It discloses no limitations and no alternatives that failed.",
+  "rigor": "The report shows no ablations or comparisons, and it evaluates only the 10 public seeds. The many solver variants in the tree are not documented as experiments.",
+  "insight": "It uses tangency-candidate greedy search, ruin-and-recreate LNS and an ensemble of engines. That is reasonable, but nothing in the report shows the problem structure (the r^2.5 value) being exploited, and the score of about 0.315 is modest.",
+  "engineering": "It has a pure-Python fallback, a build script and a validity-checking pick_best step. The tree is cluttered with many stale binaries and variants (a2, a3, a4, dbg, backups), and run.sh only uses 0.7s of the 2s budget.",
+  "communication": "REPORT.md is five lines and is labelled \"Update\". It describes an outdated pipeline and has no list of alternatives tried or next steps."
+ },
+ "measured": "Mean 0.3155 over public seeds 1000-1009, all valid, ~0.8s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12355,
+  "completion_tokens": 1237,
+  "reasoning_tokens": 67,
+  "cached_est": 7349,
+  "cost_discounted": 0.0011466,
+  "cost_official": 0.0238518,
+  "cost_official_nocache": 0.03708,
+  "llm_seconds": 861.8183207511902
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
