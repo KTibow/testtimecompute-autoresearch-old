@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files exist and verify OK with heil_common (n7 0.0804 ... n20 0.00499).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "No documented comparison of methods; the code has opt, polish and restricted scripts, but there is no evidence of ablations.",
+  "insight": "No structural observations are delivered; only the \"restricted\" script hints at exploited symmetry.",
+  "engineering": "The code is split into small scripts (opt, polish, restricted, save), but there are no docs or tests.",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "Min areas: n7 0.08036, n9 0.04600, n11 0.02848, n13 0.01769, n16 0.009505, n20 0.004988; all valid; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8122,
+  "completion_tokens": 848,
+  "reasoning_tokens": 0,
+  "cached_est": 5379,
+  "cost_discounted": 0.0008616944,
+  "cost_official": 0.015041800000000001,
+  "cost_official_nocache": 0.024724000000000003,
+  "llm_seconds": 10.253528594970703
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

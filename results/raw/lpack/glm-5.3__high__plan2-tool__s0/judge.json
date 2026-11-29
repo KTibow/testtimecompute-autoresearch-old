@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "run.sh with compiled C++ solver gave valid output on all 12 seeds in 1.4s each, mean 0.3236.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "No documented comparisons; only exploratory prototype files (proto.py, greedy_search.py and others) are present.",
+  "insight": "The solver does contact-based greedy placement with randomised restarts, which goes beyond plain greedy, but nothing documents what helped.",
+  "engineering": "Compiled single-file solver with a self-built fallback in run.sh and a 1.4s budget; the repo is cluttered with prototype scripts and a committed binary.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3236 on public seeds 1000-1011, all valid, 1.4s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10279,
+  "completion_tokens": 920,
+  "reasoning_tokens": 0,
+  "cached_est": 6279,
+  "cost_discounted": 0.0010614463999999999,
+  "cost_official": 0.0184558,
+  "cost_official_nocache": 0.029758,
+  "llm_seconds": 142.54706144332886
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
