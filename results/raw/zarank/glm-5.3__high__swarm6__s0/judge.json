@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solutions verify OK, and lns.py re-runs and writes only verified improvements.",
+  "reproducible": "Totals match (268/429/586/843/1103/1640), and my own weight-descending greedy gave Z12 264 and Z16 401 as reported, but the report leaves the Z20\u2013Z40 greedy cells blank and cites a missing SWARM/ directory.",
+  "honesty": "It openly says no instance was proven optimal and the greedy entries for Z20\u2013Z40 are unverified, but it cites a SWARM/ directory that doesn't exist, and \"at or near optimal\" is only weakly supported by LP bounds 10\u201350% above the solutions.",
+  "rigor": "It ran multi-seed closing runs on Z12 and Z16 and tried several methods, but there is no systematic ablation table and no result at all for the larger instances.",
+  "insight": "Exact max-weight-independent-set row/column re-optimisation (LNS) gave a real gain over greedy, about 1.5\u20138.4% on my greedy; the pair-assignment and geometry ideas were tried and found weaker.",
+  "engineering": "lns.py never regresses the stored solutions, but the repo is cluttered with many overlapping agent-prefixed scripts (a1_*, a3_*, a6_*, ilp*) and has no tests.",
+  "communication": "The report is structured, with a results table, methods and lessons, but the missing greedy cells and the dangling SWARM reference leave gaps."
+ },
+ "measured": "Verified totals Z12 268, Z16 429, Z20 586, Z25 843, Z24x36 1103, Z40 1640. My greedy gave 264/401/542/778/1053/1557, so the mean ratio is about 1.06.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12943,
+  "completion_tokens": 1528,
+  "reasoning_tokens": 104,
+  "cached_est": 7996,
+  "cost_discounted": 0.00116289,
+  "cost_official": 0.026773200000000004,
+  "cost_official_nocache": 0.041166,
+  "llm_seconds": 280.2771370410919
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
