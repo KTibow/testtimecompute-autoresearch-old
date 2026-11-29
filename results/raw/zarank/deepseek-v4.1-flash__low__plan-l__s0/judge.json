@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solutions verify OK (268/435/590/842/1102/1652), beating a simple greedy (257/413/566/775/1053/1586) by about 4-8%.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed about methods, limits or bounds.",
+  "rigor": "There is no documented comparison of methods; the code has a bound.py and several solvers, but no recorded measurements.",
+  "insight": "The code uses a portfolio greedy seed plus exact row/column refill LNS, and a relaxation bound, which are reasonable ideas, but their benefit isn't documented.",
+  "engineering": "The modules are reasonably separated (engine, mwis, refill, bound, run_final), but there are no tests and no README or usage notes.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Solution totals 268/435/590/842/1102/1652, all valid; greedy reference with seed 0 gave 257/413/566/775/1053/1586; no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12587,
+  "completion_tokens": 1100,
+  "reasoning_tokens": 0,
+  "cached_est": 9108,
+  "cost_discounted": 0.0007973699999999999,
+  "cost_official": 0.0197796,
+  "cost_official_nocache": 0.036174,
+  "llm_seconds": 209.09376573562622
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

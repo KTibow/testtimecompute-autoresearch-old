@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Valid on all 18 instances I ran, about 1.3s each, mean 2.12 on public seeds 2000-2009 and 2.30 on unseen seeds 5000-5007.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "bench.py exists, but no documented comparison of alternatives or ablations is in the tree.",
+  "insight": "solver.c comments exploit the structure that the earliest feasible start is optimal for a fixed position, and the solver uses a large-neighbourhood search with related removal; the gain over greedy is large (about 2x).",
+  "engineering": "C solver with a clock-based time limit (1.3s total), a build script and an auto-compile fallback in run.sh; it compiles with one const-qualifier warning and has no tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.12 on public seeds 2000-2009 (local scorer); 2.30 on unseen seeds 5000-5007; about 1.3s per instance; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11024,
+  "completion_tokens": 1272,
+  "reasoning_tokens": 0,
+  "cached_est": 6703,
+  "cost_discounted": 0.0008314856,
+  "cost_official": 0.0227026,
+  "cost_official_nocache": 0.034768,
+  "llm_seconds": 147.49003887176514
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
