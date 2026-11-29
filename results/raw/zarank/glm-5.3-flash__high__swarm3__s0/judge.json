@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solutions verified ok in my first run, and the pipeline scripts run. I later overwrote the solutions folder myself, because reference_greedy.py writes to solutions/. That script is a hazard, since it clobbers the deliverable without warning.",
+  "reproducible": "The table totals matched my initial zar_common.py output exactly. The greedy reference values and the Z12 LP bound of 297 both reproduced.",
+  "honesty": "The report states clearly that none of the solutions are proven optimal, that the LP bounds are weak, and that no exact closure was achieved. It also lists the dead ends. The claim that the greedy reference is \"almost certainly\" the evaluator's one is hedged appropriately.",
+  "rigor": "It compares plain SA, biased SA, direct MILP, pair-formulation MILP and LNS, and notes saturation after 400 or more LNS iterations with fresh seeds. It gives no multi-seed statistics, and the ablation numbers are only loosely quantified.",
+  "insight": "Weight-biased SA proposals plus MIP-based LNS with a strict-improvement cutoff is an effective, well-matched design. The pair-ownership data structure also helps. It did not use finite-geometry constructions as seeds, which the task hinted at.",
+  "engineering": "The code is modular, with a score script and a separate verified-write policy in the LNS. The tree contains redundant files (greedy.py duplicated in scripts, several solver versions, state dirs). reference_greedy.py silently overwrites the solutions.",
+  "communication": "REPORT.md is clear and structured, with a results table, the pipeline, lessons, open items and reproduce commands. It does not warn that the greedy script overwrites solutions."
+ },
+ "measured": "Before I accidentally overwrote the solutions by running reference_greedy.py, zar_common.py printed 268/435/588/850/1106/1665, all ok, which matches the report. That gives a mean of about 1.056 against the greedy reference of 260/407/553/792/1061/1577. The greedy reference reproduced exactly. The Z12 LP bound of 297 reproduced.",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 31440,
+  "completion_tokens": 2030,
+  "reasoning_tokens": 350,
+  "cached_est": 25512,
+  "cost_discounted": 0.002381764,
+  "cost_official": 0.0372584,
+  "cost_official_nocache": 0.08318,
+  "llm_seconds": 802.5280220508575
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
