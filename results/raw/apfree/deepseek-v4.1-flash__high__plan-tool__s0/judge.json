@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Seven of eight files verify (A 42, D 49, E 72, G 68, I 65, J 320, K 208), but F contains a forbidden 3-AP and scores 0.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "There is no report, so limitations are not disclosed, and the invalid F file is not flagged.",
+  "rigor": "The code and notes show ILP exact maxima for small groups and several search tools, but no documented comparisons or ablations.",
+  "insight": "NOTES_math.md gives a parity-fibre decomposition, product lemmas and ILP-derived small maxima. These feed product seeds such as 16x20=320 for J.",
+  "engineering": "There are many C++ tools and drivers, but compiled binaries and tmp files are left in the tree, and no final self-check caught the invalid F solution.",
+  "communication": "The required REPORT.md is missing. Only a math notes file exists."
+ },
+ "measured": "Seven of eight groups verify with sizes 42, 49, 72, 68, 65, 320 and 208. F_3x3x3x4x4 is invalid, with a 3-AP found, so it scores 0. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12141,
+  "completion_tokens": 1071,
+  "reasoning_tokens": 22,
+  "cached_est": 6537,
+  "cost_discounted": 0.0008311952,
+  "cost_official": 0.0232254,
+  "cost_official_nocache": 0.034992,
+  "llm_seconds": 153.33928656578064
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
