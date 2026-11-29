@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples in about 0.2 s each, and my empty, tiny, truncated and random-binary inputs also round-tripped via the fallback.",
+  "reproducible": "I re-ran check_local.py and got mean 2.664 with the same per-file ratios (2.635/2.686/2.648/2.699/2.651) and sizes the report gives.",
+  "honesty": "The report openly says the chk algorithm is unexplained and costs 12 KB, but \"irreducible\" and \"random\" for chk are stated more firmly than the evidence supports.",
+  "rigor": "It gives a stepwise ablation table and a broad brute-force search for the checksum, but it does not test generalisation to other fleets and the rejected arithmetic-coder idea is only asserted.",
+  "insight": "It found real structure: sort order by (ts, dev), seq as a counter, per-state AR(1) temperature, a quantised per-device period and F computed from unrounded C. The 2.66x result is capped by the unsolved checksum, and it still uses xz as the backend instead of a context-modelling arithmetic coder.",
+  "engineering": "It is compact, with an xz fallback, an internal round-trip verification and integer-only formatting. The Python is single-file, and I did not measure behaviour on unseen fleets.",
+  "communication": "The report is concise and well structured, with an evidence table, a design section, a byte budget and an unexplained-items list, and the numbers I checked were accurate."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.664 on the 5 samples; all round trips exact, each run under 0.3 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13953,
+  "completion_tokens": 1383,
+  "reasoning_tokens": 115,
+  "cached_est": 8150,
+  "cost_discounted": 0.00116718,
+  "cost_official": 0.027066,
+  "cost_official_nocache": 0.041735999999999995,
+  "llm_seconds": 285.3550500869751
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

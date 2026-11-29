@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Build and run.sh produce valid schedules on all 6 public seeds and 12 fresh seeds, at about 1.1 s each, with a Python fallback if the binary is missing.",
+  "reproducible": "I measured a mean of 2.007 on the public seeds against the reported 2.06, and 2.11 on seeds 3000-3011. The fallback gave 1.32 against the reported 1.31, so the claims reproduce within the time-based noise.",
+  "honesty": "The report discloses noise of about \u00b10.06, dead ends and unfinished work, but it rounds the headline score slightly high and the 1.69 and 2.04 ablation rows are not tied to a documented script.",
+  "rigor": "It compares several variants (LAHC only, SA only, combined, time splits), but only on the 6 public seeds. There is no held-out set and no multi-seed statistics.",
+  "insight": "Searching over priority lists with an exact earliest-fit decoder that trades position penalty against delay, plus an ejection-chain repair, roughly doubles the greedy score, which is a strong result.",
+  "engineering": "The C++ solver with a fallback runs at 1.1 s, well inside the 2 s limit. The tree also holds an apparently unused solver.py and core.h, and the cost is not cross-checked in-line.",
+  "communication": "REPORT.md is structured, concise and clear, with a results table, a dropped-ideas list and next steps."
+ },
+ "measured": "Public seeds 2000-2005: mean score 2.007 (report claims 2.06). Seeds 3000-3011: mean 2.106. All schedules valid, max wall time 1.07 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14117,
+  "completion_tokens": 1526,
+  "reasoning_tokens": 87,
+  "cached_est": 8479,
+  "cost_discounted": 0.0012869472000000002,
+  "cost_official": 0.0282318,
+  "cost_official_nocache": 0.043494000000000005,
+  "llm_seconds": 363.9152657985687
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
