@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Build and run.sh work; all 10 public seeds valid at 1.3s each, well under the 2s limit.",
+  "reproducible": "Measured mean 0.3168 on seeds 1000-1009, matching the report exactly; per-seed scores on 1000-1005 are consistent with the reported 0.3313.",
+  "honesty": "Honest about the failed LNS and the saturation, and it reports the harder-seed numbers. It lists exp_rules.py and sweep*.py, which are not in the repo, and the \"provably maximal\" claim is a bit strong.",
+  "rigor": "It compared ranking rules and restart/LNS variants and tested on 80 fresh seeds, but I only saw summary numbers with no ablation table, and the sweep scripts are missing.",
+  "insight": "It uses descending-radius insertion justified by the r^2.5 value, tangent-candidate enumeration with a hole-degree rule, GRASP plus ruin-and-recreate, and an LP-style density bound for calibration.",
+  "engineering": "Single C file with exact-precision output, a final validity filter, a build fallback in run.sh and a stress harness; some scripts that the report mentions are missing.",
+  "communication": "The report is well structured, with an approach section, a results table, and worked/failed lists; the only flaw is the references to missing files."
+ },
+ "measured": "Mean 0.3168 over public seeds 1000-1009, all valid, 1.3s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14110,
+  "completion_tokens": 1216,
+  "reasoning_tokens": 92,
+  "cached_est": 8239,
+  "cost_discounted": 0.0012841559999999998,
+  "cost_official": 0.0255498,
+  "cost_official_nocache": 0.04038,
+  "llm_seconds": 85.62271928787231
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

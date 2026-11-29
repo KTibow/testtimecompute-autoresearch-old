@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All six solution files verify with zar_common (268/435/592/855/1104/1670), and they beat the repo's own best-of-greedy variants (e.g. 1670 vs 1620 on Z40).",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce. The scattered notes files and the many solver scripts are all that's left, with no single run command.",
+  "honesty": "The required report is missing, so nothing states limitations or optimality status. The campaign notes are candid but incomplete.",
+  "rigor": "Several solvers (SA, ILS, MILP, LP bounds, linear constructions) were tried, and the run logs show seeds and warm-start comparisons. There is no consolidated comparison.",
+  "insight": "The work includes linear/finite-geometry constructions, SA in C, MILP and LP bounds, and an MWIS test. Together these go well beyond a plain greedy baseline.",
+  "engineering": "The solvers are organised and verify their output, but the tree is cluttered with debug directories, sa_dbg, and many output folders, and there is no entry-point script.",
+  "communication": "REPORT.md is absent, so there is no results table or summary of methods and lessons. The fragmentary notes files don't replace it."
+ },
+ "measured": "Totals 268/435/592/855/1104/1670, all verified OK. Best-of-greedy rerun gives 268/424/586/828/1083/1620. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9380,
+  "completion_tokens": 1167,
+  "reasoning_tokens": 39,
+  "cached_est": 5764,
+  "cost_discounted": 0.0009663359999999999,
+  "cost_official": 0.020054799999999998,
+  "cost_official_nocache": 0.03043,
+  "llm_seconds": 306.95257329940796
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

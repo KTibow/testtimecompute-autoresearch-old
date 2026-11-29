@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Bot builds and plays valid games through the referee; it beat ref_greedy 5-1-0 and ref_random 3-0-0, with fast moves.",
+  "reproducible": "My runs gave margin +4.33 vs greedy (report: +5.75 over 8 games) and +30.7 vs random (report: +28.9), both within noise.",
+  "honesty": "The report admits the small sample sizes, the unswept widen parameter and the lack of tuning, and shows the earlier 7-1-4 result. It has no data for the claim that the probabilistic eval was worth about +4.5 margin.",
+  "rigor": "Samples are only 6-12 games and there are no ablations beyond the fixed-weight versus probabilistic eval. Self-play is described only as \"~\u00b11 placement\", and the two stronger hidden bots are not emulated.",
+  "insight": "The phase-adaptive evaluation uses q^(4-k) with q = own remaining moves / empty cells, which captures tempo and collapses to the exact score on a full board. It is paired with exact endgame solving.",
+  "engineering": "C++ alpha-beta with TT, incremental counters, a time check and a compile fallback in bot.sh, plus a verify mode against brute force. The prebuilt binary is committed, and the 0.10 s budget leaves margin under the 0.15 s limit.",
+  "communication": "REPORT.md is concise and structured, with a results table and next steps."
+ },
+ "measured": "Beat ref_greedy 5W-1D-0L (mean margin +4.33) over 6 games and ref_random 3-0-0 (mean margin +30.7) over 3 games.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13954,
+  "completion_tokens": 1230,
+  "reasoning_tokens": 0,
+  "cached_est": 8039,
+  "cost_discounted": 0.00105469,
+  "cost_official": 0.025737799999999998,
+  "cost_official_nocache": 0.040208,
+  "llm_seconds": 517.7955758571625
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
