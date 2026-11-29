@@ -1,0 +1,75 @@
+{
+ "task": "lpack",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "single",
+ "seed": 0,
+ "score": 0.2997414192124189,
+ "eval": {
+  "score": 0.2997414192124189,
+  "per_instance": [
+   0.33123433927388063,
+   0.375595719244687,
+   0.302247462976907,
+   0.27553442070418127,
+   0.3186432980642081,
+   0.08164570630274966,
+   0.3060014491429937,
+   0.34666152444598375,
+   0.3558127372183031,
+   0.304037534750295
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 40,
+  "prompt_tokens": 806696,
+  "completion_tokens": 77816,
+  "reasoning_tokens": 48692,
+  "cached_est": 802856,
+  "cost_discounted": 0.0009173335999999999,
+  "cost_official": 0.05930843999999999,
+  "cost_official_nocache": 0.16769399999999998,
+  "llm_seconds": 314.1335816383362
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 806696,
+   "completion_tokens": 77816,
+   "reasoning_tokens": 48692,
+   "cached_est": 802856,
+   "cost_discounted": 0.0009173335999999999,
+   "cost_official": 0.05930843999999999,
+   "cost_official_nocache": 0.16769399999999998,
+   "llm_seconds": 314.1335816383362
+  }
+ },
+ "wall_s": 688.6623921394348,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 40
+ },
+ "finished": 1795988055.9296875,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

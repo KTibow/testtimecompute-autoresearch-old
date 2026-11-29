@@ -1,0 +1,173 @@
+{
+ "task": "alqblitz",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "swarm3-notalk",
+ "seed": 0,
+ "score": 0.27506680204041034,
+ "eval": {
+  "score": 0.27506680204041034,
+  "games": [
+   {
+    "opp": "ref_bot.py random",
+    "side": "X",
+    "margin": 17,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py random",
+    "side": "O",
+    "margin": 22,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "X",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "O",
+    "margin": -21,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": -10,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": -19,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": -1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": -16,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": -9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": -9,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 4,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1623365,
+  "completion_tokens": 105436,
+  "reasoning_tokens": 54100,
+  "cached_est": 1478555,
+  "cost_discounted": 0.005578743800000001,
+  "cost_official": 0.8736501000000005,
+  "cost_official_nocache": 2.7366294,
+  "llm_seconds": 3832.4926755428314
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 392199,
+   "completion_tokens": 26650,
+   "reasoning_tokens": 13774,
+   "cached_est": 351916,
+   "cost_discounted": 0.0012562049200000001,
+   "cost_official": 0.22292444,
+   "cost_official_nocache": 0.6663386,
+   "llm_seconds": 975.9776163101196
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 542284,
+   "completion_tokens": 35184,
+   "reasoning_tokens": 18966,
+   "cached_est": 480374,
+   "cost_discounted": 0.0014437708800000004,
+   "cost_official": 0.30873596,
+   "cost_official_nocache": 0.9140071999999998,
+   "llm_seconds": 1008.2841317653656
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 641653,
+   "completion_tokens": 40402,
+   "reasoning_tokens": 18967,
+   "cached_est": 605559,
+   "cost_discounted": 0.0026592157199999997,
+   "cost_official": 0.31307865999999995,
+   "cost_official_nocache": 1.0760830000000001,
+   "llm_seconds": 1510.6400346755981
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 47229,
+   "completion_tokens": 3200,
+   "reasoning_tokens": 2393,
+   "cached_est": 40706,
+   "cost_discounted": 0.00021955228,
+   "cost_official": 0.02891104,
+   "cost_official_nocache": 0.08020060000000001,
+   "llm_seconds": 337.59089279174805
+  }
+ },
+ "wall_s": 1927.807114124298,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "7",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 63,
+  "zai/glm-5.3": 20
+ },
+ "finished": 1795987992.1485,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}
