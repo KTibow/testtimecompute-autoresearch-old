@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "I ran heil_common.py and all six files are valid with the correct counts; the driver also runs and resumes.",
+  "reproducible": "The table values match the verifier output exactly, and re-running the driver reproduced and slightly improved the n=7 incumbent.",
+  "honesty": "It admits the reference is a crude proxy, but it says most points sit on the boundary. I counted only 2 of 11, 3 of 16 and 4 of 9 on the boundary. The n=20 tuning finding (slow beta growth) appears only in scratch notes, not in the report.",
+  "rigor": "The report has anecdotal comparisons (SLP vs. descent, random vs. descent) but no seed statistics or systematic ablations. Its ratios use a weak 300-shot random baseline, and there is no evidence of global optimality.",
+  "insight": "The batched soft-min ascent with basin hopping is sensible, and it noticed the reflex corner and degenerate tight triangles. It did no symmetry exploitation or active-set analysis, and the structural claims are loose.",
+  "engineering": "The code is modular and resumable with a verification script. The scratch directory is cluttered and the old prototype heil_opt.py is dead code.",
+  "communication": "The report is well structured, with a table, methods, what worked and a file list. Its structural claims are partly inaccurate, and the n=20 insights are missing."
+ },
+ "measured": "All six solutions verify OK; areas 0.08035, 0.03848, 0.02528, 0.01969, 0.01189, 0.007606, matching REPORT. The n=7 driver resumed and improved slightly to 0.080355.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13314,
+  "completion_tokens": 1436,
+  "reasoning_tokens": 105,
+  "cached_est": 7838,
+  "cost_discounted": 0.0016073200000000002,
+  "cost_official": 0.0268796,
+  "cost_official_nocache": 0.040988,
+  "llm_seconds": 317.4979496002197
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
