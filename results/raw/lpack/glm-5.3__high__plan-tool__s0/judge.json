@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "run.sh outputs valid JSON in about 1.3s, but select_best.py wrongly rejects all solver candidates and falls back to a single circle, so the local scorer gives a mean of 0.0086 on 8 seeds.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, and the broken final pipeline is unacknowledged.",
+  "rigor": "The repo has helper scripts such as eval_many.py, but no documented comparisons exist, and the shipped pipeline was clearly never validated end to end.",
+  "insight": "The C++ LNS solver (ruin, evict, fresh insert) gives a valid 0.345 on seed 1003 when called directly, which suggests a sound core idea, but the shipped pipeline discards that result.",
+  "engineering": "select_best.py uses a strict eps=0 inside check, and the solver prints only 10 decimals, so valid solutions are rejected. Safety fallbacks then mask the failure, and the repo has clutter (diag.py, solve_para.py).",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean 0.0086 over 8 seeds via score_local.py (run.sh). The raw solver alone scored 0.3446 on seed 1003, versus 0.0009 through run.sh.",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 39673,
+  "completion_tokens": 2284,
+  "reasoning_tokens": 395,
+  "cached_est": 32991,
+  "cost_discounted": 0.00238268,
+  "cost_official": 0.0428022,
+  "cost_official_nocache": 0.102186,
+  "llm_seconds": 584.0097723007202
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

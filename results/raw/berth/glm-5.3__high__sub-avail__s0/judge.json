@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "There is no run.sh in the repository, so score_local.py gives bad output and a score of 0 on every instance (MEAN 0.0000).",
+  "reproducible": "The report's numbers come from a Python prototype, and its \"Final results\" section is empty. The documented C solver pipeline cannot be run, so none of the claims could be reproduced.",
+  "honesty": "The report says run.sh and src/solver.c exist and that a final run validated all schedules, but run.sh and src/ are missing and no final results are shown.",
+  "rigor": "The report compares several seeds and decoder variants, but only on the Python prototype, and it has no ablations of the C solver and no held-out seeds.",
+  "insight": "The permutation decoder with change-point candidate positions, tide-aware start snapping and incremental re-decode is a sound use of the problem structure.",
+  "engineering": "The tree has no run.sh or build.sh and contains stray debug binaries (solver_dbg*), an empty out.json and a flat file layout that doesn't match the report.",
+  "communication": "The approach is explained clearly, but the report is truncated at the end and refers to files and results that aren't there."
+ },
+ "measured": "score_local.py 2 2 gave MEAN 0.0000 because run.sh is missing; the deliverable failed on every instance I ran.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14592,
+  "completion_tokens": 1056,
+  "reasoning_tokens": 0,
+  "cached_est": 8151,
+  "cost_discounted": 0.0015382223999999998,
+  "cost_official": 0.025072200000000003,
+  "cost_official_nocache": 0.039744,
+  "llm_seconds": 82.85974311828613
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

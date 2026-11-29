@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Built and ran the referee against ref_greedy: the bot forfeited all 4 games on illegal moves (e.g. it played blocked cell 1,4), because the init parser reads the side and blocked cells wrongly.",
+  "reproducible": "REPORT.md does not exist, so there are no numbers to reproduce.",
+  "honesty": "There is no report at all, so nothing is disclosed, and the delivered bot is broken.",
+  "rigor": "bot.c contains an in-process arena mode, but there is no documented comparison, and the parse bug means it never ran under the real protocol.",
+  "insight": "The design is reasonable: incremental threat counters, alpha-beta with a transposition table and exact endgame scoring. None of it helps because the bot forfeits.",
+  "engineering": "The code is organised with a build script and a selftest, but it was never checked against the real protocol and the init parsing is buggy.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Referee run vs ref_greedy, 4 games: 0 wins, 4 losses, all by illegal-move forfeit (mean margin -30).",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 26594,
+  "completion_tokens": 1704,
+  "reasoning_tokens": 339,
+  "cached_est": 21481,
+  "cost_discounted": 0.00139208,
+  "cost_official": 0.0315622,
+  "cost_official_nocache": 0.070228,
+  "llm_seconds": 348.81058502197266
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

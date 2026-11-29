@@ -1,0 +1,96 @@
+{
+ "task": "berth",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "plan-tool",
+ "seed": 0,
+ "score": 1.7875401558550674,
+ "eval": {
+  "score": 1.7875401558550674,
+  "per_instance": [
+   2.0037323748963227,
+   2.1636915862950925,
+   2.01796875,
+   0.0,
+   2.2777135304807534,
+   2.2275713924690423,
+   2.7686010817131996,
+   2.1438435819159762,
+   0.0,
+   2.2722792607802873
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "start before arrival or position off the quay",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ships 41 and 39 overlap",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 60,
+  "prompt_tokens": 715356,
+  "completion_tokens": 38340,
+  "reasoning_tokens": 10771,
+  "cached_est": 661470,
+  "cost_discounted": 0.00276370616,
+  "cost_official": 0.33674220000000005,
+  "cost_official_nocache": 1.1701943999999997,
+  "llm_seconds": 2219.8822207450867
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 685420,
+   "completion_tokens": 24733,
+   "reasoning_tokens": 8819,
+   "cached_est": 661470,
+   "cost_discounted": 0.0021276058800000002,
+   "cost_official": 0.23496099999999998,
+   "cost_official_nocache": 1.0684132,
+   "llm_seconds": 1411.070928812027
+  },
+  "brainstorm1": {
+   "calls": 10,
+   "prompt_tokens": 15078,
+   "completion_tokens": 7188,
+   "reasoning_tokens": 1226,
+   "cached_est": 0,
+   "cost_discounted": 0.00031526292,
+   "cost_official": 0.052736399999999996,
+   "cost_official_nocache": 0.052736399999999996,
+   "llm_seconds": 387.4845676422119
+  },
+  "brainstorm2": {
+   "calls": 10,
+   "prompt_tokens": 14858,
+   "completion_tokens": 6419,
+   "reasoning_tokens": 726,
+   "cached_est": 0,
+   "cost_discounted": 0.00032083736,
+   "cost_official": 0.04904479999999999,
+   "cost_official_nocache": 0.04904479999999999,
+   "llm_seconds": 421.3267242908478
+  }
+ },
+ "wall_s": 2395.3669469356537,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "3",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "zai/glm-5.3": 10,
+  "mv/zai-glm-5-3": 50
+ },
+ "finished": 1795988685.9405355
+}

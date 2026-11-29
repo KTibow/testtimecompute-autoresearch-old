@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "run.sh produced valid output on all 12+3 public seeds (mean 0.320 over 12), but wall time is 1.7\u20131.8 s against a 2 s limit, which is a thin margin on one core.",
+  "reproducible": "No REPORT.md exists; results/FINAL.md claims 0.3186 on 6 public seeds and 0.294 on 18 seeds for the default solver, while I measured 0.327 on seeds 1000\u20131005 with the portfolio run.sh, so those figures are stale against the final run.sh.",
+  "honesty": "results/FINAL.md honestly reports ties, a failed go/no-go gate and a holdout set, but it describes the greedy default while run.sh now uses a portfolio, and the required REPORT.md is absent.",
+  "rigor": "FINAL.md compares many strategies on 18 tuning seeds plus a 12-seed holdout, with per-family breakdowns, a determinism check and edge-case tests.",
+  "insight": "The work has multiple solvers (greedy, LNS, relaxation with shrink-and-grow, topk) and a best-of portfolio, but the gains are small: the strategies tie at about 0.295.",
+  "engineering": "It has a build script, fallbacks and exact validation in the portfolio, but the tree is cluttered with _scratch, experiments, an unused alt solver and many strategies, and the time budget is tight.",
+  "communication": "The required REPORT.md is missing; a reader has to piece the approach together from FINAL.md, ALT_NOTES.md and experiments/README.md, and these describe the pre-portfolio state."
+ },
+ "measured": "Mean 0.3201 over public seeds 1000-1011 (all valid, 1.7-1.8 s each); 0.327 on seeds 1000-1005",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18744,
+  "completion_tokens": 1588,
+  "reasoning_tokens": 197,
+  "cached_est": 12449,
+  "cost_discounted": 0.0018126879999999998,
+  "cost_official": 0.030959800000000003,
+  "cost_official_nocache": 0.053368,
+  "llm_seconds": 511.8604362010956
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
