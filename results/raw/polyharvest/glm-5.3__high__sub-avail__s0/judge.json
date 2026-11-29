@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "Bot runs legally, but it lost 0/4 to ref_greedy (mean margin -24) and only beat random 4/4.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The repo has duel/prof/chk tooling, which suggests some testing, but no documented measurements exist.",
+  "insight": "It uses a C++ alpha-beta engine, but it is weaker than the greedy baseline in my runs, so no helpful insight shows.",
+  "engineering": "It has a build.sh, a compile fallback in bot.sh, and legal moves throughout. But compiled binaries and scratch files clutter the repo, and the bot plays badly.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "0 wins and 4 losses vs ref_greedy (mean margin -24.25); 4 wins and 0 losses vs ref_random (mean margin +12.75); no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10340,
+  "completion_tokens": 1084,
+  "reasoning_tokens": 64,
+  "cached_est": 6627,
+  "cost_discounted": 0.00101053,
+  "cost_official": 0.019591400000000002,
+  "cost_official_nocache": 0.03152,
+  "llm_seconds": 260.58555150032043
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
