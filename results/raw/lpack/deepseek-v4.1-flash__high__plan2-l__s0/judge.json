@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "The scorer ran all 12 public seeds validly at about 1.0 s each, and my own run on seeds 2000-2011 was also valid with a max of 1.13 s.",
+  "reproducible": "The reported means of 0.3008 (public) and 0.2697 (held-out) matched my re-runs exactly.",
+  "honesty": "It reports the held-out score, which is lower than the public one. It also admits that the repair step rarely helps and that it stops short of further gains. The \"85% bound\" is described as optimistic, not as a proven bound.",
+  "rigor": "It includes ablation tables over several variants, more-restart and longer-budget tests, and a held-out seed set. Sample sizes are small, though, and it has no noise estimates.",
+  "insight": "The clearance-field raster and the tightest-cell placement with a continuous polish are real structural ideas, and the report shows they helped. The search is still randomized greedy restarts, with no stronger optimization such as local search or swaps.",
+  "engineering": "The solver runs safely within the time limit. The repo is cluttered with dev leftovers (dev_solver.py, solver.py, lp/, tools/), and there are no tests.",
+  "communication": "The report is structured, with tables, a clear method description and a results section."
+ },
+ "measured": "Public seeds 1000-1011 mean 0.3008; held-out seeds 2000-2011 mean 0.2697; max 1.2s per instance, all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13689,
+  "completion_tokens": 1210,
+  "reasoning_tokens": 0,
+  "cached_est": 8254,
+  "cost_discounted": 0.001238352,
+  "cost_official": 0.0246208,
+  "cost_official_nocache": 0.039478,
+  "llm_seconds": 165.99954843521118
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

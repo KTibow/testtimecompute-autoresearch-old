@@ -1,0 +1,175 @@
+{
+ "task": "lpack",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "sub-orch",
+ "seed": 0,
+ "score": 0.30198797617063755,
+ "eval": {
+  "score": 0.30198797617063755,
+  "per_instance": [
+   0.3339223420940337,
+   0.37720614592960694,
+   0.3026328872177401,
+   0.2831994386469723,
+   0.32322004755027267,
+   0.08164570630274966,
+   0.3071145371532768,
+   0.34827297887756015,
+   0.35642679830157337,
+   0.3062388796325901
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 142,
+  "prompt_tokens": 1697991,
+  "completion_tokens": 109917,
+  "reasoning_tokens": 33969,
+  "cached_est": 1608497,
+  "cost_discounted": 0.006793325759999997,
+  "cost_official": 0.83411598,
+  "cost_official_nocache": 2.8608222000000003,
+  "llm_seconds": 5469.190370798111
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 10,
+   "prompt_tokens": 70162,
+   "completion_tokens": 6916,
+   "reasoning_tokens": 1717,
+   "cached_est": 62959,
+   "cost_discounted": 0.0005982155600000001,
+   "cost_official": 0.049328859999999995,
+   "cost_official_nocache": 0.1286572,
+   "llm_seconds": 421.244656085968
+  },
+  "sub1": {
+   "calls": 9,
+   "prompt_tokens": 64837,
+   "completion_tokens": 9469,
+   "reasoning_tokens": 1604,
+   "cached_est": 61485,
+   "cost_discounted": 0.00045570699999999997,
+   "cost_official": 0.0549643,
+   "cost_official_nocache": 0.1324354,
+   "llm_seconds": 433.5870862007141
+  },
+  "sub2": {
+   "calls": 19,
+   "prompt_tokens": 199077,
+   "completion_tokens": 10677,
+   "reasoning_tokens": 2336,
+   "cached_est": 189042,
+   "cost_discounted": 0.00076947308,
+   "cost_official": 0.08749367999999999,
+   "cost_official_nocache": 0.32568660000000005,
+   "llm_seconds": 774.8506841659546
+  },
+  "sub3": {
+   "calls": 20,
+   "prompt_tokens": 236606,
+   "completion_tokens": 15157,
+   "reasoning_tokens": 3999,
+   "cached_est": 224528,
+   "cost_discounted": 0.00099616896,
+   "cost_official": 0.11503392,
+   "cost_official_nocache": 0.39793920000000005,
+   "llm_seconds": 705.3118019104004
+  },
+  "sub5": {
+   "calls": 20,
+   "prompt_tokens": 320938,
+   "completion_tokens": 17603,
+   "reasoning_tokens": 6903,
+   "cached_est": 310013,
+   "cost_discounted": 0.00114899472,
+   "cost_official": 0.13615002,
+   "cost_official_nocache": 0.5267664,
+   "llm_seconds": 879.5185053348541
+  },
+  "sub4": {
+   "calls": 10,
+   "prompt_tokens": 55969,
+   "completion_tokens": 4257,
+   "reasoning_tokens": 276,
+   "cached_est": 51310,
+   "cost_discounted": 0.0002079072,
+   "cost_official": 0.0324368,
+   "cost_official_nocache": 0.0970874,
+   "llm_seconds": 341.3226594924927
+  },
+  "sub6": {
+   "calls": 20,
+   "prompt_tokens": 309226,
+   "completion_tokens": 17897,
+   "reasoning_tokens": 6991,
+   "cached_est": 289869,
+   "cost_discounted": 0.0008407077599999999,
+   "cost_official": 0.14642826,
+   "cost_official_nocache": 0.5116632,
+   "llm_seconds": 829.0232508182526
+  },
+  "sub7": {
+   "calls": 9,
+   "prompt_tokens": 26528,
+   "completion_tokens": 1688,
+   "reasoning_tokens": 105,
+   "cached_est": 23186,
+   "cost_discounted": 0.00014186672,
+   "cost_official": 0.01535204,
+   "cost_official_nocache": 0.044566400000000006,
+   "llm_seconds": 172.57414627075195
+  },
+  "sub8": {
+   "calls": 20,
+   "prompt_tokens": 400711,
+   "completion_tokens": 24621,
+   "reasoning_tokens": 9525,
+   "cached_est": 384974,
+   "cost_discounted": 0.00153525924,
+   "cost_official": 0.18426056000000002,
+   "cost_official_nocache": 0.6693277999999999,
+   "llm_seconds": 732.3025379180908
+  },
+  "sub9": {
+   "calls": 5,
+   "prompt_tokens": 13937,
+   "completion_tokens": 1632,
+   "reasoning_tokens": 513,
+   "cached_est": 11131,
+   "cost_discounted": 9.902551999999999e-05,
+   "cost_official": 0.01266754,
+   "cost_official_nocache": 0.026692599999999997,
+   "llm_seconds": 179.4550426006317
+  }
+ },
+ "wall_s": 4850.371347904205,
+ "agents": 10,
+ "agent_turns": 142,
+ "stops": {
+  "done": 5,
+  "max_turns": 3,
+  "deadline": 2
+ },
+ "uncommitted_files_at_end": "8",
+ "agent_commits": "8",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 118,
+  "zai/glm-5.3": 24
+ },
+ "finished": 1795992328.108045
+}

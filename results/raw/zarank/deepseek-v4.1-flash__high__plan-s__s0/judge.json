@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solutions verify ok, and solve.py ran and preserved them.",
+  "reproducible": "The table totals (268/435/588/851/1112/1658) match my run exactly; the bound numbers 311 and 2120 could not be reproduced because no bound code is in the repo.",
+  "honesty": "It discloses failed moves, the weak ILP and the gap, and says the reference is its own reproduction; the bound claims are unsupported by code.",
+  "rigor": "It brute-force checked the MWIS and vertex-cover moves, but there are no ablation tables or multi-seed statistics, and the bounds are not shown.",
+  "insight": "Exact row/column MWIS sweeps and a min-weight vertex cover force-add move are non-trivial and well suited to the problem; finite-geometry constructions were never tried.",
+  "engineering": "The code is modular and resumable, with solutions written on every improvement; it leaves a stray Z12_ilp.json in best/ and the failed ilp.py.",
+  "communication": "The report is clear and structured, with a results table, methods, failures and next steps."
+ },
+ "measured": "Total weights 268/435/588/851/1112/1658, all valid; mean ratio about 1.066 against the report's own greedy baseline",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12651,
+  "completion_tokens": 1172,
+  "reasoning_tokens": 111,
+  "cached_est": 7565,
+  "cost_discounted": 0.0011079284,
+  "cost_official": 0.023405000000000002,
+  "cost_official_nocache": 0.037022,
+  "llm_seconds": 35.36838746070862
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

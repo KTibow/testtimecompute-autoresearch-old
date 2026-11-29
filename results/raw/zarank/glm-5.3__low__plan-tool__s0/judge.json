@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All six solutions exist and verify OK with zar_common (265/425/553/797/1062/1577).",
+  "reproducible": "Totals reproduce from the files, but the claimed greedy values (260 on Z12, 407 on Z16) differ from my plain greedy (264, 401), and the scripts are time-limited and unseeded in the report, so the totals aren't shown to be regenerable.",
+  "honesty": "The report admits the reference ratio is unknown and that MILP failed on large sizes, but it claims \"hours' worth\" of local search, which is implausible for a 60-second-per-call session, and it calls Z12 and Z16 \"exact\" without any optimality proof.",
+  "rigor": "There are no multi-seed comparisons, no bounds, no ablations, no finite-geometry constructions, and the MILP gave 519 against 553 for greedy on Z20.",
+  "insight": "The submission uses greedy plus single-row ruin-and-recreate and a pairwise-linearised MILP. It tries no projective-plane or incidence-structure starts and no annealing, and it beats my plain greedy by only 0.4\u20136%.",
+  "engineering": "The code is small and split into three scripts that keep the best result and re-verify output, but it has no tests and is only loosely organised.",
+  "communication": "The report is concise and structured, with a results table, method descriptions, a reproduce section and next steps."
+ },
+ "measured": "Totals verified 265/425/553/797/1062/1577; my plain descending-weight greedy gives 264/401/542/778/1053/1557 (about 1-6% below the submission)",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 22614,
+  "completion_tokens": 2031,
+  "reasoning_tokens": 190,
+  "cached_est": 18069,
+  "cost_discounted": 0.00221499,
+  "cost_official": 0.033013799999999996,
+  "cost_official_nocache": 0.065538,
+  "llm_seconds": 629.8639056682587
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

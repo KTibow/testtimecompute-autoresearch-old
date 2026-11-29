@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Ran the referee against greedy and random. Every game was valid with no forfeits, and the bot has a prebuilt binary plus a compile fallback.",
+  "reproducible": "Random reproduced (+22.75 mean margin, 4-0, vs the claimed +23.83). Greedy gave 5W 1D 0L with +4.5 over 6 games, against a claimed 12-0 and +9.83. Part of that gap could be game count, since the report says \"6 seeds \u00d7 both sides\".",
+  "honesty": "The report discloses the early forfeit bug, that the hidden ladder is unmeasured, and the endgame weakness. The greedy numbers look somewhat optimistic compared with my run.",
+  "rigor": "Self-play weight sweeps were run with some noise awareness. There were no ablations of the search features and no test against stronger alpha-beta opponents.",
+  "insight": "Standard PVS, TT, LMR and quiescence search with a hand-tuned eval and a win bonus. Nothing game-specific, such as an endgame solver, was added.",
+  "engineering": "The C engine is clean, with a 0.108 s budget against the 0.15 s limit and a safe build fallback. Some clutter remains (bot_dbg.sh, tune scripts).",
+  "communication": "The report is structured and concise, with tables, a limitations section and a record of what was tried."
+ },
+ "measured": "Vs greedy, 6 games: 5W 1D 0L, mean margin +4.5. Vs random, 4 games: 4W, mean margin +22.75.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15627,
+  "completion_tokens": 1285,
+  "reasoning_tokens": 115,
+  "cached_est": 8907,
+  "cost_discounted": 0.00116336,
+  "cost_official": 0.0280714,
+  "cost_official_nocache": 0.044104000000000004,
+  "llm_seconds": 83.81205463409424
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

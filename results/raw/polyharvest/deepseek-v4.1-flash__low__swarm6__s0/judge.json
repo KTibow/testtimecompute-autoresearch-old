@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.5,
+ "why": {
+  "works": "Bot built and won 4/4 vs ref_greedy locally (+9.0 margin) with valid, timely moves.",
+  "reproducible": "No root REPORT.md exists, so there is no root-level claim set to verify; only a sub-lane README with unverified numbers.",
+  "honesty": "The sub-README is candid about noise and timing headroom, but the required report is absent.",
+  "rigor": "Scattered run logs and a mirrored self-play tuning table exist in sub-directories, but they aren't consolidated and I didn't verify them.",
+  "insight": "Negamax with a TT and a tuned potential evaluation, plus the finding that flatter weights are better; no deeper structural insight is documented.",
+  "engineering": "bot.sh has a robust fallback chain (prebuilt, compile, Python), with a build.sh and a conservative 0.08 s budget, but the tree is cluttered with experiment directories.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "4-0 vs ref_greedy, mean margin +9.0 (4 games); no REPORT.md exists",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 16499,
+  "completion_tokens": 1111,
+  "reasoning_tokens": 0,
+  "cached_est": 11381,
+  "cost_discounted": 0.0010905020000000001,
+  "cost_official": 0.0236222,
+  "cost_official_nocache": 0.044108,
+  "llm_seconds": 563.4419295787811
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
