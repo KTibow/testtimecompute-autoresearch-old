@@ -58,7 +58,7 @@ The two top-ranked plans so far, with reviewer critiques:
 
 {mode} Write the resulting single plan in at most 350 words, same structure (core idea, ordered steps, local verification, risk and fallback)."""
 
-def _ask(ctx, role, prompt, max_tokens=6000):
+def _ask(ctx, role, prompt, max_tokens=24000):
     return Session(ctx.model, ctx.effort, ctx.meter, role=role).chat([{"role": "user", "content": prompt}], max_tokens=max_tokens)["content"]
 
 def tournament(ctx, task, n_ideas=4, n_matches=6, evolve=0, extra="", role="planner", seed=0):
@@ -77,7 +77,7 @@ def tournament(ctx, task, n_ideas=4, n_matches=6, evolve=0, extra="", role="plan
             i, j = p
             flip = rng.random() < 0.5
             a, b = (ideas[j], ideas[i]) if flip else (ideas[i], ideas[j])
-            out = _safe(lambda: _ask(ctx, role + ":match", MATCH.format(task=task, a=a["text"], b=b["text"]), 4000)) or ""
+            out = _safe(lambda: _ask(ctx, role + ":match", MATCH.format(task=task, a=a["text"], b=b["text"]))) or ""
             m = re.findall(r"WINNER:\s*([12])", out)
             if not m:
                 return None

@@ -56,7 +56,9 @@ class Session:
             try:
                 msg, usage, served = _stream(body, self.sid, timeout)
                 if not msg.get("content") and not msg.get("tool_calls"):
-                    raise RuntimeError("empty completion")
+                    empties = locals().get("empties", 0) + 1
+                    if empties < 3:
+                        raise RuntimeError("empty completion")
                 break
             except Exception as e:  # noqa
                 last_err = f"{type(e).__name__}: {str(e)[:300]}"

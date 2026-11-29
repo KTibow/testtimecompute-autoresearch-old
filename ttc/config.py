@@ -15,7 +15,7 @@ def key():
 # routes: first is the pin; later ones are same-model fallbacks used only when the pin is saturated.
 # efforts: tiers the pinned route lists in GET /v1/models (we send X-InferHub-Reasoning-Mode: strict).
 MODELS = {
-    "deepseek-v4.1-flash": dict(routes=["mv/deepseek-v4-1-flash-1017", "alicn/deepseek-v4.1-flash-1017"],
+    "deepseek-v4.1-flash": dict(routes=["mv/deepseek-v4-1-flash-1017"],
                                 official=(0.15, 0.60), efforts=["low", "high", "max"]),
     "glm-5.3":             dict(routes=["zai/glm-5.3", "mv/zai-glm-5-3", "cb/glm-5.3"],
                                 official=(1.40, 4.40), efforts=["low", "high", "max"]),

@@ -3,13 +3,13 @@ import itertools, json, os
 
 GROUPS = {            # name -> moduli (the group is Z_m1 x Z_m2 x ...)
     "A_4x4x4x4": [4, 4, 4, 4],
-    "B_5x5x5": [5, 5, 5],
-    "C_3x3x5x5": [3, 3, 5, 5],
     "D_7x7x7": [7, 7, 7],
     "E_6x6x6": [6, 6, 6],
     "F_3x3x3x4x4": [3, 3, 3, 4, 4],
     "G_8x8x8": [8, 8, 8],
-    "H_10x10x3": [10, 10, 3],
+    "I_5x5x5x5": [5, 5, 5, 5],
+    "J_6x6x6x6": [6, 6, 6, 6],
+    "K_4x4x4x4x4x4": [4, 4, 4, 4, 4, 4],
 }
 
 def verify(mods, elems):

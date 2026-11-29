@@ -2,8 +2,8 @@
 
 A two-player placement game (a scoring variant of Harary's polyomino achievement games):
 
-- Board: 7x7 with 4 blocked cells (two random cells plus their point reflections through the centre; the layout
-  changes from game to game and is told to the bots at the start).
+- Board: 7x7 with 4 blocked cells chosen uniformly at random (the layout changes from game to game and is told to
+  the bots at the start).
 - X moves first; players alternately claim one empty cell until the board is full (45 moves in total).
 - Final score of a player = the number of L-tetromino placements (4 cells in an L; all 8 rotations/reflections
   count, placements may overlap) whose four cells are ALL owned by that player. Higher score wins.
@@ -24,6 +24,8 @@ to find out what good play looks like (evaluation, search, openings, the first-m
   bots: the two provided ones (`ref_random.py`, `ref_greedy.py`) and two stronger hidden ones that search deeper on a
   similar evaluation. Each game gives 0.75 x (1 win / 0.5 draw / 0 loss) + 0.25 x a smooth function of the score
   margin; games against stronger opponents weigh more. Final score in [0, 1].
+- In addition, all submitted bots are later ranked against EACH OTHER in a round-robin tournament (Elo from score
+  margins), so there is no ceiling: beating the reference ladder is only the start.
 
 ## Provided files
 - `game.py` - the rules (placements, blocked-cell generator, final scoring).

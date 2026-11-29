@@ -10,13 +10,16 @@ Find AP-free sets that are as LARGE as possible in each of these eight groups:
 | name | moduli | group order |
 |---|---|---|
 | A_4x4x4x4 | 4,4,4,4 | 256 |
-| B_5x5x5 | 5,5,5 | 125 |
-| C_3x3x5x5 | 3,3,5,5 | 225 |
 | D_7x7x7 | 7,7,7 | 343 |
 | E_6x6x6 | 6,6,6 | 216 |
 | F_3x3x3x4x4 | 3,3,3,4,4 | 432 |
 | G_8x8x8 | 8,8,8 | 512 |
-| H_10x10x3 | 10,10,3 | 300 |
+| I_5x5x5x5 | 5,5,5,5 | 625 |
+| J_6x6x6x6 | 6,6,6,6 | 1296 |
+| K_4x4x4x4x4x4 | 4,4,4,4,4,4 | 4096 |
+
+The larger groups are too big for naive search to get far in the time you have: structure (products, lifts,
+symmetry, good seeds for local search) matters.
 
 ## Interface contract (the evaluator checks exactly this)
 - For each group, a file `solutions/<name>.json` containing a JSON list of elements, each a list of coordinates,
@@ -24,7 +27,8 @@ Find AP-free sets that are as LARGE as possible in each of these eight groups:
 - The evaluator verifies each file exactly (same code as `apfree_common.verify`). An invalid set (a forbidden
   triple, duplicates, out-of-range) or a missing file scores 0 for that group.
 - Score = mean over the eight groups of (your set size / reference size), where the reference sizes come from a
-  strong but not optimal search. Bigger is better; beating the reference in a group gives more than 1 for it.
+  quick randomized greedy search (so a good method scores well above 1). All submissions are also ranked against
+  each other per group, so every extra element counts.
 
 ## Provided files
 - `apfree_common.py` - group definitions and the exact verifier. `python3 apfree_common.py` prints your current sizes.

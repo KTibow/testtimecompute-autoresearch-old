@@ -38,14 +38,9 @@ def placements(blocked):
     return res
 
 def blocked_cells(seed):
-    """4 blocked cells: two random cells and their point reflections through the centre (never the centre)."""
-    rng = random.Random(seed); out = set()
-    while len(out) < 4:
-        r, c = rng.randrange(N), rng.randrange(N)
-        if (r, c) == (3, 3) or (r, c) in out:
-            continue
-        out.add((r, c)); out.add((N - 1 - r, N - 1 - c))
-    return sorted(out)
+    """4 distinct random blocked cells (no symmetry)."""
+    rng = random.Random(seed)
+    return sorted(rng.sample([(r, c) for r in range(N) for c in range(N)], 4))
 
 def final_scores(board, blocked):
     """board: dict cell -> 'X'/'O'. Returns (score_X, score_O)."""
