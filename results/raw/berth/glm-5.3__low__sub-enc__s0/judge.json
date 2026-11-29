@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds and runs through run.sh; all 12 public and 8 fresh seeds were valid and finished in about 1.66 s wall.",
+  "reproducible": "The 12-seed mean was 1.6571, the same as the reported 1.657. The per-instance range also matches the report.",
+  "honesty": "The claims are mostly accurate. However, it calls the solver \"deterministic\" even though it stops on a wall-clock deadline. The ablation table is also muddled: the pruning row shows 1.67 against 1.73 yet is described as an improvement.",
+  "rigor": "The ablations were run on only 6 seeds, with no noise estimate. The per-variant numbers are inconsistent, and there is no held-out evaluation.",
+  "insight": "It uses sound structure: earliest-start insertion that accounts for the tide windows, an outward position scan pruned on duration monotonicity, and cluster-based ruin and recreate. It doesn't use anything deeper, such as a time-indexed exact method.",
+  "engineering": "The C solver is fast, run.sh and build.sh are clean, there is a Python fallback, and a fixed deadline gives a 0.3 s margin. There are no tests, and the compiled binary is committed alongside the source.",
+  "communication": "The report is concise and structured, and it covers the approach, the failed attempts and the results. The results table is slightly confusing."
+ },
+ "measured": "Mean score 1.657 on 12 public seeds (2000-2011) and 1.917 on 8 fresh seeds (5000-5007). Every instance was valid, and the max wall time was 1.66 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14324,
+  "completion_tokens": 1450,
+  "reasoning_tokens": 104,
+  "cached_est": 8362,
+  "cost_discounted": 0.002014752,
+  "cost_official": 0.0280964,
+  "cost_official_nocache": 0.043148,
+  "llm_seconds": 316.91875410079956
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
