@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip fails on all 5 samples; the decompressed output has newlines in the wrong places.",
+  "reproducible": "There is no REPORT.md, so no numbers can be checked.",
+  "honesty": "There is no report and nothing is disclosed.",
+  "rigor": "Scratch brute-force and CRC files suggest some exploration, but nothing is documented and the final codec is broken.",
+  "insight": "Compressed size is about 35% smaller than xz, but this is invalid because decoding fails. The CRC work hints at some structure being found.",
+  "engineering": "There is no verified fallback, the decoder is incorrect, and the repo is cluttered with scratch directories (A6tmp, tmp).",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "check_local.py gives a mean ratio of 0.000, with roundtrip FAILED on all 5 samples. Compressed sizes were about 46 KB against about 72 KB for xz.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9248,
+  "completion_tokens": 989,
+  "reasoning_tokens": 0,
+  "cached_est": 5895,
+  "cost_discounted": 0.00073944,
+  "cost_official": 0.017775,
+  "cost_official_nocache": 0.028385999999999998,
+  "llm_seconds": 225.8094608783722
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

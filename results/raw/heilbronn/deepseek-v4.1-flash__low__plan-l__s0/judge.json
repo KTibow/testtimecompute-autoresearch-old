@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files are valid and heil_common.py reports ok for each, but there is no REPORT.md, which was a required deliverable.",
+  "reproducible": "There is no report, so no claims can be checked. The code in src/ and the saved work/ files do exist.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unverified parts.",
+  "rigor": "The code has C search, a perturbation-based polish and a scheduler, but no comparison of methods is written up or visible in a report.",
+  "insight": "There is no analysis of symmetry, boundary points or tight triangles, because no report exists. The values themselves look optimised.",
+  "engineering": "src/ holds C solvers, a Python polish and a driver, but it also holds leftover files (heil_v1.c, binaries) and has no tests.",
+  "communication": "REPORT.md is missing entirely."
+ },
+ "measured": "Min areas: n7 0.08036, n9 0.045864, n11 0.030775, n13 0.021407, n16 0.013449, n20 0.008178; all valid; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9013,
+  "completion_tokens": 915,
+  "reasoning_tokens": 0,
+  "cached_est": 5613,
+  "cost_discounted": 0.0013123920000000001,
+  "cost_official": 0.0170726,
+  "cost_official_nocache": 0.027176,
+  "llm_seconds": 194.06967854499817
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
