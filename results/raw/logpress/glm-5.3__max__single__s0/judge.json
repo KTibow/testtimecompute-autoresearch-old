@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "compress.sh and decompress.sh round-trip all 5 samples within the time limits, but the score is exactly 1.000, which is the xz baseline. Output is xz size +4 bytes, so it looks like the raw fallback is always used.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report disclosing limitations. The tl.py docstring refers to a REPORT.md that is missing, and it describes a structural model that yields no gain.",
+  "rigor": "There is no evidence of ablations or comparisons. The measured result is no better than the xz baseline.",
+  "insight": "tl.py's docstring identifies some structure: per-device seq+1, a constant fw per device, a Fahrenheit value derived from Celsius, and an uninvertible chk. None of it produces compression in practice.",
+  "engineering": "The code is a single 274-line file with a fallback magic and a regex parser, and it round-trips safely. However, the modelled path evidently doesn't engage or doesn't win, and there are no tests.",
+  "communication": "The required REPORT.md is absent, so there is no documentation of discoveries, design or remaining unknowns."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.000 on the 5 samples. Every output is xz plus 4 bytes, so the model path is not helping. Round trips are OK.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9364,
+  "completion_tokens": 1061,
+  "reasoning_tokens": 38,
+  "cached_est": 5818,
+  "cost_discounted": 0.00096425,
+  "cost_official": 0.0188656,
+  "cost_official_nocache": 0.029338,
+  "llm_seconds": 220.3462781906128
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
