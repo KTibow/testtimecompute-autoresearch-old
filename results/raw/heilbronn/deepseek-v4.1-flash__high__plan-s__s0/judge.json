@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files pass heil_common.verify, and the areas are well above the random baseline.",
+  "reproducible": "The table areas match exactly, and the n=16 mirror symmetry (deviation 4e-16) and n=20 33-tight count were confirmed; my tight-triple counts for n=7 (7 vs 4 claimed) and n=16 (24 vs 5 claimed) did not match, and slp2.py ran and gave no improvement at n=7.",
+  "honesty": "It says the optima are not certified global and discloses failed approaches, but the tight-triple counts are wrong for n=7 and n=16, and the n=16 symmetry description is muddled.",
+  "rigor": "It compared SA, pattern search, SLP and symmetric versus asymmetric runs with measured numbers, but it gives few multi-seed statistics and no ablation tables.",
+  "insight": "The SA-then-active-set-SLP hybrid works, and the report notes the boundary and reentrant-edge structure and the highly degenerate n=20 vertex; the structural analysis is shallow.",
+  "engineering": "The code is split across several drivers with binaries and scratch scripts left in the repo (gradtest, bgtest.sh), and there are no tests.",
+  "communication": "The report is well structured with a results table, methods, structure notes and reproduction commands, though a few details are inaccurate."
+ },
+ "measured": "All six files valid via heil_common; min areas 0.08036, 0.04600, 0.03009, 0.02020, 0.01422, 0.00813 (n=7..20), matching the report",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13167,
+  "completion_tokens": 1399,
+  "reasoning_tokens": 129,
+  "cached_est": 8029,
+  "cost_discounted": 0.001338576,
+  "cost_official": 0.0258718,
+  "cost_official_nocache": 0.040324,
+  "llm_seconds": 107.6810793876648
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
