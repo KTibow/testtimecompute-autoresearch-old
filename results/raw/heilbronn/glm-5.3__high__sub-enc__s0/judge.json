@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports ok for each with the stated areas.",
+  "reproducible": "The table values match heil_common.py exactly. The repo's search.py is stochastic, and a 10 s rerun at n=7 reached 0.0802, which is above the shipped 0.0736.",
+  "honesty": "The reference baseline is the author's own mean of random sets, which is a weak baseline. The report implies the n=7 result is a converged optimum, but a 10 s run of its own code beats it by about 9%. The scaling and structure claims come with little supporting evidence.",
+  "rigor": "Few seeds were used and there was no ablation of the methods. The shipped n=7 result is clearly under-optimised, and the \"what did not work\" claims are not backed by measurements.",
+  "insight": "It combines a soft-min Adam phase, annealing and diagonal-symmetry seeding. It also observes that boundary points matter and that n=13 is a symmetric-trap case.",
+  "engineering": "The code is vectorised, has a CLI, and accumulates the best result across runs. There is some clutter (log file, work13 directory, separate search13.py).",
+  "communication": "The report is well structured, with a results table, methods, observations and reproduction commands."
+ },
+ "measured": "Shipped min areas: n7 0.073551, n9 0.044545, n11 0.023812, n13 0.017809, n16 0.011319, n20 0.006567. A 10 s rerun of search.py at n=7 reached 0.0802-0.0803.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 19880,
+  "completion_tokens": 1636,
+  "reasoning_tokens": 392,
+  "cached_est": 14048,
+  "cost_discounted": 0.00204289,
+  "cost_official": 0.0308336,
+  "cost_official_nocache": 0.05612,
+  "llm_seconds": 826.3937432765961
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
