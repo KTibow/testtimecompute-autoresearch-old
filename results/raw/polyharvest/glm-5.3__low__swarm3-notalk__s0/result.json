@@ -1,0 +1,171 @@
+{
+ "task": "polyharvest",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "swarm3-notalk",
+ "seed": 0,
+ "score": 0.5,
+ "eval": {
+  "score": 0.5,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '1 1'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '4 3'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '4 2'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 6'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '5 4'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 0'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '2 5'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": -20,
+    "why": "illegal reply '4 0'",
+    "forfeit": "X"
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 20,
+    "why": "illegal reply '2 2'",
+    "forfeit": "X"
+   }
+  ],
+  "wins": 6,
+  "forfeits": 12,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 83,
+  "prompt_tokens": 1023332,
+  "completion_tokens": 61824,
+  "reasoning_tokens": 29892,
+  "cached_est": 963040,
+  "cost_discounted": 0.003425155559999999,
+  "cost_official": 0.4912599999999999,
+  "cost_official_nocache": 1.7046904,
+  "llm_seconds": 3403.498745203018
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 25,
+   "prompt_tokens": 309415,
+   "completion_tokens": 18081,
+   "reasoning_tokens": 7393,
+   "cached_est": 299564,
+   "cost_discounted": 0.00069256208,
+   "cost_official": 0.13528676,
+   "cost_official_nocache": 0.5127374000000001,
+   "llm_seconds": 878.3400626182556
+  },
+  "A2": {
+   "calls": 25,
+   "prompt_tokens": 330841,
+   "completion_tokens": 19149,
+   "reasoning_tokens": 10586,
+   "cached_est": 307847,
+   "cost_discounted": 0.0008903054400000002,
+   "cost_official": 0.15954578,
+   "cost_official_nocache": 0.547433,
+   "llm_seconds": 858.5227982997894
+  },
+  "A3": {
+   "calls": 25,
+   "prompt_tokens": 347790,
+   "completion_tokens": 23539,
+   "reasoning_tokens": 11324,
+   "cached_est": 325838,
+   "cost_discounted": 0.00167884644,
+   "cost_official": 0.17992171999999998,
+   "cost_official_nocache": 0.5904776,
+   "llm_seconds": 1435.0891597270966
+  },
+  "closer": {
+   "calls": 8,
+   "prompt_tokens": 35286,
+   "completion_tokens": 1055,
+   "reasoning_tokens": 589,
+   "cached_est": 29791,
+   "cost_discounted": 0.0001634416,
+   "cost_official": 0.01650574,
+   "cost_official_nocache": 0.054042400000000004,
+   "llm_seconds": 231.5467245578766
+  }
+ },
+ "wall_s": 2002.4299681186676,
+ "agents": 4,
+ "agent_turns": 83,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "30",
+ "agent_commits": "1",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 66,
+  "zai/glm-5.3": 17
+ },
+ "finished": 1795988877.2259572
+}
