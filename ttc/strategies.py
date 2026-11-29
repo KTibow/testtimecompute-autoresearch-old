@@ -29,8 +29,16 @@ This is session {i + 1} of {k}. Each session starts with a fresh memory; the rep
 Before calling done, update NOTES.md: current state, measured scores, dead ends, and the most promising next step for the next session."""
         Agent(ctx, f"s{i + 1}", sys, max_turns=turns).loop(task_prompt(ctx))
 
+class _As:
+    """View of a Ctx with a different model/effort (for mixed-model strategies); shares meter and events."""
+    def __init__(self, ctx, model, effort):
+        self.__dict__.update(ctx.__dict__); self._ctx = ctx; self.model, self.effort = model, effort
+    def event(self, **kw):
+        self._ctx.event(**kw)
+
 def preplan(ctx, spec):
-    ranked, log = ideas.tournament(ctx, ctx.task_text, spec.get("ideas", 4), spec.get("matches", 6), spec.get("evolve", 0))
+    pctx = _As(ctx, *spec["planner"]) if spec.get("planner") else ctx
+    ranked, log = ideas.tournament(pctx, ctx.task_text, spec.get("ideas", 4), spec.get("matches", 6), spec.get("evolve", 0))
     (ctx.logdir / "plan.json").write_text(json.dumps(dict(ranked=ranked, log=log), indent=1))
     turns = spec.get("turns", 60)
     plan = ideas.render(ranked, 2) if ranked else "(planning produced nothing)"
@@ -97,7 +105,8 @@ def subagents(ctx, spec):
                    {"command": {"type": "string"}, "timeout_s": {"type": "integer"}}, ["command"])
         extra["inspect"] = (itool, lambda a, ag: jail.run(ctx.workdir, str(a.get("command", "")), timeout=a.get("timeout_s") or 120, readonly=True))
         base = ()
-    Agent(ctx, "lead", CORE.format(turns=turns) + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base).loop(task_prompt(ctx))
+    lm, le = spec.get("lead") or (None, None)
+    Agent(ctx, "lead", CORE.format(turns=turns) + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
 
 SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.
 {coord}

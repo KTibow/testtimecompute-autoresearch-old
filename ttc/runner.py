@@ -19,6 +19,9 @@ ADAPTS = {
     "swarm3":        ("swarm",     dict(n=3, turns=25, closer_turns=8)),
     "swarm6":        ("swarm",     dict(n=6, turns=25, closer_turns=8)),
     "swarm3-notalk": ("swarm",     dict(n=3, turns=25, closer_turns=8, talk=False)),
+    # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
+    "mix-plan":      ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40, planner=("glm-5.3", "high"))),
+    "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),
 }
 RUNS = ROOT / "runs"
 WALL_CAP = 50 * 60
