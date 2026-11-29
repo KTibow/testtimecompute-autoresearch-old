@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Bot runs, replies legally within time and never forfeited, but it lost 12 of 12 games against the greedy reference bot.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed; the bot's failure against greedy is never mentioned.",
+  "rigor": "arena.py and timing.py exist, but no measured comparisons are written up and the bot loses to the weakest non-random baseline.",
+  "insight": "It uses a C++ alpha-beta search at depth ~8, but the play is evidently flawed (own side often ends with 0 pieces), so there is no demonstrated benefit.",
+  "engineering": "It has a self-building launcher with a Python fallback, a time budget of 110 ms against the 150 ms limit, and helper scripts. Scratch files are left in .bin, and /work/.bin is not writable on a read-only repo.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Against greedy: 0 wins in 12 games (4 games mean margin -15.0, 8 games mean margin -12.9). Against random: 3 wins in 4 games, mean margin +14. REPORT.md is absent.",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 34711,
+  "completion_tokens": 1883,
+  "reasoning_tokens": 364,
+  "cached_est": 27583,
+  "cost_discounted": 0.00224918,
+  "cost_official": 0.0386026,
+  "cost_official_nocache": 0.088252,
+  "llm_seconds": 348.8646821975708
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
