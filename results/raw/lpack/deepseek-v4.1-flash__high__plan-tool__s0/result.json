@@ -1,0 +1,84 @@
+{
+ "task": "lpack",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan-tool",
+ "seed": 0,
+ "score": 0.2931970743569945,
+ "eval": {
+  "score": 0.2931970743569945,
+  "per_instance": [
+   0.25280810167071266,
+   0.37700848872554926,
+   0.29762242453975263,
+   0.2839807176261584,
+   0.32782372681369143,
+   0.08164570630274966,
+   0.30613281572341305,
+   0.3447695506347829,
+   0.35669279162349815,
+   0.3034864199096368
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "src/lpack.cpp: In member function \u2018bool Solver::packSet(const std::vector<int>&, std::vector<PI>&, int, int, double)\u2019:\nsrc/lpack.cpp:321:34: error: \u2018SUB\u2019 was not declared in this scope\n  321 |             for (int sub=1; sub<=SUB; sub++){\n      |                                  ^~~\n"
+ },
+ "usage": {
+  "calls": 50,
+  "prompt_tokens": 879666,
+  "completion_tokens": 109548,
+  "reasoning_tokens": 81076,
+  "cached_est": 857762,
+  "cost_discounted": 0.0012384767800000004,
+  "cost_official": 0.08188082999999999,
+  "cost_official_nocache": 0.19767869999999998,
+  "llm_seconds": 512.0691668987274
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 865572,
+   "completion_tokens": 77948,
+   "reasoning_tokens": 53262,
+   "cached_est": 857762,
+   "cost_discounted": 0.0009493761400000003,
+   "cost_official": 0.06080673,
+   "cost_official_nocache": 0.1766046,
+   "llm_seconds": 371.19364881515503
+  },
+  "brainstorm1": {
+   "calls": 10,
+   "prompt_tokens": 14094,
+   "completion_tokens": 31600,
+   "reasoning_tokens": 27814,
+   "cached_est": 0,
+   "cost_discounted": 0.00028910063999999997,
+   "cost_official": 0.021074099999999995,
+   "cost_official_nocache": 0.021074099999999995,
+   "llm_seconds": 140.8755180835724
+  }
+ },
+ "wall_s": 705.0101428031921,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "2",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 50
+ },
+ "finished": 1795989506.8978095
+}

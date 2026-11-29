@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "The prebuilt lpack_bin gives valid output on 12 seeds (mean 0.322, 1.7s each), but build.sh fails because src/lpack.cpp doesn't compile (undeclared SUB), and the fallback.py that run.sh references doesn't exist.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed, including the broken build.",
+  "rigor": "No documented comparisons or ablations; the only evidence is stray scratch files (diag.py, ub.py, tmpi).",
+  "insight": "The source describes a hybrid of contact-candidate greedy, position-based-dynamics relaxation and LNS, which is non-trivial, and the binary scores 0.32. None of it is documented or ablated.",
+  "engineering": "The shipped source doesn't build, the fallback is missing, 1.7s of the 2s limit is a thin margin, and scratch files are left in the tree.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3222 over public seeds 1000-1011 using the stale prebuilt binary, at 1.7s per instance. The source fails to compile and there is no REPORT.md.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 19605,
+  "completion_tokens": 1356,
+  "reasoning_tokens": 103,
+  "cached_est": 15195,
+  "cost_discounted": 0.001956816,
+  "cost_official": 0.025418999999999997,
+  "cost_official_nocache": 0.052770000000000004,
+  "llm_seconds": 552.446763753891
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
