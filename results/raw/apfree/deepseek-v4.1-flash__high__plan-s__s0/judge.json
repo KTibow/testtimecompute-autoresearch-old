@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All eight files verified valid by apfree_common.py (42, 49, 72, 68, 72, 65, 320, 256).",
+  "reproducible": "The reported sizes match the files exactly. I did not re-run the ILS searches, so the iteration counts are unchecked.",
+  "honesty": "The report states negative results and that ILS never beat the seeds. It gives no upper bounds or comparison with the reference sizes, and the 'A_3(4)>=20' wording is sloppy.",
+  "rigor": "There are some perturbation-size comparisons and brute-force results on small factors, but few seeds and no systematic ablations. The A, G, I and F sets rest on a single ILS run each.",
+  "insight": "It uses the CRT split Z6 \u2245 Z2\u00d7Z3 with the cap-set product, the F7 paraboloid, and brute-forced Z4^3 optimum products. These gave large gains on the even-order groups, but K and A were not pushed beyond a simple product or ILS.",
+  "engineering": "The C++ incremental solver has a debug build that checks it against brute force. The repo has some clutter: a stray A2_4x4.json and several overlapping scripts.",
+  "communication": "The report is clear, with a results table, methods, and what did and didn't work. It has a few typos ('product product') and no next-steps section."
+ },
+ "measured": "Valid sizes 42/49/72/68/72/65/320/256 for A/D/E/F/G/I/J/K, matching REPORT.md",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8180,
+  "completion_tokens": 1216,
+  "reasoning_tokens": 297,
+  "cached_est": 2878,
+  "cost_discounted": 0.00117571,
+  "cost_official": 0.0233396,
+  "cost_official_nocache": 0.02852,
+  "llm_seconds": 28.417677640914917
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
