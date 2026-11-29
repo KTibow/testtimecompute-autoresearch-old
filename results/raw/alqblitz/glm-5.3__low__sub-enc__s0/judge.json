@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "bot.sh starts, replies 'ready' and plays legal first moves when I drive it by hand, but every referee game ended in a timeout forfeit (0 wins, mean margin -20).",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed. The 0.120 s search limit leaves only about 0.03 s of margin, and the bot forfeits under the referee.",
+  "rigor": "No experiments, ablations or measurements were submitted.",
+  "insight": "bot.c is a C alpha-beta search with a transposition table and iterative deepening, which is sensible. Nothing shows it helped, and it doesn't finish games.",
+  "engineering": "The C bot is compact and has a time check, but the 0.12 s budget is too tight for the 0.15 s limit once process overhead is included. There are no tests, and the compiled binary is committed with no build.sh.",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "Local referee vs greedy (6 games) and vs random (2 games, 3 runs): 0 wins, every game a timeout forfeit, margin -20. The bot spends about 0.120-0.123 s per move against the 0.15 s limit.",
+ "usage": {
+  "calls": 8,
+  "prompt_tokens": 44620,
+  "completion_tokens": 2582,
+  "reasoning_tokens": 564,
+  "cached_est": 38058,
+  "cost_discounted": 0.003478272,
+  "cost_official": 0.0465556,
+  "cost_official_nocache": 0.11506,
+  "llm_seconds": 707.5706148147583
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
