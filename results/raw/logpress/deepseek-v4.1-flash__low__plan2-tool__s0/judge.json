@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round-trips and is within limits, but it only falls back to xz (ratio 1.000 on all samples).",
+  "reproducible": "There is no REPORT.md, so no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed about the lack of modelling.",
+  "rigor": "No evidence of any experiments or comparisons.",
+  "insight": "No structure was exploited; output is xz plus 4 bytes.",
+  "engineering": "Safe fallback works and is fast, but there are no model sources and no tests.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 1.000 vs xz -9e over the 5 samples (output is xz size plus 4 bytes); no REPORT.md.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5527,
+  "completion_tokens": 788,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.00072008,
+  "cost_official": 0.014189199999999999,
+  "cost_official_nocache": 0.018934,
+  "llm_seconds": 223.93579578399658
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

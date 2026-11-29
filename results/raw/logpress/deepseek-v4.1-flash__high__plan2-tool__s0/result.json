@@ -1,0 +1,61 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan2-tool",
+ "seed": 0,
+ "score": 0.999958640930496,
+ "eval": {
+  "score": 0.999958640930496,
+  "per_instance": [
+   0.9999589597668915,
+   0.9999581444018137,
+   0.9999597374884245,
+   0.9999577220648543
+  ],
+  "msgs": [
+   "ok 73099 vs xz 73096",
+   "ok 71675 vs xz 71672",
+   "ok 74511 vs xz 74508",
+   "ok 70959 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 40,
+  "prompt_tokens": 1530220,
+  "completion_tokens": 111542,
+  "reasoning_tokens": 75786,
+  "cached_est": 1512007,
+  "cost_discounted": 0.0013881571600000003,
+  "cost_official": 0.09233725499999998,
+  "cost_official_nocache": 0.2964582,
+  "llm_seconds": 506.8135447502136
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 1530220,
+   "completion_tokens": 111542,
+   "reasoning_tokens": 75786,
+   "cached_est": 1512007,
+   "cost_discounted": 0.0013881571600000003,
+   "cost_official": 0.09233725499999998,
+   "cost_official_nocache": 0.2964582,
+   "llm_seconds": 506.8135447502136
+  }
+ },
+ "wall_s": 519.324196100235,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "1",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 40
+ },
+ "finished": 1795989557.138231
+}
