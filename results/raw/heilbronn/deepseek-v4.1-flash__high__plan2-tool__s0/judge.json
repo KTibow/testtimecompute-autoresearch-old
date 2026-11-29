@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports ok for each n (0.07356, 0.04422, 0.02415, 0.01667, 0.008175, 0.003992).",
+  "reproducible": "Five of six table values reproduce exactly. The n=16 row says 0.006191 but the committed file gives 0.008175, so the report is stale there (understated), and its tight-triple count of 17 is also stale (I measured 23).",
+  "honesty": "It states that the reference is simulated and that n=16 and n=20 are under-converged. Errors remain: the stale n=16 value, the odd claim that n=7 \"improved from 0.07356 to 0.07356\", and the classical 7-point square constant given as ~0.19 (the known value is about 0.0838).",
+  "rigor": "It compares the barrier-only first generation with the SLP-polished final values, uses many random starts, and simulates a 2000-set random baseline. It has no multi-seed variance analysis and few ablations.",
+  "insight": "It uses an orthogonal projection for the non-convex region, then SLP polishing on the near-degenerate active set, which gave a 1.5-5x gain over the barrier stage. It also observes boundary and mirror structure; n=16 and n=20 got less search.",
+  "engineering": "The code is split into modules (barrier, SLP, two-phase pipeline) with vectorised gradients, per-n logs and a table-regeneration script. There are several overlapping scripts (multi.py, pipeline.py, twophase.py) that add some clutter.",
+  "communication": "The REPORT is well structured, with a table, methods, a list of what failed, structure observations and reproduction commands. The stale n=16 row and the wrong classical constant lower its accuracy."
+ },
+ "measured": "Re-ran verify: min areas 0.07356, 0.04422, 0.02415, 0.01667, 0.008175 (n=16; report says 0.006191), 0.003992, all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14150,
+  "completion_tokens": 1356,
+  "reasoning_tokens": 99,
+  "cached_est": 7806,
+  "cost_discounted": 0.00141602,
+  "cost_official": 0.0278092,
+  "cost_official_nocache": 0.04186,
+  "llm_seconds": 448.4838795661926
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
