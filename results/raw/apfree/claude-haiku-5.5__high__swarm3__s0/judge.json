@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All eight solution files verified ok with apfree_common.py (sizes 36/49/72/54/64/61/320/256).",
+  "reproducible": "The sizes in the report table match the verifier output exactly. I did not re-run the searches themselves.",
+  "honesty": "The report admits failed attempts (D at 50, I at 62, Z4^4 MILP) and that the reference sizes are unknown. It leaves a stale SWARM/STATUS.md reference and some scratch clutter.",
+  "rigor": "Tabu runs were short (40\u2013150 s), with few seeds and no systematic ablation. The product bounds for A, G and K were not compared against dedicated searches.",
+  "insight": "The Z2-lemma (Z2 factors are free) with Z3 cap sets gives 72 and 320, and the report explains why products fit even-order groups while tabu fits odd prime powers. A, G, K and F rely on plain products and look improvable with lifts or search.",
+  "engineering": "The repo has a tabu C engine and construction scripts, but there are many scratch directories (res, res2, a2, constr) and no single build-all script.",
+  "communication": "The report is structured, has a clear table, and states the lemma, dead ends and next steps."
+ },
+ "measured": "Verifier ok on all 8 files: A36 D49 E72 F54 G64 I61 J320 K256",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8596,
+  "completion_tokens": 1239,
+  "reasoning_tokens": 364,
+  "cached_est": 2878,
+  "cost_discounted": 0.00097852,
+  "cost_official": 0.0244016,
+  "cost_official_nocache": 0.029582,
+  "llm_seconds": 76.56614899635315
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
