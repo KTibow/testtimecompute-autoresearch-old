@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "There is no bot.sh in the repo root, so the documented interface `bash bot.sh` can't be run; only loose compiled binaries and a C source are present.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "Nothing is documented, so no limitations or results are disclosed.",
+  "rigor": "Variant binaries (bot_nott, botd), bench.c and a probe suggest some internal comparison, but no results are recorded.",
+  "insight": "bot.c has an incremental evaluation with tuned weights, alpha-beta with a transposition table and iterative deepening, which is reasonable, but I did not verify that it plays well.",
+  "engineering": "The repo has no entry script or build.sh, and it is cluttered with compiled binaries and scratch variants. The C source does have time-budget safety margins.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "No bot.sh and no REPORT.md exist, so the deliverable could not be run and nothing was measured.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10906,
+  "completion_tokens": 898,
+  "reasoning_tokens": 23,
+  "cached_est": 6242,
+  "cost_discounted": 0.0008821079999999999,
+  "cost_official": 0.0195564,
+  "cost_official_nocache": 0.030792,
+  "llm_seconds": 258.92250299453735
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

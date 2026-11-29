@@ -1,0 +1,151 @@
+{
+ "task": "polyharvest",
+ "model": "glm-5.3",
+ "effort": "high",
+ "adapt": "plan-tool",
+ "seed": 0,
+ "score": 0.6262178946284561,
+ "eval": {
+  "score": 0.6262178946284561,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 36,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 15,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": -2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 5,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 1,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 8,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 50,
+  "prompt_tokens": 1159831,
+  "completion_tokens": 74790,
+  "reasoning_tokens": 39328,
+  "cached_est": 1053605,
+  "cost_discounted": 0.0034907414399999994,
+  "cost_official": 0.6252971000000003,
+  "cost_official_nocache": 1.9528393999999998,
+  "llm_seconds": 2111.2425038814545
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 1142669,
+   "completion_tokens": 48954,
+   "reasoning_tokens": 20017,
+   "cached_est": 1053605,
+   "cost_discounted": 0.00285943424,
+   "cost_official": 0.48759189999999997,
+   "cost_official_nocache": 1.8151342000000001,
+   "llm_seconds": 1490.5921475887299
+  },
+  "brainstorm1": {
+   "calls": 10,
+   "prompt_tokens": 17162,
+   "completion_tokens": 25836,
+   "reasoning_tokens": 19311,
+   "cached_est": 0,
+   "cost_discounted": 0.0006313072,
+   "cost_official": 0.13770520000000003,
+   "cost_official_nocache": 0.13770520000000003,
+   "llm_seconds": 620.6503562927246
+  }
+ },
+ "wall_s": 2678.0730307102203,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 40,
+  "zai/glm-5.3": 10
+ },
+ "finished": 1795994310.8181503,
+ "eval_first_error": "rch/ttc/evalkit.py\", line 13, in __init__\n    self.build_log = jail.run(self.repo, \"bash build.sh 2>&1 | tail -c 1500\", timeout=300, cap=300)\n                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: run() got an unexpected keyword argument 'cap'\n",
+ "reevaluated": true
+}

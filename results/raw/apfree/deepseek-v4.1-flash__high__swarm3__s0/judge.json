@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files verify with apfree_common (42, 49, 72, 50, 72, 52, 320, 200).",
+  "reproducible": "The reported sizes match the files exactly, but I did not re-run the search, and the \"reference ~N\" values look guessed rather than measured.",
+  "honesty": "The report discloses plateaus, dead ends and an earlier bug, but the reference column and the \"near the search optimum\" claims are unsupported, and the report loosely calls 49 the \"true-type optimum\".",
+  "rigor": "The report mentions restarts reproducing the same sizes, but it has no systematic ablations or seed statistics, and nothing is compared against bounds or known values.",
+  "insight": "The p^2 anisotropic-quadratic cap for Z_7^3 is a real construction, and the notes on even moduli and parity sublattices are useful. Everything else is generic ILS, with no product or lift constructions exploited.",
+  "engineering": "The C engine handles non-uniform middles correctly and a wrapper script exists, but the repo is cluttered (engine, engine2, t1.py, worktmp, chk.py).",
+  "communication": "The report is clear and structured, with a table, methods, dead ends and open items, though the baseline and reference columns are confusing."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/50/72/52/320/200",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8483,
+  "completion_tokens": 1292,
+  "reasoning_tokens": 417,
+  "cached_est": 2878,
+  "cost_discounted": 0.001492812,
+  "cost_official": 0.0247056,
+  "cost_official_nocache": 0.029886,
+  "llm_seconds": 27.208428382873535
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
