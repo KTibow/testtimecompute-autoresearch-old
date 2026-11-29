@@ -1,0 +1,73 @@
+{
+ "task": "berth",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "sub-enc",
+ "seed": 0,
+ "score": 2.0533622783177163,
+ "eval": {
+  "score": 2.0533622783177163,
+  "per_instance": [
+   1.8935336381450032,
+   1.912670748940179,
+   1.875,
+   1.973704959394465,
+   1.94374735654871,
+   2.165458788846579,
+   2.5033042558815755,
+   2.007418498604778,
+   2.3041213243806435,
+   1.9546632124352332
+  ],
+  "msgs": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "build": "solver.c: In function \u2018find_key\u2019:\nsolver.c:268:20: warning: initialization discards \u2018const\u2019 qualifier from pointer target type [-Wdiscarded-qualifiers]\n  268 |     for (char *p = from; p + kl < buf + buflen; p++) {\n      |                    ^~~~\n"
+ },
+ "usage": {
+  "calls": 30,
+  "prompt_tokens": 425499,
+  "completion_tokens": 47609,
+  "reasoning_tokens": 31025,
+  "cached_est": 422096,
+  "cost_discounted": 0.00057023054,
+  "cost_official": 0.03540729,
+  "cost_official_nocache": 0.09239025,
+  "llm_seconds": 204.79643440246582
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 30,
+   "prompt_tokens": 425499,
+   "completion_tokens": 47609,
+   "reasoning_tokens": 31025,
+   "cached_est": 422096,
+   "cost_discounted": 0.00057023054,
+   "cost_official": 0.03540729,
+   "cost_official_nocache": 0.09239025,
+   "llm_seconds": 204.79643440246582
+  }
+ },
+ "wall_s": 452.0627193450928,
+ "agents": 1,
+ "agent_turns": 30,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "3",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 30
+ },
+ "finished": 1795988457.085984
+}
