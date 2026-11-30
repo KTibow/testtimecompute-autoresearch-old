@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All eight files pass the official verifier, with sizes 42, 49, 72, 68, 72, 65, 320 and 336.",
+  "reproducible": "reproduce.sh rebuilds the solutions from best/*.txt and the official verifier reports the same sizes as the report. I did not re-run the searches themselves.",
+  "honesty": "The report labels its reference sizes as its own estimates and lists failures, plateaus (F at 68, I at 65) and a past bug. The optimality claims for A, D, E and J are mostly justified, but the fiber upper-bound argument for E and J is only implied.",
+  "rigor": "It compared several search methods and checked small cases exactly with ILP and exhaustive enumeration. For the larger groups (F, G, I, K) there are no upper bounds and no multi-seed statistics.",
+  "insight": "It uses the parity-class fiber structure for Z4^n, the Z2 factor reduction that proves 2^n\u00b7\u03b1(Z3^n) is optimal for Z6^n, and quadric constructions for Z_p^3. This gives a provably optimal result on four groups and a strong result on K.",
+  "engineering": "The repo has about 53 entries, including many overlapping search drivers (apsearch*, construct*), compiled binaries, and an empty data/ directory. It is cluttered, though it does have a reproduce script.",
+  "communication": "The report is structured, with a results table, methods, failures and a code map. It is somewhat long but clear."
+ },
+ "measured": "Official verifier: all 8 valid; sizes 42,49,72,68,72,65,320,336",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15567,
+  "completion_tokens": 1555,
+  "reasoning_tokens": 396,
+  "cached_est": 9302,
+  "cost_discounted": 0.001560012,
+  "cost_official": 0.0299404,
+  "cost_official_nocache": 0.046684,
+  "llm_seconds": 948.1403295993805
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
