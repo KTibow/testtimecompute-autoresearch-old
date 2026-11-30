@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All eight files verify OK with apfree_common, though some sizes (e.g. K=256, G=67) look modest.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about methods, limits or failures.",
+  "rigor": "There is no documented comparison of methods. Only scattered logs and .best files exist.",
+  "insight": "The code directory has constructions, products and an ILP, but nothing explains what structure was found.",
+  "engineering": "The tree is cluttered: a3 holds binaries, asan/ub builds and logs, and code/ is a separate directory. There is no README.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "All 8 solution files valid: A=42, D=49, E=72, F=66, G=67, I=54, J=320, K=256. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9727,
+  "completion_tokens": 988,
+  "reasoning_tokens": 18,
+  "cached_est": 6250,
+  "cost_discounted": 0.0011179800000000002,
+  "cost_official": 0.018084,
+  "cost_official_nocache": 0.029334,
+  "llm_seconds": 215.2926049232483
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

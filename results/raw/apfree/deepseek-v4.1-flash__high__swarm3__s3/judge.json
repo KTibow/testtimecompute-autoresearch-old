@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All eight files exist and verify ok with the official verifier and an independent one (total 987).",
+  "reproducible": "The sizes reproduce exactly (42, 49, 72, 68, 70, 54, 320, 312). The report itself says cold-start reruns often fall below the committed sets, e.g. J 288 against 320 and G 68 against 70.",
+  "honesty": "The report corrects an earlier draft and admits the limits of its local search. It also claims E=72 is \"provably optimal\", but the argument only covers the fiber construction, not every AP-free set. It cites SWARM/STATUS.md, which is not in the tree. The \"~1.5x\" ratios against the reference are guesses.",
+  "rigor": "It measured cold-start reproducibility and tested the F_5 paraboloid as a negative result. There are no systematic ablations or multi-seed comparisons, and no upper bounds were checked.",
+  "insight": "The CRT fiber construction Z_2^n \u00d7 cap for the mod-6 groups is a real structural insight. The exact witness-counting engine handles even moduli correctly. The mod-4, mod-8 and odd groups rely only on generic LNS, which finds sets with no better structure than a seeded search.",
+  "engineering": "A fast C incremental engine, a resumable driver and an independent verifier are provided. The tree is cluttered with work/, tools/ and a buggy tools_bb.py, and it lacks tests.",
+  "communication": "The report is clear and structured, with a results table, methods, reproduction commands and an explicit correction note. It has a few overclaims and a dangling file reference."
+ },
+ "measured": "All 8 groups verify ok; sizes 42/49/72/68/70/54/320/312, total 987.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15985,
+  "completion_tokens": 1514,
+  "reasoning_tokens": 335,
+  "cached_est": 8699,
+  "cost_discounted": 0.001917348,
+  "cost_official": 0.0314518,
+  "cost_official_nocache": 0.04711,
+  "llm_seconds": 149.68383955955505
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
