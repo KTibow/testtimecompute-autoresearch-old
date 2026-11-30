@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "I built it with build.sh and ran referee.py. The C bot played legal games and went 8-0 against the two reference bots, with no timeouts.",
+  "reproducible": "The required REPORT.md is missing, so there are no reported numbers to check.",
+  "honesty": "There is no report, so no limitations or results are disclosed. bot.c still says \"see REPORT.md\", which points to a file that is absent.",
+  "rigor": "The analysis/ and tools/ directories hold tuning, paired-comparison and arena scripts plus results.log. That suggests real experiments, but nothing summarises them, and I did not check them further.",
+  "insight": "The bot is a compiled C search with a transposition table, pondering, and a fitted evaluation. It appears to go beyond the baseline, but with no write-up I can't tell which ideas helped.",
+  "engineering": "It has a build script, a Python fallback, a time budget with a safety margin (110 ms against a 150 ms limit), and tuning hooks via environment variables. The tree also holds clutter: a2/, work_tmp/ and several stray binaries.",
+  "communication": "The REPORT.md deliverable is absent, so there is no explanation of the approach, results or next steps."
+ },
+ "measured": "Bot won 4/4 vs ref_greedy (mean margin +10.75) and 4/4 vs ref_random (+32.75) in my local referee runs; REPORT.md does not exist.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13557,
+  "completion_tokens": 1195,
+  "reasoning_tokens": 45,
+  "cached_est": 7557,
+  "cost_discounted": 0.00151351,
+  "cost_official": 0.025461400000000002,
+  "cost_official_nocache": 0.039064,
+  "llm_seconds": 201.0798637866974
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

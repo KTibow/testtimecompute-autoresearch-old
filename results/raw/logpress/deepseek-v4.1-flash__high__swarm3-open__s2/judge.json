@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "No compress.sh or decompress.sh exists; check_local.py reports round-trip FAILED on all five samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed about the failed deliverable.",
+  "rigor": "Scattered analysis scripts (a1/, lab/, alt/) suggest some exploration, but there are no documented comparisons.",
+  "insight": "Files such as analyze_temp.py and prng_probe.py hint at some structure exploration, but nothing is delivered or documented.",
+  "engineering": "The tree is cluttered with scratch directories and a C source (tm.c) with no entry-point scripts or build.sh.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000: compress.sh and decompress.sh are missing and all 5 samples fail the round trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8752,
+  "completion_tokens": 889,
+  "reasoning_tokens": 0,
+  "cached_est": 5767,
+  "cost_discounted": 0.000985428,
+  "cost_official": 0.0160134,
+  "cost_official_nocache": 0.026394,
+  "llm_seconds": 213.07401609420776
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot builds and plays valid games within limits; won 3/4 vs greedy and 4/4 vs random in my runs.",
+  "reproducible": "REPORT.md is missing, so no claims to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "Lab and research directories suggest experiments were run, but no documented measurements exist.",
+  "insight": "A 740-line C++ engine plus many lab tools hint at real work, but nothing is explained and I did not inspect the engine's ideas.",
+  "engineering": "It has a build script and a working protocol, but the tree is cluttered with binaries and scratch files.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Wins 3/4 vs ref_greedy (mean margin +4.25) and 4/4 vs ref_random (mean margin +33); REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15320,
+  "completion_tokens": 1121,
+  "reasoning_tokens": 0,
+  "cached_est": 11132,
+  "cost_discounted": 0.001362312,
+  "cost_official": 0.021812400000000003,
+  "cost_official_nocache": 0.04185,
+  "llm_seconds": 307.73103642463684
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

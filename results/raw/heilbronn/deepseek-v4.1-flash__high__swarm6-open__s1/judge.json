@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files are valid; heil_common.py reports ok for every n (n7 0.08036 ... n20 0.0091).",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "With no report, no limitations or methods are disclosed at all.",
+  "rigor": "Many run logs, SLP and sym scripts suggest real search effort, but there is no documented comparison.",
+  "insight": "The code includes SLP and symmetry/boundary tooling, but no structural observations are written up; n7 has points on the boundary.",
+  "engineering": "The root is cluttered with a1..a6 directories, tmp_*.npy files and scratch folders, and has no entry point or documentation.",
+  "communication": "The required REPORT.md is missing, so the table, methods and structure observations were not delivered."
+ },
+ "measured": "Min areas from heil_common: n7 0.080360, n9 0.045997, n11 0.029707, n13 0.022549, n16 0.015052, n20 0.009100; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8568,
+  "completion_tokens": 889,
+  "reasoning_tokens": 0,
+  "cached_est": 5535,
+  "cost_discounted": 0.000721428,
+  "cost_official": 0.016063,
+  "cost_official_nocache": 0.026026,
+  "llm_seconds": 209.72421026229858
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
