@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files are valid and score under heil_common.verify (e.g. n=7 0.08036, n=20 0.008467), with a rational-arithmetic cross-check passing.",
+  "reproducible": "The areas reproduce to about 4 digits, but n=9 (0.0459965 vs 0.0459964) and n=20 (0.0084670 vs 0.0084667) differ slightly from the report, and the reference ratios shift with the random draw.",
+  "honesty": "It discloses the local-optimum limits, but I measured only 11 of 84 triangles within 5% of the minimum at n=9, so the claim that \"all triples are within 5%\" is false. The \"ratio \u2248 128\u00d7\" headline is also inflated by its own weak reference.",
+  "rigor": "It tried around 11 methods, including a symmetry ablation, LP-stationarity checks and reference statistics, but I did not see systematic per-method comparisons.",
+  "insight": "It formulates the problem as an LP over sign patterns, uses exact per-point LP moves and boundary parametrisations, and reports structure such as boundary points and the lack of symmetry.",
+  "engineering": "The tools are usable and include an audit script, but the root is cluttered with about 20 heil_*.py scripts plus src/, work/ and candidates/ scratch directories.",
+  "communication": "REPORT.md is well structured, with a results table, reproduce commands, a method list and a structure analysis, though it is long and contains a few inaccurate details."
+ },
+ "measured": "Score harness mean ratio 119.1 against a median-of-200-random reference. Areas: n7 0.08036, n9 0.04600, n11 0.03108, n13 0.02038, n16 0.01389, n20 0.008467, all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14603,
+  "completion_tokens": 1553,
+  "reasoning_tokens": 166,
+  "cached_est": 8058,
+  "cost_discounted": 0.00160524,
+  "cost_official": 0.0302316,
+  "cost_official_nocache": 0.044736,
+  "llm_seconds": 464.02630829811096
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
