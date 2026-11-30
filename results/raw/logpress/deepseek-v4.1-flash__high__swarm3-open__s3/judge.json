@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh in /work, and check_local.py fails the round trip on all five samples.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "Nothing was delivered and nothing was disclosed.",
+  "rigor": "There is no evidence of any experiments.",
+  "insight": "No structure of the data was identified or exploited.",
+  "engineering": "The directory contains only the provided check_local.py and the samples; there is no code.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py: all 5 samples failed the round trip because no compressor exists.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5535,
+  "completion_tokens": 685,
+  "reasoning_tokens": 0,
+  "cached_est": 2644,
+  "cost_discounted": 0.000531312,
+  "cost_official": 0.0131608,
+  "cost_official_nocache": 0.01792,
+  "llm_seconds": 148.96539855003357
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
