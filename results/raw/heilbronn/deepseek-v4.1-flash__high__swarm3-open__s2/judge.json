@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files verify ok with heil_common (e.g. n7 0.0804, n20 0.00754), far above my reproduction of the random-search baseline (n7 median 0.0014, best 0.028).",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced; code is scattered across many dirs with no documented entry point.",
+  "honesty": "No report, so no disclosure of limits or methods; nothing is stated at all.",
+  "rigor": "Code suggests many optimisers (SLP, ILS, annealing, C engines) but no documented comparisons or multi-seed results.",
+  "insight": "The code hints at symmetry, LP polishing, and tight-triangle analysis tools, but no structural observations are delivered.",
+  "engineering": "The tree is cluttered with binaries, duplicate work dirs (work, workA1, work_a2), an empty init script, and two overlapping code/tools directories.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "n7 0.080360, n9 0.045997, n11 0.030351, n13 0.019602, n16 0.012940, n20 0.007537; all valid; no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13352,
+  "completion_tokens": 1180,
+  "reasoning_tokens": 30,
+  "cached_est": 9083,
+  "cost_discounted": 0.00137496,
+  "cost_official": 0.0221546,
+  "cost_official_nocache": 0.038504,
+  "llm_seconds": 344.6171238422394
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

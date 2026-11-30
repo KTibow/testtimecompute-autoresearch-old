@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files pass heil_common (n7 0.08036, n9 0.04600, n11 0.02525, n13 0.02020, n16 0.01214, n20 0.00656), and they are near square-best values scaled for the L's smaller area.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce, and the many scripts have no documented entry point.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "The directory holds many experiment scripts and result files (free, sym and sweep variants, plus a square-reference sanity check), which suggests multiple methods were compared. None of it is written up.",
+  "insight": "Symmetry-based and typed-structure searches appear in the scripts and results, but no observations about structure are stated.",
+  "engineering": "The repository is cluttered with about 60 overlapping scripts, state files and logs, with no clear organisation or documented pipeline.",
+  "communication": "The required REPORT.md (table, methods, structure observations) is missing."
+ },
+ "measured": "Scorer prints min areas 0.080360, 0.045997, 0.025249, 0.020204, 0.012136, 0.006564 for n=7, 9, 11, 13, 16, 20, all valid; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9318,
+  "completion_tokens": 1007,
+  "reasoning_tokens": 46,
+  "cached_est": 5771,
+  "cost_discounted": 0.0008560919999999999,
+  "cost_official": 0.0183182,
+  "cost_official_nocache": 0.028706,
+  "llm_seconds": 403.3517425060272
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

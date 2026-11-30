@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "The bot runs through the referee and beat greedy 3 wins, 1 draw, 0 losses in 4 games, with no forfeits; it has a robust fallback chain in bot.sh.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed; the only evidence is stray jsonl match logs.",
+  "rigor": "The tree has tuning scripts and match logs that suggest some comparisons, but nothing is written up and no ablations are documented.",
+  "insight": "A C engine with tuning tools and several versions (a1, a3) suggests real work, but without a report I can't tell which ideas helped.",
+  "engineering": "bot.sh is carefully built (smoke test, compile fallback, Python fallback), but the tree is cluttered with many unexplained build and experiment directories.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Against greedy over 4 local games: 3 wins, 1 draw, 0 losses, mean margin +6.25. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13229,
+  "completion_tokens": 1043,
+  "reasoning_tokens": 0,
+  "cached_est": 8178,
+  "cost_discounted": 0.001367208,
+  "cost_official": 0.022167600000000003,
+  "cost_official_nocache": 0.036888000000000004,
+  "llm_seconds": 199.21869325637817
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files have the right point counts, and heil_common.py and the exact rational check both report the values as valid.",
+  "reproducible": "The table values (0.080359, 0.045997, 0.031094, 0.022549, 0.013187, 0.008630) match my runs exactly; I did not re-run the from-scratch search commands.",
+  "honesty": "The report is candid about non-symmetric cases, failed methods, and that optimality is unproven; the \"certified local optimum\" wording is a little strong for numerical LP.",
+  "rigor": "It compares symmetric and asymmetric search per n, measures two random baselines, and checks single-point and block-LP local optimality, though seed statistics are limited.",
+  "insight": "The mirror-symmetry subspace search, the exact maximin SLP, the relocation LPs, and the insertion growth all helped, and the report says where symmetry fails (n=7, 11).",
+  "engineering": "The repo is cluttered with duplicated directories (a2, a3, tools, work, root scripts), compiled binaries and many overlapping scripts, and no tests beyond the exact check.",
+  "communication": "REPORT.md is well structured, with a results table, methods, negative results, structural observations and reproduction commands, but it is long and has some redundancy."
+ },
+ "measured": "Min triangle areas from heil_common.py: n7 0.080359, n9 0.045997, n11 0.031094, n13 0.022549, n16 0.013187, n20 0.008630. These match the report and the exact-rational check.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23329,
+  "completion_tokens": 1388,
+  "reasoning_tokens": 184,
+  "cached_est": 15679,
+  "cost_discounted": 0.002771264,
+  "cost_official": 0.032315800000000006,
+  "cost_official_nocache": 0.060538,
+  "llm_seconds": 691.8878326416016
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

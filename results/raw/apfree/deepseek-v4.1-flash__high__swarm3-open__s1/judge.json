@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight files verify as valid (sizes 42, 49, 72, 68, 70, 65, 320, 256), but I did not run the generating code.",
+  "reproducible": "REPORT.md is missing, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations or about which sizes are likely optimal.",
+  "rigor": "The logs and many search variants suggest real experimentation, but no comparison or ablation is documented.",
+  "insight": "The set sizes are fairly strong, for example 320 for J and 256 for K, and the code includes ILP, fibre and coset approaches, but no insight is written up.",
+  "engineering": "The repo has many scripts and compiled binaries in src/ and top-level, with no entry-point documentation, though the code is partly organised.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Valid sizes A42 D49 E72 F68 G70 I65 J320 K256, checked with apfree_common.py. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9656,
+  "completion_tokens": 938,
+  "reasoning_tokens": 18,
+  "cached_est": 6203,
+  "cost_discounted": 0.0007757640000000001,
+  "cost_official": 0.0175266,
+  "cost_official_nocache": 0.028692000000000002,
+  "llm_seconds": 66.74092268943787
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42, 49, 72, 66, 72, 60, 320, 344).",
+  "reproducible": "There is no REPORT.md and no table of sizes. The only write-up is a1/README.md, which covers A, E, J and K, and the sizes in it match the files (42, 72, 320, 344). The sources for the rest are scattered across many scripts and I didn't re-run any search.",
+  "honesty": "The a1 README states its claims carefully (K is marked \u2265, A and E are marked exact). There is no top-level report, so limits on D, F, G and I are never disclosed. The README also names a1/z4v2.c, which is in the tree.",
+  "rigor": "The Z_4^k decomposition is checked exhaustively for k \u2264 4 against brute force. For D, F, G and I there is no evidence of comparisons or multiple seeds, and I found no baseline numbers.",
+  "insight": "Two real structural results: Z_6^n splits as 2^n times the cap-set size of Z_3^n, which gives 72 and 320, and the parity-coset reduction for Z_4^k gives 42 for k=4 and 344 for k=6, far above the 288 from generic local search.",
+  "engineering": "The tree has many overlapping scripts (a3_*, tools/, a1/), compiled binaries and work logs scattered around. There is a safe_write step that only installs verified, improved sets, but no single entry point to regenerate everything.",
+  "communication": "The required REPORT.md is missing. The a1/README.md is clear but covers only part of the groups and has no results table."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/66/72/60/320/344; no REPORT.md",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 20320,
+  "completion_tokens": 1595,
+  "reasoning_tokens": 197,
+  "cached_est": 15343,
+  "cost_discounted": 0.001547736,
+  "cost_official": 0.0289726,
+  "cost_official_nocache": 0.05659,
+  "llm_seconds": 436.7437787055969
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
