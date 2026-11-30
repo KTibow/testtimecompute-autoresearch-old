@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh and decompress.sh do not exist; the local scorer reports roundtrip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed.",
+  "rigor": "Only scattered analysis scripts (a1..a8.py, an*.py) were left behind, with no documented comparisons.",
+  "insight": "Some exploratory analysis scripts exist, but none of the findings are written up or turned into a compressor.",
+  "engineering": "No deliverable scripts, and the repository is cluttered with scratch files.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: compress.sh and decompress.sh are missing, so every sample's round trip failed.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5582,
+  "completion_tokens": 815,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000614952,
+  "cost_official": 0.014569200000000001,
+  "cost_official_nocache": 0.019314,
+  "llm_seconds": 14.941372394561768
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
