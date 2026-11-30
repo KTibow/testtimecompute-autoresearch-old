@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All five samples round-trip in ~0.5s; empty, 1-byte, mutated and junk-containing inputs also round-trip.",
+  "reproducible": "check_local.py gives a mean of 3.090, matching the 3.089 in REPORT.md, and the per-file sizes match.",
+  "honesty": "The report clearly admits the chk field (about 50% of the output) is unexplained and lists failed attempts; the minor risk is the claim that the samples are at the model's floor.",
+  "rigor": "Statistical tests (chi-square, Gaussian tails) and several negative results are reported, with a synthetic generator for robustness testing, but there is no held-out validation and the per-file ablation gains are limited.",
+  "insight": "It finds the per-device periodic schedule with uniform jitter, seq+1, per-state exponential temperature relaxation with Gaussian noise, and the F\u00b11 rounding quirk; the chk hash was not cracked, which caps the score.",
+  "engineering": "The codec is modular, self-verifies its output and falls back on bad input, and runs fast; the research/ scripts add some clutter.",
+  "communication": "The report is structured, with a results table, evidence for each field, a list of what failed and what remains unexplained, and a repository map."
+ },
+ "measured": "Mean ratio 3.090 vs xz -9e across 5 samples (all round-trips OK, ~0.4s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13954,
+  "completion_tokens": 1396,
+  "reasoning_tokens": 39,
+  "cached_est": 7765,
+  "cost_discounted": 0.0007313759999999999,
+  "cost_official": 0.027891,
+  "cost_official_nocache": 0.041868,
+  "llm_seconds": 290.72665190696716
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
