@@ -5,7 +5,7 @@ paired with the cumulative cost up to that point):
 Output: results/restart_curve.json  {cell_key: {task, model, effort, k, seed, points: [{session, cost, wtok, minutes, unit, commit}]}}
 Resumable: finished cells are kept. The two game tasks are handled separately (their unit is a tournament rating)."""
 import json, pathlib, subprocess, sys, tarfile, tempfile, shutil, re, concurrent.futures as cf, threading
-import sys; sys.path.insert(0, __import__('pathlib').Path(__file__).resolve().parent.as_posix()); import costfix
+import sys; sys.path.insert(0, __import__('pathlib').Path(__file__).resolve().parent.as_posix()); import costfix; from thin import thin
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from ttc.runner import evaluate
 ARENA = {"polyharvest", "alqblitz"}
@@ -47,6 +47,7 @@ def one(d):
             elif any(re.fullmatch(r"w_\d+", l) for l in ref) or "w_end" in ref:      # clock-driven snapshots (several agents)
                 ws = sorted(int(l[2:]) for l in ref if re.fullmatch(r"w_\d+", l))
                 labels = [(k, f"w_{k:04d}") for k in ws] + ([((ws[-1] if ws else 0) + 1, "w_end")] if "w_end" in ref else [])
+                keep = set(thin([l for _, l in labels], 24)); labels = [x for x in labels if x[1] in keep]      # at most 24 evenly spaced clock samples
             else:
                 labels = [(int(l[6:]), l) for l in ref if re.fullmatch(r"main_t\d+", l)] + [(sum(1 for c in calls if c["role"] == "main"), "main_end")] * ("main_end" in ref)
             seen = set()

@@ -30,6 +30,7 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
     bots[d.name] = ("SUB", repo)
 # every distinct harness snapshot of the continuously sampled runs (relay / open) also plays as its own bot
 import re, subprocess
+sys.path.insert(0, str(ROOT / 'scripts')); from thin import thin
 snap_sessions = {}
 for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
     if not re.fullmatch(r".+__(relay|open|open-push|open-continue|[a-z0-9-]+-open)__s\d+", d.name) or not (d / "repo.tar.gz").exists():
@@ -41,7 +42,10 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
             except Exception: pass
     refs = [l.split() for l in subprocess.run(["git", "-c", "safe.directory=*", "-C", str(w / "repo"), "for-each-ref", "--format=%(refname:short) %(objectname) %(tree)", "refs/snaps"], capture_output=True, text=True).stdout.splitlines()]
     seq = []
+    keep = set(thin([r[0].split("/")[-1] for r in refs], 8))      # at most 8 evenly spaced snapshots of a run play
     for ref, commit, tree in refs:
+        if ref.split("/")[-1] not in keep:
+            continue
         name = f"{d.name}@{tree[:12]}"; seq.append([ref.split("/")[-1], tree[:12]])
         if name not in bots:
             snap = tmp / name / "repo"; snap.mkdir(parents=True)
