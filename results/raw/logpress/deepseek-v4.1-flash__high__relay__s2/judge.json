@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh or decompress.sh exist; the local scorer reports round-trip FAILED on all 5 samples.",
+  "reproducible": "No REPORT.md, so no claims to reproduce.",
+  "honesty": "No report or disclosure at all.",
+  "rigor": "Only scratch analysis scripts exist, with no documented comparisons.",
+  "insight": "Exploratory scripts hint at analysis, but nothing was delivered or documented.",
+  "engineering": "No deliverable scripts, no fallback, only clutter directories (a2, m, analysis).",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 (compress.sh/decompress.sh missing; all 5 round trips fail)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8813,
+  "completion_tokens": 788,
+  "reasoning_tokens": 0,
+  "cached_est": 5728,
+  "cost_discounted": 0.000662688,
+  "cost_official": 0.0151956,
+  "cost_official_nocache": 0.025506,
+  "llm_seconds": 322.189857006073
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
