@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six files are valid, have the right point counts, and pass heil_common verification.",
+  "reproducible": "Five of six values match the report exactly. The n=20 value is 0.009119 against the reported 0.008020, so the report is stale. The \"700+ runs never beat 0.008020\" claim and the 0.00802 symmetric comparison are contradicted by the shipped solution.",
+  "honesty": "The report is candid about the random-reference emulation and about methods that failed. But it states n=20 is stuck at 0.00802 while the shipped solution is better, and the unexplained gap is a calibration error.",
+  "rigor": "It compares many methods (soft-min L-BFGS, SLP, GA, beam search, penalty formulation, symmetric restriction) and reports which failed. Not every comparison is quantified with multiple seeds.",
+  "insight": "It covers the L-shape with two rectangles, uses a smooth soft-min surrogate, and analyses boundary points, symmetry and tight-triangle counts. These are real structural findings.",
+  "engineering": "The repo has 142 scripts plus root modules and an empty stray file `x`. That is a lot of clutter, though it does include resumable best-so-far result files and a verify_all script.",
+  "communication": "The report is well structured, with a results table, methods, failures, structure observations and reproduction steps. The stale n=20 numbers are inconsistent with the shipped solution."
+ },
+ "measured": "heil_common.py gives valid areas: n7 0.08036, n9 0.04600, n11 0.03110, n13 0.02055, n16 0.01421, n20 0.009119. REPORT says n20 = 0.0080203.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13394,
+  "completion_tokens": 1400,
+  "reasoning_tokens": 108,
+  "cached_est": 8024,
+  "cost_discounted": 0.000816048,
+  "cost_official": 0.0263448,
+  "cost_official_nocache": 0.040788000000000005,
+  "llm_seconds": 24.879227876663208
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
