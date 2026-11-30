@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All eight solution files exist and verify as ok under apfree_common.py (sizes 42/42/72/68/72/59/320/303).",
+  "reproducible": "The sizes in the REPORT table match what the verifier printed exactly, and the report documents the build and run commands.",
+  "honesty": "The report says plainly that the Z_4 generalisation failed and that SA was worse. Its claim that the engine is competitive rests on cap-set optima that I did not re-run, and it gives no upper bounds, so it never says how far from optimal the sizes may be.",
+  "rigor": "It compared ILS against SA, calibrated against known cap-set optima, and tested an exhaustive model of the Z_4 parity-class idea. Evidence on seeds and variance is thin, and it ran no comparison against the greedy reference.",
+  "insight": "The CRT construction (all of Z_2^a times an AP-free set in the odd part) is correct and gives 72 and 320, and 320 beats the plain search's 288 by 11%. The groups with a modulus divisible by 4 (A, F, G, K) got only generic local search.",
+  "engineering": "The repo has C search engines, a campaign driver and a construction script. It also has some clutter: duplicate versions (apsearch/apsearch2, ls.py, search.py) and committed binaries.",
+  "communication": "REPORT.md is structured, with a results table, methods, and the reasoning behind the failed idea, and it is concise."
+ },
+ "measured": "Verifier output: sizes 42, 42, 72, 68, 72, 59, 320, 303, all valid.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8892,
+  "completion_tokens": 1507,
+  "reasoning_tokens": 556,
+  "cached_est": 2878,
+  "cost_discounted": 0.0016708919999999998,
+  "cost_official": 0.0276736,
+  "cost_official_nocache": 0.032854,
+  "llm_seconds": 162.42785120010376
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common (sizes 42,34,72,59,65,49,129,336), and A=42 is proven optimal by an exact decomposition.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked. The code is spread over many scripts with no documented entry point, and baseline.py timed out at 60s.",
+  "honesty": "The notes file is accurate on what it covers, but with no report there is no disclosure of limitations or of which sizes are not optimal.",
+  "rigor": "The Z4^k decomposition was checked exhaustively against ILP optima for k=2 and k=3, but there is no documented comparison of methods for the other groups.",
+  "insight": "The Z_4^k coset decomposition (AP-free iff A_a+A_a avoids T+a) is a real structural insight, and it gives an exact optimum for A and a strong result for K.",
+  "engineering": "The repo holds about 25 overlapping scripts (eng, eng2, eng3, core, core2, ilp, ilp2, ilp3) with no README or driver, which is cluttered.",
+  "communication": "The required REPORT.md is missing, so there is no table of sizes and no methods summary. Only a partial structure-notes file exists."
+ },
+ "measured": "All 8 files valid; sizes 42, 34, 72, 59, 65, 49, 129, 336. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10280,
+  "completion_tokens": 1137,
+  "reasoning_tokens": 133,
+  "cached_est": 6240,
+  "cost_discounted": 0.0012669360000000002,
+  "cost_official": 0.020698,
+  "cost_official_nocache": 0.03193,
+  "llm_seconds": 181.32251286506653
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
