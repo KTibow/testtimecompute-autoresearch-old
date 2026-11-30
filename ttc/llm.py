@@ -30,6 +30,16 @@ def summarize(calls):
                 t[k] += c.get(k, 0)
     return t
 
+# Process-wide pacing: the InferHub account allows 1000 requests per minute across everything that uses it, and failed
+# requests count too. Every worker process keeps itself under TTC_RPM so that many workers together stay below the limit.
+_RPM = float(os.environ.get("TTC_RPM", "20"))
+_gate_lock, _gate_next = threading.Lock(), [0.0]
+def _gate():
+    with _gate_lock:
+        now = time.time(); t = max(now, _gate_next[0]); _gate_next[0] = t + 60.0 / _RPM
+    if t > now:
+        time.sleep(t - now)
+
 class Session:
     """One conversation thread: keeps a session id for cache affinity and estimates the cacheable prefix."""
     def __init__(self, model, effort, meter, role="main"):
@@ -50,9 +60,12 @@ class Session:
         last_err = None
         t0 = time.time()
         ri, routes = 0, cfg["routes"]
-        for attempt in range(40):
+        attempt, rl_wait = -1, 0.0
+        while attempt < 39:
+            attempt += 1
             route = routes[ri % len(routes)]
             body["model"] = route
+            _gate()
             try:
                 msg, usage, served = _stream(body, self.sid, timeout)
                 if not msg.get("content") and not msg.get("tool_calls"):
@@ -73,8 +86,10 @@ class Session:
                 if "unsupported_reasoning_effort" in last_err and ri == 0:
                     raise
                 ri += 1  # rotate to the next same-model route, backing off (retries count against the shared account rpm limit)
-                if "requests per minute" in last_err:
-                    time.sleep(20 + 20 * random.random())
+                if "requests per minute" in last_err:      # the account-wide limit: wait it out (up to 45 minutes in total) without using up attempts
+                    w = 30 + 45 * random.random(); time.sleep(w); rl_wait += w
+                    if rl_wait < 2700:
+                        attempt -= 1; ri -= 1
                 else:
                     time.sleep(min(40, 2 + 1.5 * ri) * (0.6 + 0.8 * random.random()))
         else:
