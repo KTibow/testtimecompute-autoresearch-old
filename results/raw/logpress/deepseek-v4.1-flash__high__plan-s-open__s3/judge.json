@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "Round trips are exact on all samples, random data and a mutated file, within about 0.6s per file, with a fallback that works.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "There is no report disclosing limitations or unexplained parts.",
+  "rigor": "The lab/ directory holds many analysis scripts, which suggests real exploration, but no ablations or measured comparisons are documented.",
+  "insight": "2.8x over xz with separate head, body and tail models implies real structure was found, but it is undocumented.",
+  "engineering": "The code is modular, fast and has a fallback; the lab directory adds some clutter.",
+  "communication": "The required REPORT.md deliverable is missing entirely."
+ },
+ "measured": "Mean ratio 2.807 vs xz on the 5 samples; all round trips OK, ~0.6s compress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9158,
+  "completion_tokens": 1032,
+  "reasoning_tokens": 0,
+  "cached_est": 5966,
+  "cost_discounted": 0.000423084,
+  "cost_official": 0.0178972,
+  "cost_official_nocache": 0.028635999999999998,
+  "llm_seconds": 291.5777950286865
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

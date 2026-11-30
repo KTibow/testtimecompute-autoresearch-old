@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan2-tool-open",
+ "seed": 3,
+ "score": 3.9162299676442043,
+ "eval": {
+  "score": 3.9162299676442043,
+  "per_instance": [
+   0.9999589597668915,
+   4.955199115044247,
+   4.812867385827789,
+   4.896894409937889
+  ],
+  "msgs": [
+   "ok 73099 vs xz 73096",
+   "ok 14464 vs xz 71672",
+   "ok 15481 vs xz 74508",
+   "ok 14490 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 354,
+  "prompt_tokens": 32344620,
+  "completion_tokens": 343689,
+  "reasoning_tokens": 199584,
+  "cached_est": 31868094,
+  "cost_discounted": 0.014227629959999995,
+  "cost_official": 0.7557137100000003,
+  "cost_official_nocache": 5.057906400000001,
+  "llm_seconds": 8394.451212644577
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 32325436,
+   "completion_tokens": 295621,
+   "reasoning_tokens": 154829,
+   "cached_est": 31868094,
+   "cost_discounted": 0.013656959019999996,
+   "cost_official": 0.7239953100000002,
+   "cost_official_nocache": 5.026188000000001,
+   "llm_seconds": 7971.200699090958
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 9678,
+   "completion_tokens": 27906,
+   "reasoning_tokens": 26291,
+   "cached_est": 0,
+   "cost_discounted": 0.00032818826000000003,
+   "cost_official": 0.0181953,
+   "cost_official_nocache": 0.0181953,
+   "llm_seconds": 235.8139624595642
+  },
+  "brainstorm2": {
+   "calls": 9,
+   "prompt_tokens": 9506,
+   "completion_tokens": 20162,
+   "reasoning_tokens": 18464,
+   "cached_est": 0,
+   "cost_discounted": 0.00024248268000000002,
+   "cost_official": 0.0135231,
+   "cost_official_nocache": 0.0135231,
+   "llm_seconds": 187.43655109405518
+  }
+ },
+ "wall_s": 9257.879864931107,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "7",
+ "agent_commits": "5",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 354
+ },
+ "finished": 1796040047.3410974
+}
