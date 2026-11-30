@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All six solution files exist and verify OK with heil_common (e.g. n=7 0.08036, n=20 0.008906), roughly 3-16x a random-search reference.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce; only results.json matches the verifier, and the long-running search state is not easily rerun.",
+  "honesty": "With no report, no limitations or failures are disclosed; nothing can be calibrated.",
+  "rigor": "The repo holds many search variants (SA, SLP, memetic, DE, symmetric and free runs) and a random-search reference, which suggests comparisons were made, but none are written up.",
+  "insight": "Symmetric-template runs (state/c*_sym.json), SLP polishing and a C min-area kernel show some structural exploitation, but no observations about structure were delivered.",
+  "engineering": "It has a C kernel, checkpointed drivers and a portfolio scheduler, but there are many overlapping scripts, scratch clutter and no documentation or tests.",
+  "communication": "REPORT.md, a required deliverable, is missing entirely."
+ },
+ "measured": "Min areas: n7 0.080360, n9 0.045997, n11 0.030268, n13 0.022515, n16 0.014569, n20 0.008906, all valid; REPORT.md is absent.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12765,
+  "completion_tokens": 1169,
+  "reasoning_tokens": 0,
+  "cached_est": 9188,
+  "cost_discounted": 0.001019172,
+  "cost_official": 0.0206816,
+  "cost_official_nocache": 0.03722,
+  "llm_seconds": 59.35012483596802
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
