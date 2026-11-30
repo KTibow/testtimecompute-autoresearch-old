@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round trips all 5 samples in ~0.3s with mean ratio 2.90 vs xz, and random, empty and truncated inputs also round-trip.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing discloses limitations or unexplained parts.",
+  "rigor": "The tree holds experiment leftovers (a CRC search, attempt dirs) but no documented ablations or held-out checks.",
+  "insight": "A 2.9x ratio over xz suggests real modelling, and the CRC search hints at structure discovery, but none of it is documented.",
+  "engineering": "It has a fallback and the interface works, but the tree is cluttered (attempt1-3, codec.py, codec3.py, tmptest).",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio 2.902 vs xz -9e over the 5 samples, all round trips OK, about 0.3s each way; REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9044,
+  "completion_tokens": 1074,
+  "reasoning_tokens": 0,
+  "cached_est": 5988,
+  "cost_discounted": 0.00045692400000000005,
+  "cost_official": 0.0180496,
+  "cost_official_nocache": 0.028828,
+  "llm_seconds": 794.9139831066132
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

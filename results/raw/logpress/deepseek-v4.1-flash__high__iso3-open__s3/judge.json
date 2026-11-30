@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh/decompress.sh at repo root; the root scorer gives roundtrip FAILED on all 5 samples (mean 0.000).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists to disclose anything.",
+  "rigor": "Many scratch analysis scripts in attempt1/work suggest exploration, but no documented comparisons.",
+  "insight": "The only verified result is an attempt1 fallback that equals xz (ratio 1.000), so no demonstrated structural gain.",
+  "engineering": "The deliverable is scattered across attempt1/2/3 subdirectories with heavy clutter, and the root has no entry points.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Root check_local.py: mean ratio 0.000 (all round trips fail, no compress.sh). attempt1 only: 1.000 (equal to xz).",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12643,
+  "completion_tokens": 993,
+  "reasoning_tokens": 0,
+  "cached_est": 9273,
+  "cost_discounted": 0.000411342,
+  "cost_official": 0.018524600000000002,
+  "cost_official_nocache": 0.035216000000000004,
+  "llm_seconds": 912.9196755886078
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
