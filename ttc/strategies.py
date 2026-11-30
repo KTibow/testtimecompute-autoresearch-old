@@ -160,7 +160,8 @@ def subagents(ctx, spec):
         sub = Agent(ctx, f"sub{k}", ssys, max_turns=sub_turns)
         ctx.event(kind="delegate", n=k, brief=brief[:1500])
         out = sub.loop(f"Overall task (for context only):\n<task>\n{ctx.task_text}\n</task>\n\nYour assignment from the lead:\n<assignment>\n{brief}\n</assignment>")
-        return f"[subagent sub{k} finished after {sub.turns} turns, stop={sub.stop_reason}]\n{out}"[:6000]
+        tail = f"\n[shared budget: {ctx.pool['left']} turns left for you and all subagents together]" if spec.get("pool_stated") else ""
+        return f"[subagent sub{k} finished after {sub.turns} turns, stop={sub.stop_reason}]\n{out}"[:6000] + tail
     dtool = fn("delegate", "Hand a self-contained assignment to a subagent. It shares the repository but starts with NO memory of your conversation: the brief must "
                "contain everything needed (goal, files to create/modify, interfaces, how to verify, what to report back). Returns the subagent's final report.",
                {"task": {"type": "string"}}, ["task"])
@@ -175,6 +176,9 @@ def subagents(ctx, spec):
     lsys = CORE.format(turns=turns)
     if spec.get("open"):
         lsys = lsys.replace(f"Budget: {turns} tool-using turns.", NO_BUDGET); assert NO_BUDGET in lsys
+    if spec.get("pool_stated"):
+        lsys += (f"\nThe budget of {spec['pool']} turns is SHARED: every turn of every subagent counts against it, as do your own. A subagent gets at most {sub_turns} turns. "
+                 "Each delegate result tells you how many turns are left; when none are left everything stops, so have a working, committed deliverable well before that.")
     Agent(ctx, "lead", lsys + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
 
 SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.

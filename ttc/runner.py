@@ -58,6 +58,7 @@ ADAPTS = {
     "single-b336":   ("single",    dict(turns=336, wall=330 * 60, snap=10, countdown=True)),                                # STATED 336 with countdown
     "swarm3-b112":   ("swarm",     dict(n=3, turns=112, closer_turns=8, tsnap=150, wall=330 * 60)),                         # STATED 112 each with countdown
     "orch-336":      ("subagents", dict(level="orchestrator", turns=336, sub_turns=56, max_subs=40, open=True, tsnap=150, wall=330 * 60, pool=336)),  # hidden: lead and subagents share one pool of 336 turns, subagents cut at 56
+    "orch-b336":     ("subagents", dict(level="orchestrator", turns=336, sub_turns=56, max_subs=40, tsnap=150, wall=330 * 60, pool=336, pool_stated=True)),  # STATED: same pool, lead told it is shared and how much is left, subagents told 56
     "iso3-open":     ("swarm_iso", dict(n=3, turns=112, select_turns=12, open=True, wall=330 * 60)),                        # hidden 112 each; selector told 12
     "islands3":      ("islands",   dict(n=3, rounds=4, per=28, select_turns=12, open=True, wall=330 * 60)),                 # hidden 4 x 28 each; closer told 12
     # 20-turn smoke tests of the above (not analysed)
