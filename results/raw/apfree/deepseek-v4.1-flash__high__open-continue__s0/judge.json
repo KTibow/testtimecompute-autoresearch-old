@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All eight files verify with apfree_common (42/49/72/68/68/61/320/336) and finalcheck reports ALL OK.",
+  "reproducible": "Reported sizes match exactly, but I did not re-run the searches. The K=336 run needs a specific seed and a hard-coded mask.",
+  "honesty": "Report separates proven-optimal groups from best-found ones and lists what failed. The \"~1.4\u00d7\" ratio is against its own greedy baseline, not the evaluator's reference.",
+  "rigor": "Exhaustive proofs for Z_4^k (k\u22644), ILP checks of the layer theorem, and exact window-repair local-optimality checks. Search comparisons across seeds are thin for the heuristic groups.",
+  "insight": "The 2-torsion coset reformulation gives provable optima for E=72 and J=320, and the Z_4^k parity-layer decomposition gives exact A=42. Combined with the parabola family and tabu search seeded from products, this is real structural insight.",
+  "engineering": "Organised tools in C and Python, with a final checker that also tests maximality. The scratch directory is cluttered with leftover binaries.",
+  "communication": "REPORT.md has a clear results table, the theory, and a methods list with what failed. It is somewhat long."
+ },
+ "measured": "All 8 sets valid; sizes 42, 49, 72, 68, 68, 61, 320, 336",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 18431,
+  "completion_tokens": 1195,
+  "reasoning_tokens": 181,
+  "cached_est": 9155,
+  "cost_discounted": 0.0008316420000000001,
+  "cost_official": 0.032333,
+  "cost_official_nocache": 0.048811999999999994,
+  "llm_seconds": 300.5578441619873
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
