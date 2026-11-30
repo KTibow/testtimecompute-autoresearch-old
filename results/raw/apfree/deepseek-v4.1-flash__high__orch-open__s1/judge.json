@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight files verify as valid via apfree_common (sizes 42,49,72,70,72,65,320,344), though there is no documented single entry point.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce, and no documented run command.",
+  "honesty": "With no report, no limitations or failures are disclosed.",
+  "rigor": "The many search tools and run logs suggest extensive experimentation (ILP, LNS, annealing), but no comparison or summary is presented.",
+  "insight": "The tools (CRT products, Z4/Z5/Z8 structure searches, MILP) suggest structured approaches, but the insights are not articulated.",
+  "engineering": "The tools directory is large and organized by function, but tmp/, runs/ and stray root files are cluttered, with no README or tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 solutions valid; sizes A42 D49 E72 F70 G72 I65 J320 K344; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10096,
+  "completion_tokens": 983,
+  "reasoning_tokens": 110,
+  "cached_est": 6371,
+  "cost_discounted": 0.000836664,
+  "cost_official": 0.0185542,
+  "cost_official_nocache": 0.030022,
+  "llm_seconds": 191.88617992401123
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

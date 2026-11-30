@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.5,
+ "why": {
+  "works": "All 6 solutions verify with zar_common; totals 268/435/591/864/1117/1695, about 1.02 times the greedy baseline.",
+  "reproducible": "There is no REPORT.md and no table of totals; only scattered READMEs exist, and int/RESULTS.md has a stale Z40 figure (says 1687, actual 1695).",
+  "honesty": "The sub-reports admit that the searches stalled on plateaus, but there is no consolidated report, and the Z12 optimality bounds are only partially evidenced (the 269 proof attempt hit a time limit).",
+  "rigor": "The repo holds many approaches (ILS, SA, LNS, MILP, LP column-generation bounds), but without a consolidated comparison, and the improvements over greedy are small (0\u20134.5%).",
+  "insight": "It uses row-configuration MILPs, LP/column-generation upper bounds and exact-subset LNS, which goes well beyond plain greedy.",
+  "engineering": "The repo is cluttered (alt, cand, int, ls, ls2, bench) with no top-level index, although tools/ has a clean check and merge pipeline.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs greedy baseline 1.0216; totals 268/435/591/864/1117/1695, all 6 valid; REPORT.md missing",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 21247,
+  "completion_tokens": 1384,
+  "reasoning_tokens": 57,
+  "cached_est": 15183,
+  "cost_discounted": 0.001531404,
+  "cost_official": 0.029004600000000002,
+  "cost_official_nocache": 0.056333999999999995,
+  "llm_seconds": 224.3439564704895
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

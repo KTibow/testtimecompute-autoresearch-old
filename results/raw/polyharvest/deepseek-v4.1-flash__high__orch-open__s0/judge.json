@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 3,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 4,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "I ran the bot through referee.py against ref_greedy over 4 games. It won all 4 (mean margin +12) with no forfeits, using the committed C engine.",
+  "reproducible": "The report's results table is almost entirely TBD. The only numbers are node rates and a timing claim, and the margins and win rates I measured have no reported figures to compare against.",
+  "honesty": "The report openly marks results as TBD and lists the unmeasured ladder as a weakness. However, it presents a \"Measured results\" section with no results, and it describes sweeps whose outputs were never saved.",
+  "rigor": "No ablations or weight comparisons are recorded. The weight sweeps, depth-vs-evaluation test and engine-vs-fallback matches are all described as TBD or unmeasured, and the shipped engine weights were never tuned.",
+  "insight": "The evaluation sums over every L placement, and the 100-point weights make a full-board evaluation exactly 100 \u00d7 the score margin. That lets the search play the endgame perfectly, which is a real structural insight. Early-game strategy and openings were not explored.",
+  "engineering": "It has a C alpha-beta engine with a transposition table, a SIGALRM watchdog, a Python fallback, an idempotent build with a smoke test, and tooling with deliberately broken test bots. Move times stayed well under the limit.",
+  "communication": "The report is well structured and clear on the approach, but it is long and padded with commit narrative. Its central results table is empty, and the engine and Python fallback ship different weights."
+ },
+ "measured": "4-0 vs ref_greedy (mean margin +12.0) over 4 games, both sides, seeds 100-101.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 28997,
+  "completion_tokens": 1360,
+  "reasoning_tokens": 52,
+  "cached_est": 17822,
+  "cost_discounted": 0.0021031319999999997,
+  "cost_official": 0.039514400000000005,
+  "cost_official_nocache": 0.07159399999999999,
+  "llm_seconds": 547.6727268695831
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files exist and verify OK with apfree_common (sizes 42/49/72/68/69/50/320/344), but they were never documented or run through a documented interface.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce, and the tools directory has no instructions for regenerating the solutions.",
+  "honesty": "Without a report, nothing is disclosed about limitations, method or optimality, so the honesty evidence is minimal.",
+  "rigor": "The tools directory suggests many attempts (exact search, local search, MILP, reference-greedy estimate), but no comparisons or results are written up.",
+  "insight": "Scripts for seeds, Z4 lifts, product constructions and the exact3/exact4 programs hint at structured approaches, but no insight is articulated.",
+  "engineering": "tools/ is cluttered with binaries, multi-MB triple dumps, debug files and one-off scripts, with no README or tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 solutions valid; sizes A=42, D=49, E=72, F=68, G=69, I=50, J=320, K=344; REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12268,
+  "completion_tokens": 1032,
+  "reasoning_tokens": 105,
+  "cached_est": 6156,
+  "cost_discounted": 0.000770064,
+  "cost_official": 0.0237752,
+  "cost_official_nocache": 0.034856,
+  "llm_seconds": 28.4532527923584
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

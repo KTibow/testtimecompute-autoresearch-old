@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Build succeeded, and the scorer gave valid output on all 8 seeds at about 1.4\u20131.5 s each, with fallback stages as insurance.",
+  "reproducible": "I measured a mean of 2.2295 on 8 seeds against the reported 2.25\u20132.30 on 10 seeds, which is within the \u00b10.02 noise the report itself states.",
+  "honesty": "The report discloses timing and wall-clock non-determinism, the shape-only check in run.sh, the slow Python fallback, and the gap to the lower bounds.",
+  "rigor": "Many ablation variants are compared with standard errors and win/loss counts over about 40 seeds. The report also covers budget saturation, fault injection and lower-bound diagnostics.",
+  "insight": "The solver is a 1,500-line C++ search with bound analysis, but the pure-Python baseline already scores about 2.08 locally, so the C++ search adds only about 0.15.",
+  "engineering": "The staged run.sh with hard deadlines and fallbacks is robust and has a 0.5 s margin. The tree is cluttered with scratch_* directories, a stray binary and many tools scripts, and the build and run scripts are over-engineered.",
+  "communication": "The report is structured, with tables and a reproduction section, but at 281 lines it is longer than needed."
+ },
+ "measured": "Mean score 2.2295 on public seeds 2000\u20132007, all valid, about 1.4 s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15838,
+  "completion_tokens": 1118,
+  "reasoning_tokens": 0,
+  "cached_est": 8294,
+  "cost_discounted": 0.000850872,
+  "cost_official": 0.0279268,
+  "cost_official_nocache": 0.042856000000000005,
+  "llm_seconds": 190.15511393547058
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

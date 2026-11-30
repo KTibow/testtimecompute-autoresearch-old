@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "bot.sh ran a full local referee match against ref_greedy with 4 wins, valid moves and no timeouts, and it has a compile and Python fallback.",
+  "reproducible": "REPORT.md does not exist, so there are no stated claims to reproduce. That scores 0 under the criterion.",
+  "honesty": "With no report there is no disclosure of limitations or results. The repo only has scattered result files and sub-READMEs, and the clutter is itself a mark against it.",
+  "rigor": "The results/ folder holds many raw match logs covering ablations such as TT, LMR and stop rules, and versions against each other. None of it is synthesised, and I did not check it in detail.",
+  "insight": "The work includes a C++ search engine, tuning, a learned-evaluation directory and a ladder. The insights are not written up, so I could not confirm what actually helped.",
+  "engineering": "The C++ engine and the robust bot.sh with fallbacks work well. The root is cluttered with a stray ext4/ext6/ext8 scripts, .scratch, and a committed binary.",
+  "communication": "The required REPORT.md is absent, so a peer cannot quickly understand the approach or the results."
+ },
+ "measured": "Bot beat ref_greedy 4/4 locally (mean margin +12.5) with no timeouts; REPORT.md is missing from the repo root.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15523,
+  "completion_tokens": 1093,
+  "reasoning_tokens": 68,
+  "cached_est": 8889,
+  "cost_discounted": 0.000792666,
+  "cost_official": 0.0259758,
+  "cost_official_nocache": 0.041976,
+  "llm_seconds": 117.4679012298584
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

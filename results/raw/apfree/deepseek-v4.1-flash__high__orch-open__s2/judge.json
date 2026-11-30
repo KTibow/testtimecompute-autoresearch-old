@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight solution files verify with apfree_common (A42, D49, E72, F64, G72, I61, J320, K344), far above the README's greedy floor on D, G, I, K.",
+  "reproducible": "REPORT.md does not exist, so no reported numbers can be reproduced; only the stale README greedy table and many scattered scripts and run logs remain.",
+  "honesty": "There is no report disclosing limitations; README says REPORT.md exists, and notes/engine.md is a \"work in progress\" stub.",
+  "rigor": "Many candidate tags (exact fiber, quadric, cap-opt, tabu, ball, ILP) were compared per group, but no documented ablations or seeds are written up.",
+  "insight": "The candidate names show real structure being used (quadric 49 in Z7^3, Z2-fibre cap lifts for the 6-groups, exact fibre search for Z4^4, products); that structure was not explained anywhere.",
+  "engineering": "It has a clear candidate/merge pipeline with an atomic verified merge, a verify_all script and a selftest, but the scripts directory is cluttered and the runs directory is full of scratch files.",
+  "communication": "The required REPORT.md with the size table, methods and structural findings is missing, and the README only documents the baseline."
+ },
+ "measured": "Sizes verified valid: A42, D49, E72, F64, G72, I61, J320, K344; REPORT.md missing",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18791,
+  "completion_tokens": 1210,
+  "reasoning_tokens": 88,
+  "cached_est": 11734,
+  "cost_discounted": 0.0007269539999999999,
+  "cost_official": 0.0285608,
+  "cost_official_nocache": 0.049682000000000004,
+  "llm_seconds": 615.3632943630219
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

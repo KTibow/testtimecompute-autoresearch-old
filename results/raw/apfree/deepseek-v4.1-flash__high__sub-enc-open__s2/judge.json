@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "All 8 solution files verify with the official verifier, but solutions/K is 256 while a verified 336-element set sits unused in best5/, and no REPORT.md exists.",
+  "reproducible": "No top-level REPORT.md, so there are no headline claims to check; the partial reports in best5/ and best6/ only match their own subdirectories (336 for K reproduces, but not in solutions/).",
+  "honesty": "The sub-reports are candid about negative results (no improvement for D, I, G), but the submission never discloses that solutions/ lags behind best5/, and the required REPORT.md is missing.",
+  "rigor": "Exact results for Z_4^n (n\u22644), validation of the C engine against known values, and ILP attempts are present, but there are no systematic comparisons in a final report.",
+  "insight": "The Z_4^6 analysis (21 parity classes, each a 4-dim affine subspace) is real structural insight, and it produced a 336 set against the 256 product baseline.",
+  "engineering": "The repo is cluttered with about 74 files and many best* directories, and nothing ties the final solutions together; it does include a C engine with a runtime delta check.",
+  "communication": "The required REPORT.md with the size table is absent; only scattered sub-reports exist."
+ },
+ "measured": "Sizes in solutions/ (all valid): A=42, D=49, E=72, F=54, G=72, I=65, J=320, K=256. A verified K=336 set exists in best5/ but is not installed. No REPORT.md.",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 32017,
+  "completion_tokens": 2085,
+  "reasoning_tokens": 463,
+  "cached_est": 24760,
+  "cost_discounted": 0.002244432,
+  "cost_official": 0.040316000000000005,
+  "cost_official_nocache": 0.08488400000000001,
+  "llm_seconds": 169.21801114082336
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

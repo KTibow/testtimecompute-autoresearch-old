@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "G_8x8x8.json fails the verifier with a 3-AP at (0,0,0),(0,0,1),(0,0,2), so that group scores 0. The other seven files verify.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "There is no report at all, so nothing discloses the invalid G solution or any other limitation.",
+  "rigor": "The many scripts suggest some exact and ILP experiments, but there is no documented comparison, and the final G file was evidently never verified.",
+  "insight": "The file names suggest cap-set products, lifts and exact Z4 searches, and the valid sizes are decent (J=320, K=180). That insight is undocumented, and G is broken.",
+  "engineering": "The repo root is cluttered with dozens of scratch scripts (t1\u2013t6, dbg and others). It has no clear entry point and no final self-check, which let an invalid file ship.",
+  "communication": "REPORT.md is missing, though the task required it."
+ },
+ "measured": "Valid sizes A=42, D=49, E=72, F=44, I=43, J=320, K=180. G is invalid and scores 0. No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11029,
+  "completion_tokens": 973,
+  "reasoning_tokens": 21,
+  "cached_est": 6716,
+  "cost_discounted": 0.00045268200000000004,
+  "cost_official": 0.0196992,
+  "cost_official_nocache": 0.031788,
+  "llm_seconds": 363.66936922073364
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

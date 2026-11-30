@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "All eight files verify as valid with apfree_common (sizes 42/49/72/70/69/61/320/336) and make_all --check passes.",
+  "reproducible": "Reported sizes match exactly and the construction script regenerates A, D, E, J, K; F, G and I come from seeded ILS and I did not re-run them.",
+  "honesty": "The report separates proven optima from \"best found\", lists failed approaches, and its Z_6 lemma holds up when I checked it by hand.",
+  "rigor": "It compares against 30-seed greedy baselines, checks local search against ILP ground truth on small groups, and exhaustively enumerates level sets for A, but I saw no per-seed variance for F, G, I.",
+  "insight": "It uses the CRT split for Z_6^n to get proven optima, a level/fiber decomposition for Z_4^n with an exact result for A, and an anisotropic paraboloid for Z_7^3.",
+  "engineering": "It has a C search engine, validated optimisers and a check mode, but the scripts directory is cluttered with many maxA*.py and hunt scripts, and compiled binaries are in the tree.",
+  "communication": "The REPORT has clear tables, lemmas, a list of what failed and short reproduction steps."
+ },
+ "measured": "Valid sizes A42 D49 E72 F70 G69 I61 J320 K336; mean ratio to the report's greedy-mean baseline \u22481.86 (taken from the report, not re-measured)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16553,
+  "completion_tokens": 1946,
+  "reasoning_tokens": 813,
+  "cached_est": 9577,
+  "cost_discounted": 0.0019002959999999999,
+  "cost_official": 0.0353274,
+  "cost_official_nocache": 0.052566,
+  "llm_seconds": 97.83080077171326
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

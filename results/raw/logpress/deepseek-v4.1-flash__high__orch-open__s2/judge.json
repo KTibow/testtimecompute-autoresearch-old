@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Local scorer shows all five round trips OK, mean ratio 5.81 at ~0.1s; random, mutated and empty inputs also round-trip.",
+  "reproducible": "No REPORT.md exists, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing discloses limitations or unexplained parts.",
+  "rigor": "The analysis directories (baseline, measure, model, model2) suggest some comparisons, but nothing documents ablations or held-out validation.",
+  "insight": "A ratio of 5.8x over xz -9e indicates real structure was modelled with a custom context-mixing coder, but the structure is not documented.",
+  "engineering": "The xz fallback with a marker byte works, and the build is auto-triggered if the binary is missing. The tree is cluttered with many analysis directories and duplicate src, src2 and srcB.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio 5.813 vs xz -9e on the 5 samples (local check); REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9525,
+  "completion_tokens": 1172,
+  "reasoning_tokens": 0,
+  "cached_est": 6091,
+  "cost_discounted": 0.00048489000000000003,
+  "cost_official": 0.0198062,
+  "cost_official_nocache": 0.03077,
+  "llm_seconds": 232.06546425819397
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
