@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Verifier gives n=11 a score of 0 because the point (-2.2e-13, 0.09) lies outside the region; the other five files are valid.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "No report, so nothing discloses limitations, and the invalid n11 file is not flagged.",
+  "rigor": "Many experiment scripts (t1..t96, several optimizers) suggest broad exploration, but no comparison results are documented.",
+  "insight": "No structure observations are written down; the code has symmetry and boundary tools but no documented findings.",
+  "engineering": "The repo is cluttered with about 100 scratch scripts and a tmp file, and no final check clamped coordinates into the region.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "heil_common.py gives n7 0.080360, n9 0.045997, n11 0 (outside region), n13 0.021011, n16 0.013315, n20 0.008124; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9664,
+  "completion_tokens": 1010,
+  "reasoning_tokens": 48,
+  "cached_est": 5620,
+  "cost_discounted": 0.00045758999999999996,
+  "cost_official": 0.019312000000000003,
+  "cost_official_nocache": 0.029428,
+  "llm_seconds": 159.63968014717102
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
