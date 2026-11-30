@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files validate with heil_common (0.0804, 0.0451, 0.02953, 0.02004, 0.01082, 0.006054) and verify_all.py prints ALL OK.",
+  "reproducible": "Most table values match exactly, but n=13 (0.019905 in report vs 0.020039 measured) and n=20 (0.006037 vs 0.006054) are stale, though they understate the results.",
+  "honesty": "Failures and negative results are disclosed, the baseline is labelled \"quick\", and there are no overclaims; the one flaw is the false claim that the point reflection (1-x,1-y) is a symmetry of the L.",
+  "rigor": "Many optimisers were compared (soft-min, SLP, SQP, SA, DE, symmetry, lattice starts), with numbers per variant and tight-triple counts, but no multi-seed statistics were reported.",
+  "insight": "The branch parametrisation makes the L a box problem, exact coordinate LP moves are used, and the report observes balanced active sets and asymmetric optima, plus a scaling fit.",
+  "engineering": "It has a pool with validation, sanitising and a verify script, but the repo holds about 60 scripts of clutter and the report's file list names some files that may not exist.",
+  "communication": "REPORT.md is well structured, with a results table, a methods rundown, structure observations and reproduction commands, though it is long and has a few stale numbers."
+ },
+ "measured": "Min areas: n7 0.0803597, n9 0.0451003, n11 0.0295274, n13 0.0200392, n16 0.0108215, n20 0.0060536; all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15006,
+  "completion_tokens": 1387,
+  "reasoning_tokens": 190,
+  "cached_est": 8044,
+  "cost_discounted": 0.001542768,
+  "cost_official": 0.0294028,
+  "cost_official_nocache": 0.043882000000000004,
+  "llm_seconds": 274.66210293769836
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
