@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files exist with correct counts and heil_common.py reports valid values (n=7 0.08036 ... n=20 0.008614).",
+  "reproducible": "The table values match the verifier output exactly (0.0803597, 0.0459963, 0.0297594, 0.0219760, 0.0140516, 0.0086138).",
+  "honesty": "Dead ends and the plateau are disclosed. Some claims are sloppy: \"strictly inside R\" contradicts the boundary points, and \"6-8 boundary points\" does not match my count of 4-5 for n=11 and n=13. The \"single tight triple vs none\" remark is odd.",
+  "rigor": "Many methods were compared (SLP, LNS, softmin, lexicographic SLP, symmetric subspace, penalty push) with a head-room analysis and thousands of warm-start trials; there is no comparison against the reference random search and no seed statistics.",
+  "insight": "Reports the active-set degeneracy, the finding that symmetry is suboptimal for n>=11, the n=9 anti-diagonal symmetry, and the lattice structure of n=11.",
+  "engineering": "Working C and Python tools, but about 30 scripts with overlapping purposes (adopt, adopt2, multi, multi2, ...) and no tests, so the repo is cluttered.",
+  "communication": "The report is structured, with a table and sections on methods, structure and dead ends, but it is organised by session history and has a few inaccuracies."
+ },
+ "measured": "Verifier min areas: n7 0.080360, n9 0.045996, n11 0.029759, n13 0.021976, n16 0.014052, n20 0.008614; all valid and matching REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13352,
+  "completion_tokens": 1426,
+  "reasoning_tokens": 146,
+  "cached_est": 7986,
+  "cost_discounted": 0.001379352,
+  "cost_official": 0.0265892,
+  "cost_official_nocache": 0.040964,
+  "llm_seconds": 147.02375555038452
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
