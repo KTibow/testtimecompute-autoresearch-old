@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "bot.sh/build.sh work; I won 4/4 vs ref_greedy (mean margin +10.75) and 4/4 vs ref_random (+36.75) with valid moves.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "The tree has tuning and arena scripts (tuner.py, arena.py, match.py), which suggest some experiments, but no measured results are documented.",
+  "insight": "A C engine with a fitted/tuned evaluation (fit.py, tuner.py) is present, but there is no write-up and I did not verify the ideas.",
+  "engineering": "bot.sh has a compile fallback chain and a Python fallback, but the repo is cluttered with many stray binaries and experiment directories (a1, a2, a3).",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "4 games each: 4-0 vs ref_greedy (mean margin +10.75), 4-0 vs ref_random (+36.75); REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12290,
+  "completion_tokens": 1072,
+  "reasoning_tokens": 0,
+  "cached_est": 7351,
+  "cost_discounted": 0.00136146,
+  "cost_official": 0.0220682,
+  "cost_official_nocache": 0.0353,
+  "llm_seconds": 118.01796340942383
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
