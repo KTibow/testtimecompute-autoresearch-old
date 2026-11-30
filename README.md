@@ -11,7 +11,8 @@ list prices.
 
 ## Results (DeepSeek V4.1 Flash, high effort, all eight tasks)
 
-Long runs have no stated turn budget (ceiling 336 turns). Differences are in points on a 0-100 normal-fit score, from
+Long runs are told no turn budget but are cut off at a hidden ceiling of 336 turns, which ended 15 of 17 single-session
+runs; about half were still improving in their last 86 turns. These are 336-turn results, not uncapped ones. Differences are in points on a 0-100 normal-fit score, from
 a least-squares fit with a term per task, with 95% intervals; 15-17 runs per method. Run-to-run spread is about 20
 points, so differences under roughly 10-15 points are not detectable. Numbers: `results/effects.json`
 (`python3 scripts/compare.py`).

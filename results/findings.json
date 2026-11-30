@@ -1,7 +1,7 @@
 {
  "kicker": "Case study · DeepSeek V4.1 Flash · 1,061 runs",
  "title": "Let it run. Nothing else added a detectable gain",
- "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran for up to 336 turns with no stated budget and was re-scored along the way. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory made it worse.",
+ "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran with no stated budget and was re-scored along the way, but a hidden 336-turn ceiling cut off nearly every run, so these are 336-turn results, not uncapped ones. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory made it worse.",
  "hA": "",
  "nA": "",
  "hB": "Cost against outcome",
@@ -13,11 +13,11 @@
    "+27 points<br>95% interval +14 to +41"
   ],
   [
-   "<b>It rarely stops by itself.</b> With no budget stated, few runs said “done” before the 336-turn ceiling.",
-   "2 of 17 at high effort<br>4 of 8 at low effort"
+   "<b>The ceiling, not the agent, ended the runs.</b> Only 2 of 17 said “done” before turn 336, and about half the single-agent runs were still improving in their last 86 turns. Where a run would stop by itself is not measured.",
+   "2 of 17 stopped by themselves<br>17 of 34 still improving"
   ],
   [
-   "<b>Saying “continue”.</b> Every “done” answered with “Continue.”",
+   "<b>Saying “continue”.</b> Every “done” answered with “Continue.” With so few runs saying “done”, this is close to untested.",
    "+7 points<br>95% interval −7 to +20"
   ],
   [
@@ -55,7 +55,7 @@
  ],
  "methods": [
   "Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
-  "Each run works in a jailed directory with no network and 60 seconds per command, and must leave a finished git repository. Long runs have no stated turn budget, a ceiling of 336 turns for one agent (112 per swarm member or subagent) and a 5.5-hour clock.",
+  "Each run works in a jailed directory with no network and 60 seconds per command, and must leave a finished git repository. Long runs are told no turn budget but are cut off at a ceiling of 336 turns for one agent (112 per swarm member or subagent) and a 5.5-hour clock.",
   "Scores: each task's hidden evaluator. Where one number is needed, a normal distribution is fitted to each task's results and the run's CDF value is used (0–100 points in the table). Differences come from a least-squares fit with a term per task; intervals are 95%. Run-to-run spread is about 20 points, so differences under about 10–15 points cannot be seen here.",
   "Table: DeepSeek V4.1 Flash at high effort, all eight tasks, 15–17 runs per method (8 tasks × 1 run plus 3 repeats on three tasks). “Keep-going sessions” pools the two sessions that are told to continue.",
   "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. All 1,061 runs cost about $7 through a discount marketplace ($521 at list price).",
