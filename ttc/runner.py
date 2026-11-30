@@ -28,7 +28,9 @@ ADAPTS = {
     "iso3-lanes":    ("swarm_iso", dict(n=3, turns=25, select_turns=10, lanes=True)),     # ... with diverse pre-assigned bets
     "lanes3":        ("swarm2",    dict(n=3, turns=25, closer_turns=8, lanes=True)),      # shared dir, pre-assigned lanes
     "relay3x2":      ("swarm2",    dict(n=3, turns=24, closer_turns=8, phases=2)),        # shared dir, every agent restarts fresh at half time
-    "restart6":      ("restart",   dict(k=6, turns=14)),                                  # single agent, matched total turns
+    "restart6":      ("restart",   dict(k=6, turns=14, wall=150 * 60)),                   # single agent, ~2x a single agent's turns
+    "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
+    "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
     "mix-plan":      ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40, planner=("glm-5.3", "high"))),
     "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),
@@ -60,9 +62,9 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     shutil.copytree(tdir / "public", repo)
     jail.git_init(repo)
     meter = Meter(logs / "llm_calls.jsonl")
-    ctx = Ctx(repo, meter, model, effort, logs, time.time() + WALL_CAP, text)
-    t0, err = time.time(), None
     strat, spec = ADAPTS[adapt]
+    ctx = Ctx(repo, meter, model, effort, logs, time.time() + spec.get("wall", WALL_CAP), text)
+    t0, err = time.time(), None
     try:
         STRATEGIES[strat](ctx, dict(spec))
     except Exception:
