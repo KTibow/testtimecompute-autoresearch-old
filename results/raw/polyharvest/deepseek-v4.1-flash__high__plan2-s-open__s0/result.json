@@ -1,0 +1,148 @@
+{
+ "task": "polyharvest",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan2-s-open",
+ "seed": 0,
+ "score": 0.8923243489652871,
+ "eval": {
+  "score": 0.8923243489652871,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 39,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 26,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 12,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": 10,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 13,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 2,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 11,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 350,
+  "prompt_tokens": 35631808,
+  "completion_tokens": 284169,
+  "reasoning_tokens": 140764,
+  "cached_est": 35364617,
+  "cost_discounted": 0.010677213359999996,
+  "cost_official": 0.741049305,
+  "cost_official_nocache": 5.515272600000004,
+  "llm_seconds": 7483.311347723007
+ },
+ "usage_by_role": {
+  "planner2": {
+   "calls": 14,
+   "prompt_tokens": 21464,
+   "completion_tokens": 27955,
+   "reasoning_tokens": 25587,
+   "cached_est": 0,
+   "cost_discounted": 0.00023538999999999998,
+   "cost_official": 0.019992600000000003,
+   "cost_official_nocache": 0.019992600000000003,
+   "llm_seconds": 699.1276643276215
+  },
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 35610344,
+   "completion_tokens": 256214,
+   "reasoning_tokens": 115177,
+   "cached_est": 35364617,
+   "cost_discounted": 0.010441823359999996,
+   "cost_official": 0.7210567049999999,
+   "cost_official_nocache": 5.495280000000004,
+   "llm_seconds": 6784.183683395386
+  }
+ },
+ "wall_s": 17771.85104227066,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "10",
+ "agent_commits": "14",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 350
+ },
+ "finished": 1796032347.3136308
+}

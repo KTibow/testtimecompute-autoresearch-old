@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "Round trip OK on all samples, fast, and random, empty and mutated inputs also round-trip; mean ratio 3.12 vs xz.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce.",
+  "honesty": "No report discloses limitations; only research notes exist.",
+  "rigor": "Research folder has analysis and a verdict script plus robustness tests, but I did not check ablations or hidden-file generalisation, and nothing is written up as a deliverable.",
+  "insight": "A 3.1x ratio over xz shows real structure was modelled, but the required findings are not documented in a report.",
+  "engineering": "A C core with a range coder, xz fallback in compress.sh, a robustness test and a build step.",
+  "communication": "The required REPORT.md is missing; only scattered notes in research/."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.121 on the 5 samples (3.09-3.16), all round trips exact",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9167,
+  "completion_tokens": 1056,
+  "reasoning_tokens": 0,
+  "cached_est": 5959,
+  "cost_discounted": 0.001133808,
+  "cost_official": 0.0181678,
+  "cost_official_nocache": 0.028894000000000003,
+  "llm_seconds": 260.9836404323578
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

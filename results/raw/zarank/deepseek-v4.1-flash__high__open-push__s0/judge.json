@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files verify OK (268, 435, 595, 864, 1120, 1691), but I did not compare them to the greedy reference.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, no limitations or failures are disclosed.",
+  "rigor": "The repo has many search, ILP and exact-method scripts, which suggests real comparisons, but nothing documents the results.",
+  "insight": "The scripts for exact, ILP, LP and pattern methods point to non-trivial approaches, but with no write-up I could not confirm they helped.",
+  "engineering": "The code was extensive but cluttered, with many versioned search binaries and scripts (search2 to search6, ilp, ilp2, neigh_ilp, neigh_ilp2) and no README.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Local scorer gives valid totals Z12=268, Z16=435, Z20=595, Z25=864, Z24x36=1120, Z40=1691. REPORT.md is absent.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8923,
+  "completion_tokens": 980,
+  "reasoning_tokens": 0,
+  "cached_est": 5746,
+  "cost_discounted": 0.000798432,
+  "cost_official": 0.0173032,
+  "cost_official_nocache": 0.027646,
+  "llm_seconds": 114.71527242660522
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

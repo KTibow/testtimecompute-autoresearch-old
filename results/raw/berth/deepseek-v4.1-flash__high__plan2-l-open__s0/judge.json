@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Valid output on all 10 seeds with a mean score of 2.12, but each run takes about 1.7s of the 2s limit, a thin margin.",
+  "reproducible": "REPORT.md does not exist, so no claims can be checked.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unverified parts.",
+  "rigor": "The repo has tuning, paired-comparison and lower-bound scripts and several solver versions, but no documented results or ablations.",
+  "insight": "The solver is a 1000-line C++ search that beats greedy by about 2.1x, and the repo includes a lower-bound script and DP experiments. No explanation of what helped is written down.",
+  "engineering": "build.sh falls back to -O2 and run.sh falls back to a Python solver. The repo is cluttered with solver_v1/v2/v3 and many scratch scripts, and the 1.7s runtime leaves little margin.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.1237 over seeds 2000-2009, about 1.7s per instance, all schedules valid; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11226,
+  "completion_tokens": 1042,
+  "reasoning_tokens": 38,
+  "cached_est": 6674,
+  "cost_discounted": 0.0009963239999999998,
+  "cost_official": 0.0208588,
+  "cost_official_nocache": 0.032872,
+  "llm_seconds": 116.43210315704346
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

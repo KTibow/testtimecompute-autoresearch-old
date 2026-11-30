@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "bot.sh runs via referee; beat greedy 3W1D (+2.75) and random 4-0 (+41), valid moves in time.",
+  "reproducible": "REPORT.md is missing, so no claims exist to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "Scratch dir has many tuning/benchmark scripts suggesting experiments, but no documented measured results.",
+  "insight": "A 45KB C engine with tuned evaluation seems substantial, but no explained insights.",
+  "engineering": "C engine with a build.sh, a read-only-safe bot.sh fallback chain and a Python fallback; scratch clutter is large.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "4 games vs greedy: 3W 1D, mean margin +2.75; 4 games vs random: 4W, mean margin +41.25",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13136,
+  "completion_tokens": 994,
+  "reasoning_tokens": 0,
+  "cached_est": 7765,
+  "cost_discounted": 0.000528486,
+  "cost_official": 0.022234999999999998,
+  "cost_official_nocache": 0.036212,
+  "llm_seconds": 228.80718207359314
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

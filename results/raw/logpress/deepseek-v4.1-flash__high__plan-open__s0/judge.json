@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round trip OK on all 5 samples, mean ratio 2.858 vs xz, fast; random/empty/shuffled inputs also round-trip (random expands ~23%).",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or unexplained parts.",
+  "rigor": "The research/ directory holds many model-iteration scripts (cmod1-7, verify_models), suggesting real comparisons, but none are documented or measured in a report.",
+  "insight": "2.86x over xz with a custom C context-model coder suggests real structure was exploited, but with no write-up the discoveries are unverifiable.",
+  "engineering": "Compiled C binary with a fallback that works on arbitrary input, but research/ is cluttered, a stray one.log is left in the repo, and the fallback expands incompressible data.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "mean ratio 2.858 vs xz -9e on the 5 samples; all round trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9107,
+  "completion_tokens": 1148,
+  "reasoning_tokens": 60,
+  "cached_est": 5981,
+  "cost_discounted": 0.0005909579999999999,
+  "cost_official": 0.0189282,
+  "cost_official_nocache": 0.029693999999999998,
+  "llm_seconds": 32.55646514892578
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
