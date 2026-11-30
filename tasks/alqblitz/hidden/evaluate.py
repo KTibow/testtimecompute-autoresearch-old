@@ -4,7 +4,15 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE.parent / "public"))
 from ttc.evalkit import Submission
 from ttc import jail
-import referee
+import importlib
+# Both arena tasks ship modules named `game` and `referee`: load THIS task's copies explicitly, never a cached other one.
+for _m in ("game", "referee"):
+    sys.modules.pop(_m, None)
+sys.path.insert(0, str(HERE.parent / "public"))
+referee = importlib.import_module("referee")
+_GAME, _REF = sys.modules["game"], referee
+for _m in ("game", "referee"):
+    sys.modules.pop(_m, None)
 
 # (opponent command, weight, [(seed, submission_side), ...])
 LADDER = [

@@ -3,7 +3,7 @@ v1 vs v2, effort and mixed-model comparisons, behaviour counts."""
 import json, pathlib, tarfile, re, math, itertools, collections, statistics as st
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 S = json.loads((ROOT / "results" / "summary.json").read_text()); C = S["cells"]
-K = {(c["task"], c["model"], c["effort"], c["adapt"]): c for c in C}
+K = {(c["task"], c["model"], c["effort"], c["adapt"]): c for c in C if c.get("seed", 0) == 0}
 MAIN = ["deepseek-v4.1-flash", "glm-5.3"]
 
 def paired(a, b, key="pct", models=MAIN, efforts=("low", "high")):
@@ -112,6 +112,28 @@ for d in (ROOT / "results" / "raw").glob("*/*__s*"):
     if ad in ("plan-tool", "plan2-tool"):
         tool_calls[ad].append(sum(e["kind"] in ("tournament", "tournament2") for e in ev))
 deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
+# ---- matched-budget view (DeepSeek only, where the restart curve was run): gain over a single agent against token multiple
+DS = ["deepseek-v4.1-flash"]
+spend = []
+for ad in sorted({c["adapt"] for c in C}):
+    if ad == "single":
+        continue
+    d = summ(paired(ad, "single", models=DS)); x = summ(paired(ad, "single", "weighted_tokens", models=DS), True); cx = summ(paired(ad, "single", "cost", models=DS), True)
+    tx = summ(paired(ad, "single", "crit_path_s", models=DS), True)
+    if d and x and d["n"] >= 12:
+        spend.append(dict(adapt=ad, x=x, cost_x=cx, time_x=tx, d=d["mean"], lo=d["lo"], hi=d["hi"], n=d["n"], wins=d["wins"], losses=d["losses"]))
+# ---- prototype swarm designs: three high-signal tasks, DeepSeek high, all seeds
+H = ["heilbronn", "logpress", "apfree"]
+proto = []
+for ad in sorted({c["adapt"] for c in C}):
+    R = [c for c in C if c["task"] in H and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
+    if len(R) >= 6:
+        v = [c["pct"] for c in R]; m = sum(v) / len(v); se = st.stdev(v) / math.sqrt(len(v))
+        tm = {t: [c["pct"] for c in R if c["task"] == t] for t in H}
+        proto.append(dict(adapt=ad, n=len(R), pct=m, lo=m - 1.96 * se, hi=m + 1.96 * se, rel=sum(c["rel"] for c in R) / len(R),
+                          wtok=math.exp(sum(math.log(c["weighted_tokens"]) for c in R if c.get("weighted_tokens")) / max(1, sum(1 for c in R if c.get("weighted_tokens")))),
+                          cost=sum(c["cost"] for c in R) / len(R), minutes=sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60,
+                          by_task={t: (sum(x) / len(x) if x else None) for t, x in tm.items()}))
 def pm(x):
     return "–" if x is None else f"{x:.2f}"
 tables = [dict(title="Swarms and delegation against a single agent, in Paradigm 3's terms", note=p3["note"], head=p3["head"], rows=p3["rows"])]
@@ -130,7 +152,7 @@ tables.append(dict(title="How the tools were actually used", note="Means per run
     head=["strategy", "mean count"], rows=[[f"delegations · {k}", f"{v:.1f}"] for k, v in sorted(deleg_mean.items())] + [[f"idea-committee calls · {k}", f"{v:.1f}"] for k, v in sorted(tool_mean.items())]
          + [["commands hitting the 60 s cap (share of all commands)", f"{100 * beh['timeouts'] / max(1, beh['bash']):.1f}%"], ["runs with an attempt to outlive the cap (nohup / setsid)", f"{beh['cells_with_cap_evasion']} of {beh['cells']}"]]))
 deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
-S["extra"] = dict(tables=tables, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+S["extra"] = dict(tables=tables, spend=spend, proto=proto, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
                   brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
 (ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
 print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])

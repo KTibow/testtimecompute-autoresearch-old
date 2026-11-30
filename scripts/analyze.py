@@ -56,7 +56,7 @@ for d in sorted(RAW.glob("*/*__s*")):
     r = json.loads((d / "result.json").read_text())
     j = json.loads((d / "judge.json").read_text()) if (d / "judge.json").exists() else None
     u = r["usage"]
-    row = dict(task=r["task"], model=r["model"], effort=r["effort"], adapt=r["adapt"], family=FAMILY[r["adapt"]], cell=d.name, raw=r["score"], eval=r["eval"],
+    row = dict(task=r["task"], model=r["model"], effort=r["effort"], adapt=r["adapt"], seed=r.get("seed", 0), family=FAMILY[r["adapt"]], cell=d.name, raw=r["score"], eval=r["eval"],
                cost=u["cost_official"], cost_nocache=u["cost_official_nocache"], cost_disc=u["cost_discounted"], calls=u["calls"],
                in_tok=u["prompt_tokens"], out_tok=u["completion_tokens"], reason_tok=u["reasoning_tokens"], wall_s=r["wall_s"],
                agents=r["agents"], turns=r["agent_turns"], stops=r["stops"], commits=r["agent_commits"], dirty=r["uncommitted_files_at_end"],
@@ -99,10 +99,11 @@ for r in rows:
 
 # ---- Elo over configurations (pairwise within task on the outcome), Bradley-Terry by gradient ascent
 cfg = lambda r: (r["model"], r["effort"], r["adapt"])
-names = sorted({cfg(r) for r in rows}); elo = {n: 1200.0 for n in names}
+grid = [r for r in rows if r["seed"] == 0 and not (r["adapt"] in ("iso3", "iso3-relay", "iso3-lanes", "lanes3", "relay3x2", "pull3"))]
+names = sorted({cfg(r) for r in grid}); elo = {n: 1200.0 for n in names}
 games = []
-for task in {r["task"] for r in rows}:
-    R = [r for r in rows if r["task"] == task]
+for task in {r["task"] for r in grid}:
+    R = [r for r in grid if r["task"] == task]
     for i in range(len(R)):
         for k in range(i + 1, len(R)):
             a, b = R[i], R[k]
@@ -124,7 +125,7 @@ def gmean(xs):
 
 configs = []
 for n in names:
-    R = [r for r in rows if cfg(r) == n]
+    R = [r for r in grid if cfg(r) == n]
     configs.append(dict(model=n[0], effort=n[1], adapt=n[2], family=FAMILY[n[2]], n=len(R), tasks=sorted({r["task"] for r in R}),
                         rubric=mean(r["rubric"] for r in R), pct=mean(r["pct"] for r in R), rel=mean(r["rel"] for r in R), judge=mean(r["judge"] for r in R),
                         cost=mean(r["cost"] for r in R), cost_nocache=mean(r["cost_nocache"] for r in R), cost_disc=mean(r["cost_disc"] for r in R),
@@ -132,9 +133,9 @@ for n in names:
                         turns=mean(r["turns"] for r in R), agents=mean(r["agents"] for r in R), elo=round(elo[n], 1)))
 
 # ---- paired effects versus the single agent at the same (task, model, effort)
-base = {(r["task"], r["model"], r["effort"]): r for r in rows if r["adapt"] == "single"}
+base = {(r["task"], r["model"], r["effort"]): r for r in grid if r["adapt"] == "single"}
 paired = collections.defaultdict(list)
-for r in rows:
+for r in grid:
     b = base.get((r["task"], r["model"], r["effort"]))
     if r["adapt"] != "single" and b and r["model"] in ("deepseek-v4.1-flash", "glm-5.3") and not r["adapt"].startswith("mix"):
         paired[r["adapt"]].append(dict(task=r["task"], model=r["model"], effort=r["effort"], d_pct=r["pct"] - b["pct"], d_rel=r["rel"] - b["rel"],
