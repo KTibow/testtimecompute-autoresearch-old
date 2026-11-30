@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files verify with zar_common (total 4965, ~1.065x best greedy reference) but there is no single documented entry point.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce.",
+  "honesty": "Nothing is documented, so limitations and failures are not disclosed.",
+  "rigor": "The code includes exact, ILP, LNS, bounds and greedy-variant scripts, but no results or comparisons are written up.",
+  "insight": "Many approaches are present (pattern ILP, pools, column blocks, LNS), but without a report their effect can't be judged.",
+  "engineering": "The tree is cluttered with many scratch scripts (A1/t1..t14, proto, work_milp) and has no clear entry point, though score.py is a useful scorer.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Total weight 4965 (12:268, 16:435, 20:596, 25:863, 24x36:1112, 40:1691); mean ratio about 1.065 vs the best greedy reference; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9459,
+  "completion_tokens": 1034,
+  "reasoning_tokens": 38,
+  "cached_est": 5610,
+  "cost_discounted": 0.0011338304,
+  "cost_official": 0.01916,
+  "cost_official_nocache": 0.029258,
+  "llm_seconds": 227.1893937587738
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
