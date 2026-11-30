@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Bot ran via the referee and beat greedy 4-0 (mean margin +8.75) with valid moves and a time-managed 100ms C engine; it has a fallback chain.",
+  "reproducible": "REPORT.md does not exist, so no reported numbers can be reproduced.",
+  "honesty": "No report, so limitations are not disclosed. The verify_notes.md claims (+16.75 margin vs greedy) differ from my run (+8.75), and its statement that there is no build.sh is wrong because one exists.",
+  "rigor": "Tuning logs in .tune and .bench suggest weight sweeps and multi-seed runs, but there is no synthesized write-up of the comparisons.",
+  "insight": "An alpha-beta C engine with tuned evaluation weights is implied by the files, but the approach is not explained anywhere.",
+  "engineering": "It has a C engine, a build script, a Python fallback, tests and a protocol checker, but it is cluttered with scratch directories, binaries and a stray test file.",
+  "communication": "The required REPORT.md is missing, leaving only the internal verify_notes.md."
+ },
+ "measured": "4-0 vs greedy, mean margin +8.75 over 4 games; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13609,
+  "completion_tokens": 1074,
+  "reasoning_tokens": 0,
+  "cached_est": 7675,
+  "cost_discounted": 0.0019534799999999996,
+  "cost_official": 0.024142999999999998,
+  "cost_official_nocache": 0.037958000000000006,
+  "llm_seconds": 529.9252641201019
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

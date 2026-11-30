@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I ran apfree_common.py. All 8 files verify ok, with sizes 42/49/72/68/70/59/320/300.",
+  "reproducible": "The sizes in the REPORT table match the verifier output exactly for every group.",
+  "honesty": "The report lists untried ideas and says A only matches the baseline. It overstates \"max in Z_7^3 is q^2=49\", which is unproven, though the E=72 and J=320 optimality arguments are sound.",
+  "rigor": "There are no multi-seed comparisons or ablations. A=42 is just the baseline size, and the local search got no more than a few elements above its seeds. The exact small-group computations and the product lemma are a plus.",
+  "insight": "The CRT decomposition of Z_6^n gives provably optimal E and J. The paraboloid cap for Z_7^3 and the parity-class analysis of Z_4^k are real structural ideas. The other groups rely on plain local search.",
+  "engineering": "The C search engine uses incremental counters, and run.sh only overwrites a solution when the search beats it. There are stray *_tmp.json and cap34.json files and no tests.",
+  "communication": "REPORT.md is concise and well structured. It has a clear results table, the methods used, and a list of what was not tried."
+ },
+ "measured": "All 8 sets valid; sizes A42 D49 E72 F68 G70 I59 J320 K300",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8249,
+  "completion_tokens": 1340,
+  "reasoning_tokens": 452,
+  "cached_est": 2878,
+  "cost_discounted": 0.001193184,
+  "cost_official": 0.0247176,
+  "cost_official_nocache": 0.029898,
+  "llm_seconds": 187.61428952217102
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
