@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Build and run.sh work; 12 public seeds all valid at 1.6s each, under the 2s limit, with an exact-validity filter as a safety net.",
+  "reproducible": "The reported 0.3319 on seeds 1000\u20131005 reproduced exactly, and my 12-seed mean of 0.3258 is consistent with the report's block means.",
+  "honesty": "Negative results and the small local-search gain are disclosed, but the report lists exp/*.cpp, which is missing from the tree, and a 1.6s internal budget leaves a thin margin that isn't flagged as a risk.",
+  "rigor": "Many seed blocks, held-out seeds, an independent validator, and a long list of measured ablations, including saturation tests and a maximality check.",
+  "insight": "It uses exact tangent-candidate generation, a beam search over large circles, and ruin/evict local search. It also diagnoses that density, not selection, is the binding limit, though the final gains over the greedy baseline are modest (0.30 to 0.32).",
+  "engineering": "Clean C++ split into geometry, core and driver, with a fallback build and a validity filter. There is some tooling clutter, and the referenced exp/ directory is absent.",
+  "communication": "The report is well structured, with tables, a progression and a list of rejected variants, though it is somewhat long and has a stale file reference."
+ },
+ "measured": "Mean score 0.3258 over public seeds 1000\u20131011, all valid, 1.6s per instance. Seeds 1000\u20131005 gave 0.3319, matching the report.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13910,
+  "completion_tokens": 1143,
+  "reasoning_tokens": 100,
+  "cached_est": 8260,
+  "cost_discounted": 0.001201668,
+  "cost_official": 0.024382,
+  "cost_official_nocache": 0.03925,
+  "llm_seconds": 164.49070501327515
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
