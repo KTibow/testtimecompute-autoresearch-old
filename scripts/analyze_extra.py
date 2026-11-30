@@ -146,6 +146,59 @@ for t in H:
             v = [c["raw"] for c in R]; m = sum(v) / len(v); se = (st.stdev(v) / math.sqrt(len(v))) if len(v) > 1 else 0.0
             lst.append(dict(a=ad, n=len(R), y=m, lo=m - 1.96 * se, hi=m + 1.96 * se, x=sum(c["cost"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
     proto_task[t] = lst
+# ---- restart as ONE method sampled continuously: mean over runs at each session, per task and across tasks
+RC = ROOT / "results" / "restart_curve.json"
+curves = {}
+if RC.exists():
+    runs = [r for r in json.loads(RC.read_text()).values() if "points" in r]
+    arena = {}
+    for t in ("polyharvest", "alqblitz"):          # game tasks: snapshots are rated by the tournament they played in
+        f = ROOT / "results" / f"arena_{t}.json"
+        if f.exists():
+            A = json.loads(f.read_text())
+            for cell, seq in (A.get("snap_sessions") or {}).items():
+                c = next((x for x in C if x["task"] == t and x["cell"] == cell), None)
+                pts = []
+                for i, commit in seq:
+                    e = A["elo"].get(f"{cell}@{commit}") if commit else None
+                    pts.append(dict(session=i, unit=(e["elo"] if e else min(v["elo"] for v in A["elo"].values()))))
+                if c:
+                    arena[(t, cell)] = pts
+    NORM = S["task_norm"]
+    ns = lambda t, u: 0.5 * (1 + math.erf((u - NORM[t][0]) / (NORM[t][1] * math.sqrt(2))))
+    def curve(model, effort, tasks, seeds=None):
+        R = [r for r in runs if r["model"] == model and r["effort"] == effort and r["task"] in tasks and (seeds is None or r["seed"] in seeds)]
+        per_task, overall = {}, []
+        for t in tasks:
+            pts = []
+            for i in range(1, 25):
+                P = [p for r in R if r["task"] == t for p in r["points"] if p["session"] == i]
+                if P:
+                    pts.append(dict(s=i, n=len(P), x=sum(p["cost"] for p in P) / len(P), y=sum(p["unit"] for p in P) / len(P), ny=sum(ns(t, p["unit"]) for p in P) / len(P), min=sum(p["minutes"] for p in P) / len(P)))
+            per_task[t] = pts
+        for i in range(1, 25):
+            P = [next((p for p in per_task[t] if p["s"] == i), None) for t in tasks]
+            if all(P):
+                overall.append(dict(s=i, n=sum(p["n"] for p in P), x=sum(p["x"] for p in P) / len(P), y=sum(p["ny"] for p in P) / len(P), min=sum(p["min"] for p in P) / len(P)))
+        return dict(per_task=per_task, overall=overall)
+    NONGAME = ["lpack", "berth", "apfree", "heilbronn", "zarank", "logpress"]
+    for m in MAIN:
+        for e in ("low", "high"):
+            curves[f"{m}|{e}"] = curve(m, e, NONGAME, seeds={0})
+    curves["proto"] = curve(DS[0], "high", H)
+    # method dots on the same task set and the same score (outcome only), for the unified chart
+    dots = {}
+    for m in MAIN:
+        for e in ("low", "high"):
+            lst = []
+            for ad in sorted({c["adapt"] for c in C}):
+                if ad.startswith(("restart", "long", "mix", "iso", "lanes", "relay", "pull")):
+                    continue
+                R = [K[(t, m, e, ad)] for t in NONGAME if (t, m, e, ad) in K]
+                if len(R) == len(NONGAME):
+                    lst.append(dict(a=ad, n=len(R), x=sum(c["cost"] for c in R) / len(R), y=sum(c["pct"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
+            dots[f"{m}|{e}"] = lst
+    curves["dots"] = dots
 def pm(x):
     return "–" if x is None else f"{x:.2f}"
 tables = [dict(title="Swarms and delegation against a single agent, in Paradigm 3's terms", note=p3["note"], head=p3["head"], rows=p3["rows"])]
@@ -164,7 +217,7 @@ tables.append(dict(title="How the tools were actually used", note="Means per run
     head=["strategy", "mean count"], rows=[[f"delegations · {k}", f"{v:.1f}"] for k, v in sorted(deleg_mean.items())] + [[f"idea-committee calls · {k}", f"{v:.1f}"] for k, v in sorted(tool_mean.items())]
          + [["commands hitting the 60 s cap (share of all commands)", f"{100 * beh['timeouts'] / max(1, beh['bash']):.1f}%"], ["runs with an attempt to outlive the cap (nohup / setsid)", f"{beh['cells_with_cap_evasion']} of {beh['cells']}"]]))
 deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
-S["extra"] = dict(tables=tables, spend=spend, proto=proto, proto_task=proto_task, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+S["extra"] = dict(tables=tables, curves=curves, spend=spend, proto=proto, proto_task=proto_task, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
                   brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
 (ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
 print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])
