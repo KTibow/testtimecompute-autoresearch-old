@@ -55,10 +55,13 @@ def timeline(d):
 
 fam = lambda a: FAMILY.get(a) or ("plan" if a.startswith("plan") else "subagents" if a.startswith(("sub", "orch")) else "swarm" if a.startswith("swarm") else "single")
 rows = []
+EXCLUDED = []
 for d in sorted(RAW.glob("*/*__s*")):
     if not (d / "result.json").exists():
         continue
     r = json.loads((d / "result.json").read_text())
+    if any(str(k).startswith("llm_error") for k in r.get("stops", {})) or "smoke" in r["adapt"]:
+        EXCLUDED.append(f"{d.parent.name}/{d.name}"); continue      # an agent died on an API error (or a smoke test): not a measurement of the method
     j = json.loads((d / "judge.json").read_text()) if (d / "judge.json").exists() else None
     u = r["usage"]
     row = dict(task=r["task"], model=r["model"], effort=r["effort"], adapt=r["adapt"], seed=r.get("seed", 0), family=fam(r["adapt"]), cell=d.name, raw=r["score"], eval=r["eval"],
@@ -70,6 +73,7 @@ for d in sorted(RAW.glob("*/*__s*")):
     if row.get("cost_fixed") is not None:
         row["cost_recorded"] = row["cost"]; row["cost"] = row.pop("cost_fixed")
     rows.append(row)
+(ROOT / "results" / "excluded.json").write_text(json.dumps(EXCLUDED, indent=1))
 
 NORM = {}
 GRID_ADAPTS = {'single', 'restart3', 'plan-s', 'plan-l', 'plan-tool', 'sub-avail', 'sub-enc', 'sub-orch', 'swarm3', 'swarm6', 'swarm3-notalk'}

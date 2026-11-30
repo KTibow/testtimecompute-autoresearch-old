@@ -38,6 +38,62 @@ points, so differences under roughly 10-15 points are not detectable. Numbers: `
   same as a 336-turn one (+1, -10 to +13): the gain from running longer is in the measured outcome only.
 - Game ratings for the long runs come from a tournament with 6 games per bot and are noisy.
 
+## Pre-registered swarm experiments
+
+Written and committed before any of these runs existed. Model: DeepSeek V4.1 Flash, high effort. Nothing below is
+changed after data arrive; deviations are listed in a separate section when results are added.
+
+**What prompted them (existing data, logpress only).** The `chk` field of logpress is a planted checksum. Runs that
+do not find it top out near 3.0x xz; runs that find it reach about 6.2x. Among earlier long runs, 1 of 40 single
+sessions (336 turns) found it, 0 of 8 swarms of 3 (344 turns), 2 of 4 swarms of 6 (680 turns) and 4 of 4
+orchestrators (about 1,400 turns). Swarm-of-3 members were told there was no budget and were cut off at a hidden 112
+turns: 21 of 24 never wrote `compress.sh`. Turn counts differ between these arms, so none of this is yet a result.
+
+**Budget rule.** Arms are matched on total agent turns (the quantity the harness caps). Cached cost, uncached
+tokens and wall-clock are reported as secondary outcomes.
+
+**Outcomes (frozen).**
+- logpress: *shipped* = hidden score > 0; *cracked* = hidden score > 4. Compared with Fisher's exact test, two-sided.
+- heilbronn: hidden score in the task's unit (run-to-run sd about 0.5), difference of means with a 95% interval.
+- No pooled 0-100 score is used as a primary outcome. Runs with an `llm_error` stop are excluded and rerun.
+
+**Arms.** "Hidden" = the agents are told there is no turn budget and are stopped at a ceiling they are not told
+about (the convention of the earlier `open` runs). "Stated" = the budget is in the prompt and a countdown is shown
+at 10, 4 and 1 turns left.
+
+| Arm (name in data) | What it is | Total turns | Budget | Runs |
+|---|---|---|---|---|
+| `single-1344` | one continuous session, as `open` but four times the ceiling | 1344 | hidden | 6 logpress |
+| `single-b336` | one session, 336 turns | 336 | stated | 8 logpress |
+| `swarm3-b112` | `swarm3-open` (3 peers, board, wiki, 8-turn closer) with the budget stated | 3 x 112 + 8 | stated | 12 logpress |
+| `orch-336` | lead that can only inspect and delegate; lead and subagents draw from one pool of 336 turns; a subagent is cut at 56 turns; when the pool is empty everything stops | 336 | hidden | 12 logpress, 8 heilbronn |
+| `iso3-open` | 3 isolated attempts in private copies, then a selector that measures them and assembles the best (per item where items are files) | 3 x 112 + 12 | hidden (selector: stated 12) | 12 logpress, 8 heilbronn |
+| `islands3` | 3 isolated attempts in 4 rounds of 28 turns. After each round the harness scores every attempt with the task's public local scorer, shows each agent the standings, puts a copy of the leading attempt (per-item best) in `peers/leader/`, and restarts the worst attempt from the leader with a fresh context and an instruction to re-examine what the leader's notes call impossible. The harness installs the best measured deliverable at the end; a closer writes the report and cannot lower the measured score | 3 x 112 + 12 | hidden (closer: stated 12) | 12 logpress, 12 heilbronn |
+
+Reference arms already in the data: the 40 single-session 336-turn runs on logpress (hidden; `open`,
+`open-continue`, `open-push`, six `plan*-open` variants, `sub-avail-open`), 11 `open`-family runs on heilbronn,
+`swarm3-open` and `swarm3-notalk-open` (hidden, 8 on logpress), `orch-open` (4).
+
+**Hypotheses and decision rules.**
+
+| # | Hypothesis | Replicated | Not replicated | Otherwise |
+|---|---|---|---|---|
+| E1 budget awareness | Telling swarm-of-3 members their budget restores shipping on logpress (predicted at least 9 of 12, against 1 of 8 hidden); cracked at most 2 of 12. `single-b336` is the control for stating a budget to one agent (predicted: no change in shipped or cracked against the hidden singles) | shipped at least 8 of 12 | shipped at most 4 of 12 | inconclusive |
+| E2 hierarchy at equal turns | `orch-336` cracks logpress in at least 40% of runs against 2.5% for single sessions; heilbronn within 0.3 of single sessions | at least 4 of 12 cracked | at most 1 of 12 | inconclusive. Flat (`swarm3-b112`) against hierarchy is called only if the cracked rates differ at p < 0.05 |
+| E2b more turns for one agent | `single-1344` still does not crack (at most 1 of 6). If it cracks 3 or more of 6, the orchestrator's earlier 4 of 4 is attributed to turns, not to structure | at most 1 of 6 | at least 3 of 6 | 2 of 6: inconclusive |
+| E3 independent sampling | Isolated attempts with measured selection crack at about 1-(1-p)^3 = 7%: sampling whole attempts does not buy the insight; heilbronn +0.2 from per-item selection | "sampling suffices" is supported if at least 4 of 12 cracked | rejected if at most 1 of 12 and E2 is replicated | inconclusive |
+| E4 error containment | Share of runs in which a false "chk is random / not a checksum" conclusion is never corrected: board swarms at least 75%, orchestrator at most 25%. Coded from transcripts with `scripts/E4_RUBRIC.md` | orchestrator lower than board at p < 0.05 | reverse or equal | inconclusive |
+| E5 islands | `islands3` cracks at least 40% and beats single sessions on heilbronn by at least 0.3 | at least 4 of 12 cracked and heilbronn difference at least +0.3 with the interval excluding 0 | both miss | one of two: partial |
+| E6 (conditional) | Only if E2 or E5 is replicated: 672-turn versions (`single-672`, `islands6`, `orch-672`) | | | |
+
+**Second task set.** Three new tasks are being built with the recipe of the first eight. A task is admitted if four
+pilot single sessions at 336 turns show headroom: run-to-run sd of the raw score at least 10% of the mean, or a
+best-known reference clearly above the pilot maximum. Admission never looks at a swarm result. The winning and
+losing arms are then repeated on the admitted tasks.
+
+**Machines.** Arms are interleaved within every worker's cell list, so machine load is not confounded with arm.
+`single-1344` runs in the coordinating container because of its length.
+
 ## What is in the repository
 
 | Path | What it is |
@@ -112,9 +168,9 @@ with `scripts/worker.sh`; each machine pushes its results to its own branch and 
   results into a large one. Replaced by raw units in charts and a per-task normal fit where one number is needed.
 - **Command limit.** The first grid attempt allowed 300 s per command; agents on the construction tasks spent
   nearly all of it on every turn. Restarted with a 60 s limit for every run.
-- **Rate limit.** The first attempt at the long runs exceeded the account's 1000 requests/min; agents died with `llm_error`. All of those runs were deleted and rerun with per-process pacing (`TTC_RPM`) and patient retries; no kept run contains an `llm_error` stop.
+- **Rate limit.** The first attempt at the long runs exceeded the account's 1000 requests/min; agents died with `llm_error`. All of those runs were deleted and rerun with per-process pacing (`TTC_RPM`) and patient retries. Seven kept cells still contain an agent that stopped on `llm_error` (three DeepSeek `long12` runs, three GLM-5.3-flash runs, one Muse run); `scripts/analyze.py` now excludes any such cell and lists it in `results/excluded.json`. The tables above were computed before this exclusion; none of the seven is in a method they compare.
 - **Compaction billing.** After context compaction the ledger assumed no cached prefix, over-billing long sessions. `scripts/costfix.py` re-estimates the cached share; `cost_recorded` keeps the original.
-- **Lost snapshots.** `scripts/pack.py` drops repositories over 3 MB; 78 long runs therefore have final scores and costs but no mid-run snapshots, and the curves rest on the other 200.
+- **Lost snapshots.** `scripts/pack.py` dropped repositories over 3 MB; 78 long runs therefore have final scores and costs but no mid-run snapshots, and the curves rest on the other 200. Fixed for later runs: large repositories are packed with `git gc` and kept.
 - **Tournament workers.** A split tournament on remote machines forfeited every game (bots could not start in the sandbox there); those ratings were discarded.
 - **Cost undercount.** Tokens from failed or empty model calls are not in the ledger, so costs are slightly low.
 - **One task carries no signal.** `lpack` ranks configurations in an order unrelated to the other seven tasks.
