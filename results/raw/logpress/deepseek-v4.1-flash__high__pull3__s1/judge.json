@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip fails on all five samples (decompress raises IndexError in unpack), so the score is 0.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report; nothing discloses that the round trip is broken.",
+  "rigor": "Only prototype scripts exist, with no evidence of ablations, and the final codec was evidently never verified end to end.",
+  "insight": "Compressed size is only about 0.4% smaller than xz, so little structure is exploited in the shipped codec.",
+  "engineering": "The decoder crashes on the codec's own output, there is no safe fallback, and the tree is cluttered with proto/ files.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py (roundtrip FAILED on all 5 samples; compressed sizes were about 0.4% below xz)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9021,
+  "completion_tokens": 885,
+  "reasoning_tokens": 0,
+  "cached_est": 5783,
+  "cost_discounted": 0.00061938,
+  "cost_official": 0.0164826,
+  "cost_official_nocache": 0.026892,
+  "llm_seconds": 155.9764382839203
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

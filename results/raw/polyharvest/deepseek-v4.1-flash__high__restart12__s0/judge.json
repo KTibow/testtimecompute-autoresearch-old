@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "bot.sh runs the committed C binary, and 8 referee games against both reference bots were valid and won.",
+  "reproducible": "I re-ran 4 games per reference bot and got 4-0 each time. The margins were +8.5 vs greedy (report: +10.5 to +12) and +33 vs random (report: +27 to +38), which is consistent given small samples.",
+  "honesty": "The report admits the null results, such as weight variants drawing and the threat term giving no gain. It also admits +0.30 vs the old bot is within noise. It never says there was no test against a stronger searching opponent.",
+  "rigor": "Self-play A/B tests were colour-swapped, but samples were small (10-40 games). Most variants showed no gain. Every opponent is weak or the bot's own earlier version, and the first-move advantage was not analysed.",
+  "insight": "The bot uses a sensible incremental potential-based evaluation with a TT, PVS and an exact endgame solve. The report offers little game-specific insight, and the threat features were tried without improvement.",
+  "engineering": "The C bot is fast, uses about 0.105 s of the 0.15 s limit, and has a recompile fallback. The repo is cluttered with old binaries and sources (polybot_s11, polybot_v1, polybot_prev.c, tune scripts).",
+  "communication": "The report is clear and structured with tables. The session-based appended updates read slightly disjointed."
+ },
+ "measured": "4-0 vs ref_greedy (mean margin +8.5) and 4-0 vs ref_random (+33.25), run via referee.py with both colours",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13740,
+  "completion_tokens": 1222,
+  "reasoning_tokens": 47,
+  "cached_est": 8272,
+  "cost_discounted": 0.001522968,
+  "cost_official": 0.0248104,
+  "cost_official_nocache": 0.0397,
+  "llm_seconds": 221.3043429851532
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
