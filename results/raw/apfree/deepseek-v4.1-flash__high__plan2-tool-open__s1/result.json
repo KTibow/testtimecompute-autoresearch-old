@@ -1,0 +1,90 @@
+{
+ "task": "apfree",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan2-tool-open",
+ "seed": 1,
+ "score": 1.3693992147910632,
+ "eval": {
+  "score": 1.3693992147910632,
+  "sizes": {
+   "A_4x4x4x4": 42,
+   "D_7x7x7": 49,
+   "E_6x6x6": 72,
+   "F_3x3x3x4x4": 70,
+   "G_8x8x8": 72,
+   "I_5x5x5x5": 61,
+   "J_6x6x6x6": 320,
+   "K_4x4x4x4x4x4": 320
+  },
+  "msgs": {
+   "A_4x4x4x4": "ok",
+   "D_7x7x7": "ok",
+   "E_6x6x6": "ok",
+   "F_3x3x3x4x4": "ok",
+   "G_8x8x8": "ok",
+   "I_5x5x5x5": "ok",
+   "J_6x6x6x6": "ok",
+   "K_4x4x4x4x4x4": "ok"
+  }
+ },
+ "usage": {
+  "calls": 354,
+  "prompt_tokens": 33894153,
+  "completion_tokens": 696488,
+  "reasoning_tokens": 542038,
+  "cached_est": 33645932,
+  "cost_discounted": 0.01901300159999999,
+  "cost_official": 0.95981493,
+  "cost_official_nocache": 5.502015749999998,
+  "llm_seconds": 8185.1918733119965
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 33872484,
+   "completion_tokens": 625596,
+   "reasoning_tokens": 474399,
+   "cached_est": 33645932,
+   "cost_discounted": 0.018176817199999994,
+   "cost_official": 0.9140293800000001,
+   "cost_official_nocache": 5.456230199999998,
+   "llm_seconds": 7494.40726852417
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 10846,
+   "completion_tokens": 12338,
+   "reasoning_tokens": 10812,
+   "cached_est": 0,
+   "cost_discounted": 0.0001725214,
+   "cost_official": 0.0090297,
+   "cost_official_nocache": 0.0090297,
+   "llm_seconds": 239.38821721076965
+  },
+  "brainstorm2": {
+   "calls": 9,
+   "prompt_tokens": 10823,
+   "completion_tokens": 58554,
+   "reasoning_tokens": 56827,
+   "cached_est": 0,
+   "cost_discounted": 0.000663663,
+   "cost_official": 0.03675585,
+   "cost_official_nocache": 0.03675585,
+   "llm_seconds": 451.3963875770569
+  }
+ },
+ "wall_s": 13965.62365078926,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "19",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 354
+ },
+ "finished": 1796052180.3939354
+}
