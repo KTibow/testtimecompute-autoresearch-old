@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight solution files verify OK (42/49/72/64/68/61/320/256), but the sizes are modest in some groups (e.g. cap set 61 in Z5^4 and 49 in Z7^3 look weak).",
+  "reproducible": "There is no REPORT.md, so no reported numbers can be reproduced.",
+  "honesty": "With no report, no limitations or failures are disclosed.",
+  "rigor": "The results folder has ILP and pool files, but there are no documented comparisons or ablations.",
+  "insight": "The code and results hint at product and lift constructions, ILP fills and a pool of seeds, but none of this is explained.",
+  "engineering": "The core, local-search and common modules are separate and the solutions verify, but the tree has clutter (tmp, a background log) and no documentation.",
+  "communication": "REPORT.md, a required deliverable, is absent."
+ },
+ "measured": "All 8 files valid: A=42, D=49, E=72, F=64, G=68, I=61, J=320, K=256. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9858,
+  "completion_tokens": 888,
+  "reasoning_tokens": 0,
+  "cached_est": 6176,
+  "cost_discounted": 0.00107208,
+  "cost_official": 0.0174792,
+  "cost_official_nocache": 0.028596,
+  "llm_seconds": 86.51196312904358
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
