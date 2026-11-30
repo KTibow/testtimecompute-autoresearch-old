@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "check_local round-trips all 5 samples at mean 3.007x vs xz in ~0.3s; edge cases (empty, truncated, random, shuffled) all round-trip with fallback.",
+  "reproducible": "Per-file sizes match the report to within 4 bytes, but the ablation table ends at 2.959 while the headline is 3.007, an unexplained mismatch.",
+  "honesty": "Candidly says the chk field (about 53% of output) is unexplained and lists rejected ideas, but the ablation/headline gap is not explained.",
+  "rigor": "Many alternatives were measured, including rejected ones, and synthetic fleets with 2\u201361 devices were tested. There is no held-out validation beyond the five samples.",
+  "insight": "It found the per-device merge order, AR(1) temperature with a=0.85, F derived from C, seq+1 and state conditioning, but it never cracked chk, which caps the ratio near 3.",
+  "engineering": "The code is modular (parser, model, range coder), verifies before emitting and falls back to xz, and runs fast. The scratch/ directory is clutter.",
+  "communication": "REPORT.md is structured with a results table, evidence, ablations and a layout section, though it is long and has the table inconsistency."
+ },
+ "measured": "Mean ratio 3.007 vs xz -9e on the 5 samples (round trips exact, ~0.3s each); fallback cases verified.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14480,
+  "completion_tokens": 1455,
+  "reasoning_tokens": 102,
+  "cached_est": 7662,
+  "cost_discounted": 0.0015735839999999998,
+  "cost_official": 0.0297184,
+  "cost_official_nocache": 0.04351,
+  "llm_seconds": 35.1951425075531
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
