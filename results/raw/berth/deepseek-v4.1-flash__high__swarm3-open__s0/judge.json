@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Ran score_local on 12 seeds: all valid, ~1.2-1.3s each, mean 2.144.",
+  "reproducible": "Measured 2.144 on seeds 2000-2011; the report's 2.164 for 2000-2019 is consistent with per-seed values, and seeds 2002/2005 match its stated hard seeds.",
+  "honesty": "The report is candid about negative results and says public seeds are harder than average. It does not disclose that hidden-set expectations are inferred from the same seeds used for tuning, and it refers to a \"peer lane\" without explanation.",
+  "rigor": "Many alternatives were compared across seeds, including fresh seeds, ablations, lower bounds and load-timing tests.",
+  "insight": "Folds the coupling of position and duration into the insertion decoder and uses LAHC with destroy-and-repair LNS in C. Showed that two-phase decoders fail. There is no optimality gap estimate.",
+  "engineering": "It has a validated fallback chain, a watchdog, and determinism. The repo is cluttered with dev/ and tools/ scripts and a redundant psolve.py.",
+  "communication": "The report is structured with tables and reproduction commands, but it is long and has some leftover jargon."
+ },
+ "measured": "Mean score 2.144 over seeds 2000-2011 (12 instances), all valid, \u22641.3s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15716,
+  "completion_tokens": 1038,
+  "reasoning_tokens": 0,
+  "cached_est": 8165,
+  "cost_discounted": 0.0015960556,
+  "cost_official": 0.027115,
+  "cost_official_nocache": 0.041812,
+  "llm_seconds": 184.44920182228088
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
