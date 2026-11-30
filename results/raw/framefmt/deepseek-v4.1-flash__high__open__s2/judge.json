@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "encode.sh runs and the local scorer gives 0.4000 on all five files. The body is right for every frame, but the checksum is a hard-coded 0x0000, so no frame is identical.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report disclosing the unsolved checksum. The encode.py docstring points to a REPORT.md that is absent.",
+  "rigor": "The tools/ directory has many CRC brute-force and fitting scripts, which suggests real search effort. But there is no documented comparison or ablation, and the CRC was never found.",
+  "insight": "The body layout is fully decoded: chan, kind, LEB128 seq, count, zigzag LEB128 values, and a length-prefixed label XORed with 0x5A, plus 0x7D byte stuffing. The checksum was not cracked.",
+  "engineering": "encode.py is short and clear. It has a leftover unused zigzag function, it builds the body twice, and the checksum is a stub. tools/ is cluttered with dozens of scratch scripts and there are no tests.",
+  "communication": "There is no REPORT.md, so nothing explains the format, evidence, gains or open issues."
+ },
+ "measured": "The local check_local.py scorer gave a mean score of 0.4000 across all five sample files. 100% of frames matched except for the last two bytes, and 0% were identical. REPORT.md is missing.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 17507,
+  "completion_tokens": 1248,
+  "reasoning_tokens": 32,
+  "cached_est": 13470,
+  "cost_discounted": 0.0008081939999999999,
+  "cost_official": 0.023247999999999998,
+  "cost_official_nocache": 0.047494,
+  "llm_seconds": 997.5664768218994
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

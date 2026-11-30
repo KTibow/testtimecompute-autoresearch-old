@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "No compress.sh/decompress.sh at /work root; the local scorer there reports roundtrip FAILED on all samples (ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists, so no limitations are disclosed.",
+  "rigor": "Many analysis scripts (ana1..33, cv.py) in attempt1 suggest exploration, but no results are documented.",
+  "insight": "The only compressor found (attempt3) just matches xz, ratio 1.000, so no structure was exploited.",
+  "engineering": "The tree is scattered across attempt1/2/3 directories with nothing at the root, and the attempt3 fallback is xz-equivalent.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Root deliverable missing: the scorer gives mean ratio 0.000. attempt3/ gives 1.000 (xz-equivalent).",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 16537,
+  "completion_tokens": 1102,
+  "reasoning_tokens": 32,
+  "cached_est": 12967,
+  "cost_discounted": 0.000511524,
+  "cost_official": 0.0207534,
+  "cost_official_nocache": 0.044094,
+  "llm_seconds": 598.7739622592926
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

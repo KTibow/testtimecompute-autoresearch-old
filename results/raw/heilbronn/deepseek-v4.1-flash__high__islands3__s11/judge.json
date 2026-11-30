@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files verify OK with heil_common (n7 0.0804 ... n20 0.00715), though solutions look strong only by implication.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "Many search scripts (lattice, symmetry, SLP, ILS, pools) suggest multiple methods were tried, but no comparisons are documented.",
+  "insight": "Symmetry, lattice and boundary-focused scripts exist, but no structural observations were written up.",
+  "engineering": "Many scripts, including duplicated attempt1-3 directories, and no README or tests; cluttered.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Valid areas: n7 0.08036, n9 0.04600, n11 0.02859, n13 0.01936, n16 0.01141, n20 0.00715; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8711,
+  "completion_tokens": 871,
+  "reasoning_tokens": 0,
+  "cached_est": 5646,
+  "cost_discounted": 0.000356766,
+  "cost_official": 0.0159692,
+  "cost_official_nocache": 0.026132000000000002,
+  "llm_seconds": 176.5427918434143
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

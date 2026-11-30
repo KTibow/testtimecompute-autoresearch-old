@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh/decompress.sh at repo root; the root-level check_local.py fails every sample (ratio 0.000). attempt1 round-trip fails, and attempt3 is just xz (ratio 1.0).",
+  "reproducible": "There is no REPORT.md anywhere, so no claims exist to reproduce.",
+  "honesty": "No report, so no disclosure of the failed round trip or the xz fallback.",
+  "rigor": "The scratch directories hold many analysis scripts, but no documented measurements or ablations.",
+  "insight": "attempt1 reaches about 27 KB against xz's 72 KB, which suggests real modelling, but its decoder is broken and nothing is written up.",
+  "engineering": "The tree is cluttered with three attempt directories and dozens of scratch scripts, and there is no deliverable at the root. The most developed attempt fails its round trip.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Root: no compress.sh and no REPORT.md, so the mean ratio is 0.000. attempt1 compresses to about 27 KB per file but the round trip fails (0.000). attempt3 is plain xz (1.000).",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 17625,
+  "completion_tokens": 1269,
+  "reasoning_tokens": 65,
+  "cached_est": 13450,
+  "cost_discounted": 0.000649098,
+  "cost_official": 0.02373,
+  "cost_official_nocache": 0.04794,
+  "llm_seconds": 488.05361461639404
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

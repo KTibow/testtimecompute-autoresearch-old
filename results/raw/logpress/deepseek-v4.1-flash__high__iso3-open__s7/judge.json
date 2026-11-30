@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "No compress.sh at repo root; the nested attempt dirs only run xz (ratio 1.000), so no modelled compressor exists.",
+  "reproducible": "There is no REPORT.md and no numbers to reproduce.",
+  "honesty": "No report exists, so no limitations or failures were disclosed.",
+  "rigor": "Many scratch analysis scripts (an1..an86) exist but no compared results or ablations are written up, and the final result is just the xz baseline.",
+  "insight": "The delivered compressors show no exploited structure (ratio 1.000 on all five samples).",
+  "engineering": "The repo is cluttered with three attempt directories and ~86 scratch scripts, and the required top-level layout is missing.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Running check_local.py at /work fails every round trip (ratio 0.000) because there is no top-level compress.sh. attempt2 and attempt3 both score a mean ratio of 1.000, which is just xz.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13850,
+  "completion_tokens": 1113,
+  "reasoning_tokens": 0,
+  "cached_est": 9669,
+  "cost_discounted": 0.00053148,
+  "cost_official": 0.021425800000000002,
+  "cost_official_nocache": 0.03883,
+  "llm_seconds": 989.7003970146179
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip exactly, in about 0.2 s compress and 0.1 s decompress. Random, empty and character-substituted inputs also round-trip via the fallback.",
+  "reproducible": "The check_local.py output matches REPORT.md: mean 3.075 and per-file ratios of 3.04\u20133.13.",
+  "honesty": "The report states that chk (about 51% of the output) is unexplained and says what it tried. It also lists ablations that did not help. I did not check every claim, such as the hash search.",
+  "rigor": "The report gives ablations with measured gains and an entropy-floor comparison. It tested many hash candidates. Generalisation to other fleets is only argued, since all five samples are in-sample.",
+  "insight": "It found the merge-of-streams structure, the AR(1) temperature with the current state as target, deterministic F and load with small noise, and uniform jitter. It left the state thresholds and the chk generator unexplained.",
+  "engineering": "The code is split into a codec and an arithmetic coder. It verifies the round trip itself and falls back to xz when the input doesn't match the model. It handles edge cases and is fast.",
+  "communication": "REPORT.md is structured and concise. It has a results table, a per-channel byte budget, ablations and a list of what remains unexplained."
+ },
+ "measured": "Mean ratio 3.075 vs xz on the 5 samples; round trips exact, ~0.2 s per file. Random, empty and altered inputs round-trip through the fallback.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13447,
+  "completion_tokens": 1247,
+  "reasoning_tokens": 24,
+  "cached_est": 7516,
+  "cost_discounted": 0.0006613319999999999,
+  "cost_official": 0.0258352,
+  "cost_official_nocache": 0.039363999999999996,
+  "llm_seconds": 513.7123639583588
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

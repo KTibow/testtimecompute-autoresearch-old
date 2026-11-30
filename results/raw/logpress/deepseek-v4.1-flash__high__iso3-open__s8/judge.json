@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "The repo root has no compress.sh or decompress.sh, and check_local.py there fails every sample; the attempt dirs are either xz passthrough (ratio 1.000) or fail the round trip (attempt1).",
+  "reproducible": "There is no root REPORT.md, and the only REPORT.md (attempt3) is a stub with no numbers.",
+  "honesty": "The stub says \"work in progress\", which is honest but discloses nothing about findings, and the result is not presented as a finished deliverable.",
+  "rigor": "The many analysis scripts show exploration (CRC searches, GF chains), but no ablations or measured comparisons are documented.",
+  "insight": "Attempt1 reached about 31 KB against about 72 KB for xz, but it fails the round trip, and no structural findings are written down.",
+  "engineering": "The layout is scattered across three attempt folders with lab clutter and no usable root deliverable; attempt3 is a plain xz fallback and attempt1 fails the round trip.",
+  "communication": "There is no real REPORT.md, only a one-line stub."
+ },
+ "measured": "Root check_local.py: mean ratio 0.000 (no compress.sh at the root). attempt3 (xz passthrough): 1.000. attempt1: sizes about 2.3x smaller than xz, but the round trip failed on all 5 samples.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 17589,
+  "completion_tokens": 1392,
+  "reasoning_tokens": 76,
+  "cached_est": 13455,
+  "cost_discounted": 0.000641826,
+  "cost_official": 0.024879,
+  "cost_official_nocache": 0.049098,
+  "llm_seconds": 521.0302584171295
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

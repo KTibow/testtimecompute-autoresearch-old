@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files verify as valid with heil_common (e.g. n7 0.0804, n20 0.00747).",
+  "reproducible": "No REPORT.md exists, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or methods.",
+  "rigor": "No documented comparisons; only many scripts present, with no evidence of ablations.",
+  "insight": "No structural observations delivered; some scripts (LP, barrier) hint at refinement but nothing is explained.",
+  "engineering": "Cluttered root with duplicated attempt1-3 directories of copied scripts, no documentation or entry point.",
+  "communication": "REPORT.md is missing entirely."
+ },
+ "measured": "Valid min areas: n7 0.08036, n9 0.04245, n11 0.02869, n13 0.01914, n16 0.01243, n20 0.00747; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8476,
+  "completion_tokens": 936,
+  "reasoning_tokens": 0,
+  "cached_est": 5444,
+  "cost_discounted": 0.000372804,
+  "cost_official": 0.0165128,
+  "cost_official_nocache": 0.026312000000000002,
+  "llm_seconds": 212.82033896446228
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

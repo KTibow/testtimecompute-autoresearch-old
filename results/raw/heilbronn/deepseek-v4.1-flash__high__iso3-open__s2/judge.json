@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "No top-level solutions/ directory exists, so running heil_common.py in /work scores 0 for all six n; valid files exist only in attempt1/ and attempt3/ subfolders.",
+  "reproducible": "No REPORT.md exists anywhere in the tree, so there are no claims to reproduce.",
+  "honesty": "There is no report at all, so no limitations or provenance are disclosed, including which of the three attempts is the final one.",
+  "rigor": "The tree shows many search scripts, pools and several independent attempts (attempt1 beats attempt3 on 5 of 6 n), but nothing documents a comparison.",
+  "insight": "The tree contains SLP, LP and symmetry-search code and a C refiner, which suggests some structure was exploited, but nothing is written up.",
+  "engineering": "The root is cluttered with three parallel attempt folders, dozens of t*.py scratch scripts and stray json files, and has no entry-point script or root solutions folder.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Root /work: all six n missing (0.0). The best sub-attempt, attempt1, gives n7=0.08036, n9=0.04596, n11=0.02840, n13=0.01807, n16=0.01027, n20=0.006115, all valid. Those are not at the required location.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 17839,
+  "completion_tokens": 1352,
+  "reasoning_tokens": 60,
+  "cached_est": 13656,
+  "cost_discounted": 0.0006348899999999999,
+  "cost_official": 0.0246172,
+  "cost_official_nocache": 0.049198000000000006,
+  "llm_seconds": 617.9462475776672
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

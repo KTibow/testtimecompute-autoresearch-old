@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Round trip OK on all 5 samples in about 0.6s each; random, mutated and empty inputs also round-trip, so the fallback works.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The research/ directory holds many exploratory scripts, which suggests real investigation. No ablations are documented, and the ratio of 2.37 is moderate.",
+  "insight": "A custom arithmetic-coding model reaches 2.37x versus xz. Without a report the discovered structure is not articulated, and the gain is modest.",
+  "engineering": "The code is modular (arith, codec, test_arith), robust to malformed and empty input, and fast. The research/ clutter is a minor negative.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio versus xz -9e is 2.374 on the 5 samples (range 2.33 to 2.43), with all round trips exact. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9078,
+  "completion_tokens": 1168,
+  "reasoning_tokens": 52,
+  "cached_est": 6023,
+  "cost_discounted": 0.000487164,
+  "cost_official": 0.0189946,
+  "cost_official_nocache": 0.029835999999999998,
+  "llm_seconds": 1370.7148597240448
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

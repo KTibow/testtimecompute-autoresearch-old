@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files exist and verify OK (e.g. n7 0.08036, n20 0.008612) using heil_common.py.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, no limitations or claims are disclosed at all.",
+  "rigor": "The repo shows many seeds and methods (SLP, hop campaigns, symmetric vs general, baseline logs), but nothing documents the comparisons.",
+  "insight": "The analysis folder and the symmetric/boundary variants suggest structure was explored, but no findings are written up.",
+  "engineering": "There are tools and a build script, but the repo is cluttered with cand/, scratch/ and runs/ debris and has no top-level entry point.",
+  "communication": "The required REPORT.md (table, methods, structure observations) is missing."
+ },
+ "measured": "Verifier: n7=0.080360, n9=0.045997, n11=0.031098, n13=0.020617, n16=0.011940, n20=0.008612; all valid; REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9445,
+  "completion_tokens": 976,
+  "reasoning_tokens": 81,
+  "cached_est": 5962,
+  "cost_discounted": 0.00041616,
+  "cost_official": 0.0179184,
+  "cost_official_nocache": 0.028650000000000002,
+  "llm_seconds": 168.58753275871277
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

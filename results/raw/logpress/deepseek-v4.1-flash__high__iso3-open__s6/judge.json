@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh/decompress.sh at repo root; check_local.py reports roundtrip FAILED for all five samples (ratio 0.000).",
+  "reproducible": "No REPORT.md exists, so no numbers to reproduce.",
+  "honesty": "No report to disclose anything; the deliverable is missing.",
+  "rigor": "Only scratch exploration scripts in attempt dirs hint at some analysis, but no compared results are presented.",
+  "insight": "Scratch files (entropy, LCG, load analysis) suggest some structure exploration but nothing delivered.",
+  "engineering": "Scattered attempt directories with scratch clutter and no working top-level scripts.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio 0.000 (roundtrip FAILED on all 5 samples; no compress.sh at root)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8834,
+  "completion_tokens": 834,
+  "reasoning_tokens": 0,
+  "cached_est": 5717,
+  "cost_discounted": 0.00034608,
+  "cost_official": 0.0157174,
+  "cost_official_nocache": 0.026008,
+  "llm_seconds": 343.8373050689697
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

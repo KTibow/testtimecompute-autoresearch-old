@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "Round trip is OK on all 5 samples and runs in about 0.3s, but the ratio is exactly 1.000 (xz size + 1 byte), so it is only the fallback.",
+  "reproducible": "There is no REPORT.md and so no claims to reproduce.",
+  "honesty": "There is no report disclosing that the model path apparently fails and falls back to LZMA.",
+  "rigor": "No ablations or measurements are documented anywhere.",
+  "insight": "Code for parsing, a range coder and models exists, but no structural gain is realised in the output.",
+  "engineering": "The code is modular and has a try/except fallback to LZMA, but the primary codec evidently fails silently on the samples and there are no tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.000 on the 5 samples (every output is xz size + 1 byte); REPORT.md is absent.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9524,
+  "completion_tokens": 986,
+  "reasoning_tokens": 0,
+  "cached_est": 5863,
+  "cost_discounted": 0.0005952959999999999,
+  "cost_official": 0.0183546,
+  "cost_official_nocache": 0.028908,
+  "llm_seconds": 532.1449916362762
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

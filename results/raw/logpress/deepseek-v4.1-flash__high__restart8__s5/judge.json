@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "Round trip is exact and fast, but compress.sh/decompress.sh are plain xz, so the score is exactly 1.0.",
+  "reproducible": "There is no REPORT.md and so no numbers to reproduce.",
+  "honesty": "Nothing is claimed, but the missing report hides that the deliverable is just the baseline.",
+  "rigor": "Scratch scripts for CRC and GF(2) analysis exist in an/, analysis/ and w2/, but none of it produced a measured result or ablation.",
+  "insight": "The exploratory scripts suggest CRC and affine-structure hunting, but none of it is exploited in the compressor.",
+  "engineering": "The deliverable is a trivial xz wrapper, and the repo is cluttered with unorganised scratch directories (an, analysis, dev, w2, work).",
+  "communication": "REPORT.md is missing, so the required findings, design and unexplained parts are not documented."
+ },
+ "measured": "Mean ratio 1.000 vs xz (compress.sh is just xz -9e); no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8907,
+  "completion_tokens": 897,
+  "reasoning_tokens": 0,
+  "cached_est": 5772,
+  "cost_discounted": 0.000503496,
+  "cost_official": 0.0163944,
+  "cost_official_nocache": 0.026784000000000002,
+  "llm_seconds": 84.3641927242279
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "encode.sh runs and gets every frame right except the last two bytes, so it scores 0.4. The checksum was never solved.",
+  "reproducible": "REPORT.md doesn't exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing discloses the unsolved checksum or any other limitation.",
+  "rigor": "The many scratch scripts (crcsearch, ck1\u2013ck14 and others) show that many checksum hypotheses were tried. None were written up with measurements, and none succeeded.",
+  "insight": "The body of the frame was reconstructed exactly. The trailing 2-byte checksum was not found despite extensive searching.",
+  "engineering": "The repo root holds hundreds of scratch scripts and has no organisation, tests or documentation.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Local check_local.py: all-but-last-two-bytes 1.0, identical 0.0, mean score 0.400 on all five samples",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6844,
+  "completion_tokens": 783,
+  "reasoning_tokens": 0,
+  "cached_est": 2590,
+  "cost_discounted": 0.00037662000000000004,
+  "cost_official": 0.016856,
+  "cost_official_nocache": 0.021518,
+  "llm_seconds": 106.20815849304199
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files are valid; heil_common prints ok for every n with a mean ratio of about 5.08 against the reference.",
+  "reproducible": "The reference values and the approximate ratios match. But the report's table is stale: it says n=11 is 0.030764 and n=16 is 0.014032, while the files now give 0.031098 and 0.014122, and its mean is 5.035 against my measured 5.0825.",
+  "honesty": "It discloses limitations, no optimality certificate, and single-seed results. However, it says the improved n=11 and n=13 configurations are \"not installed\", yet the shipped solutions are better than the figures it reports, so that claim is contradicted.",
+  "rigor": "It runs a multi-seed ablation of the operators, a random and hill-climb baseline, fixed-point probes, and upper bounds. Final per-n results are still single-seed.",
+  "insight": "It uses the per-point concavity of the objective, active-set and LP steps, and basin hopping. It also records tight-triangle counts, boundary points, and the absence of symmetry about y=x.",
+  "engineering": "It has a C optimiser, analysis and measurement tools, and a ledger. The results/ directory is cluttered with scratch files and the report is overlong.",
+  "communication": "The report is structured and has tables, but at 544 lines it is far too long. It contains stale numbers, TBD markers and leftover commit references, so a reader cannot quickly get accurate results."
+ },
+ "measured": "Mean ratio vs the reference is 5.08. Min areas are 0.08036, 0.04600, 0.03110, 0.02062, 0.01412 and 0.00911 for n=7, 9, 11, 13, 16 and 20.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 26699,
+  "completion_tokens": 1558,
+  "reasoning_tokens": 253,
+  "cached_est": 16530,
+  "cost_discounted": 0.0012346079999999999,
+  "cost_official": 0.039224,
+  "cost_official_nocache": 0.06897800000000001,
+  "llm_seconds": 387.67708683013916
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

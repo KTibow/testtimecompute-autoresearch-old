@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh, and check_local.py reports roundtrip FAILED with ratio 0.000 on all five samples.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "Nothing was delivered or disclosed, and there is no report.",
+  "rigor": "The analysis/ directory holds only scratch notes (chk.md, fields.md, parse.py), and I did not review them for comparisons or ablations.",
+  "insight": "analysis/fields.md suggests some format exploration, but none of it reached a working compressor.",
+  "engineering": "There is no compressor code, no fallback, and the tree contains only scratch directories.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py. There are no compress.sh/decompress.sh and no REPORT.md, so the round trip failed on all 5 samples.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8632,
+  "completion_tokens": 834,
+  "reasoning_tokens": 0,
+  "cached_est": 5703,
+  "cost_discounted": 0.00033455400000000004,
+  "cost_official": 0.015338599999999999,
+  "cost_official_nocache": 0.025604000000000002,
+  "llm_seconds": 519.1595456600189
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

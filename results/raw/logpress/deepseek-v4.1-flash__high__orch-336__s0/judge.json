@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh or decompress.sh exists; local scorer reports roundtrip FAILED on all five samples (mean ratio 0.000).",
+  "reproducible": "No REPORT.md, so there are no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed about the missing deliverable.",
+  "rigor": "Only exploratory analysis scripts exist (CRC sweeps, GF2 probes), with no measured comparisons delivered.",
+  "insight": "The analysis folder hints at CRC and GF(2) investigation, but none of it was written up or turned into a compressor.",
+  "engineering": "The tree has no entry-point scripts, no fallback and no tests, only scratch analysis files.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio 0.000 (compress.sh and decompress.sh missing; roundtrip failed on all 5 samples)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8807,
+  "completion_tokens": 844,
+  "reasoning_tokens": 0,
+  "cached_est": 5722,
+  "cost_discounted": 0.000347946,
+  "cost_official": 0.0157544,
+  "cost_official_nocache": 0.026054,
+  "llm_seconds": 226.6151852607727
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

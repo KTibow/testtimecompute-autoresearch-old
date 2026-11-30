@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "predict.sh ran through check_local.py, printed one line per packet, and was exact on all 5 traces in well under the time limit.",
+  "reproducible": "I re-ran the scorer and got the reported 1.0000 on every trace, and the REPORT's table and runtime match what I saw.",
+  "honesty": "REPORT.md has a clear section on what is uncertain: the unverified weight-by-suffix-mod-5 table, the size \u226480 class, and the same-instant ordering. It still claims \"exact\" generalisation based on synthetic traces generated from its own model, which cannot test the real device.",
+  "rigor": "The report gives per-packet checks of the min-tag rule, the tag recurrence and the weights across 77 flows. It also compares ablations (no virtual clock gives 48.7%, alternative orderings give 0.9989) and tests alternative hypotheses for the weights. Hidden-set generalisation could not be held out, and the weights, which depend on the flow-name suffix, are a possible overfit.",
+  "insight": "It recovered the full structure: WFQ with a virtual clock taken from the last started tag, a tag-0 class for small packets, weights from the name suffix mod 5, ceil service times, and tie and ordering details. That gives 100% exactness.",
+  "engineering": "predict.py is a self-contained model of about 237 lines. It copes with CRLF line endings, empty input and digit-less flow names, and runs fast. The tools/ and sim/ directories hold many analysis scripts and add some clutter.",
+  "communication": "REPORT.md is well structured, with a results table, evidence for each rule and a section on what remains unexplained. It is somewhat long and has a few awkward asides, such as \"d85? no\"."
+ },
+ "measured": "check_local.py gives mean exact 1.0000 on all 5 samples, about 0.0s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16649,
+  "completion_tokens": 1556,
+  "reasoning_tokens": 279,
+  "cached_est": 8323,
+  "cost_discounted": 0.0010375200000000001,
+  "cost_official": 0.0338766,
+  "cost_official_nocache": 0.048858,
+  "llm_seconds": 473.95367336273193
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

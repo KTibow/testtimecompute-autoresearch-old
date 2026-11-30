@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files are valid and score via heil_common (e.g. n7 0.08036, n20 0.007866), but no single documented entry point exists.",
+  "reproducible": "REPORT.md is absent, so there are no claimed numbers to reproduce.",
+  "honesty": "There is no report, so no limitations or failures are disclosed; nothing is claimed falsely either.",
+  "rigor": "The many bench and opt scripts suggest some comparison, but no results are written up and I did not check them.",
+  "insight": "The files include symmetry and structure-start scripts, but no observations about structure are documented.",
+  "engineering": "The repo is cluttered with three attempt directories, duplicated scripts and many opt1-7 variants, with no top-level driver or README.",
+  "communication": "The required REPORT.md deliverable is missing."
+ },
+ "measured": "Min areas: n7 0.080360, n9 0.045997, n11 0.027500, n13 0.020301, n16 0.013283, n20 0.007866; all valid; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8319,
+  "completion_tokens": 954,
+  "reasoning_tokens": 0,
+  "cached_est": 5387,
+  "cost_discounted": 0.000371808,
+  "cost_official": 0.0164814,
+  "cost_official_nocache": 0.026178,
+  "llm_seconds": 494.8330748081207
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

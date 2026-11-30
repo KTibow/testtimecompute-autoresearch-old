@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip exactly at about 0.1 s each, and the empty, garbage and mutated inputs also round-trip through the fallback.",
+  "reproducible": "The report's table matches my run: sizes and ratios are identical, with a mean of 2.337.",
+  "honesty": "The report is candid about the unexplained chk field, the unfinished C++ prototype and the earlier fallback bug. However, it cites SWARM/STATUS.md, which does not exist, and the \"each measured by ablation\" claim is only partly backed by evidence.",
+  "rigor": "The chk probing was extensive (GF(2) affine tests, LCG checks, birthday statistics) and there is a per-stream cost breakdown. The ablations are loose, though, and no held-out generalisation test was run. Compression ends in generic LZMA, with no modelled entropy coding.",
+  "insight": "It found real structure: per-device seq and fw, the C AR(1) process driven by state, and F and load derived from C. It left the state FSM, the AR residual and the ts-period modelling unexploited, and chk (about 39% of the output) is still unexplained.",
+  "engineering": "codec.py is compact and has a safe fallback. The repo is cluttered with scratch binaries, an unfinished C++ prototype and several work directories, and the stages feeding LZMA are not tuned.",
+  "communication": "The report is well structured, with a results table, a per-stream cost breakdown and a list of open items. It has a dangling reference to a missing file."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.337 on the 5 samples (range 2.255 to 2.448), all round trips exact, about 0.1 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13949,
+  "completion_tokens": 1452,
+  "reasoning_tokens": 176,
+  "cached_est": 7319,
+  "cost_discounted": 0.000764994,
+  "cost_official": 0.0292438,
+  "cost_official_nocache": 0.042418,
+  "llm_seconds": 309.0673336982727
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

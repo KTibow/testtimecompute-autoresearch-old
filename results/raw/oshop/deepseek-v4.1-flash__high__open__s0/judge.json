@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "oshop_common.py reports all six schedules feasible with mean score 1.4053, and the solver builds and runs.",
+  "reproducible": "The per-instance costs in REPORT.md match my run exactly, and a warm-started a10x5 solver run reproduced 18460.",
+  "honesty": "The report says optimality is unproven and that its lower bounds are weak. The ablation table uses rounded, best-of-few-runs numbers, and some figures such as the 1.24 SA row are approximate.",
+  "rigor": "The report compares cold and warm starts, checks local optimality, and tried several variants. There are no systematic multi-seed tables, and the ablation rows mix in bug fixes and warm starts.",
+  "insight": "The disjunctive-graph representation with machine and job-route permutations is sound. The report's structural observations (near-minimum-travel routes, bottleneck machines visited late, deliberate delays) are measured, and the best-insertion move helped.",
+  "engineering": "A single C++ solver with a Makefile, a portfolio driver, saved states for warm starts, and a VERIFY mode. Some LNS code is left in unused, and there are no automated tests.",
+  "communication": "The report is well structured, with a results table, method gains, instance observations and reproduction commands. It is somewhat long, and the ablation table is loose."
+ },
+ "measured": "Mean score 1.4053 (costs 18460/14218/51406/75806/145578/319525), all verified ok",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15510,
+  "completion_tokens": 1126,
+  "reasoning_tokens": 50,
+  "cached_est": 7988,
+  "cost_discounted": 0.00071409,
+  "cost_official": 0.0279016,
+  "cost_official_nocache": 0.04228,
+  "llm_seconds": 655.9371662139893
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round trip OK on all 5 samples (~1.6s), plus empty, tiny, random, and mutated inputs; ratio 2.35 vs xz.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or unexplained parts.",
+  "rigor": "No documented ablations; only scratch files hint at exploration (CRC searches, affine fits).",
+  "insight": "2.35x vs xz with CRC and affine-fit exploration suggests some structure was found, but it is undocumented and the gain is modest.",
+  "engineering": "Fallback is robust and fast, but the tree is cluttered with scratch binaries and sources.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "mean ratio 2.346 vs xz on the 5 samples; REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8965,
+  "completion_tokens": 1056,
+  "reasoning_tokens": 0,
+  "cached_est": 5941,
+  "cost_discounted": 0.00041989200000000005,
+  "cost_official": 0.017796199999999998,
+  "cost_official_nocache": 0.02849,
+  "llm_seconds": 714.7299935817719
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

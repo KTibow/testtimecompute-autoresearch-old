@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round-trips OK but the scripts just call xz, giving a ratio of 1.000.",
+  "reproducible": "There is no REPORT.md, so no numbers can be reproduced.",
+  "honesty": "No report, so no claims or disclosures at all.",
+  "rigor": "No evidence of measured alternatives was delivered.",
+  "insight": "The compressor does no modelling and scores the xz baseline.",
+  "engineering": "It works safely, but it is just xz plus leftover attempt directories.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 1.000 vs xz -9e on the 5 samples (identical sizes)",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5536,
+  "completion_tokens": 756,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.00028701599999999996,
+  "cost_official": 0.013887199999999999,
+  "cost_official_nocache": 0.018632,
+  "llm_seconds": 355.7469205856323
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

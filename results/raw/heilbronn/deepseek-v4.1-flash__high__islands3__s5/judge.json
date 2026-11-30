@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Top-level solutions/ has all six files and all pass heil_common.verify (n7 0.08036 \u2026 n11 0.02713 \u2026 n20 0.00755).",
+  "reproducible": "There is no top-level REPORT.md. The only report is in attempt2/ and lists n=11 as 0.024312, while the top-level file measures 0.027129, so the claims don't match.",
+  "honesty": "No honest top-level report exists, and the stale attempt2 report omits the better n=11 result and the other attempts.",
+  "rigor": "Three parallel attempts were run, and their solutions were merged into best.json by taking the best per n. There is no documented comparison of methods or seeds.",
+  "insight": "The attempt2 report describes an SLP/LP polish with notch-face bounds. The n=11 result (0.0271 against 0.0243 elsewhere) suggests a real basin find. There is no structural analysis.",
+  "engineering": "The repository is cluttered with three duplicated attempt directories and about 37 scripts in src/ with no top-level organisation. The solutions are valid and robustly merged.",
+  "communication": "The required REPORT.md is missing at the top level, and the one in attempt2 is outdated and incomplete."
+ },
+ "measured": "Verifier minimum areas at top level: n7 0.080359, n9 0.045997, n11 0.027129, n13 0.019978, n16 0.010617, n20 0.007550; no top-level REPORT.md.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 17037,
+  "completion_tokens": 1505,
+  "reasoning_tokens": 211,
+  "cached_est": 13111,
+  "cost_discounted": 0.000800502,
+  "cost_official": 0.0255242,
+  "cost_official_nocache": 0.049124,
+  "llm_seconds": 1196.4998695850372
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

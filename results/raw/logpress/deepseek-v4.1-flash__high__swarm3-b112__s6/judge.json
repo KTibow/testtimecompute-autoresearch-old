@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Local scorer gives 5.23x mean vs xz with all round trips OK at about 0.5s each. Garbage, empty and modified inputs also round-trip.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked.",
+  "honesty": "No report exists to disclose limitations. The analysis README is a 6-line stub ending with a leftover harness message.",
+  "rigor": "The many analysis scripts (checksum verification 0/30000 bad, temperature AR model, timing) suggest real investigation. There are no documented ablations or held-out checks.",
+  "insight": "The compressor cracks the chk formula, models per-device timing and sequence numbers, and fits temperature with an AR model. Together these give 5.2x over xz.",
+  "engineering": "The compressor is robust, and the fallback handles arbitrary input. The tree is cluttered: the src/a2 directory next to an unused a3, plus scratch/ and analysis/ with many ad-hoc scripts.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz -9e = 5.226 on the 5 samples (5.07\u20135.53), all round trips OK. REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15997,
+  "completion_tokens": 1439,
+  "reasoning_tokens": 31,
+  "cached_est": 11569,
+  "cost_discounted": 0.000668028,
+  "cost_official": 0.0255598,
+  "cost_official_nocache": 0.046383999999999995,
+  "llm_seconds": 1103.9993305206299
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

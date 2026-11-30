@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "The round trip is exact on all 5 samples, on random bytes, on empty input and on a truncated file; it runs in about 1.2s. The ratio is 2.16x, which is a real gain over xz.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so no limitations or unexplained parts are disclosed. The tree also carries unexplained scratch directories (CRC brute-force attempts).",
+  "rigor": "The exp/ and scratch_a/ directories show many fit experiments, but no ablations or held-out checks are written up.",
+  "insight": "The 2.16x ratio and the CRC and AR-fit experiments suggest some structure was found, but none of it is documented. The gain is modest for a format said to allow several times better.",
+  "engineering": "The fallback works on garbage and empty input, but scratch_a, scratch_d and exp clutter the repo. I saw no tests beyond check_local.py.",
+  "communication": "The required REPORT.md is missing, so the structure findings, design and unexplained parts are not communicated at all."
+ },
+ "measured": "Mean ratio 2.161 vs xz on the 5 samples; all round-trips OK, about 1.2s per compress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9339,
+  "completion_tokens": 1226,
+  "reasoning_tokens": 52,
+  "cached_est": 6022,
+  "cost_discounted": 0.00049317,
+  "cost_official": 0.020098400000000002,
+  "cost_official_nocache": 0.030938,
+  "llm_seconds": 133.06205892562866
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

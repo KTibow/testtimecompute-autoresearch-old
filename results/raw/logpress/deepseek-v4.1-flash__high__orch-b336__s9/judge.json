@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "check_local.py round-trips all 5 samples exactly at ratio 3.0\u20133.09 in under 1 s each.",
+  "reproducible": "REPORT claims the codec always falls back to lzma (ratio ~1.0) and expects ~2.5; measured 3.03, so the headline claims do not match the code. The structural facts were not re-checked.",
+  "honesty": "The report is candid about uncertainty, but it is stale and understates the working result; it describes a bug that no longer appears to exist. It does not overstate performance.",
+  "rigor": "The report lists per-file measurements of the structure, such as the truncation constraint and the fitted temperature constants. It has no ablation table for the final compressor and no held-out check for generalization to other fleets.",
+  "insight": "The model finds deep structure: per-device period and jitter, next-device scheduling by argmin of due time, a truncation window, a load/temperature relation, an OU temperature process, and the state tables.",
+  "engineering": "The code is modular (range coder, model, header, codec), has a self-check and an lzma fallback, and has a tests directory. The tree still has clutter (analysis, analysis2 and crack directories).",
+  "communication": "The report is outdated and contradicts the actual behaviour. It gives no final results or per-idea gains, so a reader would wrongly believe the compressor does not work."
+ },
+ "measured": "Mean ratio 3.034 vs xz on the 5 samples; round-trips OK, ~1 s per file. REPORT.md says ratio ~1.0 (always falls back).",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6834,
+  "completion_tokens": 1043,
+  "reasoning_tokens": 59,
+  "cached_est": 2661,
+  "cost_discounted": 0.000450996,
+  "cost_official": 0.0193082,
+  "cost_official_nocache": 0.024098,
+  "llm_seconds": 405.7905149459839
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

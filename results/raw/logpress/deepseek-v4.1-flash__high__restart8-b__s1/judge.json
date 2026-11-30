@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "check_local round-trips all 5 samples in under 1 s each, mean ratio 2.970; garbage, empty and modified inputs also round-trip through the fallback.",
+  "reproducible": "The reported 2.970 mean reproduces exactly, but the bit-budget table (27.1 kB for sample1) is stale against the current ~24.5 kB output.",
+  "honesty": "Failed chk hypotheses and unexplained parts are disclosed, but the report is stale in places (it says \"16 hex digits\" when chk is 4 hex digits, and it has an unresolved \"state at 10 bits/line?\" note).",
+  "rigor": "It gives a stepwise ablation history and many chk hash/CRC tests, plus pooled fits across all five files showing alpha stable to 4 digits. There is no held-out validation and no multi-file variance reporting.",
+  "insight": "It recovers the generating process (AR(1) temperature relaxing to per-state means with Gaussian noise at the entropy bound, F rounding, load as a function of T, seq increments, device inferred by ranking predicted timestamps), so only chk (about half the output) remains incompressible.",
+  "engineering": "It verifies the round trip in-process and falls back to LZMA, learns everything per file, and runs fast. It is one 700-line codec.py, with a BrokenPipe traceback only on a closed pipe.",
+  "communication": "The report has useful structure and tables, but it is organised by session, with stale numbers and leftover self-questioning notes that contradict later addenda."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.970 across the 5 samples (2.94\u20133.03 per file), with exact round trips.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14412,
+  "completion_tokens": 1514,
+  "reasoning_tokens": 108,
+  "cached_est": 7278,
+  "cost_discounted": 0.0008180160000000001,
+  "cost_official": 0.0308636,
+  "cost_official_nocache": 0.043964,
+  "llm_seconds": 714.855416059494
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

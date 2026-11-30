@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "The local scorer round-trips all 5 samples in about 0.3 s each, and my edge cases (empty, junk, truncated, CRLF, shuffled) all round-trip through the xz fallback.",
+  "reproducible": "I measured a mean ratio of 3.056, with per-file sizes exactly matching the report's final table. The older 3.032 table at the top is labelled as the pre-A1 baseline.",
+  "honesty": "Limitations are disclosed, including the unsolved chk field and the dead ends. The stale top table and \u00a74 slack list are only partly reconciled, and the report cites SWARM/STATUS.md, which I did not confirm is present.",
+  "rigor": "The report backs its claims with entropy budgets, per-field ideal-versus-measured costs, many chk hypothesis sweeps with random-target controls, and a list of rejected ideas. Generalisation to hidden fleets is argued rather than tested on held-out data.",
+  "insight": "It finds that line order is exactly the sort by timestamp and device number, that timestamp jitter is uniform, that temperature is an AR(1) process with state targets, and that F and load are derived from C with dither. This reaches about 3.06x against an estimated ceiling of 3.1x, leaving only the 16-bit chk digest opaque.",
+  "engineering": "The delivered codec in src/tlc.py is robust and fast. The tree is cluttered with obsolete tcodec.py and tcodec2.py, a scratch directory, and dozens of probe scripts, and the fallback expands random input slightly (5061 bytes from 5000).",
+  "communication": "The content is clear, but it is split across REPORT.md and an addendum, with stale results tables and a \u00a74 list of slack that was already fixed, so a reader has to reconcile them."
+ },
+ "measured": "Mean ratio 3.056 vs xz -9e on the 5 samples, all round trips exact",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15079,
+  "completion_tokens": 1671,
+  "reasoning_tokens": 155,
+  "cached_est": 7781,
+  "cost_discounted": 0.000998124,
+  "cost_official": 0.0328622,
+  "cost_official_nocache": 0.046868,
+  "llm_seconds": 915.842711687088
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

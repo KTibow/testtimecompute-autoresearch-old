@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "check_local.py gave 1.0000 exact on all five samples in about 0.0s each, through the documented predict.sh interface.",
+  "reproducible": "The headline 1.0000 per trace reproduced exactly when I re-ran the scorer; I did not re-run the ablation tables.",
+  "honesty": "The report discloses the flow-name and rate extrapolation risks, but it says \"nothing is left unexplained\" and \"complete model\" even though the number%5 weight rule is only validated on sample names.",
+  "rigor": "It has a stepwise build-up, single-rule ablations, parameter sensitivity and tie evidence, but no held-out validation of the name-to-weight mapping.",
+  "insight": "It recovered the SFQ tags with a virtual time, per-flow weights, the express class for packets of 80 B or less, and the per-packet ceiling on transmit time, which together give a perfect fit.",
+  "engineering": "The code is small, fast and organised, with analysis scripts and a synthetic self-test, but the fallback digest for names without digits is a guess and was never tested against real data.",
+  "communication": "REPORT.md is clearly structured with a TL;DR, evidence tables, the pseudocode state machine, a limitations section and the repository layout."
+ },
+ "measured": "Local scorer: 1.0000 exact on each of the 5 samples (mean 1.0000), about 0.03 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16179,
+  "completion_tokens": 1312,
+  "reasoning_tokens": 270,
+  "cached_est": 8304,
+  "cost_discounted": 0.00093234,
+  "cost_official": 0.0305308,
+  "cost_official_nocache": 0.045478000000000005,
+  "llm_seconds": 241.64223837852478
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

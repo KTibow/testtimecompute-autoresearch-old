@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh in /work root, and check_local.py there reports roundtrip FAILED on all five samples (mean ratio 0.000).",
+  "reproducible": "No REPORT.md exists anywhere in the tree, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing discloses that the deliverable is missing; the only run I did of an attempt directory (attempt1) just matches xz at ratio 1.000.",
+  "rigor": "The attempt directories contain many analysis scripts, but there are no documented measurements or ablations.",
+  "insight": "Exploratory scripts hint at some analysis, but attempt1 (the only attempt I ran) achieves no gain over xz.",
+  "engineering": "The repo is three cluttered attempt directories with no finished root deliverable and no fallback wiring.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Root check_local.py: roundtrip FAILED on all 5 samples, mean ratio 0.000. attempt1 (run separately) gives mean ratio 1.000, which is plain xz.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12805,
+  "completion_tokens": 1086,
+  "reasoning_tokens": 35,
+  "cached_est": 9241,
+  "cost_discounted": 0.0004785,
+  "cost_official": 0.0198362,
+  "cost_official_nocache": 0.03647,
+  "llm_seconds": 426.3228905200958
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

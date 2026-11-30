@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "Round-trips all 5 samples, ~0.5s each, mean ratio 2.575 vs xz; garbage, random and empty inputs round-trip.",
+  "reproducible": "No REPORT.md, so there are no report claims to reproduce; the scattered notes have numbers, but the notes were not checked against it.",
+  "honesty": "The notes appear fairly candid, but there is no REPORT.md with limitations and unexplained items as required.",
+  "rigor": "Strong verification of the chk formula (30000/30000 lines), plus stress and robustness tests and fake-data generators.",
+  "insight": "Found the exact modular checksum (mod 65521) and the structure of F as a quantised hidden C; the ratio is only 2.6x, so more structure could probably still be exploited.",
+  "engineering": "Organised src/tests/tools with a range coder and fallback, but scratch directories were left in the tree.",
+  "communication": "The required REPORT.md is missing; the findings are spread across the notes/ files."
+ },
+ "measured": "mean ratio 2.575 vs xz -9e on the 5 samples; all round trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10244,
+  "completion_tokens": 1042,
+  "reasoning_tokens": 0,
+  "cached_est": 5912,
+  "cost_discounted": 0.00049065,
+  "cost_official": 0.020266399999999997,
+  "cost_official_nocache": 0.030907999999999998,
+  "llm_seconds": 567.7739634513855
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
