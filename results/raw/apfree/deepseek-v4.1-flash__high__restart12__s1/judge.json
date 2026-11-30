@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42,49,72,66,72,57,320,295).",
+  "reproducible": "Sizes match the report and class4.py reproduced the exact optimum 42; I did not rerun the long searches.",
+  "honesty": "The report separates proved-optimal groups from best-found ones and admits the buggy z8 model and the stalled ILS; the 'proved' claims rest on a short argument.",
+  "rigor": "Exact DP for Z_4^n and a fibre upper bound give real optimality proofs for 3 groups, and the report compares against greedy ceilings, but it has no ablations or seed statistics for the searched groups.",
+  "insight": "The 2-torsion coset midpoint characterisation, parity-class decomposition and cap-set fibre bound are real structural insights that gave large gains over greedy.",
+  "engineering": "It has a fast C engine, but the repo is cluttered with about 48 files including backups and buggy scripts, and the C code gives compiler warnings.",
+  "communication": "The report is concise, has a clear table, method and reproduce commands, though it is thin on per-group construction details."
+ },
+ "measured": "All 8 solutions valid; sizes 42/49/72/66/72/57/320/295; class4.py reproduced 42 for Z_4^4.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12372,
+  "completion_tokens": 1358,
+  "reasoning_tokens": 366,
+  "cached_est": 7852,
+  "cost_discounted": 0.0015008880000000001,
+  "cost_official": 0.0241904,
+  "cost_official_nocache": 0.038324,
+  "llm_seconds": 368.9714386463165
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
