@@ -130,6 +130,19 @@ least 0.65, *complete* = score at least 0.95. A wave-1 conclusion counts as gene
 its reference in the same direction on the new tasks with an interval (or exact test) excluding no difference on at
 least one of them and no significant reversal on any.
 
+**Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
+tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
+layer that is derivable from the samples but not readable from any logged field. Their layers, the reference score
+at each layer and the crack threshold are recorded in `tasks/tasks.jsonl` before piloting: `framefmt` body only
+0.40, complete 1.00, cracked = score > 0.7; `evchain` calendars only 0.32, event rule 0.74, complete 1.00, cracked =
+score > 0.5. Admission is by the same frozen pilot rule (4 `open` runs, seeds 0-3). On an admitted candidate the
+cracked rate is the primary outcome in wave 2, compared between arms with Fisher's exact test.
+
+**"Continue" arms, fixed.** Because the follow-up after `done` never ran in the earlier study, wave 2 also contains
+`open-continue` and `open-push` with the fix, 8 runs each on logpress and heilbronn, compared with the earlier `open`
+runs (hypothesis: no difference, since few sessions call `done` before the ceiling; a difference of means with a
+95% interval excluding 0 on heilbronn, or a shipped / cracked rate differing at p < 0.05 on logpress, rejects it).
+
 **Pilots for the second task set** are `open` (hidden 336) single sessions, seeds 0-3, on `qsched`, `cutline`, `oshop`.
 
 **Machines.** Arms are interleaved within every worker's cell list, so machine load is not confounded with arm.

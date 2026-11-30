@@ -9,6 +9,8 @@ REG = {
     "qsched":    ("python3 check_local.py 2>&1 | tail -20", r"(samples/\S+?): packets \d+\s+exact ([\d.]+)", None),
     "cutline":   ("python3 cut_common.py 2>&1 | tail -20", r"(\w+)\s+n=\s*\d+ m=\s*\d+\s+score = ([\d.]+)\s+ok", "solutions/{item}.json"),
     "oshop":     ("python3 oshop_common.py 2>&1 | tail -20", r"(\w+)\s+score = ([\d.]+)\s+ok", "solutions/{item}.json"),
+    "framefmt":  ("python3 check_local.py 2>&1 | tail -20", r"(samples/\S+?): frames \d+ .*?score ([\d.]+)", None),
+    "evchain":   ("python3 check_local.py 2>&1 | tail -20", r"(samples/\S+?): tasks \d+\s+exact ([\d.]+)", None),
     "heilbronn": ("python3 heil_common.py 2>&1 | tail -20", r"n=\s*(\d+)\s+min triangle area = ([\d.eE+-]+)\s+ok", "solutions/n{item}.json"),
 }
 
