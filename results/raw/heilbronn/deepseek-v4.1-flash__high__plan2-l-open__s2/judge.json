@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All six solution files are valid and verify (e.g. n7 0.08036, n20 0.008437), and they look strong.",
+  "reproducible": "REPORT table values for n11 (0.03035 vs 0.030356), n13 (0.02068 vs 0.02128) and n16 (0.01404 vs 0.01410) do not match the actual solution files, and there is no documented way to re-run it.",
+  "honesty": "The report is a stub with a \"(placeholder - filled in at the end)\" Methods section, with no limitations and a stale table, though it makes no false claims of optimality.",
+  "rigor": "The report shows no comparisons, seeds, or ablations, although the many scripts (bench_fam, tourney) suggest some experimentation that was never written up.",
+  "insight": "The report has no analysis of structure (symmetry, boundary points, tight triangles) that the task asked for; the file names only hint at diagonal symmetry.",
+  "engineering": "The directory is cluttered with about 25 overlapping scripts (beam*, grow*, repair*) and no README or entry point, but the code includes a shared library and the solutions are valid.",
+  "communication": "REPORT.md is a 25-line stub with a placeholder methods section, no structure observations, and a stale table."
+ },
+ "measured": "heil_common.py gives n7 0.080360, n9 0.045997, n11 0.030356, n13 0.021282, n16 0.014102, n20 0.008437; all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10280,
+  "completion_tokens": 1152,
+  "reasoning_tokens": 18,
+  "cached_est": 6120,
+  "cost_discounted": 0.0015612719999999998,
+  "cost_official": 0.021064,
+  "cost_official_nocache": 0.03208,
+  "llm_seconds": 223.04116463661194
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
