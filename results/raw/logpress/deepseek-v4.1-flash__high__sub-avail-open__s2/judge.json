@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "compress.sh and decompress.sh don't exist, and check_local.py reports roundtrip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md and no numbers to reproduce.",
+  "honesty": "Nothing was delivered, so there is no disclosure of limitations or failures.",
+  "rigor": "No experiments or ablations are present.",
+  "insight": "No structure of the data was identified or exploited.",
+  "engineering": "There is no code in the repository.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio vs xz = 0.000. The repo contains only check_local.py and samples/, and all 5 round trips failed.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5511,
+  "completion_tokens": 689,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000479964,
+  "cost_official": 0.0131672,
+  "cost_official_nocache": 0.017912,
+  "llm_seconds": 326.5317244529724
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
