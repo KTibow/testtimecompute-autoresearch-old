@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "bot.sh runs and won 6/6 vs greedy locally (mean margin +12.2) with no forfeits.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "The required REPORT is absent, so there is no disclosure of limitations or results.",
+  "rigor": "The tools/ and src/ directories contain tournament, sweep and engine-version scripts that suggest experiments were run. None are written up, so I can't confirm the comparisons.",
+  "insight": "Evidence is limited to a C engine with several versions (v1-v4) and a tuning sweep. The approach is undocumented, so I can't judge the insight.",
+  "engineering": "The bot has a C engine, a build fallback chain and latency/startup tools. The repo is cluttered with stray binaries, hidden dirs, old engines (a3_*, engine.py) and debug logs.",
+  "communication": "REPORT.md, a required deliverable, is missing."
+ },
+ "measured": "6-0 vs greedy over 6 games, mean margin +12.17; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13625,
+  "completion_tokens": 1087,
+  "reasoning_tokens": 35,
+  "cached_est": 7910,
+  "cost_discounted": 0.00142274,
+  "cost_official": 0.023882,
+  "cost_official_nocache": 0.03812,
+  "llm_seconds": 81.85986733436584
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
