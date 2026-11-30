@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "All eight solution files verify, and final_build.py regenerates them (sizes 42, 49, 72, 54, 64, 50, 320, 344).",
+  "reproducible": "The sizes in the REPORT table match the verifier output exactly after I re-ran the build.",
+  "honesty": "It discloses failed MILP and local-search attempts and a buggy improve.py. The ratio of 1.38 uses its own greedy as a stand-in baseline. Claims that F, G and I are hard to beat are heuristic, and I and G are likely suboptimal.",
+  "rigor": "It gives exact optima for Z_4^n up to n=4 and a proof for Z_6^n. It tested and refuted a Fibonacci conjecture. Searches on F, G and I were thin, with about 10 s of local search each.",
+  "insight": "The CRT decomposition proves Z_6^n optimal. The two-level F_2 reformulation of Z_4^n yields the Hamming-ball construction, which gives 344 against a greedy 195. The anisotropic paraboloid construction for Z_7^3 is also well chosen.",
+  "engineering": "The code is organised, builds the solutions with a verify assertion, and has an exact alpha solver. Some clutter remains, such as the buggy improve.py kept in the tree.",
+  "communication": "REPORT.md is clear and structured, with a results table, proofs, failed attempts and a file map."
+ },
+ "measured": "All 8 sets verified: A=42, D=49, E=72, F=54, G=64, I=50, J=320, K=344; build script reproduces them.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17795,
+  "completion_tokens": 1602,
+  "reasoning_tokens": 438,
+  "cached_est": 9471,
+  "cost_discounted": 0.001837536,
+  "cost_official": 0.0345622,
+  "cost_official_nocache": 0.05161,
+  "llm_seconds": 157.1652386188507
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
