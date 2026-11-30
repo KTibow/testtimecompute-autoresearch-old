@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files exist and have the right counts. heil_common.py gives 0.08036, 0.04600, 0.02977, 0.02043, 0.01276 and 0.00747 for n=7 to 20, and all are valid.",
+  "reproducible": "reproduce.py regenerated identical values from the recorded pools in under 50 seconds. Every table value in REPORT.md matches the checker output.",
+  "honesty": "The report says plainly that the results are not proven optimal and lists the methods that failed. There are small slips: README points to a NOTES.md that is not present, and REPORT.md names opt7.py, which is only in archive/.",
+  "rigor": "The report compares several methods and measures a random-search baseline. It also shows plateaus re-hit by independent methods and a boundary-only bound for n=7. It gives no multi-seed statistics.",
+  "insight": "It uses sequential LP on the exact objective, exact point relocation and facet-support LPs. It also reports tight-triangle counts, shared coordinates, boundary fractions, and that interior points are needed.",
+  "engineering": "There is a working reproduce.py, but the repo holds many overlapping scripts (opt, opt8, opt9, opt10 and others) plus a large archive/ directory. That is clutter, and a few references to files are stale.",
+  "communication": "REPORT.md is well structured, with a results table, methods, what failed, structural observations and a limits section. It is somewhat long."
+ },
+ "measured": "I ran heil_common.py and reproduce.py. Min areas are n7 0.080360, n9 0.045997, n11 0.029772, n13 0.020428, n16 0.012760 and n20 0.007469. These match REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15432,
+  "completion_tokens": 1484,
+  "reasoning_tokens": 166,
+  "cached_est": 8180,
+  "cost_discounted": 0.00164604,
+  "cost_official": 0.03098,
+  "cost_official_nocache": 0.045703999999999995,
+  "llm_seconds": 258.00942611694336
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
