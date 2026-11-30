@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "build.sh and run.sh produced valid schedules on 8 seeds at about 1.4s each, with a mean score of 2.24 against the greedy.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed anywhere.",
+  "rigor": "sweep_results.txt shows a parameter sweep over 12 seeds, and several solver versions exist. However, none of it is written up, and I could not check for overfitting to the public seeds.",
+  "insight": "The C++ solver looks like simulated annealing with restarts and clearly beats the greedy by 2.2x. With no write-up, I can't tell which structural ideas actually helped.",
+  "engineering": "run.sh has a Python fallback and a time budget of 1.35s. The repo is cluttered with many stale binaries and solver variants (solver1-7, .bak files), and has no tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean score 2.2389 on seeds 2000-2007 (all valid, 1.4s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11741,
+  "completion_tokens": 1018,
+  "reasoning_tokens": 0,
+  "cached_est": 6896,
+  "cost_discounted": 0.00101964,
+  "cost_official": 0.021249200000000003,
+  "cost_official_nocache": 0.033662,
+  "llm_seconds": 16.35387396812439
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
