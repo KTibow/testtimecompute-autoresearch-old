@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six solution files verify with heil_common (0.0804, 0.0460, 0.0311, 0.02255, 0.01514, 0.00928), all far above the random baseline I recomputed. The shipped optimizer binary aborts with heap corruption (\"corrupted size\", \"double free\") at exit.",
+  "reproducible": "n=7, 9, 13 and 20 match the report. The report's n=11 (0.030357) and n=16 (0.014976) are stale, since the files hold 0.031098 and 0.015143. The ratio column and the certificate table use the old values, while certify.py reports the new ones. The documented `optimize` run crashes.",
+  "honesty": "The report is candid that the certificates are first-order only and that global optimality is not proven. It does not disclose the crash, and it carries stale numbers for two values of n. The \"known square values\" are claimed, but the square runs I did were cut short by the crash, so I could not confirm them.",
+  "rigor": "It ran A/B tests, ablations (symmetry-restricted search, pool fraction, LSE-SA), an all-triples LP certificate, and a square-case sanity check. Seed counts and variance are thinly reported.",
+  "insight": "It combines SA with a soft-min polish, an SLP polish and a pool. It also notes how the n=7 optimum relates to the square case, and that the solutions are symmetric for some n. Its structural analysis is moderate.",
+  "engineering": "The repo is cluttered: an empty t.cpp, dbg files, many test_*.py scripts, several stray binaries, and a work/ directory with 305 files. The C++ binary has a memory-safety bug. The campaign driver verifies results before installing them, which is a good safeguard.",
+  "communication": "The report is well structured, with a results table, a method section, a worked/didn't-work list and reproduction commands. It is partly stale and rather long."
+ },
+ "measured": "All six solutions verify; min areas 0.080360, 0.045997, 0.031098, 0.022549, 0.015143, 0.009284. These are 2.8x to 12x or more the random baseline I recomputed. The report's n=11 and n=16 values are stale. The optimizer crashes with heap corruption on exit.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 38905,
+  "completion_tokens": 2673,
+  "reasoning_tokens": 112,
+  "cached_est": 28625,
+  "cost_discounted": 0.00456611,
+  "cost_official": 0.053015,
+  "cost_official_nocache": 0.10454,
+  "llm_seconds": 287.9434015750885
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
