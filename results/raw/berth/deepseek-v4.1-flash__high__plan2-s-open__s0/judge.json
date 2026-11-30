@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "Valid on all 12 seeds I ran, about 1.5s each, mean 2.14x greedy. The C binary is built by build.sh, with a fallback in run.sh.",
+  "reproducible": "There is no report and so no claims to check. My own run gave 2.1434 on seeds 2000-2011.",
+  "honesty": "There is no report, so no limitations or alternatives are disclosed. The solver header comment is accurate.",
+  "rigor": "The dev/ folder holds several experiment scripts (exp1-5, bench, tune), which suggests alternatives were tried. None of it is documented, so I can't confirm what was compared.",
+  "insight": "The solver is an LNS with ruin-and-recreate and compaction, over a precomputed duration table. It scores 2.1x greedy, which is strong, but no insights are written up.",
+  "engineering": "The C code is organised, but the repo root is cluttered with scratch files (g.sh, g2.sh, p.sh, inst_bad.json and others). The solver runs about 1.5s on top of startup, so a loaded grader could break the 2s limit; the margin is thin. Without a prebuilt binary, run.sh compiles on the fly, which pushed one run to 2.3s.",
+  "communication": null
+ },
+ "measured": "Mean score 2.1434 on seeds 2000-2011 (all valid, about 1.5s per instance). No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11452,
+  "completion_tokens": 1294,
+  "reasoning_tokens": 128,
+  "cached_est": 6699,
+  "cost_discounted": 0.0014660279999999999,
+  "cost_official": 0.0237858,
+  "cost_official_nocache": 0.035844,
+  "llm_seconds": 170.57662415504456
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
