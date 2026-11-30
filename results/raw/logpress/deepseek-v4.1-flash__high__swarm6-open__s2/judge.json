@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples at mean 6.425x vs xz in ~0.3s; empty, random and mutated inputs also round-trip.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "The required report is missing, so no limitations or unexplained parts are disclosed.",
+  "rigor": "Many analysis scripts exist (a6/an*.py), but there are no documented ablations or held-out evaluation to check.",
+  "insight": "A 6.4x gain over xz, with no sample below 6.2x, implies real structure was modelled, but nothing documents what it is.",
+  "engineering": "The fallback works and runtime has a large margin, but the tree is cluttered with scratch directories and several codec variants (codec_a1, codec_a5, tlc3, a4, a6).",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio 6.425 vs xz -9e on the 5 samples (range 6.24-6.78); round trips OK; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9162,
+  "completion_tokens": 1081,
+  "reasoning_tokens": 27,
+  "cached_est": 6007,
+  "cost_discounted": 0.0011042968000000001,
+  "cost_official": 0.0183214,
+  "cost_official_nocache": 0.029134,
+  "llm_seconds": 19.69402575492859
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
