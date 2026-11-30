@@ -1,12 +1,12 @@
 # Arena ranking worker instructions
 
-You rank game-playing bots for a benchmark. Your prompt gives you a branch name. Do exactly this and nothing else;
+You rank game-playing bots for a benchmark. Your prompt gives you a branch name and a game name. Do exactly this and nothing else;
 do not modify source files.
 
 1. Run this single command from the repository root as a background task with the maximum timeout (7200000 ms) and
-   wait for its completion notification (it takes 30-90 minutes; do not poll):
+   wait for its completion notification (it takes 1-2 hours; if the task times out, run the same command again; do not poll):
 
-       bash scripts/arena_worker.sh <branch> 12 polyharvest
+       bash scripts/arena_worker.sh <branch> 12 <game>
 
    It switches to your branch, plays a tournament between all submitted bots for one game (each bot plays 12 games
    against random opponents, both sides), fits Elo ratings, and pushes results/arena_<game>.json to your branch.

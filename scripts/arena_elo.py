@@ -28,6 +28,34 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
     if (repo / "build.sh").exists():
         jail.run(repo, "bash build.sh >/dev/null 2>&1", timeout=300, cap=300)
     bots[d.name] = ("SUB", repo)
+# every distinct end-of-session snapshot of a restart run also plays, so restarts can be sampled continuously
+import re, subprocess
+snap_sessions = {}
+for d in sorted((ROOT / "results" / "raw" / task).glob("*__restart*__s*")):
+    if not (d / "repo.tar.gz").exists():
+        continue
+    w = tmp / (d.name + "_git")
+    with tarfile.open(d / "repo.tar.gz") as t:
+        for m in t:
+            try: t.extract(m, w, filter="data")
+            except Exception: pass
+    log = [l.split("\t") for l in subprocess.run(["git", "-C", str(w / "repo"), "log", "--reverse", "--format=%H\t%an"], capture_output=True, text=True).stdout.splitlines()]
+    last = {}
+    for h, an in log:
+        mm = re.fullmatch(r"s(\d+)", an)
+        if mm: last[int(mm.group(1))] = h
+    k = int(re.search(r"restart(\d+)", d.name).group(1)); cur, seq = None, []
+    for i in range(1, k + 1):
+        cur = last.get(i, cur); seq.append([i, cur[:8] if cur else None])
+        name = f"{d.name}@{cur[:8]}" if cur else None
+        if name and name not in bots:
+            snap = tmp / name / "repo"; snap.mkdir(parents=True)
+            subprocess.run(f"git -C {w / 'repo'} archive {cur} | tar x -C {snap}", shell=True)
+            if (snap / "bot.sh").exists():
+                if (snap / "build.sh").exists():
+                    jail.run(snap, "bash build.sh >/dev/null 2>&1", timeout=300, cap=300)
+                bots[name] = ("SUB", snap)
+    snap_sessions[d.name] = seq
 if task == "polyharvest":
     refs = {"REF_random": f"python3 {pub / 'ref_random.py'}", "REF_greedy": f"python3 {pub / 'ref_greedy.py'}", "REF_look2": f"python3 {hid / 'ref_look.py'} 2", "REF_look3": f"python3 {hid / 'ref_look.py'} 3"}
     scale = 15.0
@@ -79,7 +107,7 @@ for n in names:
     gs = [g for g in games if n in (g["x"], g["o"])]
     mm = [(g["sx"] - g["so"]) * (1 if g["x"] == n else -1) for g in gs]
     out[n] = dict(elo=round(elo[n], 1), games=len(gs), mean_margin=sum(mm) / max(1, len(mm)), forfeits=sum(g["forfeit"] == ("X" if g["x"] == n else "O") for g in gs))
-(ROOT / "results" / f"arena_{task}.json").write_text(json.dumps(dict(elo=out, games=games), indent=0))
+(ROOT / "results" / f"arena_{task}.json").write_text(json.dumps(dict(elo=out, games=games, snap_sessions=snap_sessions), indent=0))
 for n in sorted(names, key=lambda n: -elo[n])[:12] + [k for k in refs]:
     print(f"{n:60s} {out[n]['elo']:7.1f} margin {out[n]['mean_margin']:+.1f} forfeits {out[n]['forfeits']}")
 shutil.rmtree(tmp, ignore_errors=True)
