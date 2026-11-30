@@ -34,6 +34,10 @@ ADAPTS = {
     "long6":         ("single",    dict(turns=84, wall=150 * 60)),                        # same turns as restart6, ONE continuous session
     "long12":        ("single",    dict(turns=168, wall=210 * 60)),                       # same turns as restart12, one session
     "open":          ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10)),   # one continuous session, no stated budget, snapshot every 10 turns
+    # uncapped multi-agent and planning methods; the shared repository is snapshotted on a clock (tsnap seconds)
+    "swarm3-open":   ("swarm",     dict(n=3, turns=112, closer_turns=8, open=True, tsnap=150, wall=150 * 60)),
+    "orch-open":     ("subagents", dict(level="orchestrator", turns=120, sub_turns=60, max_subs=40, open=True, tsnap=150, wall=150 * 60)),
+    "plan-open":     ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=336, open=True, snap=10, wall=330 * 60)),
     "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end                       # effectively uncapped: stops when the agent calls done
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
@@ -72,10 +76,20 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
     ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
     t0, err = time.time(), None
+    stop_snaps = threading.Event()
+    if spec.get("tsnap"):                 # clock-driven snapshots of the shared working tree, for methods with several agents
+        def ticker():
+            k = 0
+            while not stop_snaps.wait(spec["tsnap"]):
+                k += 1; ctx.snapshot(f"w_{k:04d}", "wall", len(meter.calls))
+        threading.Thread(target=ticker, daemon=True).start()
     try:
         STRATEGIES[strat](ctx, dict(spec))
     except Exception:
         err = traceback.format_exc()[-2000:]
+    stop_snaps.set()
+    if spec.get("tsnap"):
+        ctx.snapshot("w_end", "wall", len(meter.calls))
     wall = time.time() - t0
     dirty = jail.run(repo, "git status --porcelain | wc -l").strip()
     ncommits = jail.run(repo, "git rev-list --count HEAD").strip()

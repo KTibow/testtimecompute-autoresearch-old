@@ -43,6 +43,9 @@ def one(d):
             ref = {name.split("/")[-1]: (commit, tree) for name, commit, tree in snaps}
             if adapt == "relay":
                 labels = [(int(l[1:-4]), l) for l in ref if re.fullmatch(r"s\d+_end", l)]
+            elif any(re.fullmatch(r"w_\d+", l) for l in ref) or "w_end" in ref:      # clock-driven snapshots (several agents)
+                ws = sorted(int(l[2:]) for l in ref if re.fullmatch(r"w_\d+", l))
+                labels = [(k, f"w_{k:04d}") for k in ws] + ([((ws[-1] if ws else 0) + 1, "w_end")] if "w_end" in ref else [])
             else:
                 labels = [(int(l[6:]), l) for l in ref if re.fullmatch(r"main_t\d+", l)] + [(sum(1 for c in calls if c["role"] == "main"), "main_end")] * ("main_end" in ref)
             seen = set()
@@ -100,7 +103,10 @@ def one(d):
                 unit, commit = cache[cur], cur[:8]
             pts.append(dict(session=step, unit=unit, commit=commit, **acc(cs)))
         stops = res.get("stops") or {}
-        out = dict(task=d.parent.name, model=model, effort=effort, adapt=adapt, kind="restart" if restart else "session", k=k, seed=seed, points=pts, stop=next(iter(stops), None))
+        if kind == "wall":      # a multi-agent run ended by itself unless any agent was cut off by the wall clock
+            stops = {"deadline": 1} if "deadline" in stops else {"done": 1}
+        kind = "restart" if (restart or adapt == "relay") else "wall" if adapt in ("swarm3-open", "orch-open") else "session"
+        out = dict(task=d.parent.name, model=model, effort=effort, adapt=adapt, kind=kind, wall_s=res.get("wall_s"), k=k, seed=seed, points=pts, stop=next(iter(stops), None))
     except Exception as e:
         out = dict(task=d.parent.name, error=str(e)[:200])
     finally:
@@ -109,8 +115,8 @@ def one(d):
         done[key] = out; OUT.write_text(json.dumps(done))
     return key, out
 
-PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|relay)__s\d+")
-NEW = re.compile(r".+__(open|relay)__s\d+")
+PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|relay|plan-open|swarm3-open|orch-open)__s\d+")
+NEW = re.compile(r".+__(open|relay|plan-open|swarm3-open|orch-open)__s\d+")
 ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["elo"] for t in ARENA if (ROOT / "results" / f"arena_{t}.json").exists()}
 cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
          and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]

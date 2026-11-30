@@ -11,6 +11,8 @@ Your goal is the best possible final result on the task, delivered as a finished
 - everything is committed to git (small, meaningful commits) before you call `done`.
 Work iteratively: get a correct simple baseline committed early, measure with the provided local tools, then improve. Budget: {turns} tool-using turns."""
 
+NO_BUDGET = "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not."
+
 def task_prompt(ctx):
     return "<task>\n" + ctx.task_text + "\n</task>\n\nThe task files are already in /work. Begin."
 
@@ -62,7 +64,11 @@ A planning committee generated {len(ranked)} candidate approaches and ranked the
 {plan}
 
 Execute the rank-1 plan (borrowing from rank 2 where it helps). The planners could not run code: if measurements contradict the plan, trust the measurements and adapt."""
-    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(prompt)
+    sys = CORE.format(turns=turns)
+    if spec.get("open"):
+        sys = sys.replace(f"Budget: {turns} tool-using turns.", NO_BUDGET); assert NO_BUDGET in sys
+    ctx.snap_every = spec.get("snap", 0)
+    Agent(ctx, "main", sys, max_turns=turns).loop(prompt)
 
 def plantool(ctx, spec):
     turns, n, m = spec.get("turns", 60), spec.get("ideas", 4), spec.get("matches", 6)
@@ -105,7 +111,10 @@ def subagents(ctx, spec):
         if k > spec.get("max_subs", 12):
             return "delegation budget exhausted."
         brief = str(args.get("task", ""))
-        sub = Agent(ctx, f"sub{k}", SUB_SYS.format(turns=sub_turns), max_turns=sub_turns)
+        ssys = SUB_SYS.format(turns=sub_turns)
+        if spec.get("open"):
+            ssys = ssys.replace(f"Budget: {sub_turns} turns.", "There is no turn budget: finish the assignment properly, then report."); assert "no turn budget" in ssys
+        sub = Agent(ctx, f"sub{k}", ssys, max_turns=sub_turns)
         ctx.event(kind="delegate", n=k, brief=brief[:1500])
         out = sub.loop(f"Overall task (for context only):\n<task>\n{ctx.task_text}\n</task>\n\nYour assignment from the lead:\n<assignment>\n{brief}\n</assignment>")
         return f"[subagent sub{k} finished after {sub.turns} turns, stop={sub.stop_reason}]\n{out}"[:6000]
@@ -120,7 +129,10 @@ def subagents(ctx, spec):
         extra["inspect"] = (itool, lambda a, ag: jail.run(ctx.workdir, str(a.get("command", "")), timeout=a.get("timeout_s") or 60, readonly=True))
         base = ()
     lm, le = spec.get("lead") or (None, None)
-    Agent(ctx, "lead", CORE.format(turns=turns) + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
+    lsys = CORE.format(turns=turns)
+    if spec.get("open"):
+        lsys = lsys.replace(f"Budget: {turns} tool-using turns.", NO_BUDGET); assert NO_BUDGET in lsys
+    Agent(ctx, "lead", lsys + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
 
 SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.
 {coord}
@@ -168,6 +180,8 @@ def swarm(ctx, spec):
         time.sleep(i * spec.get("stagger", 12))
         extra, unread = mk(name)
         sys = SWARM_SYS.format(name=name, n=n, turns=turns, coord=COORD_TALK if talk else COORD_NOTALK)
+        if spec.get("open"):
+            sys = sys.replace(f"Budget: {turns} turns each. When your lane", "There is no turn budget. When your lane"); assert "no turn budget" in sys
         Agent(ctx, name, sys, max_turns=turns, extra_tools=extra, pre_turn=unread).loop(task_prompt(ctx))
     ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
     [t.start() for t in ths]; [t.join() for t in ths]

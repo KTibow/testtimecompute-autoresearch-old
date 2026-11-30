@@ -32,7 +32,7 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
 import re, subprocess
 snap_sessions = {}
 for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
-    if not re.fullmatch(r".+__(relay|open)__s\d+", d.name) or not (d / "repo.tar.gz").exists():
+    if not re.fullmatch(r".+__(relay|open|plan-open|swarm3-open|orch-open)__s\d+", d.name) or not (d / "repo.tar.gz").exists():
         continue
     w = tmp / (d.name + "_git")
     with tarfile.open(d / "repo.tar.gz") as t:

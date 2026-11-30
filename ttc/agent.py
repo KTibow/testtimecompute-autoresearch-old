@@ -30,10 +30,12 @@ class Ctx:
         env = dict(os.environ, GIT_INDEX_FILE=str(self.logdir / "snap.index"), GIT_AUTHOR_NAME="harness", GIT_AUTHOR_EMAIL="h@h", GIT_COMMITTER_NAME="harness", GIT_COMMITTER_EMAIL="h@h")
         g = lambda *a: subprocess.run(["git", "-c", "safe.directory=*", "-C", str(self.workdir), *a], env=env, capture_output=True, text=True, timeout=120).stdout.strip()
         try:
-            g("add", "-A"); tree = g("write-tree")
+          with self.lock:
+            g("read-tree", "--empty"); g("add", "-A"); tree = g("write-tree")
             commit = g("commit-tree", tree, "-m", label)
             if commit:
                 g("update-ref", f"refs/snaps/{label}", commit)
+          if commit:
                 self.event(kind="snap", label=label, agent=agent, turns=turns, tree=tree[:12])
         except Exception as e:
             self.event(kind="snap_error", label=label, error=str(e)[:200])
