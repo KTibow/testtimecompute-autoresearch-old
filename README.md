@@ -122,6 +122,15 @@ pilot single sessions at 336 turns show headroom: run-to-run sd of the raw score
 best-known reference clearly above the pilot maximum. Admission never looks at a swarm result. The winning and
 losing arms are then repeated on the admitted tasks.
 
+**Wave 2 (fixed before any wave-1 result was seen).** On every admitted task of the second set, all wave-1 arms are
+repeated rather than a selection of them: `open` (the 4 pilots plus 4), `single-b336`, `restart8`, `swarm3-b112`,
+`orch-336`, `orch-b336`, `iso3-open`, `islands3`, 8 runs each. Outcome: raw score, difference of means against the
+`open` runs (hidden arms) or `single-b336` (stated arms) with a 95% interval. For `qsched`, which has planted
+structure, two frozen thresholds are also counted and compared with Fisher's exact test: *weights found* = score at
+least 0.65, *complete* = score at least 0.95. A wave-1 conclusion counts as generalising if the same arm differs from
+its reference in the same direction on the new tasks with an interval (or exact test) excluding no difference on at
+least one of them and no significant reversal on any.
+
 **Pilots for the second task set** are `open` (hidden 336) single sessions, seeds 0-3, on `qsched`, `cutline`, `oshop`.
 
 **Machines.** Arms are interleaved within every worker's cell list, so machine load is not confounded with arm.
