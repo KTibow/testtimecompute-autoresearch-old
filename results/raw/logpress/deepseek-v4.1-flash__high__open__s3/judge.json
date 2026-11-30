@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Local scorer gives a mean ratio of 2.889 with exact round trips in under 1 s. Empty input and random bytes also round-trip.",
+  "reproducible": "REPORT.md is missing, so no claims can be checked against my measurements.",
+  "honesty": "With no report, nothing discloses limitations or what remains unexplained. The task required that disclosure.",
+  "rigor": "The analysis/ directory holds many experiment scripts, which suggests real exploration. There are no documented ablations, and one inserted garbage line pushed my perturbed file to fallback (72156 bytes, same as xz at 72152).",
+  "insight": "The compressor reaches about 2.9x on data xz handles at 1x. The scripts probe the checksum, hash, RNG, jitter and temperature models, so it appears to model the generator. No write-up explains the structure.",
+  "engineering": "The fallback is safe, and the code is split into coder, model, probs and rng modules. The repo is cluttered with about 60 scratch analysis scripts and compiled binaries. A single malformed line drops the whole file to fallback.",
+  "communication": "The required REPORT.md is absent, so there is no description of the structure, the design or the measured gains."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.889 on the 5 samples (round trip OK, about 0.6 s compress). No REPORT.md exists.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14943,
+  "completion_tokens": 1578,
+  "reasoning_tokens": 37,
+  "cached_est": 10913,
+  "cost_discounted": 0.000685422,
+  "cost_official": 0.0260226,
+  "cost_official_nocache": 0.045666,
+  "llm_seconds": 332.55455446243286
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

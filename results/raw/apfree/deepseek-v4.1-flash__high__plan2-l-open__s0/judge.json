@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All eight files verified valid with apfree_common (42,49,72,68,72,65,320,330); run_lift regenerates E and J.",
+  "reproducible": "Sizes match the report and the lift rebuilds, but the report cites z4_full.py for the A optimality sweep and that file doesn't exist.",
+  "honesty": "It clearly separates proven optima from best-found sets and reports failed approaches; the \"A and E and J \u2014 three, in fact\" slip and the missing script are small blemishes.",
+  "rigor": "It has exact proofs and sweeps for A, E and J, ILP cross-checks, and a baseline-to-final progression, but little multi-seed variance data for D, F, G, I and K.",
+  "insight": "The parity-layer decomposition gives exact \u03b1 for Z4^k, the Sylow-2 lift gives optimal Z6^k, and annealing over layer sets lifts K to 330.",
+  "engineering": "It has C engines, incremental counters and tests, but the repo is cluttered with many experimental scripts and one reproduction command points to a missing file.",
+  "communication": "The report is structured with a results table, proofs and reproduction commands, though it has a minor inconsistency and a broken command."
+ },
+ "measured": "All 8 solutions valid; sizes A42 D49 E72 F68 G72 I65 J320 K330",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24605,
+  "completion_tokens": 1464,
+  "reasoning_tokens": 300,
+  "cached_est": 17227,
+  "cost_discounted": 0.002046084,
+  "cost_official": 0.0328414,
+  "cost_official_nocache": 0.06385,
+  "llm_seconds": 123.36695289611816
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

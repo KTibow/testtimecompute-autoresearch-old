@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solution files verify OK with zar_common (268/435/591/858/1107/1671), and the run_all script ran and finished cleanly.",
+  "reproducible": "The table totals match my run of zar_common.py exactly, and run_all with 3 s per instance reproduced every total.",
+  "honesty": "It discloses negative results, a false 269 result, and that the greedy reference is only an estimate; the \"proven optimal\" Z12 claim rests on a pattern-size restriction (patterns \u22644) and is only partly hedged.",
+  "rigor": "It compared many alternatives (ILS, annealing, LP-guided, permutation restarts, k-row ILPs) over repeated seeds, but the bounds are only restricted/dual-restricted and say little about true optimality on the larger instances.",
+  "insight": "The pair-usage representation with exact per-row max-weight independent set (MWIS) coordinate ascent, plus destroy-and-repair ILS, exploits the structure well, and the report shows that finite-geometry seeds are poor under irregular weights.",
+  "engineering": "src/ is organised and the code has redundant feasibility checks before writing, but exp/ holds dozens of scratch scripts, which is clutter.",
+  "communication": "REPORT.md is structured, with a results table, methods, negative results and reproduction commands, though it is somewhat long and repetitive."
+ },
+ "measured": "All six solutions verify: 268/435/591/858/1107/1671, and a 3 s-per-instance run_all reproduced them.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13732,
+  "completion_tokens": 1407,
+  "reasoning_tokens": 225,
+  "cached_est": 8118,
+  "cost_discounted": 0.000832164,
+  "cost_official": 0.0269216,
+  "cost_official_nocache": 0.041534,
+  "llm_seconds": 213.07382082939148
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

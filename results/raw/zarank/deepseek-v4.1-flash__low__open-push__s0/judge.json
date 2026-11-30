@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files verify as valid with zar_common (268/435/595/863/1114/1676), though no single entry-point script is documented.",
+  "reproducible": "REPORT.md is missing, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about methods, limitations or bounds.",
+  "rigor": "The many sweep/tune/bench scripts suggest some comparisons, but no results are documented.",
+  "insight": "The code uses a range of methods (tabu, MILP, LNS, window ILP, recombination), but without a report I can't confirm which ideas helped.",
+  "engineering": "The repo has about 60 cluttered scripts, stray json and log files, a solutions_bak directory, and no clear entry point or tests.",
+  "communication": "REPORT.md is absent, so there is no communication of approach or results."
+ },
+ "measured": "Valid solutions for all 6 instances: Z12=268, Z16=435, Z20=595, Z25=863, Z24x36=1114, Z40=1676. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13199,
+  "completion_tokens": 906,
+  "reasoning_tokens": 0,
+  "cached_est": 7946,
+  "cost_discounted": 0.000707556,
+  "cost_official": 0.0211552,
+  "cost_official_nocache": 0.035458,
+  "llm_seconds": 113.64171624183655
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

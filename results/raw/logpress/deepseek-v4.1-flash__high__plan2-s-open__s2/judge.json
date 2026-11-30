@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round trip OK on all samples, random, empty and mutated input, ~1s per file.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "README points to a REPORT.md that is missing, and no limitations are disclosed.",
+  "rigor": "No documented ablations or held-out validation; only a lab/ folder of unexplained scripts.",
+  "insight": "Mean ratio 2.92 vs xz, consistent across samples, suggests real modelling (chk, seq, temperature F/C) but it is undocumented.",
+  "engineering": "Fallback works and runtime is safe, but lab/ is cluttered with an1..an25 scripts and there is a stray t/ dir.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.924 on 5 samples (2.89\u20132.98), round trip OK, ~1s per direction; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9402,
+  "completion_tokens": 1200,
+  "reasoning_tokens": 0,
+  "cached_est": 5957,
+  "cost_discounted": 0.0004883940000000001,
+  "cost_official": 0.0200814,
+  "cost_official_nocache": 0.030804,
+  "llm_seconds": 113.91871523857117
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

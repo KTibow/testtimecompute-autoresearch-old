@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "build.sh compiles the C++ solver. score_local.py on 6 seeds gave all-valid schedules, mean 2.134 vs greedy, at 1.3s each, inside the 2s limit.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "With no REPORT.md, no limitations or results are disclosed.",
+  "rigor": "results/ holds many ab_*.jsonl ablation files plus bench scripts, which suggests real experimentation. None of it is documented or interpreted.",
+  "insight": "The solver more than doubles the greedy score, so it exploits the problem structure. I did not inspect its internals in detail, and without a report the ideas are not articulated.",
+  "engineering": "It has a clean build and run script and runs in 1.3s. The tree is cluttered with tmp, proto and many result files, and I did not check robustness.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.134 on seeds 2000-2005 (all valid, 1.3s per instance); REPORT.md absent.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10671,
+  "completion_tokens": 973,
+  "reasoning_tokens": 49,
+  "cached_est": 6546,
+  "cost_discounted": 0.001181868,
+  "cost_official": 0.0192892,
+  "cost_official_nocache": 0.031072,
+  "llm_seconds": 113.74267935752869
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files verify ok with heil_common; results.py regenerates them from the pools.",
+  "reproducible": "The table values and the random baselines (0.0203, 0.00925, ...) match my re-runs exactly.",
+  "honesty": "The report admits failed approaches and that n=7 is not symmetric, but it gives no evidence of global optimality and makes few caveats about that.",
+  "rigor": "It compares SA, PT, CMA-ES, DE and free versus symmetric search, with large pools and exact SLSQP polishing, though the comparisons are only summarized in prose.",
+  "insight": "It uses mirror symmetry, arm-box charts, soft-min with exact maximin polish, and tight-triangle analysis; it also notes that the n=7 optimum breaks symmetry.",
+  "engineering": "The pipeline has C kernels and a verification audit, but the repo has about 200 files, including dozens of try*.py, bench*.py and burst*.sh scratch scripts.",
+  "communication": "REPORT.md is clear, with a results table, structure findings, failures and reproduction commands, though some long parts could be tighter."
+ },
+ "measured": "All six n verify ok; min areas 0.08036, 0.045997, 0.028136, 0.022549, 0.015052, 0.009686, about 4-15x the random baseline.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13867,
+  "completion_tokens": 1077,
+  "reasoning_tokens": 0,
+  "cached_est": 7976,
+  "cost_discounted": 0.0007401840000000001,
+  "cost_official": 0.0241472,
+  "cost_official_nocache": 0.038504,
+  "llm_seconds": 344.2227728366852
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
