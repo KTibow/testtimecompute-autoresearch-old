@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "The bot builds and plays legal moves within the time limit, but it lost 6/6 to ref_greedy (mean margin -20.3), so it fails the basic goal.",
+  "reproducible": "REPORT.md does not exist, so there are no numbers to reproduce.",
+  "honesty": "There is no report, so no claims, limitations or failures are disclosed.",
+  "rigor": "No measured comparisons or ablations are documented.",
+  "insight": "The 625-line bot.c suggests some search effort, but it plays worse than a greedy bot, so no useful insight shows in its play.",
+  "engineering": "The compiled bot runs and has a fallback build, but the root is cluttered with dbg*, fuzz* and bot_test binaries and sources.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Bot lost 6/6 games vs ref_greedy (mean margin -20.3); a second run with the sides swapped had greedy winning 4/4. There is no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15925,
+  "completion_tokens": 1218,
+  "reasoning_tokens": 92,
+  "cached_est": 11253,
+  "cost_discounted": 0.001483716,
+  "cost_official": 0.0237746,
+  "cost_official_nocache": 0.04403,
+  "llm_seconds": 66.10889434814453
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
