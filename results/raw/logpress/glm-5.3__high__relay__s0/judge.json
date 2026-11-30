@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh and decompress.sh don't exist, and check_local.py reports every round trip as FAILED with a ratio of 0.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or results.",
+  "rigor": "The an/ directory holds scratch analysis scripts, such as CRC search and linear-relation fits. None of them led to a measured comparison or a delivered result.",
+  "insight": "The scratch scripts suggest some exploration of the format, but no findings are written up and nothing is exploited in a compressor.",
+  "engineering": "There is no compressor or decompressor and no fallback. The tree holds only scratch scripts and a 2.5 MB pickle.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: compress.sh and decompress.sh are missing, so all 5 round trips failed.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9850,
+  "completion_tokens": 934,
+  "reasoning_tokens": 0,
+  "cached_est": 5937,
+  "cost_discounted": 0.00085734,
+  "cost_official": 0.018353400000000002,
+  "cost_official_nocache": 0.02904,
+  "llm_seconds": 16.917900800704956
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

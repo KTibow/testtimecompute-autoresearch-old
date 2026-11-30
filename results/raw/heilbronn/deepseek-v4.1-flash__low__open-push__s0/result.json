@@ -1,0 +1,64 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "open-push",
+ "seed": 0,
+ "score": 7.895737576740697,
+ "eval": {
+  "score": 7.895737576740697,
+  "areas": {
+   "7": 0.08035967251536384,
+   "9": 0.04599706700646568,
+   "11": 0.02977190773417918,
+   "13": 0.020428089142205612,
+   "16": 0.012759546083120486,
+   "20": 0.007468588544727232
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 256,
+  "prompt_tokens": 19495811,
+  "completion_tokens": 190484,
+  "reasoning_tokens": 79525,
+  "cached_est": 19279258,
+  "cost_discounted": 0.008766847900000006,
+  "cost_official": 0.4359622199999998,
+  "cost_official_nocache": 3.0386620500000014,
+  "llm_seconds": 4276.941326141357
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 256,
+   "prompt_tokens": 19495811,
+   "completion_tokens": 190484,
+   "reasoning_tokens": 79525,
+   "cached_est": 19279258,
+   "cost_discounted": 0.008766847900000006,
+   "cost_official": 0.4359622199999998,
+   "cost_official_nocache": 3.0386620500000014,
+   "llm_seconds": 4276.941326141357
+  }
+ },
+ "wall_s": 12659.508686542511,
+ "agents": 1,
+ "agent_turns": 256,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "22",
+ "error": "Traceback (most recent call last):\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 100, in run_cell\n    STRATEGIES[strat](ctx, dict(spec))\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/ttc/strategies.py\", line 52, in single\n    a.loop(\"Continue.\" if bare else PUSH)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/ttc/agent.py\", line 106, in loop\n    self._log(self.msgs[-1])\n    ~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/ttc/agent.py\", line 64, in _log\n    self.log.write(json.dumps(m) + \"\\n\"); self.log.flush()\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nValueError: I/O operation on closed file.\n",
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 256
+ },
+ "finished": 1796043274.6748319
+}

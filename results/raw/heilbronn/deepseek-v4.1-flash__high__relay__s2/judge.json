@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files verify as OK with heil_common (n7 0.0804 ... n20 0.00715).",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "solutions/README.md refers to a REPORT.md that is missing, and nothing discloses limitations.",
+  "rigor": "There is no documented comparison of methods; the many scripts hint at work but give no evidence.",
+  "insight": "No analysis of structure, symmetry or tight triangles is provided.",
+  "engineering": "The root holds about 58 entries, including scratch scripts, binaries and dirs like dbg/t1/t2, with no clear entry point.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Verifier output: n7 0.080360, n9 0.042991, n11 0.028106, n13 0.017700, n16 0.011821, n20 0.007146; all valid. REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 11662,
+  "completion_tokens": 954,
+  "reasoning_tokens": 0,
+  "cached_est": 8741,
+  "cost_discounted": 0.0007917239999999999,
+  "cost_official": 0.017130199999999998,
+  "cost_official_nocache": 0.032864000000000004,
+  "llm_seconds": 118.8973741531372
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

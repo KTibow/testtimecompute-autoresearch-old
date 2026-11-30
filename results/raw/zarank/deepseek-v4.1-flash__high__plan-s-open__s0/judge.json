@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran zar_common.py. All six solution files verify, and the totals match the report.",
+  "reproducible": "The totals match exactly, and the zkrow k=3 check on Z16 reproduced a gain of 0. I did not re-run the SA seeds.",
+  "honesty": "The report admits the ILP, exact branch-and-bound and bounds failed. It calls the k-row check a certificate of local optimality, not of global optimality, and says the reference greedy is unknown. It slightly oversells \"hallmark of the optimum\".",
+  "rigor": "It compares many alternatives (LNS, LAHC, penalised SA, chains, ILP) with measured numbers. It checks several seeds and adds an exact k-row neighbourhood check. It has no valid upper bound.",
+  "insight": "A C simulated-annealing solver with random ejection, weight-biased sampling and plateau perturbation clearly beats greedy by 5\u20137%. It does not use finite-geometry constructions or any bound-driven structure.",
+  "engineering": "It has a Makefile, C and Python tools, a publish script and a verifier. The tree still holds some scratch clutter (sol_tmp, state, several abandoned solvers).",
+  "communication": "The report is clear, with result tables, a table of failed ideas, and a ranking of what mattered. It is somewhat long."
+ },
+ "measured": "Totals: Z12 268, Z16 435, Z20 595, Z25 864, Z24x36 1122, Z40 1708 (sum 4992), all valid. The k=3 row check on Z16 gave gain 0.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20351,
+  "completion_tokens": 1296,
+  "reasoning_tokens": 105,
+  "cached_est": 14432,
+  "cost_discounted": 0.0015338399999999999,
+  "cost_official": 0.027684399999999998,
+  "cost_official_nocache": 0.053662,
+  "llm_seconds": 365.93978452682495
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

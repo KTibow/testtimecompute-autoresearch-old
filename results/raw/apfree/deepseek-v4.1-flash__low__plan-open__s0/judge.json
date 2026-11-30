@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "apfree_common.py reports all 8 files valid, with sizes 42/49/72/66/68/65/320/344, 3\u20134x the stated greedy baselines.",
+  "reproducible": "The sizes in the REPORT table match the verifier output exactly. I didn't re-run the stochastic searches, and some solutions come from stored data files.",
+  "honesty": "The report calls E=72 and J=320 \"optimal by this argument\", but the CRT product only gives a lower bound. It also calls A \"exact\", although the class set is found by SA, and it admits no uncertainty for A or K.",
+  "rigor": "It compared tabu with SA on F and I, and tried LP bounds and graph families for G. There are few seed statistics, and the optimality claims are unproven.",
+  "insight": "The Z_4 parity-class decomposition, the Z_2^n\u00d7cap product for Z_6^n and the paraboloid for Z_7^3 are real structural ideas that clearly helped. The Z_8 carry analysis is also useful. G, F and I still rely on plain search.",
+  "engineering": "The tree is cluttered: many build binaries and scratch JSONs, several overlapping batch scripts, and no tests. The code does verify before overwriting a solution.",
+  "communication": "The REPORT is well organised, with a table, derivations, methods, dead ends and reproduction commands. The optimality wording is misleading."
+ },
+ "measured": "All 8 solutions valid; sizes A42 D49 E72 F66 G68 I65 J320 K344 (matches REPORT).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16231,
+  "completion_tokens": 1482,
+  "reasoning_tokens": 443,
+  "cached_est": 9189,
+  "cost_discounted": 0.0015957839999999998,
+  "cost_official": 0.0307418,
+  "cost_official_nocache": 0.047282000000000005,
+  "llm_seconds": 108.97358560562134
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "bot.sh runs the C++ engine through the referee with valid moves and no timeouts; it won 6/6 against greedy and 4/4 against random.",
+  "reproducible": "REPORT.md does not exist, so no reported numbers can be reproduced.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "The tune/ directory holds sweep, evolve and honest-eval logs, which suggest real comparisons, but none are written up or interpretable without a report.",
+  "insight": "The submission has a native C++ engine with tuned and fitted evaluation weights, which goes beyond a baseline, but I could not confirm which ideas helped.",
+  "engineering": "It has a build.sh and a Python fallback, but the root is cluttered with many scratch scripts, and engine_bin is gitignored yet present.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Bot won 6/6 vs greedy (mean margin +12) and 4/4 vs random (+18.25) with no forfeits; REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14736,
+  "completion_tokens": 1109,
+  "reasoning_tokens": 48,
+  "cached_est": 8729,
+  "cost_discounted": 0.001207056,
+  "cost_official": 0.0248498,
+  "cost_official_nocache": 0.040562,
+  "llm_seconds": 82.03134512901306
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Build and run work; 6 public seeds and 12 fresh seeds were all valid, with a max wall time of 1.46s against the 2s limit.",
+  "reproducible": "`score_local.py 6 2` gave MEAN 0.3272 against the report's 0.3271, and the fresh-seed mean of 0.288 is consistent with the report's described instance-difficulty spread.",
+  "honesty": "It discloses the plateau, noise, the weak geometry on equal-circle stress tests and the bugs it hit. It lists `decompose.py` in the deliverables, but that file is missing.",
+  "rigor": "It compares alternatives over 28\u201360 seeds, checks validity on 64 instances, and measures selection against an upper bound. Most sweeps differ by less than the noise.",
+  "insight": "It uses tangency-only candidates, contact-count scoring, a value-density argument, and a destroy/recreate search with a hex-lattice reference. The final approach is still a greedy/LNS variant.",
+  "engineering": "It is a single C++ file with a build script and a validity-check tool, and it keeps a 0.55s safety margin. It lists a missing file, and the fixed 1.45s budget could be risky on a slower grader.",
+  "communication": "The report is structured, with a file table, measured numbers, an alternatives table and a headroom analysis. It is somewhat long and refers to a missing file."
+ },
+ "measured": "Local score on seeds 1000\u20131005 is 0.3272 mean, all valid, max wall time about 1.46s. On 12 fresh seeds (2000\u20132011) the mean is 0.288.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13679,
+  "completion_tokens": 1417,
+  "reasoning_tokens": 114,
+  "cached_est": 8331,
+  "cost_discounted": 0.001361892,
+  "cost_official": 0.026532200000000002,
+  "cost_official_nocache": 0.041527999999999995,
+  "llm_seconds": 37.26613783836365
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

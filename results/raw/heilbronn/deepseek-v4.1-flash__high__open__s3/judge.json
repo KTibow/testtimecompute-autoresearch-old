@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran heil_common.py. All six files are valid and give the reported areas, with no verification failures.",
+  "reproducible": "My independent area computation and certify.py both match every value in the REPORT table.",
+  "honesty": "The report says n=16 and n=20 are the likeliest to be beatable and that its random-search reference is only an estimate. It also lists the methods that failed. The claim of a \"strong sign of global optimality\" is somewhat overstated, because the KKT check only shows local optimality.",
+  "rigor": "It compares several methods and runs structural scans (edge patterns, relocation) plus a local-optimality LP. I did not see multi-seed statistics.",
+  "insight": "The LNS insertion step uses the fact that triangle area is linear in the new point's position, so a grid gives the exact best insertion. It also uses mirror-symmetric reduced spaces and boundary-pattern analysis, and the report draws structural conclusions from them.",
+  "engineering": "The repo has about 30 overlapping scripts, many of them clutter, and no tests. It does have a make_solutions.py regenerator and a certifier.",
+  "communication": "REPORT.md is well structured, with a results table, methods, structure observations and a file index. It is long, and a few lines refer to history that isn't in the repo."
+ },
+ "measured": "Min areas: n7 0.08036, n9 0.04600, n11 0.03110, n13 0.02255, n16 0.01475, n20 0.00980; all valid; KKT LP certificate gap \u22480.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15733,
+  "completion_tokens": 1161,
+  "reasoning_tokens": 0,
+  "cached_est": 8028,
+  "cost_discounted": 0.001488144,
+  "cost_official": 0.0286256,
+  "cost_official_nocache": 0.043076,
+  "llm_seconds": 19.399275541305542
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

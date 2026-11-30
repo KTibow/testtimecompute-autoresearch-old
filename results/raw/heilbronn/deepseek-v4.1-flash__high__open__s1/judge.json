@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files verify as valid with heil_common (n=7 0.0804, n=9 0.0460, n=11 0.0298, n=13 0.0184, n=16 0.0122, n=20 0.0080).",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "The many bench_* scripts suggest method comparisons were run, but none are written up or summarized.",
+  "insight": "The scripts for symmetry, LP/SLP and archives suggest some structure was explored, but no findings are communicated.",
+  "engineering": "The root holds about 100 files, mostly dbg*/bench* clutter, and I did not confirm a clear entry point beyond solve.py and make_solutions.py.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Scorer output: n7 0.080360, n9 0.045997, n11 0.029762, n13 0.018381, n16 0.012206, n20 0.008032, all valid. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8742,
+  "completion_tokens": 921,
+  "reasoning_tokens": 0,
+  "cached_est": 5709,
+  "cost_discounted": 0.000741528,
+  "cost_official": 0.0164178,
+  "cost_official_nocache": 0.026694000000000002,
+  "llm_seconds": 28.935896635055542
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

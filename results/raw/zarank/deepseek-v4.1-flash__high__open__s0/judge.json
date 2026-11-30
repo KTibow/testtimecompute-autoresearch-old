@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files pass zar_common.verify, and each total beats the best noisy greedy I ran (for example Z40 1704 vs 1604).",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce, and 29 top-level entries come with no run instructions.",
+  "honesty": "The required report is absent, so there is no disclosure of limitations, bounds or unverified parts.",
+  "rigor": "The code shows many methods (SA, LNS, MILP, tabu, exact), but no written comparison, ablation or seed analysis is delivered.",
+  "insight": "The code includes pattern, MILP and LNS approaches and the results beat greedy by a clear margin, but no insights are written down.",
+  "engineering": "The repository has many scripts and compiled binaries with a lot of overlap and clutter, and no README or tests that I saw.",
+  "communication": "The required REPORT.md, with its results table and methods, does not exist."
+ },
+ "measured": "Verified totals: Z12 268, Z16 435, Z20 595, Z25 864, Z24x36 1120, Z40 1704, all valid. The greedy variants I ran reached 268, 420, 574, 817, 1074 and 1604. REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12510,
+  "completion_tokens": 1124,
+  "reasoning_tokens": 0,
+  "cached_est": 9084,
+  "cost_discounted": 0.000965244,
+  "cost_official": 0.0199088,
+  "cost_official_nocache": 0.03626,
+  "llm_seconds": 74.70803904533386
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

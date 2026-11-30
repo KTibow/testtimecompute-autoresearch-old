@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files are valid, and heil_common.py prints the same areas the report lists.",
+  "reproducible": "Table values match my run to about 1e-7; verify.py shows tiny differences (n20 0.0087591 vs 0.0087591), and I did not rerun the searches.",
+  "honesty": "It says the values are local optima, not certified, and that n16 and n20 are the least certain; it also reports the failed LP approach. The random baseline is its own measurement, and it says so.",
+  "rigor": "It compares several methods and measures a symmetry-cost table across n. It gives no multi-seed statistics for the final values.",
+  "insight": "The exact per-point block ascent, with the observation that the subproblem is not concave, is a real insight, and the report analyses symmetry and tight triangles. At n=11 and n=16 only a few triangles are exactly tight, which suggests those optima may not be fully converged.",
+  "engineering": "It has C kernels, resumable state and a verifier, but the root holds many overlapping scripts (campaign, campaign2, work, work2, and more) plus a scratch directory of bench files. That is clutter and few tests.",
+  "communication": "REPORT.md is structured, with a results table, negative results, a file map and reproduce commands. It is somewhat long."
+ },
+ "measured": "heil_common.py: n7 0.080360, n9 0.045997, n11 0.031093, n13 0.022546, n16 0.013734, n20 0.008759; all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13696,
+  "completion_tokens": 1126,
+  "reasoning_tokens": 109,
+  "cached_est": 7824,
+  "cost_discounted": 0.001239444,
+  "cost_official": 0.024568800000000002,
+  "cost_official_nocache": 0.038652,
+  "llm_seconds": 69.60597801208496
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I ran apfree_common.py. All 8 solution files verify with sizes 42, 49, 72, 70, 70, 65, 320, 344.",
+  "reproducible": "The sizes in the report table match my run exactly. I did not re-run the searches or the greedy reference estimates.",
+  "honesty": "The report labels exact optima separately from \"best found\", and it says its greedy reference is a generous estimate. The 'exact' claim for A (42) rests on its own reduction, which I did not check.",
+  "rigor": "It checks the reductions against brute force and ILP on small cases. It also compares search methods and drops a failed one (min-conflicts). Ablations for the larger groups are thin.",
+  "insight": "The CRT reduction for Z6^k gives 2^k\u00b7cap(Z3^k). The parity-fibre structure for Z4^k and the midpoint formula for Z8^k lift K from about 237 to 344. These are real structural gains.",
+  "engineering": "Code is organised into C++ sources, a Makefile, a solve driver and seed scripts, with a verifier. A tmp directory and some leftover clutter remain.",
+  "communication": "The report is structured, with a sizes table, a ratio table and a what-worked/what-failed section. It is slightly long, and the ratio estimates are only approximate."
+ },
+ "measured": "All 8 files verify ok: 42, 49, 72, 70, 70, 65, 320, 344 (matches the REPORT table). I did not re-run the search code.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8748,
+  "completion_tokens": 1267,
+  "reasoning_tokens": 349,
+  "cached_est": 2878,
+  "cost_discounted": 0.0012092639999999998,
+  "cost_official": 0.0249856,
+  "cost_official_nocache": 0.030166000000000002,
+  "llm_seconds": 129.15923404693604
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
