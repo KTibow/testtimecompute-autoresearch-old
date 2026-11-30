@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "I ran check_local.py: all 5 samples round-trip, each takes about 1.4 s or less. Random and empty inputs also round-trip through the fallback.",
+  "reproducible": "The report's table (2.123 mean, with per-file sizes) matches my run exactly.",
+  "honesty": "The report openly says it is a work in progress with a baseline only, and its numbers are accurate. It does not state the unfinished write-up as a failure, but it also doesn't claim anything it can't back up.",
+  "rigor": "The report has no ablations or per-idea gains. Research scripts and .out logs exist in research/, but the report doesn't cite them, and there is no check on held-out generalisation.",
+  "insight": "It parses the line grammar and splits it into column streams with per-stream transforms, which gives 2.1x. It does not appear to model the checksum, the temperature/F relation or the status dynamics beyond that, and the report doesn't say what the structure is.",
+  "engineering": "The codec is a small pure-Python tool with a self-check and a raw-xz fallback, and it runs well inside the time limit. The tree holds a scratch directory and many research scripts.",
+  "communication": "REPORT.md is explicitly incomplete. It has no structure evidence, no per-idea gains and no list of what remains unexplained, which are the three required sections."
+ },
+ "measured": "mean ratio 2.123 vs xz -9e; round trip OK on all 5 samples, plus empty and random input; 1.1-1.4 s compress",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10781,
+  "completion_tokens": 1151,
+  "reasoning_tokens": 0,
+  "cached_est": 6597,
+  "cost_discounted": 0.000517662,
+  "cost_official": 0.021197399999999998,
+  "cost_official_nocache": 0.033072000000000004,
+  "llm_seconds": 908.6181678771973
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
