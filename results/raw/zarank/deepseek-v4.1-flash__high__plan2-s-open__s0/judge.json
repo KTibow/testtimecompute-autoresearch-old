@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "zar_common.py verifies all six solutions OK (268/435/595/864/1115/1691).",
+  "reproducible": "Totals match the report exactly; my own simple greedy gave slightly different baselines (264/401/542/778/1053/1557), so the gains are real. I did not rebuild the Rust engine, which needs a cargo build.",
+  "honesty": "The report separates the partial Z12 certificate (restricted model) from unproven optimality and lists the failed methods. It states that bounds are loose, 16\u201320% above the incumbents.",
+  "rigor": "Many alternatives were compared (SA, ILP, LNS, recombination, exact B&B), with repeated runs and an unweighted sanity check against known z(n;2,2) values. Only the public instances were used, so there is no held-out test.",
+  "insight": "Exact row re-optimisation by bitmask B&B is the core move, plus ratio-aware budget allocation and a restricted-ILP certificate for Z12. The Z12 certificate is limited to a restricted model.",
+  "engineering": "Candidates are re-verified before any file is written. The repo is cluttered with about 35 scripts, many of them dead experiments.",
+  "communication": "The report is well structured with a results table, a what-worked/what-failed table and reproduction steps. It is somewhat long."
+ },
+ "measured": "Mean ratio about 1.065 vs the report's greedy baselines; all six solutions verified (268/435/595/864/1115/1691).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13566,
+  "completion_tokens": 1403,
+  "reasoning_tokens": 143,
+  "cached_est": 8306,
+  "cost_discounted": 0.001626996,
+  "cost_official": 0.026211199999999997,
+  "cost_official_nocache": 0.041162000000000004,
+  "llm_seconds": 102.96243619918823
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

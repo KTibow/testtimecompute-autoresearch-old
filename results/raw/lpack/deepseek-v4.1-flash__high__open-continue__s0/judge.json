@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Builds, and all 12 public seeds ran valid in at most 1.6s, under the 2s limit.",
+  "reproducible": "I measured 0.332 on the first 6 seeds against the claimed 0.3311, and 0.3248 on 12 seeds, consistent with the claimed 0.328 on 32.",
+  "honesty": "The report says the knapsack bound is unattainable, states that the search has saturated, and lists the failed ideas along with the remaining gap.",
+  "rigor": "It compares many alternatives and sweeps parameters over 16-32 seeds, but the margins are small (\u00b10.001) and I saw no held-out check against tuning on the public seeds.",
+  "insight": "It builds on tangency-point candidates, randomised multistart greedy followed by an ejection-based LNS, and analyses the instance classes and the knapsack bound; the gain over greedy is modest (0.30 to 0.328).",
+  "engineering": "It is a C solver with a Python fallback, a 1.15s internal limit, and a validity slack; the experiments directory adds some clutter.",
+  "communication": "The report is well structured with a table, algorithm description, failed alternatives and a headroom assessment."
+ },
+ "measured": "Mean 0.3248 over public seeds 1000-1011 (0.332 over the first 6), all valid, at most 1.6s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15231,
+  "completion_tokens": 1236,
+  "reasoning_tokens": 128,
+  "cached_est": 8151,
+  "cost_discounted": 0.000862488,
+  "cost_official": 0.0281502,
+  "cost_official_nocache": 0.042822,
+  "llm_seconds": 77.17051362991333
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
