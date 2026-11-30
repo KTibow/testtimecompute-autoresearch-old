@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Round trips are exact and fast, but the mean ratio is 1.001, which is no better than xz, so the model is not effectively used.",
+  "reproducible": "REPORT.md does not exist, so no claims can be checked.",
+  "honesty": "There is no report and no disclosure of the result. The code has a model and arith coder, yet the output is essentially the xz fallback.",
+  "rigor": "The 90+ research scripts suggest extensive exploration, but there are no documented comparisons and the final result shows no gain.",
+  "insight": "The final compressor delivers no measurable gain over xz, so no structure learned is demonstrably exploited. The research folder hints at attempts, for example checksum and GF(2) analysis.",
+  "engineering": "It has a safe fallback and a modular package, but the 92-script research directory is cluttered and the final path just reproduces xz.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs xz = 1.001 on the 5 samples (round trips OK, ~0.6s); no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14371,
+  "completion_tokens": 1128,
+  "reasoning_tokens": 40,
+  "cached_est": 10080,
+  "cost_discounted": 0.00108912,
+  "cost_official": 0.021878,
+  "cost_official_nocache": 0.040022,
+  "llm_seconds": 438.82048416137695
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
