@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "run.sh builds and runs; all 6 public seeds are valid at 1.4s each, with a mean score of 2.17 versus greedy.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed; the only evidence is the code header comment.",
+  "rigor": "The many solver variants and the bench, tune and compare scripts suggest real comparisons, but none are documented or summarized.",
+  "insight": "The solver is an LNS with exact single-ship reinsertion and scores about 2.17x greedy, a large gain, but there is no written explanation of the structure it exploits.",
+  "engineering": "run.sh and build.sh are robust and there is a 0.6s time margin, but the repo is heavily cluttered with dozens of solver variants, binaries and scripts.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.1728 on public seeds 2000-2005, each run 1.4s, all valid; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13345,
+  "completion_tokens": 960,
+  "reasoning_tokens": 62,
+  "cached_est": 7868,
+  "cost_discounted": 0.001852604,
+  "cost_official": 0.022127599999999997,
+  "cost_official_nocache": 0.03629,
+  "llm_seconds": 23.39781427383423
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

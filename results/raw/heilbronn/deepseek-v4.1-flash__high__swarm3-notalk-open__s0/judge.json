@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files verify as valid with heil_common (e.g. n7=0.08036, n20=0.008251).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "Many search scripts exist (sa, slp, lse, sym), but no documented comparison or ablation.",
+  "insight": "No structural observations were written up; the code hints at symmetry and LP methods but nothing is explained.",
+  "engineering": "The repo is cluttered with about 30 top-level files and many overlapping scripts, with no entry point or README.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Valid min areas: n7 0.08036, n9 0.045997, n11 0.031098, n13 0.020717, n16 0.013618, n20 0.008251; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8483,
+  "completion_tokens": 858,
+  "reasoning_tokens": 0,
+  "cached_est": 5484,
+  "cost_discounted": 0.0009301228000000001,
+  "cost_official": 0.0156748,
+  "cost_official_nocache": 0.025546,
+  "llm_seconds": 87.64312505722046
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

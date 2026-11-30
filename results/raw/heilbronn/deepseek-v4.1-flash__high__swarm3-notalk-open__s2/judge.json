@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All six files are valid, in-region, and have the right counts, and heil_common.py reports positive areas (0.0804 at n=7 down to 0.0085 at n=20).",
+  "reproducible": "The report's n=16 and n=20 values (0.011773, 0.008451) don't match the shipped files (0.0117772, 0.0085010). The other values match, and the n=16/n=20 differences are small.",
+  "honesty": "The report calls a coordinate-ascent sweep a \"certificate of single-point local optimality\". The repo's check_brute.py finds a better single-point move for n=11, 13, 16 and 20, with gains up to 6e-4 at n=20. The report also never says it is out of date, and its power-law remark is muddled.",
+  "rigor": "It tried many solvers and has a random-search baseline. It never compares the methods head to head, never reports multi-seed statistics, and shows no evidence that the solutions are near-optimal.",
+  "insight": "It notes useful structure: boundary-heavy optima, the re-entrant corner, and exact diagonal symmetry at n=9. Several claims are loose, and the symmetric and exact approaches don't carry over to other n.",
+  "engineering": "It has C solvers and a verify-then-promote script, but the tree is cluttered with many stray directories and scripts (a3/, v4\u2013v7, dbg5, etc.), and the reproduction recipe is only partial.",
+  "communication": "The report is structured, with a results table and a methods list, but it is stale for two values, contains a garbled sentence in the scaling section, and has no per-method results."
+ },
+ "measured": "Verified min areas: n7 0.080359, n9 0.045997, n11 0.030208, n13 0.018607, n16 0.011777, n20 0.008501, all valid. Report's n16 and n20 values are stale. A 1-point brute-force check found improvements still available for n=11 to 20.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14170,
+  "completion_tokens": 1560,
+  "reasoning_tokens": 242,
+  "cached_est": 8033,
+  "cost_discounted": 0.001550568,
+  "cost_official": 0.029480600000000003,
+  "cost_official_nocache": 0.04394,
+  "llm_seconds": 156.39342761039734
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
