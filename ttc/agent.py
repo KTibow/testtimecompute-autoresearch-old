@@ -23,6 +23,20 @@ class Ctx:
         self.logdir, self.deadline, self.task_text = pathlib.Path(logdir), deadline, task_text
         self.events, self.lock = [], threading.Lock()
         self.agent_count = 0
+    snap_every = 0          # >0: snapshot the working tree every N turns of an agent and when it ends (exact sampling)
+    def snapshot(self, label, agent, turns):
+        """Record the working tree as a git commit under refs/snaps/<label> without touching the agent's branch or index."""
+        import subprocess, os
+        env = dict(os.environ, GIT_INDEX_FILE=str(self.logdir / "snap.index"), GIT_AUTHOR_NAME="harness", GIT_AUTHOR_EMAIL="h@h", GIT_COMMITTER_NAME="harness", GIT_COMMITTER_EMAIL="h@h")
+        g = lambda *a: subprocess.run(["git", "-c", "safe.directory=*", "-C", str(self.workdir), *a], env=env, capture_output=True, text=True, timeout=120).stdout.strip()
+        try:
+            g("add", "-A"); tree = g("write-tree")
+            commit = g("commit-tree", tree, "-m", label)
+            if commit:
+                g("update-ref", f"refs/snaps/{label}", commit)
+                self.event(kind="snap", label=label, agent=agent, turns=turns, tree=tree[:12])
+        except Exception as e:
+            self.event(kind="snap_error", label=label, error=str(e)[:200])
     def event(self, **kw):
         kw["ts"] = time.time()
         with self.lock:
@@ -136,7 +150,7 @@ class Agent:
                 self.stop_reason = "done"; self._log(self.msgs[-1]); break
             note = []
             left = self.max_turns - self.turns
-            if left in (10, 4, 1) and self.max_turns < 300:
+            if left in (10, 4, 1) and self.max_turns < 300 and not getattr(self, "quiet", False):
                 note.append(f"[harness] You have {left} turn(s) left. Make sure the deliverable works, commit, then call done.")
             if self.ctx.deadline - time.time() < 150:
                 note.append("[harness] Time is almost up: commit now and call done.")
@@ -148,6 +162,10 @@ class Agent:
                 self.msgs[-1]["content"] += "\n\n" + "\n".join(note)
             for m in self.msgs[-len(parsed):]:
                 self._log(m)
+            if self.ctx.snap_every and self.turns % self.ctx.snap_every == 0:
+                self.ctx.snapshot(f"{self.name}_t{self.turns:03d}", self.name, self.turns)
+        if self.ctx.snap_every:
+            self.ctx.snapshot(f"{self.name}_end", self.name, self.turns)
         self.ctx.event(kind="agent_end", agent=self.name, turns=self.turns, stop=self.stop_reason)
         self.log.close()
         return self.summary or f"[agent stopped: {self.stop_reason}; no summary]"

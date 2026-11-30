@@ -46,7 +46,7 @@ def run(workdir, cmd, timeout=120, max_out=6000, mem_kb=5_000_000, extra_ro=(), 
         CORES.put(core)
 
 def git_init(workdir):
-    return run(workdir, "git init -q -b main . 2>&1; git add -A; git commit -qm 'task scaffold' 2>&1 | tail -1")
+    return run(workdir, "git init -q -b main . 2>&1; git config gc.auto 0; git add -A; git commit -qm 'task scaffold' 2>&1 | tail -1")
 
 def popen(workdir, cmd, core=None, mem_kb=3_000_000, readonly=True):
     """Start a long-lived jailed process with pipes (for arena referees). Caller must kill()."""

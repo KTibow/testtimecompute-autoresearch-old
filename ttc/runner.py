@@ -1,6 +1,6 @@
 """Run (task x model x effort x adaptation x seed) cells. Usage:
   python3 -m ttc.runner --tasks t1,t2 --models deepseek-v4.1-flash --efforts low,high --adapts single,swarm3 --par 8"""
-import argparse, json, shutil, time, traceback, importlib.util, pathlib, threading, concurrent.futures as cf, collections
+import os, argparse, json, shutil, time, traceback, importlib.util, pathlib, threading, concurrent.futures as cf, collections
 from .config import ROOT, MODELS
 from .llm import Meter, summarize
 from .agent import Ctx
@@ -33,7 +33,8 @@ ADAPTS = {
     "restart6":      ("restart",   dict(k=6, turns=14, wall=150 * 60)),                   # single agent, ~2x a single agent's turns
     "long6":         ("single",    dict(turns=84, wall=150 * 60)),                        # same turns as restart6, ONE continuous session
     "long12":        ("single",    dict(turns=168, wall=210 * 60)),                       # same turns as restart12, one session
-    "open":          ("single",    dict(turns=336, wall=330 * 60, open=True)),                       # effectively uncapped: stops when the agent calls done
+    "open":          ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10)),   # one continuous session, no stated budget, snapshot every 10 turns
+    "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end                       # effectively uncapped: stops when the agent calls done
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
@@ -68,7 +69,8 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     jail.git_init(repo)
     meter = Meter(logs / "llm_calls.jsonl")
     strat, spec = ADAPTS[adapt]
-    ctx = Ctx(repo, meter, model, effort, logs, time.time() + spec.get("wall", WALL_CAP), text)
+    wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
+    ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
     t0, err = time.time(), None
     try:
         STRATEGIES[strat](ctx, dict(spec))

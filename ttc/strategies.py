@@ -20,25 +20,34 @@ def single(ctx, spec):
     if spec.get("open"):   # no stated budget: the agent decides when it is finished (the harness ceiling is far away and not announced)
         sys = sys.replace(f"Budget: {turns} tool-using turns.", "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not.")
         assert "no turn budget" in sys
+    ctx.snap_every = spec.get("snap", 0)
     Agent(ctx, "main", sys, max_turns=turns).loop(task_prompt(ctx))
 
 def restart(ctx, spec):
-    """Control from 'Swarms do not yet raise the roof': one agent, budget split into k sequential fresh sessions."""
+    """One agent, budget split into sequential fresh sessions (the control from 'Swarms do not yet raise the roof').
+    open_ended: sessions are not told how many there are or how many turns they have (clean continuous sampling)."""
     k, turns = spec.get("k", 3), spec.get("turns", 30)
+    ctx.snap_every = spec.get("snap", 0)
     for i in range(k):
-        sys = CORE.format(turns=turns) + f"""
+        if time.time() > ctx.deadline:
+            break
+        if spec.get("open_ended"):
+            sys = CORE.format(turns=turns).replace(f"Budget: {turns} tool-using turns.", "Your session is short and ends without warning.") + f"""
+
+You work in a relay of sessions. Each session starts with a fresh memory; the repository is the only thing that persists, and another session will continue from whatever you leave.
+{'Earlier sessions already worked on this: FIRST read NOTES.md, REPORT.md and `git log --stat | head -40` to see the state, then continue improving the result rather than starting over. If the last measured scores in NOTES.md stopped improving, try a structurally different approach.' if i else ''}
+Keep NOTES.md current as you go (state, measured scores, dead ends, best next step) and commit working improvements as soon as you have them."""
+            assert "ends without warning" in sys
+        else:
+            sys = CORE.format(turns=turns) + f"""
 
 This is session {i + 1} of {k}. Each session starts with a fresh memory; the repository is the only thing that persists.
 {'Earlier sessions already worked on this: FIRST read NOTES.md, REPORT.md and `git log --stat` to see the state, then continue improving the result rather than starting over.' if i else ''}
 Before calling done, update NOTES.md: current state, measured scores, dead ends, and the most promising next step for the next session."""
-        Agent(ctx, f"s{i + 1}", sys, max_turns=turns).loop(task_prompt(ctx))
-
-class _As:
-    """View of a Ctx with a different model/effort (for mixed-model strategies); shares meter and events."""
-    def __init__(self, ctx, model, effort):
-        self.__dict__.update(ctx.__dict__); self._ctx = ctx; self.model, self.effort = model, effort
-    def event(self, **kw):
-        self._ctx.event(**kw)
+        a = Agent(ctx, f"s{i + 1}", sys, max_turns=turns)
+        if spec.get("open_ended"):
+            a.quiet = True          # no "N turns left" countdown: the session simply ends
+        a.loop(task_prompt(ctx))
 
 def preplan(ctx, spec):
     pctx = _As(ctx, *spec["planner"]) if spec.get("planner") else ctx

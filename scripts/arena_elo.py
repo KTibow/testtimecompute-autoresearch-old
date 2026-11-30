@@ -28,29 +28,24 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
     if (repo / "build.sh").exists():
         jail.run(repo, "bash build.sh >/dev/null 2>&1", timeout=300, cap=300)
     bots[d.name] = ("SUB", repo)
-# every distinct end-of-session snapshot of a restart run also plays, so restarts can be sampled continuously
+# every distinct harness snapshot of the continuously sampled runs (relay / open) also plays as its own bot
 import re, subprocess
 snap_sessions = {}
-for d in sorted((ROOT / "results" / "raw" / task).glob("*__restart*__s*")):
-    if not (d / "repo.tar.gz").exists():
+for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
+    if not re.fullmatch(r".+__(relay|open)__s\d+", d.name) or not (d / "repo.tar.gz").exists():
         continue
     w = tmp / (d.name + "_git")
     with tarfile.open(d / "repo.tar.gz") as t:
         for m in t:
             try: t.extract(m, w, filter="data")
             except Exception: pass
-    log = [l.split("\t") for l in subprocess.run(["git", "-C", str(w / "repo"), "log", "--reverse", "--format=%H\t%an"], capture_output=True, text=True).stdout.splitlines()]
-    last = {}
-    for h, an in log:
-        mm = re.fullmatch(r"s(\d+)", an)
-        if mm: last[int(mm.group(1))] = h
-    k = int(re.search(r"restart(\d+)", d.name).group(1)); cur, seq = None, []
-    for i in range(1, k + 1):
-        cur = last.get(i, cur); seq.append([i, cur[:8] if cur else None])
-        name = f"{d.name}@{cur[:8]}" if cur else None
-        if name and name not in bots:
+    refs = [l.split() for l in subprocess.run(["git", "-c", "safe.directory=*", "-C", str(w / "repo"), "for-each-ref", "--format=%(refname:short) %(objectname) %(tree)", "refs/snaps"], capture_output=True, text=True).stdout.splitlines()]
+    seq = []
+    for ref, commit, tree in refs:
+        name = f"{d.name}@{tree[:12]}"; seq.append([ref.split("/")[-1], tree[:12]])
+        if name not in bots:
             snap = tmp / name / "repo"; snap.mkdir(parents=True)
-            subprocess.run(f"git -C {w / 'repo'} archive {cur} | tar x -C {snap}", shell=True)
+            subprocess.run(f"git -c safe.directory='*' -C {w / 'repo'} archive {commit} | tar x -C {snap}", shell=True)
             if (snap / "bot.sh").exists():
                 if (snap / "build.sh").exists():
                     jail.run(snap, "bash build.sh >/dev/null 2>&1", timeout=300, cap=300)

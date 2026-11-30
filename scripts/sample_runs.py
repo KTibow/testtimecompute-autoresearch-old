@@ -36,7 +36,22 @@ def one(d):
                               minutes=(max(c["ts"] for c in cs) - t0) / 60, turns=len(cs))
         log = [l.split("\t") for l in subprocess.run(["git", "-C", str(repo), "log", "--reverse", "--format=%H\t%an\t%ct"], capture_output=True, text=True).stdout.splitlines()]
         marks = []                                                   # (step label, calls up to here, commit in force or None)
-        if restart:
+        snaps = [l.split() for l in subprocess.run(["git", "-c", "safe.directory=*", "-C", str(repo), "for-each-ref", "--format=%(refname:short) %(objectname) %(tree)", "refs/snaps"], capture_output=True, text=True).stdout.splitlines()]
+        if snaps:                                                    # exact working-tree snapshots taken by the harness
+            ev = [json.loads(l) for l in (tmp / "logs" / "events.jsonl").read_text().splitlines() if l.strip()]
+            when = {e["label"]: e["ts"] for e in ev if e.get("kind") == "snap"}
+            ref = {name.split("/")[-1]: (commit, tree) for name, commit, tree in snaps}
+            if adapt == "relay":
+                labels = [(int(l[1:-4]), l) for l in ref if re.fullmatch(r"s\d+_end", l)]
+            else:
+                labels = [(int(l[6:]), l) for l in ref if re.fullmatch(r"main_t\d+", l)] + [(sum(1 for c in calls if c["role"] == "main"), "main_end")] * ("main_end" in ref)
+            seen = set()
+            for step, l in sorted(labels):
+                if step in seen or l not in when:
+                    continue
+                seen.add(step)
+                marks.append((step, [c for c in calls if c["ts"] <= when[l] + 1], ref[l]))
+        elif restart:
             last, cur = {}, None
             for h, an, ct in log:
                 mm = re.fullmatch(r"s(\d+)", an)
@@ -55,6 +70,23 @@ def one(d):
                 marks.append((n, main[:n], before[-1] if before else None))
         pts, cache = [], {}
         for j, (step, cs, cur) in enumerate(marks):
+            if not cs:
+                continue
+            if isinstance(cur, tuple):                               # (commit, tree) from an exact snapshot
+                commit, tree = cur
+                if d.parent.name in ARENA:
+                    e = (ARENA_ELO.get(d.parent.name) or {}).get(f"{d.name}@{tree[:12]}")
+                    if e is None:
+                        continue                                     # not rated yet
+                    unit = e["elo"]
+                else:
+                    if tree not in cache:
+                        snap = tmp / f"snap_{tree[:10]}"; snap.mkdir(exist_ok=True)
+                        subprocess.run(f"git -c safe.directory='*' -C {repo} archive {commit} | tar x -C {snap}", shell=True)
+                        try: cache[tree] = evaluate(d.parent.name, snap).get("score", 0.0)
+                        except Exception: cache[tree] = 0.0
+                    unit = cache[tree]
+                pts.append(dict(session=step, unit=unit, commit=tree[:12], **acc(cs))); continue
             if j == len(marks) - 1:
                 unit, commit = res["score"], "final"                 # final state incl. anything left uncommitted: the stored evaluation
             elif cur is None:
@@ -77,9 +109,11 @@ def one(d):
         done[key] = out; OUT.write_text(json.dumps(done))
     return key, out
 
-PAT = re.compile(r".+__(restart\d+|single|long6|long12|open)__s\d+")
-cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and d.name.startswith("deepseek") and d.parent.name not in ARENA and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
-         and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"])]
+PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|relay)__s\d+")
+NEW = re.compile(r".+__(open|relay)__s\d+")
+ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["elo"] for t in ARENA if (ROOT / "results" / f"arena_{t}.json").exists()}
+cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
+         and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]
 print(len(cells), "runs to sample;", len(done), "cached", flush=True)
 with cf.ThreadPoolExecutor(4) as ex:
     for key, out in ex.map(one, cells):
