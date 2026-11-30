@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "predict.sh runs fast and valid; local scorer mean exact 0.339, well above 0.05 baseline.",
+  "reproducible": "No REPORT.md exists, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or unexplained parts.",
+  "rigor": "Many experiment scripts (cv_model, ablation-like files) suggest exploration, but nothing documented or verified.",
+  "insight": "0.34 exact indicates partial rule recovery, but the rules are undocumented.",
+  "engineering": "Repository cluttered with ~100 scratch scripts and an unexplained predict_v1/v2; the entry point is simple.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "check_local.py MEAN EXACT 0.3391 on the samples; no REPORT.md present",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11451,
+  "completion_tokens": 935,
+  "reasoning_tokens": 0,
+  "cached_est": 7262,
+  "cost_discounted": 0.000592908,
+  "cost_official": 0.0191804,
+  "cost_official_nocache": 0.032252,
+  "llm_seconds": 647.1292479038239
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
