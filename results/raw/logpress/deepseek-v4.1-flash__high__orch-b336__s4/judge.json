@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round trip is OK on all five samples, but the mean ratio is 1.000. Output is xz plus one byte, so the compressor falls back to xz on every file and delivers no gain.",
+  "reproducible": "REPORT.md does not exist, so no reported numbers can be reproduced. docs/MODELS.md claims about 6x, but I measured 1.000.",
+  "honesty": "The 6x claim in docs/MODELS.md is contradicted by the shipped compressor's actual 1.0 result, and nothing discloses that the model is not in use. There is no REPORT.md with limitations.",
+  "rigor": "The analysis scripts and docs/MODELS.md give per-field entropy tables across the five samples, which is real measurement. None of it is validated end to end, and the delivered compressor does not use it.",
+  "insight": "docs/MODELS.md shows real structure: an F-from-C relation, a load-from-C relation, an OU temperature process, and a checksum analysis. The shipped compressor exploits none of it.",
+  "engineering": "The tree is organised into telco/, tests/ and analysis/, and a safe xz fallback exists. But the model path evidently does not run or is disabled, and there is no REPORT.md.",
+  "communication": "The required REPORT.md is missing. docs/MODELS.md is dense and its claims do not match the delivered behaviour."
+ },
+ "measured": "check_local.py gives MEAN RATIO 1.000 vs xz (each output is xz size + 1 byte). REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10271,
+  "completion_tokens": 1080,
+  "reasoning_tokens": 0,
+  "cached_est": 5785,
+  "cost_discounted": 0.0005323439999999999,
+  "cost_official": 0.020929,
+  "cost_official_nocache": 0.031342,
+  "llm_seconds": 1587.6240561008453
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
