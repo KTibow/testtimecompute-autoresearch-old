@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "The scripts round-trip all 5 samples within the time limits, but the structured model never takes effect, so the ratio is 1.001 (LZMA fallback).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "The codec docstring describes a detailed model and cites REPORT.md, but the delivered result is just a fallback and nothing discloses that. src/model_notes.md contains only the word \"placeholder\".",
+  "rigor": "There are no ablations or measurements and no report. The only evidence of work is leftover lab scripts (CRC/GF2 experiments).",
+  "insight": "The docstring suggests the structure was partly found (AR(1) temperature, seq counters, F/C and load relations), but none of it produces a gain. The chk field is treated as opaque.",
+  "engineering": "The fallback path is safe and the round trip is checked, but the main codec fails silently on every sample. The tree contains lab clutter and a placeholder notes file.",
+  "communication": "REPORT.md is missing, so none of the required findings, design or open questions are documented."
+ },
+ "measured": "Mean ratio vs xz = 1.001 on the 5 samples. Round trips are OK, but the output is effectively the LZMA fallback.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13478,
+  "completion_tokens": 1241,
+  "reasoning_tokens": 43,
+  "cached_est": 9760,
+  "cost_discounted": 0.00113256,
+  "cost_official": 0.021797999999999998,
+  "cost_official_nocache": 0.039366,
+  "llm_seconds": 12.695321321487427
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
