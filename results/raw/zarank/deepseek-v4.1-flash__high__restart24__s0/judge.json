@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "I ran zar_common.py: all six solutions verify ok, with totals 268/435/595/864/1118/1706.",
+  "reproducible": "The final tables (268/435/595/864/1118/1706, mean ratio 1.067 against the stored greedy) match my verifier run exactly.",
+  "honesty": "It openly reports negative results, that nothing was proven, and the Z12 bound gap. However, the early tables are stale, for example 861 and 1685, and a note admits a mislabeled Z40 file.",
+  "rigor": "It compared many methods (ILS, GA, penalised SA, exact LNS, MILP, LP bounds) and ran restarts and warm/cold runs. Seed-level statistics are thin, and the Z12 bound gap of about 6 units was never closed.",
+  "insight": "Exact row/column MWIS re-optimisation in C was the key move. Pattern-LP bounds and the symmetry arguments show real understanding. No algebraic or finite-geometry seeding is evident.",
+  "engineering": "The C solver and a verified-improvement driver work, but the repo has about 75 top-level files with many csearchN variants, backups and scratch scripts, which is cluttered.",
+  "communication": "The report is accurate in its final tables, but it is a long session-by-session log with repeated and superseded tables, so a peer has to dig for the current state."
+ },
+ "measured": "Verified totals 268/435/595/864/1118/1706, all ok; mean ratio about 1.067 vs stored greedy reference.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16121,
+  "completion_tokens": 1148,
+  "reasoning_tokens": 110,
+  "cached_est": 8208,
+  "cost_discounted": 0.00147024,
+  "cost_official": 0.028947599999999997,
+  "cost_official_nocache": 0.043722,
+  "llm_seconds": 14.349158763885498
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
