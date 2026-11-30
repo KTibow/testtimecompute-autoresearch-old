@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All 5 samples round-trip in about 0.2s, and empty, random and truncated inputs also round-trip, but the ratio is only 1.18x.",
+  "reproducible": "REPORT.md is missing, so there are no report claims to reproduce. The notes files cite numbers, but they are scratch notes.",
+  "honesty": "There is no REPORT.md with limitations. The notes claim a free checksum, which the codec appears to use, but nothing states the final ratio or what is unexplained.",
+  "rigor": "The notes show per-field measurements and verify the checksum on 30,000 lines. There is no ablation of the final compressor and no held-out check.",
+  "insight": "The submission found the exact checksum formula and a temperature-versus-load model. The resulting gain over xz is small, so much structure is probably still unexploited.",
+  "engineering": "The code is split into codec and range coder, with a test file and a fallback that handles odd input. The repo is cluttered with three notes files and has no REPORT.md.",
+  "communication": "The required REPORT.md is absent. The reader has to dig through long scratch notes."
+ },
+ "measured": "Mean ratio vs xz -9e is 1.183 on the 5 samples. All round trips OK, about 0.2s each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9712,
+  "completion_tokens": 1135,
+  "reasoning_tokens": 22,
+  "cached_est": 5975,
+  "cost_discounted": 0.000515304,
+  "cost_official": 0.020019000000000002,
+  "cost_official_nocache": 0.030774,
+  "llm_seconds": 1643.1800906658173
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
