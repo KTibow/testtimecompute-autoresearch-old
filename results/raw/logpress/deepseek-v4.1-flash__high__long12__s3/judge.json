@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "I ran check_local.py. All 5 round trips were exact at about 0.1 s each, and my empty, truncated and shuffled inputs also round-tripped. Unparseable input falls back to xz.",
+  "reproducible": "The reported per-file sizes and the 2.077 mean match my run exactly.",
+  "honesty": "The report admits the range coder failed and that the final design is within noise of the simple delta+xz prototype. It also states the chk floor. The \"what each idea gained\" table is muddled, with a row reading \"2.08 \u2192 same, but see below\". The \"~3.0 idealised\" figure is unverified.",
+  "rigor": "The structure claims are backed by many tests, especially the chk hash/CRC searches and the per-component entropy numbers. The delivered pipeline was never ablated, and the claim that the ODE and Fahrenheit modelling helps is not borne out in the final ratio.",
+  "insight": "The report finds real structure: per-node periodic scheduling, seq +1 per node, a temperature ODE, the F rounding relation, and per-node state transitions. The delivered LZMA backend uses little of it, and chk, a third of the output, is unresolved. The result is only 2.08x.",
+  "engineering": "The fallback path is safe and the code is organised. However, src/model.py and src/rc.py are dead, broken WIP code left in the tree. The final backend is just lzma over a hand-built byte stream, with no tests.",
+  "communication": "The report is well structured, with evidence tables and a clear unexplained section. It is long, and the gains table is confusing."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.077 on the 5 samples (2.047\u20132.110). All round trips were exact and each run took about 0.1 s. Edge cases passed: empty, truncated and shuffled input.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 35002,
+  "completion_tokens": 1762,
+  "reasoning_tokens": 102,
+  "cached_est": 25242,
+  "cost_discounted": 0.0026221319999999997,
+  "cost_official": 0.0421884,
+  "cost_official_nocache": 0.08762400000000001,
+  "llm_seconds": 169.36728811264038
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files are valid and `python3 heil_common.py` reports ok for each of n=7,9,11,13,16,20.",
+  "reproducible": "The final tables (0.080360, 0.045997, 0.027612, 0.019555, 0.013523, 0.008188) match my verifier run exactly.",
+  "honesty": "The report admits failed ideas, a wrong idea (vertex enumeration), and that the results are only local optima; however the early \"final\" tables are stale and contradict later ones (n=20 shown as 0.00644), and the no-gain \"best-known\" claims are not checked against any bound.",
+  "rigor": "It ran many multistarts and independent optimisers (SLP, SLSQP, barrier, soft-min, symmetric and pattern searches) and measured the improvement each gave, though there are no explicit multi-seed statistics or comparison against a reference baseline.",
+  "insight": "Simultaneous SLP and the nested delete-point starts gave measured large gains (e.g. n=13 +3.3%); the structure analysis (boundary points, tight-triangle counts, symmetry) is reasonable but fairly descriptive.",
+  "engineering": "There are 49 scripts in src plus a 70-file sol_tmp scratch directory, which is clutter; the exact verifier is used and hop3 only writes an improved solution after verification, which is good practice.",
+  "communication": "The report is a long session-by-session log with repeated and outdated tables, so a reader must scroll to the end to find the final values, though it does state them clearly there."
+ },
+ "measured": "Verifier min areas: n7 0.080360, n9 0.045997, n11 0.027612, n13 0.019555, n16 0.013523, n20 0.008188, all ok and matching the report's final table",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24482,
+  "completion_tokens": 1443,
+  "reasoning_tokens": 150,
+  "cached_est": 15323,
+  "cost_discounted": 0.002198652,
+  "cost_official": 0.0358126,
+  "cost_official_nocache": 0.063394,
+  "llm_seconds": 152.20701575279236
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files are valid and score under heil_common; make_solutions.py re-verified them.",
+  "reproducible": "The table values match my re-verification to 9 digits.",
+  "honesty": "The report admits the large-n optima are not symmetric and that the search was limited. Its claims about seeds and a few details were not checked, and it does not state that the values are only local optima.",
+  "rigor": "It lists methods and says which worked or failed, but gives no per-method numbers, seed variance or ablation tables.",
+  "insight": "It uses SA with LP polishing and basin hopping, and it finds that boundary points dominate and that n=7 and n=9 are diagonal-symmetric. It identifies the active-set structure.",
+  "engineering": "The C SA engine and the LP polishing are sound. The repo has many overlapping scripts (main, basin, search, harvest, sa, three shell drivers) and a stray n15 state file, and has no tests.",
+  "communication": "REPORT.md is well structured, with a results table, a structure section, and what worked and what didn't."
+ },
+ "measured": "Verifier min areas: n7 0.080357, n9 0.045997, n11 0.031098, n13 0.022014, n16 0.014341, n20 0.007884; all valid and match REPORT.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13462,
+  "completion_tokens": 1108,
+  "reasoning_tokens": 111,
+  "cached_est": 7876,
+  "cost_discounted": 0.0014688359999999998,
+  "cost_official": 0.0238272,
+  "cost_official_nocache": 0.038004,
+  "llm_seconds": 145.86826968193054
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

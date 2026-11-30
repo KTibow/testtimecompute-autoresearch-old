@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples at 0.5s/0.1s, and random, empty and junk-containing inputs also round-trip via the xz fallback.",
+  "reproducible": "The ratio table and mean of 2.595 reproduce exactly, but the per-field byte budget does not sum to the 28 KB output (about 22.9 KB).",
+  "honesty": "The report claims C residual of about 2.5 KB after xz, which is implausible for 7.1-bit Gaussian noise (about 5.3 KB). It also asserts chk is \"effectively random\" from failed guesses only.",
+  "rigor": "Many hash and CRC hypotheses were tested, and AR, per-state and per-device variants were tried. There are no ablation numbers for the final design beyond the transposition comparison.",
+  "insight": "The model finds per-device streams, the relaxation dynamics, the F and load derivations, and the timestamp jitter. chk is left as 43% of the output, and the residuals are coded with generic xz rather than a proper entropy model.",
+  "engineering": "The code is a single small script with a strict parser, a self-verifying encoder, a fallback to xz, and a large time margin. It has no tests and no arithmetic coder.",
+  "communication": "The report is well structured, with evidence, a design section and a results table. The bit-budget line is internally inconsistent."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.595 on the 5 samples (all round trips exact, about 0.5s compress)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13128,
+  "completion_tokens": 1385,
+  "reasoning_tokens": 199,
+  "cached_est": 7211,
+  "cost_discounted": 0.001666344,
+  "cost_official": 0.0271262,
+  "cost_official_nocache": 0.040106,
+  "llm_seconds": 103.1135470867157
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

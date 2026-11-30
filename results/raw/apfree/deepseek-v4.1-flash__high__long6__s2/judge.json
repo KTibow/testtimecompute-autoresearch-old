@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "I ran apfree_common.py. All eight files verified ok, with sizes 42/49/72/66/70/65/320/304, matching the report table.",
+  "reproducible": "The table sizes match the files exactly. I did not re-run the long searches, and ILS results depend on compute and seeds.",
+  "honesty": "The report discloses unfinished work (G, F, I, K) and records a bug it found. But theorem (C), OPT(Z_2^k \u00d7 O) = 2^k\u00b7OPT(O), is stated as proven. The argument is flawed: a midpoint y can lie in a different Z_2 fibre, so a fibre need not be AP-free on its own. That makes the \"provably optimal\" claims for E and J unsupported.",
+  "rigor": "The exact Z_4^n fibre solve is a real exact result and gives the optimum for A. Elsewhere there are few ablations or multi-seed comparisons. G=70 and I=65 look weak, and no upper bounds were tried.",
+  "insight": "The parity-fibre decomposition for Z_4^n is a genuinely useful idea, and the product constructions are sensible. Z_8 and the other mixed groups got no comparable structural treatment.",
+  "engineering": "The code is organised into modules, with incremental cost updates, FFT cross-checks and re-verification before writing files. The repo has some clutter, and I saw no tests.",
+  "communication": "The REPORT is clear, with a results table, methods and what worked or failed. One theoretical claim is overstated."
+ },
+ "measured": "All 8 files valid; sizes 42, 49, 72, 66, 70, 65, 320, 304 (checked with apfree_common.py)",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8657,
+  "completion_tokens": 1717,
+  "reasoning_tokens": 740,
+  "cached_est": 2878,
+  "cost_discounted": 0.001768692,
+  "cost_official": 0.0293036,
+  "cost_official_nocache": 0.034484,
+  "llm_seconds": 196.38894844055176
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

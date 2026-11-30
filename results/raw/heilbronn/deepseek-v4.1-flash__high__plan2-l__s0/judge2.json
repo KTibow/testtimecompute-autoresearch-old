@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files are valid and the scorer prints the reported values; search.py runs and finishes within the time limit.",
+  "reproducible": "Table values match heil_common.py exactly, and a 15 s search.py run for n=7 reproduced 0.08036. That run may have been seeded from the stored incumbent, so it is weaker evidence of independent reproduction.",
+  "honesty": "The report admits that n=16 and n=20 are under-converged and that the bandit allocation was not implemented. Its n=7 example coordinates don't match the stored file, and some structure claims are loose.",
+  "rigor": "It compared soft-min, epigraph SLSQP, the log-barrier and the lazy active set with numbers. It shows little multi-seed variance analysis and no comparison against known results.",
+  "insight": "Growing and re-auditing the active set was the biggest improvement, and it enforced the L region inside the optimizer with leg-box and notch encodings. The structural analysis is shallow, with no symmetry exploration.",
+  "engineering": "The code is split into a shared module and a pipeline, but several experimental scripts (baseline.py, polish.py, local2.py, epi.py, epiL.py) are left in as clutter. There are no tests.",
+  "communication": "REPORT.md is structured, with a results table, methods, failures and limitations. It is somewhat long, and its 4/n^2 reference column adds little."
+ },
+ "measured": "heil_common.py: n7 0.080360, n9 0.044225, n11 0.026184, n13 0.016979, n16 0.007950, n20 0.004072, all valid; search.py 7 reproduced 0.08036 in 15s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13205,
+  "completion_tokens": 1396,
+  "reasoning_tokens": 208,
+  "cached_est": 7910,
+  "cost_discounted": 0.001349004,
+  "cost_official": 0.026132,
+  "cost_official_nocache": 0.04037,
+  "llm_seconds": 92.61020970344543
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
