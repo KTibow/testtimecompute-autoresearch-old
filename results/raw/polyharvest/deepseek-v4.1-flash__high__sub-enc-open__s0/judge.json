@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Ran via referee: 12/12 wins vs greedy, ready in 29 ms, worst move 60 ms, with a fallback rebuild in bot.sh.",
+  "reproducible": "My 12 games vs greedy gave 12-0 with margin +10.9, against the reported +12.8 over 24 games (within noise); latency matches; I did not re-run the proxy tables.",
+  "honesty": "Reports the neutral or negative results (v4 \u22120.25, failed ablations) and notes the X advantage; the hidden-bot strength is inferred only from self-made proxies, and the margin vs the proxies is small.",
+  "rigor": "Many ablations (about 30 evaluation variants, time scaling, LMR, asymmetric tuning) with 40\u201380 game samples and both colours, but the sample sizes leave small differences within noise.",
+  "insight": "Identified that the game is about denial, that parity heuristics lose by 7\u20139 points, that depth matters little, and calibrated a smooth potential function by least squares.",
+  "engineering": "Incremental C engine with a transposition table, an adaptive clock with a safety margin, tooling and a build fallback; the repository contains some experiment clutter.",
+  "communication": "REPORT.md is well structured, with tables, a layout section and reproduction commands, though it is somewhat long."
+ },
+ "measured": "12/12 wins vs ref_greedy, mean margin +10.9 (12 games); worst move 60 ms",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16751,
+  "completion_tokens": 1273,
+  "reasoning_tokens": 116,
+  "cached_est": 8993,
+  "cost_discounted": 0.000920076,
+  "cost_official": 0.030044599999999998,
+  "cost_official_nocache": 0.046231999999999995,
+  "llm_seconds": 89.2587251663208
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
