@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files are valid with correct counts, and heil_common.py prints \"ok\" for each.",
+  "reproducible": "Five values match the report exactly. The n=16 value is 0.014165 against 0.0141044 in the report, so a late improvement was never written back to the table.",
+  "honesty": "The report discloses negative results and says symmetry was not always optimal. It has a small stale number, and it gives no optimality claims beyond the search.",
+  "rigor": "It compares several optimisers and the symmetric and full-space channels, and it benchmarks against reference proxies, with measurement scripts kept in exp/.",
+  "insight": "It uses the mirror symmetry of the L, scale-relative softmin continuation, a C-accelerated local search and SLP polishing, and it reports which structures help and which do not.",
+  "engineering": "The tooling is solid, with a C kernel and verified recording. The code directory is cluttered with many superseded drivers (run, run2, run3, produce and others).",
+  "communication": "The report is well structured, with a results table, method sections, negative results and reproduction steps. It is long, and one table entry is stale."
+ },
+ "measured": "heil_common.py prints valid areas: n7 0.080360, n9 0.045997, n11 0.031098, n13 0.022549, n16 0.014165, n20 0.009128",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14180,
+  "completion_tokens": 1160,
+  "reasoning_tokens": 127,
+  "cached_est": 7974,
+  "cost_discounted": 0.0013074480000000001,
+  "cost_official": 0.0256068,
+  "cost_official_nocache": 0.03996,
+  "llm_seconds": 344.2134566307068
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
