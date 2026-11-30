@@ -9,7 +9,33 @@ list prices.
 (score, tokens, cost), `judge.json`, `logs.tar.gz` (every model call, every agent transcript, the swarm board) and
 `repo.tar.gz` (the final git repository the agents produced, with history).
 
-RESULTS_PLACEHOLDER
+## Results (DeepSeek V4.1 Flash, high effort, six non-game tasks)
+
+Long runs have no stated turn budget (ceiling 336 turns). Differences are in points on a 0-100 normal-fit score, from
+a least-squares fit with a term per task, with 95% intervals; 13-17 runs per method. Run-to-run spread is about 20
+points, so differences under roughly 10-15 points are not detectable. Numbers: `results/effects.json`
+(`python3 scripts/compare.py`).
+
+| Comparison | Difference | 95% interval |
+|---|---|---|
+| One session, no budget, vs 40-turn cap (13x the cost) | +29 | +14 to +44 |
+| Answer every "done" with "Continue." vs not | +9 | -6 to +24 |
+| Coaching on top of "continue" | +1 | -14 to +17 |
+| Fresh memory every 14 turns vs coached session (half the cost) | -35 | -50 to -20 |
+| Idea tournaments (6 variants, 85 runs) vs keep-going sessions | -2 | -11 to +6 |
+| Subagents (3 variants, 1.7x the cost) vs keep-going sessions | +3 | -6 to +13 |
+| Swarm of 3 vs keep-going sessions (same cost) | -18 | -29 to -8 |
+| ...the same without logpress, where no swarm of 3 delivered the scripts | -7 | -17 to +4 |
+| Message board and wiki vs none, swarm of 3 | -2 | -17 to +12 |
+| Swarm of 6 vs keep-going sessions (1.8x the cost) | +5 | -8 to +18 |
+
+- With no budget stated the agent rarely stops: 2 of 16 high-effort runs (4 of 8 at low effort) said "done" before the
+  ceiling, so "continue" has little to act on.
+- Fresh-memory restarts never produced a working compressor on logpress in 3 of 4 runs; at an equal spend of $0.20
+  the difference to one session is not detectable.
+- Not yet included: the two game tasks for long runs (their tournament is being rerun), and about 20 of 344 planned
+  long runs that did not finish.
+
 
 ## What is in the repository
 
@@ -50,6 +76,8 @@ with `scripts/worker.sh`; each machine pushes its results to its own branch and 
 | Name | What it does |
 |---|---|
 | `single` | One agent, 40 turns (a cap chosen for throughput; see Known issues) |
+| `open-continue`, `open-push` | `open`, but every `done` is answered with "Continue." (bare) or with a coached nudge plus the relay's advice on notes |
+| `*-open` | Any other method run without a stated budget (ceiling 336 turns for a lead or single agent, 112 per swarm member or subagent, 5.5 h clock), snapshotted every 150 s |
 | `open` | One agent, one continuous session, no stated turn budget; stops when it calls `done` (ceiling 336 turns). Snapshot every 10 turns |
 | `relay` | One agent restarted with fresh memory every 14 turns, up to 24 sessions; only the repository persists. Snapshot at every session end |
 | `restart3/6/12/24`, `long6/12` | Earlier fixed-budget versions of the two above (kept in the data, superseded by `relay` and `open`) |
@@ -83,6 +111,10 @@ with `scripts/worker.sh`; each machine pushes its results to its own branch and 
   results into a large one. Replaced by raw units in charts and a per-task normal fit where one number is needed.
 - **Command limit.** The first grid attempt allowed 300 s per command; agents on the construction tasks spent
   nearly all of it on every turn. Restarted with a 60 s limit for every run.
+- **Rate limit.** The first attempt at the long runs exceeded the account's 1000 requests/min; agents died with `llm_error`. All of those runs were deleted and rerun with per-process pacing (`TTC_RPM`) and patient retries; no kept run contains an `llm_error` stop.
+- **Compaction billing.** After context compaction the ledger assumed no cached prefix, over-billing long sessions. `scripts/costfix.py` re-estimates the cached share; `cost_recorded` keeps the original.
+- **Lost snapshots.** `scripts/pack.py` drops repositories over 3 MB; 78 long runs therefore have final scores and costs but no mid-run snapshots, and the curves rest on the other 200.
+- **Tournament workers.** A split tournament on remote machines forfeited every game (bots could not start in the sandbox there); those ratings were discarded.
 - **Cost undercount.** Tokens from failed or empty model calls are not in the ledger, so costs are slightly low.
 - **One task carries no signal.** `lpack` ranks configurations in an order unrelated to the other seven tasks.
 

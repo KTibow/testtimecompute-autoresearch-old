@@ -105,6 +105,7 @@ const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 function hover(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", () => { tip.hidden = true; }); n.addEventListener("click", e => showTip(e, html)); }
 for (const k of ["kicker","title","lede","hA","nA","hB","nU","nB","hD","links"]) $(k).innerHTML = F[k] || "";
+if (!F.hA) $("hA").parentElement.style.display = "none";
 for (const [a, b] of F.find || []) { const li = document.createElement("li"); li.innerHTML = `<div>${a}</div><span>${b}</span>`; $("find").appendChild(li); }
 for (const b of F.methods || []) { const li = document.createElement("li"); li.innerHTML = b; $("methods").appendChild(li); }
 $("lg").innerHTML = Object.keys(FAM).map(f => `<span><i class="sw" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join("");
@@ -136,7 +137,7 @@ function scatter(id, pts, o = {}) {
       const h = el("circle", {cx: X(q.x), cy: cl(q.y), r: 7, fill: "transparent"}); g.appendChild(h); h.addEventListener("mouseenter", () => on(true)); h.addEventListener("mouseleave", () => on(false));
       hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""}${q.live != null && q.live < q.n ? ` (${q.live} still going)` : ""} · ${Math.round(q.min)} min`); });
     const e = c.pts[c.pts.length - 1]; boxes.push([X(e.x) - 6, cl(e.y) - 6, X(e.x) + 6, cl(e.y) + 6]);
-    if (anyP || ["relay", "open"].includes(c.a) || CVS.length <= 6) ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
+    if (o.lab ? o.lab.includes(c.a) : (anyP || ["relay", "open"].includes(c.a) || CVS.length <= 6)) ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
   if (!o.small) { ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
     for (const [x, y, t] of ends) { svg.appendChild(el("text", {x, y, class: "b"}, t)); boxes.push([x, y - 11, x + t.length * 6.6, y + 3]); } }
   const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
@@ -168,7 +169,7 @@ function drawB() {
   const host = $("pB"); host.innerHTML = ""; const [m, e] = SETTINGS[setting], C = D.cells.filter(c => c.m === m && c.e === e);
   const key = m + "|" + e, G = D.curves[key], SKIP = /^(restart|long|relay|open)|-open$/;
   const has = a => G && G.methods && G.methods[baseOf(a)];
-  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => !has(p.a)), {curves: curvesOf(G), dec: 2, ylabel: `cost per task at list price · outcome: mean over ${G ? G.tasks.length : 8} tasks of the normal-fit score (0–1)`});
+  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => p.a === "single"), {curves: curvesOf(G), dec: 2, ylabel: `cost per task at list price · outcome: mean over ${G ? G.tasks.length : 8} tasks of the normal-fit score (0–1)`});
   const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t && !SKIP.test(c.a) && !(G && G.methods && G.methods[baseOf(c.a)] && (G.methods[baseOf(c.a)].per_task[t] || []).length)).map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"})), curvesOf(G, t)]);
   const by = {}; for (const c of C) if (c.j != null) (by[c.a] ||= []).push(c);
   panels.push(["judge", "blind judge, mean of 8 tasks (0–1)", Object.entries(by).filter(([a, v]) => v.length >= 8).map(([a, v]) => ({a, x: v.reduce((s, c) => s + c.x, 0) / v.length, y: v.reduce((s, c) => s + c.j, 0) / v.length, n: v.length, min: "–"}))]);
