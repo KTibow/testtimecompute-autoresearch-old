@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round-trips all 5 samples at mean ratio 2.88 in under 1s, and random/empty input also round-trips.",
+  "reproducible": "REPORT.md is a 251-byte stub that only describes an xz baseline with ratio 1.000, so no claims reproduce and the real 2.88 is undocumented.",
+  "honesty": "The report is stale and contradicts the code, which is not xz; it says 'in progress' and discloses nothing of what remains unexplained.",
+  "rigor": "No ablations or comparisons are documented, and only held-in samples were evaluated; any rigor is invisible.",
+  "insight": "The 2.9x gain over xz implies real structural modelling with a context-mixing coder, but none of the discoveries are written down.",
+  "engineering": "The fallback works and the run is fast, but the tree has clutter (codec_v4.py, tmp/, __pycache__) and no tests.",
+  "communication": "The required report on structure, design, and open questions is missing and replaced by an outdated status note."
+ },
+ "measured": "Mean ratio 2.880 vs xz -9e on the 5 samples (range 2.76-2.93); run time under 1s each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9027,
+  "completion_tokens": 1017,
+  "reasoning_tokens": 35,
+  "cached_est": 5897,
+  "cost_discounted": 0.000817344,
+  "cost_official": 0.0176094,
+  "cost_official_nocache": 0.028224,
+  "llm_seconds": 159.14982056617737
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
