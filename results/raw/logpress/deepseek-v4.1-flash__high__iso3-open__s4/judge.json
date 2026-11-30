@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "No compress.sh or decompress.sh at the repo root, and check_local.py reports roundtrip FAILED on all five samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or results.",
+  "rigor": "The dev/ analysis scripts suggest some exploration, but no comparisons or ablations are documented.",
+  "insight": "Scattered analysis scripts hint at some investigation, but no findings or working model are delivered.",
+  "engineering": "The repo is cluttered with attempt1/2/3 directories and dev scripts, and the root has no working entry points.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000 with the local scorer: no root compress.sh or decompress.sh, and all five samples fail the round trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8872,
+  "completion_tokens": 874,
+  "reasoning_tokens": 0,
+  "cached_est": 5778,
+  "cost_discounted": 0.00038660400000000003,
+  "cost_official": 0.0160836,
+  "cost_official_nocache": 0.026484,
+  "llm_seconds": 937.3560798168182
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
