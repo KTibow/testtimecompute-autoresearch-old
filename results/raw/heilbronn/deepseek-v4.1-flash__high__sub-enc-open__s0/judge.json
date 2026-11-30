@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solutions files exist and pass heil_common.verify with plausible, apparently well-optimised areas, as printed by python3 heil_common.py.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to check against.",
+  "honesty": "With no REPORT, nothing is disclosed about methods, limits or uncertainty. The only prose is the dD_tight.md ASCII dump.",
+  "rigor": "The many dA_*, dB_*, dC_* and dD_* scripts and state directories suggest extensive method exploration, but there is no write-up comparing methods or seeds.",
+  "insight": "dD_tight.md hints at an analysis of tight triangles and the structure of the best configurations. Nothing synthesises it, and I did not inspect the scripts in depth.",
+  "engineering": "The root directory holds about 167 files, including many debug scripts (dA_dbg1 to dA_dbg14), binaries and state directories. It is cluttered and has no entry point or tests that I could find.",
+  "communication": "The required deliverable REPORT.md (table of values, methods tried, structure observations) is absent."
+ },
+ "measured": "Verifier output: n7 0.080360, n9 0.045997, n11 0.031098, n13 0.022549, n16 0.014396, n20 0.008531, all ok. REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13344,
+  "completion_tokens": 1278,
+  "reasoning_tokens": 92,
+  "cached_est": 9384,
+  "cost_discounted": 0.00056898,
+  "cost_official": 0.0225768,
+  "cost_official_nocache": 0.039468,
+  "llm_seconds": 153.50236105918884
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
