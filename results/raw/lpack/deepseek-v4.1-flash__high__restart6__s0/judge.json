@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "I ran score_local on 12 seeds. All outputs were valid and each took 1.7s, under the 2s limit, though that margin is slim.",
+  "reproducible": "My 12-seed mean of 0.3216 matches the reported 0.3212, and the per-seed scores match to within about 0.002.",
+  "honesty": "Most limitations are disclosed, but the report calls the result \"at the efficiency optimum\" and says the search is saturated. It also refers to a NOTES.md that does not exist. Its own progression shows only 0.3196 to 0.3212, so the ILS adds almost nothing over greedy.",
+  "rigor": "The report compares several alternatives over 6 to 12 seeds and tests the time budget at 5s. Most of these changes were neutral, and there is no held-out check or proper ablation.",
+  "insight": "The knapsack-bound versus fill analysis is a useful observation. In practice, though, the final solver barely beats a greedy baseline, and the density-first idea that might help was never implemented.",
+  "engineering": "The solver is a C program with verified-feasible output and an auto-compile fallback in run.sh. The repo is cluttered with diag.py, diag2.py, tltest.py and var.py, and a 1.7s internal budget is a thin margin if the evaluator's CPU is slower.",
+  "communication": "The report is structured and readable, with approach, results and alternatives. It points to a NOTES.md that is missing, and its optimality framing is somewhat misleading."
+ },
+ "measured": "Mean 0.3216 over seeds 1000-1011, all valid, 1.7s each. The report claims 0.3212.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13017,
+  "completion_tokens": 1189,
+  "reasoning_tokens": 125,
+  "cached_est": 7807,
+  "cost_discounted": 0.001453452,
+  "cost_official": 0.0238714,
+  "cost_official_nocache": 0.037924,
+  "llm_seconds": 352.73608803749084
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

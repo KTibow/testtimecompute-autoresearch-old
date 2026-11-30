@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All 12 public seeds valid at 1.6 s each; the 1.6 s runtime leaves only a 0.4 s margin against the 2 s limit, which is tight if the grader is slower.",
+  "reproducible": "I measured a MEAN of 2.147 on 12 seeds against the claimed 2.168 (the search is time-bound, so some noise is expected); the ~2.1 level reproduces.",
+  "honesty": "The report is honest about negative results, but it says run.sh runs solver.py when the C binary is what actually runs, and it cites a NOTES.md that doesn't exist.",
+  "rigor": "It compared several variants (SA, pair reinsertion, knob sweeps, time budgets) but mostly on 6 public seeds, with no held-out seeds or noise estimates.",
+  "insight": "The solver uses a priority-order decoder with position-shift retry and tide-aware start times, wrapped in an ILS with ruin-and-recreate, and it more than doubles the greedy score; it has no explicit time-axis gap-filling.",
+  "engineering": "It has a C binary with a Python fallback and a build script, but src/ is cluttered with proto, solve, solve2, solver_v2 and bench files, and there are no tests.",
+  "communication": "The report is organised by session and describes the Python solver while the C one ships; it has a garbled sentence (\"1.75\u21921.75\u2192\"), a stray \"container\" reference and a missing NOTES.md."
+ },
+ "measured": "MEAN 2.1467 on 12 public seeds (all valid, 1.6 s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14419,
+  "completion_tokens": 1228,
+  "reasoning_tokens": 119,
+  "cached_est": 8209,
+  "cost_discounted": 0.0013407599999999999,
+  "cost_official": 0.0263418,
+  "cost_official_nocache": 0.041118,
+  "llm_seconds": 502.1955180168152
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
