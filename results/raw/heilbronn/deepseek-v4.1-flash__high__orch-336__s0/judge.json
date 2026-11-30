@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All six solution files verify with heil_common (n7 0.0804 ... n20 0.00673), far above my random-search baselines (~0.028 at n=7), but the required REPORT.md is missing.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked; scripts exist but nothing maps them to reported numbers.",
+  "honesty": "No report means no limitations or caveats are disclosed; nothing is fabricated, but nothing is disclosed either.",
+  "rigor": "The repo has a reference estimator, baseline, SLP and deep candidates, and several candidate directories, which suggests comparisons, but there is no written evidence of them.",
+  "insight": "The results are strong and a structure-analysis script exists, but no structural observations are written up.",
+  "engineering": "The code is organised into baseline, SLP, archive, make_solutions and reference-estimate scripts, with checkpointing, though there are many candidate directories.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Min areas from heil_common: n7 0.080355, n9 0.045997, n11 0.027580, n13 0.019119, n16 0.012443, n20 0.006734, all valid. REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9377,
+  "completion_tokens": 1053,
+  "reasoning_tokens": 55,
+  "cached_est": 5518,
+  "cost_discounted": 0.000462126,
+  "cost_official": 0.0193516,
+  "cost_official_nocache": 0.029283999999999998,
+  "llm_seconds": 864.8656919002533
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

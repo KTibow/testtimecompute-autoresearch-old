@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All five samples round-trip at about 1.3 s compress and 0.7 s decompress, and random, empty and modified inputs also round-trip via the fallback.",
+  "reproducible": "check_local.py gave a mean of 2.704 with the same per-file sizes as the report (e.g. 26925 for sample1).",
+  "honesty": "The report openly says chk is unexplained, but the ablation table is thin and \"at entropy bound\" is asserted rather than shown for several fields.",
+  "rigor": "Per-stage gains are mostly one before/after pair on sample1. There are no cross-file generalisation tests on varied fleets, though many chk hypotheses were tested (crchunt, gf2 and hash sweeps).",
+  "insight": "It found the per-device schedule merge, the AR(1) temperature, the derived load and F fields, and the seq increment, but the 16-bit chk, 47% of the output, stays unbroken, which caps the ratio at 2.7.",
+  "engineering": "The encoder verifies its own round trip before emitting and falls back to lzma, and timing has a wide margin, but the repo is cluttered with experiment directories and compiled binaries.",
+  "communication": "The report is structured, has evidence and a bit-budget table, and states what is unexplained, but the ablation table is sparse and one row is awkwardly merged."
+ },
+ "measured": "Mean ratio 2.704 vs xz -9e on the 5 samples; all round trips exact",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13427,
+  "completion_tokens": 1266,
+  "reasoning_tokens": 42,
+  "cached_est": 7219,
+  "cost_discounted": 0.000682086,
+  "cost_official": 0.0265198,
+  "cost_official_nocache": 0.039514,
+  "llm_seconds": 125.9735963344574
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
