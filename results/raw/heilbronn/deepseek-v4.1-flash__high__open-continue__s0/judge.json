@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solution files exist and verify OK with heil_common (n=7..20 values 0.0804, 0.0460, 0.0301, 0.02056, 0.01374, 0.00798).",
+  "reproducible": "The table in REPORT.md matches the values I got from heil_common.py and export.py to 10 digits.",
+  "honesty": "The report says the values are numerical candidates and not proofs, and it lists failed approaches. It gives no comparison to the reference baseline, and its claim of \"no problem-specific tuning\" is a bit generous.",
+  "rigor": "The optimiser was validated on the classical square for n=4..8, and symmetric-only and boundary-only restrictions were compared against the unrestricted search with numbers. I did not see multi-seed statistics.",
+  "insight": "It uses the fact that the cross product is affine in one point to do dense relocation sweeps, a trust-region SQP polish, and an observed mirror symmetry at n=9 with boundary-point structure.",
+  "engineering": "The pipeline is resumable and has a C kernel and an export script that re-verifies. The repo has many overlapping scripts (hill, hill2, sweep, scan, camp and others) and no tests.",
+  "communication": "REPORT.md is structured and has a results table, method, structure observations and failures. It is somewhat long."
+ },
+ "measured": "Min areas re-verified: n7 0.080360, n9 0.045997, n11 0.030087, n13 0.020558, n16 0.013736, n20 0.007979, all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14440,
+  "completion_tokens": 1169,
+  "reasoning_tokens": 63,
+  "cached_est": 7840,
+  "cost_discounted": 0.0013518240000000002,
+  "cost_official": 0.026458,
+  "cost_official_nocache": 0.04057,
+  "llm_seconds": 68.5134174823761
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
