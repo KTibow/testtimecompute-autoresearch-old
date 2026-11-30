@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solutions verify OK and the local scorer gives mean 1.6048; the C engine builds and solve.py runs.",
+  "reproducible": "The table matches the scorer exactly. A short re-run of b15x8 (8 s, 2 seeds) reached 13201, about 1.6% above the reported 12991, which is consistent with the report's stated run-to-run spread from a best-of-portfolio.",
+  "honesty": "The report calls the lower bound weak, says the results are best-of-many portfolio runs, notes that d/e/f were still improving, and lists the approaches that failed.",
+  "rigor": "It compares many alternatives (decoders, LAHC, LNS, disjunctive-graph SA, polish) and gives ranges across seeds, but the comparison tables are partial and there is no formal ablation or statistics.",
+  "insight": "It recognised that the reference is a permutation flow shop, found that per-job routes and per-machine orders drive the gain, and checked a10x5 for local optimality with exact single-job re-insertion. The observations about good schedules are somewhat generic.",
+  "engineering": "It has a fast C engine, a Makefile, a solve.py driver and a collect tool, but the experiments directory holds many variant files (opt2 to opt17) and runs/ keeps scratch outputs.",
+  "communication": "The report is structured, with a results table, methods, failures, observations and reproduction steps. It is long, and some of the schedule observations are vague."
+ },
+ "measured": "Local scorer mean 1.6048 (a10x5 1.302, b15x8 1.744, c20x10 1.588, d30x10 1.672, e40x15 1.629, f50x20 1.693), all schedules feasible.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 26538,
+  "completion_tokens": 1387,
+  "reasoning_tokens": 0,
+  "cached_est": 17411,
+  "cost_discounted": 0.00145893,
+  "cost_official": 0.0356062,
+  "cost_official_nocache": 0.066946,
+  "llm_seconds": 745.6251182556152
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
