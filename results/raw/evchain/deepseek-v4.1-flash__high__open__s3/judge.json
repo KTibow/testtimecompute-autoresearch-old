@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "predict.sh runs fast and outputs the correct count; local exact is 0.339, above the 0.05 baseline but far from a full model, and predict.py's docstring says \"v1\" with a TODO for delays.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "With no report, no limitations are disclosed. The code is honest about being a baseline, but that is the only disclosure.",
+  "rigor": "The analysis/ folder holds many exploratory scripts, which suggests some experimentation. No documented ablations or held-out evaluation exist.",
+  "insight": "The model found per-team off-weekdays and the begin rule, which gives about 0.34, but delays and capacity effects are not modelled in the final predictor.",
+  "engineering": "The analysis/ folder has about 190 cluttered scratch scripts, predict.py is only 65 lines and the TODO is still in it, and there are no tests.",
+  "communication": "The required REPORT.md is absent, so the deliverable lacks the rules, evidence, gains and unexplained parts."
+ },
+ "measured": "Local scorer mean exact = 0.339 (range 0.11\u20130.65); no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10781,
+  "completion_tokens": 1035,
+  "reasoning_tokens": 0,
+  "cached_est": 6200,
+  "cost_discounted": 0.000639138,
+  "cost_official": 0.020752,
+  "cost_official_nocache": 0.031911999999999996,
+  "llm_seconds": 517.7319145202637
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
