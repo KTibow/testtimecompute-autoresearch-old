@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py: all five samples round-trip and run in about 0.4 s. The empty, random, mutated-field and spaced-line inputs I tried also round-trip.",
+  "reproducible": "The check_local.py output matches the REPORT table exactly: per-file sizes and a mean ratio of 3.031.",
+  "honesty": "The report states that the 16-bit chk field is unexplained and takes 51% of the output. It also lists the other unexplained residuals and the hashes it tried, and it does not overclaim.",
+  "rigor": "It gives per-component entropy bounds, revert-one-idea ablations, a held-out test of the chk distribution, and synthetic variants with different parameters. Those variants come from its own generator, so they only partly stand in for the hidden files.",
+  "insight": "It finds the merge of per-device streams with per-device uniform jitter, seq as a +1 counter, the temperature and load relations, and the F-from-C structure. It codes close to the entropy of each field, but it did not crack chk, which is half the output.",
+  "engineering": "It is a pure-Python codec with a fallback path and a 20-case fuzz script, and it uses about 1% of the time budget. The repo is somewhat cluttered with many exploratory scripts in tools/.",
+  "communication": "REPORT.md is well structured, with a results table first, then evidence, design with measured gains, robustness, and open questions, and its numbers are accurate."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.031 on the 5 samples (avg 23688 B vs 71776 B), all round-trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14805,
+  "completion_tokens": 1387,
+  "reasoning_tokens": 62,
+  "cached_est": 7603,
+  "cost_discounted": 0.0018407039999999999,
+  "cost_official": 0.0297946,
+  "cost_official_nocache": 0.043480000000000005,
+  "llm_seconds": 185.84797310829163
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
