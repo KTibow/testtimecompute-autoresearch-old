@@ -16,6 +16,18 @@ NO_BUDGET = "There is no turn budget. Keep working for as long as you are still 
 def task_prompt(ctx):
     return "<task>\n" + ctx.task_text + "\n</task>\n\nThe task files are already in /work. Begin."
 
+class _As:
+    """View of a Ctx with a different model/effort (for mixed-model strategies); shares meter and events."""
+    def __init__(self, ctx, model, effort):
+        self.__dict__.update(ctx.__dict__); self._ctx = ctx; self.model, self.effort = model, effort
+    def event(self, **kw):
+        self._ctx.event(**kw)
+    def snapshot(self, *a, **kw):
+        return self._ctx.snapshot(*a, **kw)
+
+RELAY_HINTS = "Keep NOTES.md current as you go (state, measured scores, dead ends, best next step) and commit working improvements as soon as you have them."
+PUSH = "[harness] Noted. The session continues. Look at NOTES.md and your measured scores, then keep improving the result; if the scores have stopped improving, try a structurally different approach."
+
 def single(ctx, spec):
     turns = spec.get("turns", 60)
     sys = CORE.format(turns=turns)
@@ -23,7 +35,13 @@ def single(ctx, spec):
         sys = sys.replace(f"Budget: {turns} tool-using turns.", "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not.")
         assert "no turn budget" in sys
     ctx.snap_every = spec.get("snap", 0)
-    Agent(ctx, "main", sys, max_turns=turns).loop(task_prompt(ctx))
+    a = Agent(ctx, "main", sys + ("\n\n" + RELAY_HINTS if spec.get("push") else ""), max_turns=turns)
+    a.loop(task_prompt(ctx))
+    # push: the control for the relay. Same advice, same total turns, same "keep going" pressure - but one memory.
+    # The relay starts a new session whatever the previous one did, so here a `done` is answered with a request to continue.
+    while spec.get("push") and a.stop_reason in ("done", "no_tool_calls") and a.turns < turns and time.time() < ctx.deadline:
+        ctx.event(kind="push", agent="main", turns=a.turns)
+        a.loop(PUSH)
 
 def restart(ctx, spec):
     """One agent, budget split into sequential fresh sessions (the control from 'Swarms do not yet raise the roof').
@@ -38,7 +56,7 @@ def restart(ctx, spec):
 
 You work in a relay of sessions. Each session starts with a fresh memory; the repository is the only thing that persists, and another session will continue from whatever you leave.
 {'Earlier sessions already worked on this: FIRST read NOTES.md, REPORT.md and `git log --stat | head -40` to see the state, then continue improving the result rather than starting over. If the last measured scores in NOTES.md stopped improving, try a structurally different approach.' if i else ''}
-Keep NOTES.md current as you go (state, measured scores, dead ends, best next step) and commit working improvements as soon as you have them."""
+{RELAY_HINTS}"""
             assert "ends without warning" in sys
         else:
             sys = CORE.format(turns=turns) + f"""

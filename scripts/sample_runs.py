@@ -103,9 +103,9 @@ def one(d):
                 unit, commit = cache[cur], cur[:8]
             pts.append(dict(session=step, unit=unit, commit=commit, **acc(cs)))
         stops = res.get("stops") or {}
+        kind = "restart" if (restart or adapt == "relay") else "wall" if adapt in ("swarm3-open", "orch-open") else "session"
         if kind == "wall":      # a multi-agent run ended by itself unless any agent was cut off by the wall clock
             stops = {"deadline": 1} if "deadline" in stops else {"done": 1}
-        kind = "restart" if (restart or adapt == "relay") else "wall" if adapt in ("swarm3-open", "orch-open") else "session"
         out = dict(task=d.parent.name, model=model, effort=effort, adapt=adapt, kind=kind, wall_s=res.get("wall_s"), k=k, seed=seed, points=pts, stop=next(iter(stops), None))
     except Exception as e:
         out = dict(task=d.parent.name, error=str(e)[:200])

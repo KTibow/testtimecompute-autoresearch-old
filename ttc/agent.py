@@ -88,16 +88,22 @@ class Agent:
     def _compact(self):
         if self.sess.last_prompt_tokens < 110_000:
             return
-        for m in self.msgs[2:-14]:
+        first = None
+        for i, m in enumerate(self.msgs[2:-14], 2):
             if m["role"] == "tool" and len(m["content"]) > 300:
-                m["content"] = m["content"][:200] + "\n[older output elided by harness]"
-            if m["role"] == "assistant":
-                m.pop("reasoning_content", None)
-        self.sess.prev_total = 0
+                m["content"] = m["content"][:200] + "\n[older output elided by harness]"; first = i if first is None else first
+            if m["role"] == "assistant" and m.pop("reasoning_content", None) is not None:
+                first = i if first is None else first
+        if first is not None:      # a prefix cache survives up to the first rewritten message
+            size = lambda ms: sum(len(json.dumps(m)) for m in ms)
+            self.sess.prev_total = int(self.sess.last_prompt_tokens * size(self.msgs[:first]) / max(1, size(self.msgs)))
 
     def loop(self, prompt):
         self.msgs.append({"role": "user", "content": prompt})
-        self._log(self.msgs[0]); self._log(self.msgs[1])
+        if len(self.msgs) == 2:
+            self._log(self.msgs[0]); self._log(self.msgs[1])
+        else:
+            self._log(self.msgs[-1])
         idle = 0
         while True:
             if self.turns >= self.max_turns:

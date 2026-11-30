@@ -35,10 +35,11 @@ ADAPTS = {
     "long12":        ("single",    dict(turns=168, wall=210 * 60)),                       # same turns as restart12, one session
     "open":          ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10)),   # one continuous session, no stated budget, snapshot every 10 turns
     # uncapped multi-agent and planning methods; the shared repository is snapshotted on a clock (tsnap seconds)
+    "open-push":     ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10, push=True)),  # control for relay: one memory, same advice, asked to continue after every `done`
     "swarm3-open":   ("swarm",     dict(n=3, turns=112, closer_turns=8, open=True, tsnap=150, wall=150 * 60)),
     "orch-open":     ("subagents", dict(level="orchestrator", turns=120, sub_turns=60, max_subs=40, open=True, tsnap=150, wall=150 * 60)),
     "plan-open":     ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=336, open=True, snap=10, wall=330 * 60)),
-    "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end                       # effectively uncapped: stops when the agent calls done
+    "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end; every session runs (a `done` only ends that session)
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
