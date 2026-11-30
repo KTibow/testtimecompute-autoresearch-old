@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Valid solutions for all six graphs; the scorer I ran gives mean 5.42, with per-graph scores from 2.23 to 12.89.",
+  "reproducible": "No REPORT.md exists, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so no limitations or failures are disclosed.",
+  "rigor": "The repo holds many sweep, diagnostic and seed scripts that suggest some experimentation, but with no report none of the comparisons are documented.",
+  "insight": "The scores are far above the BFS reference, and the repo has coarsening, chain-ordering and geometric-fit code, which implies real structural exploitation. I did not inspect it deeply and the report is missing, so I can't confirm what helped.",
+  "engineering": "The repo has C source and a make_solutions script, but the root is cluttered with binaries (cutline_asan, cutline_ub, dbg, dbg2, dbg3), scratch directories and duplicated scripts.",
+  "communication": "REPORT.md, a required deliverable, is missing."
+ },
+ "measured": "Mean score 5.4205 (grid 6.82, geo 2.63, tree 12.89, clusters 4.33, ring 3.61, mesh3 2.23); no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9431,
+  "completion_tokens": 948,
+  "reasoning_tokens": 0,
+  "cached_est": 5999,
+  "cost_discounted": 0.000396606,
+  "cost_official": 0.0175438,
+  "cost_official_nocache": 0.028342,
+  "llm_seconds": 325.6672239303589
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

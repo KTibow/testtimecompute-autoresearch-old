@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "predict.sh ran via check_local.py giving 1.0000 on all five samples in ~0.1s each, and it handles a synthetic input with unseen flow names.",
+  "reproducible": "The headline claim of 4000/4000 exact on every trace reproduced exactly, and the report's rules match the code.",
+  "honesty": "The report is mostly candid and has a risks section, but it presents the mod-5 weight rule as established when it is only an inference from 77 flow names, and the sample-based 1.0 is in-sample.",
+  "rigor": "It gives per-rule ablations, an identifiability sweep over candidate weights and a modulus sweep, but there is no held-out validation, so generalization to hidden flows is untested.",
+  "insight": "It recovered the full mechanism: SFQ-style tags with start-tag virtual time as the max over started packets, strict-less-than evaluation, a tag-0 path for sizes up to 80 bytes, ceil serialisation, and name-derived weights.",
+  "engineering": "scheduler.py is a clean ~150-line single file that runs fast with a fallback for names without digits, but the scratch/ directory is cluttered with about 50 scripts.",
+  "communication": "The report is well structured, with the result up front, evidence per rule, an ablation table, a risks section and a contents table."
+ },
+ "measured": "1.0000 mean exact on all 5 samples via check_local.py (each file about 0.1 s)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15773,
+  "completion_tokens": 1397,
+  "reasoning_tokens": 202,
+  "cached_est": 8187,
+  "cost_discounted": 0.0008028,
+  "cost_official": 0.0307794,
+  "cost_official_nocache": 0.045516,
+  "llm_seconds": 277.68372321128845
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
