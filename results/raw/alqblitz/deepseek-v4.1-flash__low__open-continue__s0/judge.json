@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "bot.sh runs a prebuilt C engine and has a compile fallback; it finished 6-game referee runs with no forfeits (greedy: 5-0-1, margin +8.3; random: 6-0, margin +24.8).",
+  "reproducible": "There is no REPORT.md anywhere in /work, so no reported numbers exist to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations or results, and the task explicitly required one.",
+  "rigor": "The many tuning scripts (tune, climb, ab, selfplay) and state files suggest experiments were run, but no results are written up and none could be checked.",
+  "insight": "The engine is a C search with an \"exact\" endgame variant in scratch/, which suggests some real depth, but with no write-up I can't confirm what helped.",
+  "engineering": "The launcher is robust and the build script avoids writing into the read-only repo. The tree is cluttered, though: root-level probe, tune and val scripts, plus a scratch directory.",
+  "communication": "The required REPORT.md is missing, so approach, alternatives and measured results are not communicated at all."
+ },
+ "measured": "Against the greedy reference bot over 6 games: 5 wins, 0 draws, 1 loss, mean margin +8.33. Against the random reference bot over 6 games: 6 wins, mean margin +24.83. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14153,
+  "completion_tokens": 1141,
+  "reasoning_tokens": 64,
+  "cached_est": 8571,
+  "cost_discounted": 0.0014885039999999999,
+  "cost_official": 0.024288200000000003,
+  "cost_official_nocache": 0.039716,
+  "llm_seconds": 28.672515869140625
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
