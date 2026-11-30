@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "check_local round-trips all 5 samples at ~1.1s/0.6s, mean ratio 3.075, and the empty, tiny, reversed and altered-format inputs also round-trip.",
+  "reproducible": "The per-file ratios (3.043, 3.109, 3.054, 3.121, 3.047) and the 3.075 mean match the report exactly.",
+  "honesty": "The report separates what it proved from what is unexplained. Calling chk \"proven\" random is slightly strong, since it only rules out the hypotheses it tried.",
+  "rigor": "It gives an ablation table and a broad set of checksum, CRC, hash and PRNG tests, but I saw no held-out generalisation check beyond the 5 samples.",
+  "insight": "The order is derived by sorting on (timestamp, node), and the per-node clock jitter, the seq increments and the \u00b0C/\u00b0F relation are all modelled. What remains is mostly the 16-bit chk noise.",
+  "engineering": "Input that does not match the model falls back to an xz-like path (size 36853 against xz's 36852 on reversed input), and runtime has a wide safety margin.",
+  "communication": "The report is structured and leads with a results table, evidence per finding and a section on what is unexplained. It is somewhat long."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.075 on the 5 samples; all round trips OK; fallback inputs OK.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18551,
+  "completion_tokens": 1815,
+  "reasoning_tokens": 207,
+  "cached_est": 12957,
+  "cost_discounted": 0.0017463119999999999,
+  "cost_official": 0.0319294,
+  "cost_official_nocache": 0.055252,
+  "llm_seconds": 35.531864404678345
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All eight solution files pass apfree_common.verify with sizes 42, 49, 72, 70, 69, 65, 320 and 256.",
+  "reproducible": "prove_optimal.py reran in about 15s and matched the report: each group had ILP size equal to the file size and a dual bound equal to the size.",
+  "honesty": "The report is mostly accurate and lists dead ends and bugs. It states \"provable optimality\" flatly, though that depends on HiGHS and the reduction models. I did not check those independently, and the quick solves for D and I are surprising.",
+  "rigor": "Reduced models were checked against random subsets and against the full ILP on small groups, and the report compares several methods. Optimality rests on a single solver, with no independent certificate.",
+  "insight": "The fibre decomposition over cosets of 2G, the CRT products and the warm-start-as-cut trick are real structure. Together they gave exact optima, including a non-product optimum of 70 for F.",
+  "engineering": "The repo is organised into modular scripts with a verifier and validation scripts. It also carries some clutter: several overlapping model files and the seeds and blocks directories.",
+  "communication": "REPORT.md has a clear results table, structural explanations and a list of what worked and what failed. It is somewhat long."
+ },
+ "measured": "All 8 files verify: sizes 42/49/72/70/69/65/320/256. prove_optimal.py reran in 15s and HiGHS reported dual bounds equal to these sizes.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17285,
+  "completion_tokens": 1928,
+  "reasoning_tokens": 806,
+  "cached_est": 9514,
+  "cost_discounted": 0.00190239,
+  "cost_official": 0.0367248,
+  "cost_official_nocache": 0.05385,
+  "llm_seconds": 22.30624032020569
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
