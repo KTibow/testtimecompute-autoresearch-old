@@ -1,0 +1,192 @@
+{
+ "task": "alqblitz",
+ "model": "deepseek-v4.1-flash",
+ "effort": "low",
+ "adapt": "restart6",
+ "seed": 0,
+ "score": 0.9820423826626836,
+ "eval": {
+  "score": 0.9820423826626836,
+  "games": [
+   {
+    "opp": "ref_bot.py random",
+    "side": "X",
+    "margin": 24,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py random",
+    "side": "O",
+    "margin": 21,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "X",
+    "margin": 7,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_bot.py greedy",
+    "side": "O",
+    "margin": 17,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 15,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 6,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "X",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 2",
+    "side": "O",
+    "margin": 13,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 15,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "X",
+    "margin": 7,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_ab.py 4",
+    "side": "O",
+    "margin": 3,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 12,
+  "forfeits": 0,
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 84,
+  "prompt_tokens": 1040904,
+  "completion_tokens": 76257,
+  "reasoning_tokens": 46352,
+  "cached_est": 967880,
+  "cost_discounted": 0.0012299517800000007,
+  "cost_official": 0.071226,
+  "cost_official_nocache": 0.20188979999999992,
+  "llm_seconds": 418.3907046318054
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 14,
+   "prompt_tokens": 138495,
+   "completion_tokens": 19816,
+   "reasoning_tokens": 10492,
+   "cached_est": 133693,
+   "cost_discounted": 0.00024549174000000005,
+   "cost_official": 0.014615295,
+   "cost_official_nocache": 0.032663849999999994,
+   "llm_seconds": 114.54576230049133
+  },
+  "s2": {
+   "calls": 14,
+   "prompt_tokens": 171242,
+   "completion_tokens": 11362,
+   "reasoning_tokens": 7498,
+   "cached_est": 157860,
+   "cost_discounted": 0.0001869469,
+   "cost_official": 0.0111924,
+   "cost_official_nocache": 0.0325035,
+   "llm_seconds": 71.81718564033508
+  },
+  "s3": {
+   "calls": 14,
+   "prompt_tokens": 160531,
+   "completion_tokens": 10247,
+   "reasoning_tokens": 6739,
+   "cached_est": 148083,
+   "cost_discounted": 0.00018669029999999998,
+   "cost_official": 0.010236645,
+   "cost_official_nocache": 0.03022785,
+   "llm_seconds": 53.89021158218384
+  },
+  "s4": {
+   "calls": 14,
+   "prompt_tokens": 198991,
+   "completion_tokens": 19319,
+   "reasoning_tokens": 9876,
+   "cached_est": 187046,
+   "cost_discounted": 0.00027047818000000003,
+   "cost_official": 0.01618884,
+   "cost_official_nocache": 0.04144005,
+   "llm_seconds": 72.39345717430115
+  },
+  "s5": {
+   "calls": 14,
+   "prompt_tokens": 164535,
+   "completion_tokens": 7507,
+   "reasoning_tokens": 5912,
+   "cached_est": 150755,
+   "cost_discounted": 0.0001658663,
+   "cost_official": 0.008832524999999999,
+   "cost_official_nocache": 0.02918445,
+   "llm_seconds": 58.82661724090576
+  },
+  "s6": {
+   "calls": 14,
+   "prompt_tokens": 207110,
+   "completion_tokens": 8006,
+   "reasoning_tokens": 5835,
+   "cached_est": 190443,
+   "cost_discounted": 0.00017447836000000002,
+   "cost_official": 0.010160295,
+   "cost_official_nocache": 0.035870099999999995,
+   "llm_seconds": 46.91747069358826
+  }
+ },
+ "wall_s": 1107.466560602188,
+ "agents": 6,
+ "agent_turns": 84,
+ "stops": {
+  "max_turns": 6
+ },
+ "uncommitted_files_at_end": "7",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 84
+ },
+ "finished": 1796000997.5520158
+}
