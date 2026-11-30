@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "The bot completes games legally and beats greedy 6-0 and random 4-0 with the local referee. Its own timing script showed a 0.63 s worst-case move (p99 0.137 s), which risks a timeout forfeit, and bot.sh prefers engine_build, which differs from the newer engine binary.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so no limitations, timing risks or stale-binary issues are disclosed anywhere.",
+  "rigor": "The many tuning, sparring, ladder and pool scripts suggest some comparisons were run, but no results are recorded or readable in a deliverable.",
+  "insight": "A C alpha-beta engine with tuning scripts goes beyond a trivial baseline, but without a report none of the design ideas are documented or shown to help.",
+  "engineering": "It has a C engine, a Python fallback, and a build.sh with fallbacks. The repo is cluttered with many scratch scripts and a stale prebuilt binary, and the latency tail is not safely under the limit.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Bot won 6/6 vs greedy (mean margin +8.83) and 4/4 vs random (+22.5). The repo's own timing.py measured a worst-case move of 0.63 s and p99 of 0.137 s, against the 0.15 s limit.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23343,
+  "completion_tokens": 1471,
+  "reasoning_tokens": 169,
+  "cached_est": 16292,
+  "cost_discounted": 0.0025255679999999997,
+  "cost_official": 0.0320704,
+  "cost_official_nocache": 0.061396,
+  "llm_seconds": 795.077558517456
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
