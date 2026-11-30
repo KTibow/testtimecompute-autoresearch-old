@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "I ran `python3 heil_common.py`. All six files were valid and the point counts were right.",
+  "reproducible": "The measured areas match the report table to about 1e-5. The one gap is n=11, where the files give 0.029736 against 0.029727 in the report. I did not re-run the searches or check the 3.2\u20139.6\u00d7 multipliers.",
+  "honesty": "The report says these are local optima found under a limited budget and not proven global. It gives the failed methods with numbers. Minor slips: the tight-triangle counts differ between the table and the prose (17, 19, 26, 34 versus 17, 18, 27, 31), and several listed files are not where the report says.",
+  "rigor": "Several methods were compared with numbers: multistart, differential evolution, a log-sum-exp surrogate and basin hopping. The solver was checked on the unit square, and the local optima were confirmed by an LP over all triangles. Multi-seed statistics are thin.",
+  "insight": "It uses a max-min LP with a trust region and cutting planes. It adds ruin-and-recreate and affine moves, and it analyses boundary points, symmetry and tight triangles. The structural findings are useful but not deep.",
+  "engineering": "The repository is cluttered with many one-off shell scripts and an experiments folder. The report lists scripts (heat.py, anneal.py, ruin.py, sqbound.py and others) that are not at the top level. There is a core optimiser and a finalize step with exact verification.",
+  "communication": "The report is well structured, with a results table, methods, observations and caveats. Its file list and tight-triangle counts are partly inconsistent with the repository."
+ },
+ "measured": "heil_common.py prints all six files ok: 0.080360, 0.045997, 0.029736, 0.019623, 0.012486, 0.006614 for n=7, 9, 11, 13, 16, 20.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14994,
+  "completion_tokens": 1543,
+  "reasoning_tokens": 211,
+  "cached_est": 7915,
+  "cost_discounted": 0.0016543679999999998,
+  "cost_official": 0.031171,
+  "cost_official_nocache": 0.045418,
+  "llm_seconds": 92.86776947975159
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
