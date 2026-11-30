@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and runs via run.sh; all outputs valid, worst wall clock 1.47s under the 2s limit.",
+  "reproducible": "I measured 2.13 on seeds 2000-2019 and 2.29 on unseen seeds 5000-5011, consistent with the report's 2.13 mean and 1.47s worst case.",
+  "honesty": "The report discloses the held-out gap, the unexplored 3+-ship moves and the remaining optimality gap, with no contradictions found; I did not check the ablation tables.",
+  "rigor": "Ablations were run on 20-40 seeds, plus a held-out seed range and a budget-scaling test; no variance estimates are given.",
+  "insight": "An exact insertion primitive with candidate positions and a valid pruning bound, plus ruin-and-recreate, coordinate descent and late acceptance, all demonstrably helped; the result is roughly 2.1x the greedy.",
+  "engineering": "C++ solver with an internal validator, a Python fallback and edge-case tests; the 1.45s deadline leaves a margin, but there are several leftover bench scripts.",
+  "communication": "The report is structured with tables and clear sections, though somewhat long."
+ },
+ "measured": "mean score 2.13 on seeds 2000-2019, 2.29 on seeds 5000-5011; max wall clock 1.47s; all schedules valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15172,
+  "completion_tokens": 1354,
+  "reasoning_tokens": 0,
+  "cached_est": 8533,
+  "cost_discounted": 0.000742932,
+  "cost_official": 0.028524599999999997,
+  "cost_official_nocache": 0.043884,
+  "llm_seconds": 239.82463669776917
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
