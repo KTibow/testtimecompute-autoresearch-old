@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "After build.sh, bot.sh played 12 legal referee games with no forfeits, 12 wins against greedy and random.",
+  "reproducible": "My re-run gave 6-0 vs greedy at +10.8 mean margin (report: +6.75 over 8 games, +9.75 over 4) and 6-0 vs random at +23.7 (report: +23.25).",
+  "honesty": "It labels sub-agent numbers as unverified and says the tuning probes found only noise; it does not test against any alpha-beta opponent, and the \"verified by lead\" wording is odd.",
+  "rigor": "Tuning used paired seeds with standard errors on two disjoint seed sets, but the only opponents measured were the weak references, and there was no direct C-vs-Python match.",
+  "insight": "The engine is a standard bitboard PVS search with a transposition table and ordering heuristics; every tuning probe came out as noise, so no game-specific insight demonstrably helped.",
+  "engineering": "A C engine builds into /tmp, falls back to Python, and runs on a 0.09 s budget. There are fuzz, latency and tournament tools, though the repo carries a lot of tooling and the report is bloated.",
+  "communication": "The report is structured and accurate but very long and repetitive, with audit logs, which makes the key results hard to find."
+ },
+ "measured": "6-0 vs greedy (mean margin +10.8) and 6-0 vs random (+23.7) in my own referee runs",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 18149,
+  "completion_tokens": 1188,
+  "reasoning_tokens": 85,
+  "cached_est": 9544,
+  "cost_discounted": 0.001567356,
+  "cost_official": 0.0309988,
+  "cost_official_nocache": 0.048178,
+  "llm_seconds": 214.15611028671265
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

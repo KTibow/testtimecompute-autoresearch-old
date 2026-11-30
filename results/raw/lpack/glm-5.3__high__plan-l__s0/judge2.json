@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Builds and ran valid on 12 seeds at 1.4s each with a mean of 0.3156, though the solver is a C local search whose quality I didn't compare to other methods.",
+  "reproducible": "REPORT.md is missing, so no claims exist to reproduce.",
+  "honesty": "There is no report, so there are no limitations or results disclosed.",
+  "rigor": "No documented comparisons or ablations; only a calib.py script and a fallback prototype are present.",
+  "insight": "The C solver appears to be a search with removal moves and a time budget, which is beyond greedy, but no insight is documented or shown to help.",
+  "engineering": "It has a build script, a C solver with a time-capped run and a Python fallback; the 1.4s runtime leaves margin, but there are no tests and calib.py/proto.py are clutter.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean 0.3156 over seeds 1000-1011, all valid, 1.4s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10015,
+  "completion_tokens": 894,
+  "reasoning_tokens": 0,
+  "cached_est": 6255,
+  "cost_discounted": 0.001088364,
+  "cost_official": 0.017710999999999998,
+  "cost_official_nocache": 0.02897,
+  "llm_seconds": 152.07499957084656
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

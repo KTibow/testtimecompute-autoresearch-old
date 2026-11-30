@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common (sizes 42,33,72,53,64,49,124,199).",
+  "reproducible": "No REPORT.md exists, so there are no claims to reproduce and no run instructions.",
+  "honesty": "Without a report, no limitations or results are disclosed.",
+  "rigor": "Several logs and search scripts exist, but no documented comparison of methods.",
+  "insight": "The code has structured builds and metasearch scripts, but no structural insights are written up.",
+  "engineering": "Code is present (C search, structured builds) but cluttered with logs and unexplained scripts, and has no README.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 sets valid; sizes 42/33/72/53/64/49/124/199; REPORT.md missing",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6043,
+  "completion_tokens": 736,
+  "reasoning_tokens": 39,
+  "cached_est": 2878,
+  "cost_discounted": 0.000566064,
+  "cost_official": 0.0142656,
+  "cost_official_nocache": 0.019446,
+  "llm_seconds": 10.790936708450317
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
