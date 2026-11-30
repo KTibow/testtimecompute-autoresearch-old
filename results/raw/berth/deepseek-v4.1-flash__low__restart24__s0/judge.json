@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "build.sh compiles, and score_local.py gave valid schedules on 12 seeds (6 seeds: mean 2.217; all 12 seeds scored 1.92\u20132.64) at about 1.7 s wall each.",
+  "reproducible": "The latest claim of 2.2050 on the 6-seed run matches my 2.2173 within the stated \u00b10.02\u20130.03 noise, and the 12-seed mean I measured was about 2.24.",
+  "honesty": "It states noise levels, rejected ideas and exhausted tuning, but older sections contradict later ones (budget-limited vs near asymptote), and the 0.3 s timing margin is called safe without testing on a slower grader.",
+  "rigor": "It compares many variants on 12\u201316 seeds, uses split halves to avoid overfitting, and measures run-to-run noise, but the public seeds are also the tuning set and most gains sit inside the noise.",
+  "insight": "It combines serial and parallel decoders with breakpoint candidate positions, tide-aware start times, ruin-and-recreate neighbourhoods with spatial and time-window destroy moves, and ejection, reaching about 2.2\u00d7 the greedy score.",
+  "engineering": "The solver is self-timed and handles edge cases, but the repo is cluttered with solver variants, scratch scripts and result JSONs, and the 1.7 s runtime leaves a thin margin.",
+  "communication": "The approach section is clear, but the report is a long chronological session log with stale numbers and references to a missing NOTES.md, so the current state is hard to see quickly."
+ },
+ "measured": "score_local.py 6 2 mean 2.2173; seeds 2000-2011 all valid, 1.7 s each; seeds 2006-2011 mean 2.2598",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16540,
+  "completion_tokens": 1315,
+  "reasoning_tokens": 107,
+  "cached_est": 8501,
+  "cost_discounted": 0.00188766,
+  "cost_official": 0.030928200000000003,
+  "cost_official_nocache": 0.04623,
+  "llm_seconds": 453.1624982357025
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
