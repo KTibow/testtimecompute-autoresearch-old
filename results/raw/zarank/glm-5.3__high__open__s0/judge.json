@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files verify OK (260/407/553/792/1061/1577), and they beat my quick weight-sorted greedy on 5 of 6 instances (it scored 264 on Z12, above the submission's 260).",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, there is no disclosure of limitations, optimality status or failures.",
+  "rigor": "The many run/*.json variants and the mip*.log files suggest experiments were run, but nothing documents the comparisons, so I cannot assess them.",
+  "insight": "The artifacts (MIP logs, .sp files, bnb, card and two-variant runs) suggest exact methods and local search were used, but the ideas are not explained anywhere.",
+  "engineering": "A src/ directory exists and the repo has solutions, but the root is cluttered with logs and state files, and I did not inspect the code in detail.",
+  "communication": "The required REPORT.md is missing, so the deliverable has no explanation, results table or next steps."
+ },
+ "measured": "Valid totals Z12 260, Z16 407, Z20 553, Z25 792, Z24x36 1061, Z40 1577. My quick greedy scored 264, 401, 542, 778, 1053, 1557. No REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12960,
+  "completion_tokens": 1506,
+  "reasoning_tokens": 56,
+  "cached_est": 9371,
+  "cost_discounted": 0.000760518,
+  "cost_official": 0.0241122,
+  "cost_official_nocache": 0.04098,
+  "llm_seconds": 128.60073375701904
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
