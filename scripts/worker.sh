@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 which bwrap >/dev/null || (apt-get update -qq && apt-get install -y -qq bubblewrap)
 python3 -c "import scipy,networkx,sympy,pandas" 2>/dev/null || pip install -q numpy scipy sympy networkx pandas
 mkdir -p runs
+case "$1" in *g2[0-9][0-9].txt) export TTC_RPM=14;; esac   # late helper shards run at a lower request rate
 python3 -u -m ttc.runner --cells "$1" --par "${2:-6}" >> runs/worker.log 2>&1 &
 RUNNER=$!
 sync_results() {
