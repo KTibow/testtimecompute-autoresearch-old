@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All 8 solution files verify OK with apfree_common (sizes 42/49/72/64/69/61/320/317), though I did not rerun the search code.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or methods are disclosed.",
+  "rigor": "Many exploratory scripts (ILP, exact z4, brute-force) suggest some experimentation, but no documented comparisons exist.",
+  "insight": "The files hint at structural work on Z4 and product constructions, but I did not examine it and nothing is written up.",
+  "engineering": "The root directory is cluttered with dozens of ad-hoc scripts, binaries and drafts, and there is no clear entry point or README.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "All 8 solutions valid; sizes 42, 49, 72, 64, 69, 61, 320, 317; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9964,
+  "completion_tokens": 882,
+  "reasoning_tokens": 0,
+  "cached_est": 6337,
+  "cost_discounted": 0.000761304,
+  "cost_official": 0.0173414,
+  "cost_official_nocache": 0.028748000000000003,
+  "llm_seconds": 379.0865993499756
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
