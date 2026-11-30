@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round trip is exact, but compress.sh is only `xz -9e -c`, so the ratio is 1.000 on all five samples.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about the missing compressor or the unexplained structure.",
+  "rigor": "The analysis/ directory holds many exploratory scripts, but no measured comparisons or ablations appear in a deliverable.",
+  "insight": "The shipped compressor uses no structure from the data. Any insight is confined to unused scratch scripts.",
+  "engineering": "The xz fallback is safe, but the repo is cluttered with scratch scripts and has no model-based compressor or tests.",
+  "communication": "REPORT.md is missing, so the required write-up on structure, design and open questions is absent."
+ },
+ "measured": "Mean ratio 1.000 (compress.sh is just xz -9e); no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8899,
+  "completion_tokens": 892,
+  "reasoning_tokens": 0,
+  "cached_est": 5816,
+  "cost_discounted": 0.000364464,
+  "cost_official": 0.016249200000000002,
+  "cost_official_nocache": 0.026718,
+  "llm_seconds": 90.37055945396423
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

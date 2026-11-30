@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six solution files pass heil_common.verify with strong values (0.0804, 0.0460, 0.02758, 0.02058, 0.01400, 0.00853).",
+  "reproducible": "The n=7 to 13 table values match what I measured, but the n=16 (0.01135) and n=20 (0.006855) rows are stale: the solutions score 0.01400 and 0.00853.",
+  "honesty": "The report's headline table and \"sum = 0.1927\" understate the shipped solutions for n=16 and n=20, and it says nothing about the alt/, campaign/ and methods/ directories that produced them; the failure to update is not flagged.",
+  "rigor": "It compares general and symmetric search at equal budgets, reports tight-triangle counts and a random-search reference, and has many benchmark scripts, but I did not see multi-seed statistics.",
+  "insight": "It exploits the diagonal symmetry (a gain of up to 47% at n=20), uses an arm-box parameterisation, and polishes with max-min LPs; it also reports on tight triangles and boundary points.",
+  "engineering": "tools/ has a clear library, driver, merge and check scripts, but there is clutter and duplication across alt/, campaign/, methods/ and results/ (including a compiled .so), and the REPORT describes only tools/.",
+  "communication": "The report is well structured and detailed but partly stale and inconsistent with the final solutions, and it is verbose."
+ },
+ "measured": "Verifier output: n=7 0.080360, n=9 0.045996, n=11 0.027577, n=13 0.020577, n=16 0.014002, n=20 0.008528 (all ok); the REPORT table gives lower values for n=16 and n=20",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15864,
+  "completion_tokens": 1263,
+  "reasoning_tokens": 166,
+  "cached_est": 7966,
+  "cost_discounted": 0.0007823699999999999,
+  "cost_official": 0.030019199999999996,
+  "cost_official_nocache": 0.044358,
+  "llm_seconds": 207.4839267730713
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
