@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "bot.sh ran through the referee with a C++ engine and a fallback. It won 4/4 against ref_greedy (mean margin +8) and 2/2 against ref_random, with no forfeits.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or results.",
+  "rigor": "The dev/ directory holds many experiment programs (tourney, paired, evalsweep), which suggests real experimentation. None of it is summarised or backed by a written measurement, and I did not run it.",
+  "insight": "The code history (poly v1 to v3 hybrid, tuned evaluation, hash and timing experiments) hints at a non-trivial search engine. Without a report, none of the insight is communicated or checkable.",
+  "engineering": "bot.sh runs a smoke test on the engine and falls back to a Python bot, and build.sh compiles the engine. The tree is cluttered with old poly_v*.hpp files, binaries and dozens of dev tools.",
+  "communication": "The required REPORT.md does not exist."
+ },
+ "measured": "Over 4 games against ref_greedy the bot won 4/4 with mean margin +8; against ref_random it won 2/2 with mean margin +36. REPORT.md is absent.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13346,
+  "completion_tokens": 1131,
+  "reasoning_tokens": 0,
+  "cached_est": 7680,
+  "cost_discounted": 0.00148686,
+  "cost_official": 0.024177999999999998,
+  "cost_official_nocache": 0.038002,
+  "llm_seconds": 289.3359885215759
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
