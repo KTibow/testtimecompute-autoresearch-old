@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Round-trips are exact and fast with a safe fallback, but every sample falls back to LZMA, so the score is 1.001, which is the same as plain xz.",
+  "reproducible": "I re-ran check_local.py and got the per-file sizes and the 1.001 mean exactly as REPORT.md's table says.",
+  "honesty": "The report states plainly that the structured model does not beat LZMA and the fallback is used on every sample, and it labels the ~3.8\u00d7 figure as an estimate.",
+  "rigor": "The checksum hypotheses and field entropies were tested widely (hashes, CRCs, an affine GF(2) check), but the structured codec was never debugged or ablated, so the report has no measured gain from any modelling idea.",
+  "insight": "It found real structure (per-device periodic timestamps, seq +1, a noisy F/C relation, load/C regression, Markov states), but none of it improves the delivered output.",
+  "engineering": "The single code path for both directions and the in-process round-trip check before choosing the mode are sound, but the codec output is larger than LZMA, and the tree has a lot of scratch ana/ scripts.",
+  "communication": "The report is clear and well organised, with a grammar table, a design list and a candid status section, but it has no per-idea measured gains."
+ },
+ "measured": "mean ratio 1.001 vs xz -9e on the 5 samples (round trips OK, ~0.5s each)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13502,
+  "completion_tokens": 1045,
+  "reasoning_tokens": 24,
+  "cached_est": 7079,
+  "cost_discounted": 0.001509816,
+  "cost_official": 0.0247118,
+  "cost_official_nocache": 0.037454,
+  "llm_seconds": 572.7966151237488
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

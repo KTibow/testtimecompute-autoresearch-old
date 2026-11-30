@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "Round trips pass on all 5 samples and on empty, tiny and non-matching input, in about 1.5 s per file, with a mean ratio of 2.33 against xz.",
+  "reproducible": "REPORT.md's results table says every file scores ratio 1.000 (for example sample1 at 72111 bytes), but the actual run gives 2.33 (sample1 at 32135 bytes). The report is stale and its numbers don't match the delivered code.",
+  "honesty": "The report is candid about the unexplained checksum, but it describes a version that is just xz-equivalent and says the next step is a range coder, which contradicts the code and results. It also cites a NOTES.md that doesn't exist.",
+  "rigor": "The checksum search covered many CRC and hash variants, and the report has a per-stream cost table. There are no ablations for the final model and no held-out or variant-file testing.",
+  "insight": "It found that F is derived from C with a small residual, that seq is a per-device counter, that fw is constant per device, and that state and temperature are correlated per device. It did not crack chk, and the modelling stays at LZMA over split streams.",
+  "engineering": "The compressor verifies its own output and falls back to plain xz when parsing fails, and it is fast and stdlib-only. The repo is cluttered with work/ experiment scripts, tools/ binaries and __pycache__.",
+  "communication": "REPORT.md is well structured, but the results section and its interpretation are wrong for the shipped code, which would mislead a reader."
+ },
+ "measured": "Mean ratio versus xz -9e is 2.332 across the 5 samples (check_local.py), with all round trips OK. REPORT.md claims 1.000.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14341,
+  "completion_tokens": 1422,
+  "reasoning_tokens": 107,
+  "cached_est": 8241,
+  "cost_discounted": 0.00200658,
+  "cost_official": 0.0280682,
+  "cost_official_nocache": 0.042901999999999996,
+  "llm_seconds": 554.5570287704468
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
