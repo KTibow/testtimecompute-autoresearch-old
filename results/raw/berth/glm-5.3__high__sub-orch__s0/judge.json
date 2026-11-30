@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Build and run.sh work; 10 public seeds all valid, mean 2.19x greedy, 1.4s each (0.6s margin).",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "There are traces of tuning scripts (sweep2.py, tune_tmp.py) and several solver versions, but no documented comparisons.",
+  "insight": "The solver doubles greedy performance, which suggests a real local search, but the approach is undocumented and I did not inspect it.",
+  "engineering": "It has a Python fallback and a defensive time budget, but the tree is cluttered with solver2\u20135 variants, binaries and tmp scripts.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean score 2.188 over seeds 2000-2009, about 1.4s per instance, all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11021,
+  "completion_tokens": 862,
+  "reasoning_tokens": 0,
+  "cached_est": 6793,
+  "cost_discounted": 0.001102612,
+  "cost_official": 0.0184346,
+  "cost_official_nocache": 0.030662000000000002,
+  "llm_seconds": 292.85383200645447
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

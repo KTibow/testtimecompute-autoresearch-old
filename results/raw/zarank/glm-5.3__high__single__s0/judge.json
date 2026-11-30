@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solutions verify OK with zar_common (268/435/597/864/1125/1681), beating the repo's own greedy (265/417/581/818/1071/1604).",
+  "reproducible": "There is no REPORT.md and so no claims to check; run.py does warm-start from existing solutions and uses seeds, but no recorded commands or settings.",
+  "honesty": "Nothing is documented, so limitations and the lack of bounds or optimality claims are never disclosed; nothing is overstated, but the required report is missing.",
+  "rigor": "No comparison of methods, ablations, exact results or bounds are recorded; only a greedy baseline and an SA/LNS engine are visible in the code.",
+  "insight": "The C engine combines penalised SA with exact row/column max-weight refill LNS, which is reasonable and beats greedy by about 3-5%. There is no use of finite-geometry constructions and no bounds.",
+  "engineering": "The code is compact and the runner only overwrites a solution after verification, but the tree contains a compiled binary, stray out.txt and no build instructions or tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Totals 268/435/597/864/1125/1681, all verified OK; about 1.04x the repo's own greedy per instance; REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13004,
+  "completion_tokens": 1165,
+  "reasoning_tokens": 30,
+  "cached_est": 8663,
+  "cost_discounted": 0.0013641600000000001,
+  "cost_official": 0.022064600000000004,
+  "cost_official_nocache": 0.037658,
+  "llm_seconds": 88.54268789291382
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
