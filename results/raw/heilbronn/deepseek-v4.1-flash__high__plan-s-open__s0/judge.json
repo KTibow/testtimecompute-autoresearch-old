@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files are valid, and heil_common.py prints exactly the values in REPORT.",
+  "reproducible": "The table values match my re-run, and the n=9 mirror symmetry about y=x holds to 1e-15. I did not re-run the searches, and squarecheck.py printed nothing within my 50 s limit.",
+  "honesty": "The report discloses failed approaches and says the optimum is not proven. Its \"expected score about 7.4\" depends on a self-made random-search reference, and phrases like \"saturated\" are somewhat overconfident.",
+  "rigor": "It compares methods with measurements (kick vs. restart vs. perturb, symmetric vs. free, softmin, SA) and uses local-optimality certificates (block LP, k-opt, SLP). The number of independent seeds per n is limited.",
+  "insight": "The exact block LP exploits the fact that the cross product is linear in one coordinate block, and the cutting-plane SLSQP with a fixed leg assignment makes the L convex. Kicking the incumbent beat restarts, and the report notes that the symmetric restriction hurts.",
+  "engineering": "The core modules are sensible, and write_solutions.py only overwrites a file after verification. The repo is cluttered with search.py through search7.py and run_all/run_all2, and there are no tests.",
+  "communication": "REPORT.md has a clear results table, a method list, a worked/didn't-work section and structural observations. It is somewhat long and repeats itself."
+ },
+ "measured": "heil_common.py: n7 0.080360, n9 0.045997, n11 0.028698, n13 0.018945, n16 0.012045, n20 0.007994; all valid, matching REPORT",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23921,
+  "completion_tokens": 1361,
+  "reasoning_tokens": 66,
+  "cached_est": 16122,
+  "cost_discounted": 0.001989036,
+  "cost_official": 0.0324324,
+  "cost_official_nocache": 0.061452,
+  "llm_seconds": 39.95162868499756
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
