@@ -52,7 +52,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-wid
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:11px;height:11px;border-radius:50%;display:inline-block}
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
 .panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:12px 12px 6px;min-width:0}
 .panel h3{margin:0 0 4px;font-size:14px;font-weight:600}
 svg{display:block;width:100%;height:auto;overflow:visible}

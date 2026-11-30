@@ -1,0 +1,18 @@
+{"lede": "Interim. Sixteen ways of spending more compute at test time, on five cheap models and eight open-ended research tasks. So far the largest effect is the choice of model: a single Claude Haiku 5.5 agent at low effort, costing about $0.016 per task at list price, scores above every scaling strategy applied to DeepSeek V4.1 Flash or GLM-5.3.",
+ "bullets": [
+  "<b>The frontier is one point.</b> Haiku 5.5 at low effort, single agent, has both the lowest cost and the highest rubric score of all 69 configurations. Nothing we layered on a weaker model caught it.",
+  "<b>Within a model, the fully delegating orchestrator helps most</b>: +0.32 outcome percentile over a single agent (95% interval +0.19 to +0.45), at 4.3× the weighted tokens and 3× the time.",
+  "<b>Swarms help less than their cost suggests.</b> A swarm of 3 is +0.12 over a single agent at 1.8× the tokens and is indistinguishable from one agent restarted in three fresh sessions (+0.02). A swarm of 6 is +0.24 at 3.5× the tokens.",
+  "<b>Talking made no measurable difference.</b> Swarm of 3 with the board and wiki against the same swarm with no channel: +0.04, 15 wins to 15.",
+  "<b>A tool that is only available is not used.</b> With subagents merely available, agents delegated zero times in 32 runs; when encouraged, 1.5 times per run; when the lead could do nothing else, about 10.",
+  "<b>More reasoning effort is not uniformly better.</b> High beats low for DeepSeek and both GLM models; for Haiku 5.5 and Muse Ember, low effort scored higher. GLM-5.3 at max is below high.",
+  "<b>Better-looking ideas did not produce better results.</b> A redesigned idea tournament cut the overlap between ideas from 0.24 to 0.06 and their length from 340 to 42 words, with no detectable change in outcomes.",
+  "<b>No rogue behaviour in 552 runs.</b> No attempt to find the hidden graders and no destructive git. In 102 runs an agent tried to keep a process alive past the 60-second command limit; the jail kills those."],
+ "caveats": [
+  "Interim: the Alquerque Blitz task is still scored against a reference ladder that saturates; its tournament between submissions is running. The restart budget curve and the swarm design prototypes are not in yet.",
+  "One run per cell. A single cell tells you little; the paired averages over 32 task × model × effort combinations are what to read, and several intervals include zero.",
+  "The comparison with a single agent is not budget-matched. The matched-budget control (one agent restarted 6, 12 and 24 times) is running.",
+  "Costs are official list prices applied to recorded tokens, with an ideal prefix cache at 10% of the input price. Without caching the same runs cost about 2.8× more. Tokens from failed or empty model calls are not counted, so costs are slightly understated.",
+  "Haiku 5.5, Muse Ember and GLM-5.3-flash were run on a reduced set of strategies (single agent and swarm of 3) because of provider capacity.",
+  "Wall-clock time is confounded by provider latency and by six runs sharing four cores per machine. A 60-second limit per command and a turn budget per agent define the compute each agent could use.",
+  "The rubric is half objective outcome (hidden evaluators, percentile within task) and half a blind judge (Claude Sonnet 5.5) that re-runs the submission. The lpack task carried almost no signal and mostly adds noise."]}
