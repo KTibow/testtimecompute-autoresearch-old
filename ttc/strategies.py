@@ -28,6 +28,13 @@ class _As:
 RELAY_HINTS = "Keep NOTES.md current as you go (state, measured scores, dead ends, best next step) and commit working improvements as soon as you have them."
 PUSH = "[harness] Noted. The session continues. Look at NOTES.md and your measured scores, then keep improving the result; if the scores have stopped improving, try a structurally different approach."
 
+def _core(spec, turns):
+    """System prompt of a full agent; open = no stated budget (the harness ceiling is far away and not announced)."""
+    sys = CORE.format(turns=turns)
+    if spec.get("open"):
+        sys = sys.replace(f"Budget: {turns} tool-using turns.", NO_BUDGET); assert NO_BUDGET in sys
+    return sys
+
 def single(ctx, spec):
     turns = spec.get("turns", 60)
     sys = CORE.format(turns=turns)
@@ -102,7 +109,8 @@ def plantool(ctx, spec):
               "are ranked by an Elo tournament of pairwise debates, and you get the top 3. They see the task but NOT your repository, so include "
               "relevant findings/measurements in the question. Use it for the initial strategy and whenever you are stuck or plateauing.",
               {"question": {"type": "string"}}, ["question"])
-    sys = CORE.format(turns=turns) + ("\nYou also have a `brainstorm` tool (an idea committee whose proposals are ranked by an Elo tournament). "
+    ctx.snap_every = spec.get("snap", 0)
+    sys = _core(spec, turns) + ("\nYou also have a `brainstorm` tool (an idea committee whose proposals are ranked by an Elo tournament). "
           "Your first action after reading the task files must be a `brainstorm` call for the overall strategy; call it again whenever progress stalls or you face a design decision with several plausible options.")
     Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
 
@@ -224,7 +232,8 @@ A planning committee broke the task into its {len(axes)} most consequential deci
 {ideas2.portfolio(ranked, axes)}
 
 How to use this: get the defaults working and committed first. Then work down the ranked bets: run a bet's quick check before investing in it, keep it only if your measurements confirm it, and drop it without regret otherwise. The committee could not run code: measurements beat rankings."""
-    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(prompt)
+    ctx.snap_every = spec.get("snap", 0)
+    Agent(ctx, "main", _core(spec, turns), max_turns=turns).loop(prompt)
 
 def plantool2(ctx, spec):
     turns = spec.get("turns", 40)
@@ -248,7 +257,8 @@ def plantool2(ctx, spec):
               {"decision": {"type": "string", "description": "the single decision you face, one or two sentences"},
                "current_approach": {"type": "string", "description": "what you do now / would do by default"},
                "findings": {"type": "string", "description": "relevant measurements and observations so far"}}, ["decision", "current_approach"])
-    sys = CORE.format(turns=turns) + ("\nYou also have a `brainstorm` tool (an idea committee: short competing options for ONE decision, ranked by an Elo tournament). "
+    ctx.snap_every = spec.get("snap", 0)
+    sys = _core(spec, turns) + ("\nYou also have a `brainstorm` tool (an idea committee: short competing options for ONE decision, ranked by an Elo tournament). "
           "Get a simple baseline working first, then call `brainstorm` on the decision that matters most for the score, and again when progress stalls. Test an option's quick check before investing in it.")
     Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
 

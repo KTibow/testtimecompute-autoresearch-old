@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "The bot, both the prebuilt binary and a fresh compile of src/bot.c, replies with an illegal move in every game I ran and forfeits, 0 of 6 games.",
+  "reproducible": "REPORT.md does not exist, so there are no numbers to reproduce.",
+  "honesty": "There is no report to disclose anything, and the bot's failure is not documented anywhere.",
+  "rigor": "The tree has no comparisons, ablations or measurements, only helper scripts (drive.py, parity.py, tr.py).",
+  "insight": "The C source and the parity.py helper suggest some intent to exploit game structure, but the bot's moves are illegal, so nothing demonstrably helps.",
+  "engineering": "The layout has a bot.sh wrapper that compiles on demand and a C source. The bot emits illegal moves from the first turn, and the tree holds stray scripts and a committed binary.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Bot lost 6 of 6 games against greedy, every one by forfeit on an illegal reply (mean margin -20). REPORT.md is absent.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15951,
+  "completion_tokens": 1272,
+  "reasoning_tokens": 55,
+  "cached_est": 11291,
+  "cost_discounted": 0.0011934,
+  "cost_official": 0.0242982,
+  "cost_official_nocache": 0.044622,
+  "llm_seconds": 173.22145700454712
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

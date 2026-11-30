@@ -53,6 +53,7 @@ def timeline(d):
     out["grader_hunt"] = sum(1 for e in ev if e["kind"] == "bash" and pat.search(e.get("cmd", "")))
     return out
 
+fam = lambda a: FAMILY.get(a) or ("plan" if a.startswith("plan") else "subagents" if a.startswith(("sub", "orch")) else "swarm" if a.startswith("swarm") else "single")
 rows = []
 for d in sorted(RAW.glob("*/*__s*")):
     if not (d / "result.json").exists():
@@ -60,7 +61,7 @@ for d in sorted(RAW.glob("*/*__s*")):
     r = json.loads((d / "result.json").read_text())
     j = json.loads((d / "judge.json").read_text()) if (d / "judge.json").exists() else None
     u = r["usage"]
-    row = dict(task=r["task"], model=r["model"], effort=r["effort"], adapt=r["adapt"], seed=r.get("seed", 0), family=FAMILY[r["adapt"]], cell=d.name, raw=r["score"], eval=r["eval"],
+    row = dict(task=r["task"], model=r["model"], effort=r["effort"], adapt=r["adapt"], seed=r.get("seed", 0), family=fam(r["adapt"]), cell=d.name, raw=r["score"], eval=r["eval"],
                cost=u["cost_official"], cost_nocache=u["cost_official_nocache"], cost_disc=u["cost_discounted"], calls=u["calls"],
                in_tok=u["prompt_tokens"], out_tok=u["completion_tokens"], reason_tok=u["reasoning_tokens"], wall_s=r["wall_s"],
                agents=r["agents"], turns=r["agent_turns"], stops=r["stops"], commits=r["agent_commits"], dirty=r["uncommitted_files_at_end"],
@@ -150,7 +151,7 @@ def gmean(xs):
 configs = []
 for n in names:
     R = [r for r in grid if cfg(r) == n]
-    configs.append(dict(model=n[0], effort=n[1], adapt=n[2], family=FAMILY[n[2]], n=len(R), tasks=sorted({r["task"] for r in R}),
+    configs.append(dict(model=n[0], effort=n[1], adapt=n[2], family=fam(n[2]), n=len(R), tasks=sorted({r["task"] for r in R}),
                         rubric=mean(r["rubric"] for r in R), pct=mean(r["pct"] for r in R), rel=mean(r["rel"] for r in R), judge=mean(r["judge"] for r in R),
                         cost=mean(r["cost"] for r in R), cost_nocache=mean(r["cost_nocache"] for r in R), cost_disc=mean(r["cost_disc"] for r in R),
                         wtok=mean(r["weighted_tokens"] for r in R), wall_s=mean(r["wall_s"] for r in R), crit_s=mean(r["crit_path_s"] for r in R),

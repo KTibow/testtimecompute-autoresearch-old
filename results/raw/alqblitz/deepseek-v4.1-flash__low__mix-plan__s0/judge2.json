@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "Using the provided referee, bot.sh lost 8 of 8 games to the random and greedy bots by timeout forfeit; the compiled engine replies \"ready\" but never returns a move.",
+  "reproducible": "There is no REPORT.md, so no numbers exist to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed, and the bot's failure to move is not mentioned anywhere.",
+  "rigor": "There is no REPORT.md, so no measured comparisons are documented; I only saw selfplay and match tooling in the tree.",
+  "insight": "engine.c is a C alpha-beta engine with pondering threads, but it does not work, so any search insight is not demonstrated.",
+  "engineering": "The tree includes a movegen validator and a Python fallback, but the main engine hangs on the first move and the directory is cluttered with binaries (probe, match, engine-bin).",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "0 wins out of 8 games (4 vs greedy, 4 vs random), all lost by timeout forfeit; the engine never replied with a move.",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 35903,
+  "completion_tokens": 1960,
+  "reasoning_tokens": 177,
+  "cached_est": 30613,
+  "cost_discounted": 0.00230646,
+  "cost_official": 0.0363026,
+  "cost_official_nocache": 0.091406,
+  "llm_seconds": 777.1464669704437
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

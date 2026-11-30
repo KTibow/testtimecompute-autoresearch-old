@@ -104,7 +104,7 @@ def one(d):
                 unit, commit = cache[cur], cur[:8]
             pts.append(dict(session=step, unit=unit, commit=commit, **acc(cs)))
         stops = res.get("stops") or {}
-        kind = "restart" if (restart or adapt == "relay") else "wall" if adapt in ("swarm3-open", "orch-open") else "session"
+        kind = "restart" if (restart or adapt == "relay") else "wall" if re.match(r"(swarm|orch|sub-).*-open$", adapt) else "session"
         if kind == "wall":      # a multi-agent run ended by itself unless any agent was cut off by the wall clock
             stops = {"deadline": 1} if "deadline" in stops else {"done": 1}
         out = dict(task=d.parent.name, model=model, effort=effort, adapt=adapt, kind=kind, wall_s=res.get("wall_s"), k=k, seed=seed, points=pts, stop=next(iter(stops), None))
@@ -116,8 +116,8 @@ def one(d):
         done[key] = out; OUT.write_text(json.dumps(done))
     return key, out
 
-PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|open-push|relay|plan-open|swarm3-open|orch-open)__s\d+")
-NEW = re.compile(r".+__(open|open-push|relay|plan-open|swarm3-open|orch-open)__s\d+")
+PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|open-push|relay|[a-z0-9-]+-open)__s\d+")
+NEW = re.compile(r".+__(open|open-push|relay|[a-z0-9-]+-open)__s\d+")
 ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["elo"] for t in ARENA if (ROOT / "results" / f"arena_{t}.json").exists()}
 cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
          and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]
