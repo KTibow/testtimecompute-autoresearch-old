@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round-trips all 5 samples at mean ratio 3.014 in under 0.5s; random, empty and altered inputs also round-trip through the fallback.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or unexplained parts.",
+  "rigor": "Many experiment scripts (search*, chk*, v1-v3) suggest alternatives were compared, but no results are documented.",
+  "insight": "The model.py docstring shows real structure was found (per-channel seq, jitter, temperature relaxation, F/load relations), giving 3x over xz.",
+  "engineering": "The code has a fallback and works, but the tree is cluttered with many scratch scripts and old versions.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "mean ratio 3.014 vs xz on the 5 samples; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9894,
+  "completion_tokens": 1092,
+  "reasoning_tokens": 46,
+  "cached_est": 6101,
+  "cost_discounted": 0.0011883852,
+  "cost_official": 0.0197262,
+  "cost_official_nocache": 0.030708,
+  "llm_seconds": 176.2114064693451
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
