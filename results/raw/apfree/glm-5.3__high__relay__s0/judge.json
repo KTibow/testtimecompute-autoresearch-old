@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common (sizes 42,49,72,70,68,57,320,256), well above my greedy8 baseline (38,31,48,45,62,45,109,190).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce; the rule says 0 with no report.",
+  "honesty": "There is no report, so no limitations, failures or provenance are disclosed.",
+  "rigor": "The many scripts (ILP, exact search, Z4 theory, Z8 lifts) suggest several methods were tried, but there is no documented comparison or ablation.",
+  "insight": "The code includes structured constructions (Z4 constructions, Z8 lifts, ovoid in 7^3, ILP) and results like K=256 and J=320 far above greedy suggest real structure was exploited, though I did not fully verify it.",
+  "engineering": "The tree is cluttered with many ad-hoc scripts, compiled binaries, a tmp dir and loose json files with no entry point or documentation, though a shared library and run1.sh exist.",
+  "communication": "The required REPORT.md is missing, so there is no table, method description or structural findings."
+ },
+ "measured": "All 8 solutions valid: sizes 42/49/72/70/68/57/320/256 vs greedy8 baseline 38/31/48/45/62/45/109/190; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11084,
+  "completion_tokens": 1180,
+  "reasoning_tokens": 63,
+  "cached_est": 6529,
+  "cost_discounted": 0.001069968,
+  "cost_official": 0.0222158,
+  "cost_official_nocache": 0.033968,
+  "llm_seconds": 167.19826245307922
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
