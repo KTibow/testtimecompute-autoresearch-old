@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and runs via run.sh. All 6 public seeds were valid at 1.8s each, with a mean score of 2.285 against the 1.0 greedy.",
+  "reproducible": "The official harness gave 2.285 against the reported \"e.g. 2.29\". An 8-seed block (2040\u20132047) gave 2.20, which fits the block variation in the report (2.27\u20132.39).",
+  "honesty": "Variance, the failed ideas and the timing margin are all disclosed. The per-seed table shows the final cost often worse than the \"initial\" cost (4136\u21924206), which the report does not discuss, so LNS value is partly unclear.",
+  "rigor": "Deterministic fixed-iteration A/B tests on 12\u201330 seeds, many ablations, and brute-force verification of the candidate set. Knobs were tuned on the same public seeds used for the reported results, with no held-out set.",
+  "insight": "The exact insertion decoder uses a region-based candidate set, a start-sorted earliest-start pass and tide-aware ruin modes. It scores more than twice the greedy. No bound or optimality gap is given.",
+  "engineering": "A single C++ solver with final independent validation, an FCFS fallback, a hard deadline and edge-case tests. The 0.24s margin under the 2s limit is slightly tight on a slower grader, and extra scripts (eval6.py, abtest.py) add some clutter.",
+  "communication": "The report is structured and clear, with tables of kept and rejected changes. It is long and carries a few slightly confusing remarks, such as the build fallback note and the \"initial\" column."
+ },
+ "measured": "Official score_local.py 6 2 gave MEAN 2.285, all valid at about 1.8s per instance. An 8-seed block from 2040 gave 2.20.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 25689,
+  "completion_tokens": 1642,
+  "reasoning_tokens": 333,
+  "cached_est": 17288,
+  "cost_discounted": 0.001130142,
+  "cost_official": 0.0366796,
+  "cost_official_nocache": 0.067798,
+  "llm_seconds": 129.6818470954895
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
