@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "run.sh compiles/runs the C solver; all 20 public seeds valid at 1.4s each, mean 0.3104.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "With no report, no limitations or results are disclosed.",
+  "rigor": "The research dir has bench, multiseed and sweep scripts, which suggests comparisons were run, but nothing documents them.",
+  "insight": "The C code has beam search and gravity compaction, which is more than a greedy baseline, but the approach is undocumented and I did not verify what drove the score.",
+  "engineering": "It uses a 1.4s time budget with a compile fallback, but research/ is cluttered with many prototypes and binaries.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3104 on 20 public seeds, all valid, 1.4s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10640,
+  "completion_tokens": 889,
+  "reasoning_tokens": 0,
+  "cached_est": 6336,
+  "cost_discounted": 0.000433896,
+  "cost_official": 0.0187652,
+  "cost_official_nocache": 0.03017,
+  "llm_seconds": 158.54265213012695
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
