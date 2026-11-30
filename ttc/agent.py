@@ -100,6 +100,8 @@ class Agent:
 
     def loop(self, prompt):
         self.msgs.append({"role": "user", "content": prompt})
+        if self.log.closed:                      # a later loop() call on the same agent (continue / next round)
+            self.log = open(self.ctx.logdir / f"agent_{self.name}.jsonl", "a")
         if len(self.msgs) == 2:
             self._log(self.msgs[0]); self._log(self.msgs[1])
         else:
@@ -108,6 +110,14 @@ class Agent:
         while True:
             if self.turns >= self.max_turns:
                 self.stop_reason = "max_turns"; break
+            pool = getattr(self.ctx, "pool", None)      # optional run-wide turn pool shared by all agents (equal-total-turn designs)
+            if pool is not None:
+                with self.ctx.lock:
+                    ok = pool["left"] > (0 if self.name == pool.get("lead") else pool.get("reserve", 0))
+                    if ok:
+                        pool["left"] -= 1
+                if not ok:
+                    self.stop_reason = "max_turns:pool"; break
             if time.time() > self.ctx.deadline:
                 self.stop_reason = "deadline"; break
             self._compact()
@@ -158,7 +168,7 @@ class Agent:
                 self.stop_reason = "done"; self._log(self.msgs[-1]); break
             note = []
             left = self.max_turns - self.turns
-            if left in (10, 4, 1) and self.max_turns < 300 and not getattr(self, "quiet", False) and not getattr(self.ctx, "no_countdown", False):
+            if left in (10, 4, 1) and (self.max_turns < 300 or getattr(self.ctx, "force_countdown", False)) and not getattr(self, "quiet", False) and not getattr(self.ctx, "no_countdown", False):
                 note.append(f"[harness] You have {left} turn(s) left. Make sure the deliverable works, commit, then call done.")
             if self.ctx.deadline - time.time() < 150:
                 note.append("[harness] Time is almost up: commit now and call done.")

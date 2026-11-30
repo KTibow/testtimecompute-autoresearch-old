@@ -13,11 +13,21 @@ for d in sorted((ROOT / "runs").glob("*/*__s*")):
     if not (out / "logs.tar.gz").exists():
         subprocess.run(["tar", "czf", str(out / "logs.tar.gz"), "-C", str(d), "logs"] + (["logs_judge"] if (d / "logs_judge").exists() else []), check=False)
     if not (out / "repo.tar.gz").exists():
-        # final repository incl. git history; skip files > 1 MB and build junk
-        big = subprocess.run(f"cd {d}/repo && find . -type f -size +1M", shell=True, capture_output=True, text=True).stdout.split()
+        # final repository incl. git history; skip working-tree files > 1 MB (not git objects) and build junk
+        big = subprocess.run(f"cd {d}/repo && find . -path ./.git -prune -o -type f -size +1M -print", shell=True, capture_output=True, text=True).stdout.split()
         ex = sum([["--exclude", b] for b in big + ["./target", "__pycache__"]], [])
         subprocess.run(["tar", "czf", str(out / "repo.tar.gz"), "-C", str(d)] + ex + ["repo"], check=False)
         if (out / "repo.tar.gz").stat().st_size > 3_000_000:
+            # large archives are loose git objects of near-identical snapshots: pack them with deltas and keep everything
+            (out / "repo.tar.gz").unlink()
+            subprocess.run(["git", "-c", "safe.directory=*", "-C", str(d / "repo"), "gc", "-q", "--prune=never"], check=False, capture_output=True)
+            subprocess.run(["tar", "czf", str(out / "repo.tar.gz"), "-C", str(d)] + ex + ["repo"], check=False)
+        if (out / "repo.tar.gz").stat().st_size > 40_000_000:
+            # still too large to commit: keep the git history and snapshots, drop the working-tree files (recoverable with git checkout)
+            (out / "repo.tar.gz").unlink()
+            subprocess.run(["tar", "czf", str(out / "repo.tar.gz"), "-C", str(d), "repo/.git"], check=False)
+            (out / "repo_git_only.txt").write_text("working tree omitted; restore with git checkout")
+        if (out / "repo.tar.gz").stat().st_size > 90_000_000:
             (out / "repo.tar.gz").unlink(); (out / "repo_too_large.txt").write_text("omitted")
     n += 1
 print("packed", n)

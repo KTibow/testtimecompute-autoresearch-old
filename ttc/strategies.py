@@ -13,11 +13,25 @@ Work iteratively: get a correct simple baseline committed early, measure with th
 
 NO_BUDGET = "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not."
 
+def _run_all(fn, n):
+    """Run fn(i) for i < n in threads; an exception in any of them is re-raised (a silent dead thread would look like a finished agent)."""
+    errs = []
+    def wrap(i):
+        try:
+            fn(i)
+        except Exception:
+            import traceback; errs.append(traceback.format_exc()[-1500:])
+    ths = [threading.Thread(target=wrap, args=(i,)) for i in range(n)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    if errs:
+        raise RuntimeError("agent thread crashed: " + errs[0])
+
 def task_prompt(ctx):
     return "<task>\n" + ctx.task_text + "\n</task>\n\nThe task files are already in /work. Begin."
 
 class _As:
     """View of a Ctx with a different model/effort (for mixed-model strategies); shares meter and events."""
+    snap_every = 0
     def __init__(self, ctx, model, effort):
         self.__dict__.update(ctx.__dict__); self._ctx = ctx; self.model, self.effort = model, effort
     def event(self, **kw):
@@ -131,11 +145,13 @@ DELEG = {
 
 def subagents(ctx, spec):
     level, turns, sub_turns = spec.get("level", "available"), spec.get("turns", 40), spec.get("sub_turns", 30)
+    if spec.get("pool"):       # equal-total-turn design: lead and subagents draw from one pool; the last `reserve` turns are the lead's
+        ctx.pool = dict(left=spec["pool"], lead="lead", reserve=spec.get("reserve", 0))
     n = {"k": 0}
     def delegate(args, agent):
         with ctx.lock:
             n["k"] += 1; k = n["k"]
-        if k > spec.get("max_subs", 12):
+        if k > spec.get("max_subs", 12) or (getattr(ctx, "pool", None) and ctx.pool["left"] <= 0):
             return "delegation budget exhausted."
         brief = str(args.get("task", ""))
         ssys = SUB_SYS.format(turns=sub_turns)
@@ -307,9 +323,11 @@ def swarm_iso(ctx, spec):
                         if leg == 0 else
                         "\nYou are building on top of a previous engineer's work: another engineer worked on this task before you, in this same private copy, and what it left is still here. Continue the task. "
                         "Read NOTES.md and `git log --stat | head -30` first. Its best version is saved; your job now is to BEAT it. If its last few measured scores did not improve, switch to a structurally different approach instead of tuning.")
-            Agent(sub, f"I{i + 1}" + (f"r{leg + 1}" if legs > 1 else ""), ISO_SYS.format(turns=per, n=n, lane=lane) + note, max_turns=per).loop(task_prompt(ctx))
-    ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
-    [t.start() for t in ths]; [t.join() for t in ths]
+            isys = ISO_SYS.format(turns=per, n=n, lane=lane) + note
+            if spec.get("open"):
+                isys = isys.replace(f"Budget: {per} tool-using turns.", NO_BUDGET); assert NO_BUDGET in isys
+            Agent(sub, f"I{i + 1}" + (f"r{leg + 1}" if legs > 1 else ""), isys, max_turns=per).loop(task_prompt(ctx))
+    _run_all(go, n)
     for i, d in enumerate(dirs):
         jail.run(d, "git add -A && git commit -qm 'end of attempt' 2>/dev/null; true")
         shutil.copytree(d, ctx.workdir / f"attempt{i + 1}", ignore=shutil.ignore_patterns(".git", "__pycache__", "target"))
@@ -372,4 +390,117 @@ def swarm2(ctx, spec):
     if time.time() < ctx.deadline:
         Agent(ctx, "closer", sys, max_turns=ct).loop(task_prompt(ctx))
 
-STRATEGIES = dict(swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
+ISLAND_SYS = CORE + """
+You are one of {n} engineers attempting this task INDEPENDENTLY, each in a private copy of the repository; you cannot contact the others. From time to time the harness measures every attempt with the task's local scorer and shows you the standings; a read-only copy of the leading attempt is then placed in peers/leader/ inside your repository (do not edit it; take from it whatever measures better than yours). At the end the best measured deliverable is kept, so keep your own deliverable runnable and committed at all times."""
+
+CHALLENGER = """
+You are replacing an engineer whose attempt was behind. Your repository is a copy of the LEADING attempt (its measured standing is in the first message below). Others keep refining that line of work, so do not repeat it: read its notes and REPORT.md, then look for what it has NOT explained or exploited. Treat every statement in its notes that something is impossible, random, irreducible or a dead end as unverified, and re-examine the most valuable of them from scratch with a different method. Keep the inherited deliverable working; replace it only with something that measures better."""
+
+def islands(ctx, spec):
+    """Population search with measured selection: n isolated attempts, synchronised rounds; after each round the harness scores every
+    attempt with the PUBLIC local scorer, shows standings, publishes the leader (per-item best where items are files) into peers/leader/,
+    and restarts the worst attempt from the leader with a fresh context. The final deliverable is the best measured one."""
+    import shutil
+    from . import pubscore
+    tid = ctx.logdir.parent.parent.name
+    n, rounds, per = spec.get("n", 3), spec.get("rounds", 4), spec.get("per", 28)
+    dirs, agents, gen, hist = [], [None] * n, [0] * n, []
+    def isys(extra=""):
+        s = ISLAND_SYS.format(turns=rounds * per, n=n).replace(f"Budget: {rounds * per} tool-using turns.", NO_BUDGET)
+        assert NO_BUDGET in s
+        return s + extra
+    for i in range(n):
+        d = ctx.workdir.parent / f"island{i + 1}"
+        shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
+    def mk(i, extra=""):
+        sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
+        a = Agent(sub, f"I{i + 1}" + (f"g{gen[i]}" if gen[i] else ""), isys(extra), max_turns=0); a.quiet = True
+        return a
+    agents = [mk(i) for i in range(n)]
+    msgs = [task_prompt(ctx)] * n
+    def copy_tree(src, dst):
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", "__pycache__", "target", "peers"))
+    def leader_tree(scores, best):
+        """Leading attempt; where items are separate files, each file from the attempt that scores best on it."""
+        lead = ctx.workdir.parent / "leader"; copy_tree(dirs[best], lead)
+        pat = pubscore.item_file(tid)
+        if pat:
+            for k in set().union(*[set(s) for s in scores]):
+                j = max(range(n), key=lambda j: scores[j].get(k, 0.0))
+                if scores[j].get(k, 0.0) > scores[best].get(k, 0.0) and (dirs[j] / pat.format(item=k)).exists():
+                    (lead / pat.format(item=k)).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(dirs[j] / pat.format(item=k), lead / pat.format(item=k))
+        return lead
+    def measure():
+        out = []
+        for d in dirs:
+            try:
+                out.append(pubscore.items(tid, d))
+            except Exception as e:
+                out.append({}); ctx.event(kind="pubscore_error", error=str(e)[:200])
+        return out
+    fmt = lambda s: ("no valid deliverable" if not s or max(s.values()) <= 0 else "mean %.4g over %d items [%s]" % (sum(s.values()) / len(s), len(s), ", ".join(f"{k}={v:.4g}" for k, v in sorted(s.items()))))
+    for r in range(rounds):
+        if time.time() > ctx.deadline:
+            break
+        def go(i):
+            time.sleep(i * 5 if r == 0 else 0)
+            agents[i].max_turns = agents[i].turns + per
+            agents[i].loop(msgs[i])
+        _run_all(go, n)
+        for d in dirs:
+            jail.run(d, "git add -A -- . ':!peers' 2>/dev/null; git commit -qm 'harness: checkpoint' 2>/dev/null; true", author="harness")
+        scores = measure(); rk = pubscore.rank(scores)
+        best = max(range(n), key=lambda j: rk[j]); worst = min(range(n), key=lambda j: rk[j])
+        rec = dict(round=r + 1, public=scores, rank=rk, best=best + 1, worst=worst + 1, reseeded=None, agents=[a.name for a in agents])
+        if spec.get("track_hidden", True):      # for the record only; never shown to the agents and never used for selection
+            try:
+                from .runner import evaluate
+                rec["hidden"] = [evaluate(tid, d).get("score", 0.0) for d in dirs]
+            except Exception as e:
+                rec["hidden_error"] = str(e)[:200]
+        if r == rounds - 1:
+            hist.append(rec); ctx.event(kind="island_round", **rec); break
+        lead = leader_tree(scores, best)
+        if rk[best] > 0 and rk[worst] < rk[best] and worst != best and spec.get("reseed", True):
+            # restart the worst attempt from the leader, with a fresh context
+            shutil.rmtree(dirs[worst]); shutil.copytree(lead, dirs[worst]); jail.git_init(dirs[worst])
+            gen[worst] += 1; rec["reseeded"] = worst + 1
+            agents[worst] = mk(worst, CHALLENGER); agents[worst].turns = 0
+            msgs[worst] = task_prompt(ctx) + f"\n\n[harness] Standing of the attempt you inherit, measured with the local scorer: {fmt(scores[best])}."
+        for i in range(n):
+            if rec["reseeded"] == i + 1:
+                continue
+            copy_tree(lead, dirs[i] / "peers" / "leader")
+            others = "; ".join(fmt(scores[j]) for j in range(n) if j != i)
+            msgs[i] = (f"[harness] Checkpoint. Measured with the task's local scorer, your attempt stands at: {fmt(scores[i])}. The other attempts: {others}. "
+                       "A read-only copy of the leading attempt (best per item where the deliverable is one file per item) is now in peers/leader/. Continue.")
+        hist.append(rec); ctx.event(kind="island_round", **rec)
+    (ctx.logdir / "islands.json").write_text(json.dumps(hist, indent=1))
+    # final deliverable: the best measured attempt (per-item best where items are files), installed in the root by the harness
+    scores = measure(); rk = pubscore.rank(scores); best = max(range(n), key=lambda j: rk[j])
+    lead = leader_tree(scores, best)
+    for p in lead.iterdir():
+        dst = ctx.workdir / p.name
+        if dst.exists():
+            shutil.rmtree(dst) if dst.is_dir() else dst.unlink()
+        shutil.copytree(p, dst) if p.is_dir() else shutil.copy(p, dst)
+    for i, d in enumerate(dirs):
+        jail.run(d, "git add -A -- . ':!peers' 2>/dev/null; git commit -qm 'end of attempt' 2>/dev/null; true", author="harness")
+        copy_tree(d, ctx.workdir / f"attempt{i + 1}")
+    jail.run(ctx.workdir, "git add -A && git commit -qm 'harness: best measured attempt installed' 2>&1 | tail -1", author="harness")
+    before = pubscore.rank([pubscore.items(tid, ctx.workdir)] + scores)[0] if scores else 0.0
+    st = spec.get("select_turns", 12)
+    if time.time() < ctx.deadline and st:
+        sel = CORE.format(turns=st) + f"""
+{n} engineers attempted this task independently; their final attempts are in attempt1/ ... attempt{n}/ (reference copies). The harness has already measured them with the local scorer and installed the best measured deliverable in the repository ROOT. You are the closer: do NOT start new research and do not change the root deliverable unless you measure a strictly better one among the attempts. Verify that the root deliverable obeys the interface contract and runs, write an accurate REPORT.md in the root (the measured table of all attempts, each attempt's approach in two lines, what was selected), commit, call done."""
+        Agent(ctx, "selector", sel, max_turns=st).loop(task_prompt(ctx))
+        jail.run(ctx.workdir, "git add -A && git commit -qm 'closer' 2>/dev/null; true", author="harness")
+        after = pubscore.rank([pubscore.items(tid, ctx.workdir)] + scores)[0] if scores else 0.0
+        if after < before - 1e-9:        # guard: the closer made the measured deliverable worse -> restore everything except REPORT.md
+            jail.run(ctx.workdir, "cp REPORT.md /tmp/R 2>/dev/null; git checkout -q HEAD~1 -- . 2>&1 | tail -1; cp /tmp/R REPORT.md 2>/dev/null; git add -A; git commit -qm 'harness: restored best measured deliverable' 2>&1 | tail -1", author="harness")
+            ctx.event(kind="guard_restore", before=before, after=after)
+
+STRATEGIES = dict(islands=islands, swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)

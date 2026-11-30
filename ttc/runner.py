@@ -53,6 +53,19 @@ ADAPTS = {
     "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end; every session runs (a `done` only ends that session)
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
+    # pre-registered swarm experiments (README "Pre-registered swarm experiments"); budget convention in the comment
+    "single-1344":   ("single",    dict(turns=1344, wall=26 * 3600, open=True, snap=10)),                                   # hidden ceiling 1344
+    "single-b336":   ("single",    dict(turns=336, wall=330 * 60, snap=10, countdown=True)),                                # STATED 336 with countdown
+    "swarm3-b112":   ("swarm",     dict(n=3, turns=112, closer_turns=8, tsnap=150, wall=330 * 60)),                         # STATED 112 each with countdown
+    "orch-336":      ("subagents", dict(level="orchestrator", turns=336, sub_turns=56, max_subs=40, open=True, tsnap=150, wall=330 * 60, pool=336)),  # hidden: lead and subagents share one pool of 336 turns, subagents cut at 56
+    "iso3-open":     ("swarm_iso", dict(n=3, turns=112, select_turns=12, open=True, wall=330 * 60)),                        # hidden 112 each; selector told 12
+    "islands3":      ("islands",   dict(n=3, rounds=4, per=28, select_turns=12, open=True, wall=330 * 60)),                 # hidden 4 x 28 each; closer told 12
+    # 20-turn smoke tests of the above (not analysed)
+    "smoke-islands": ("islands",   dict(n=3, rounds=2, per=10, select_turns=4, open=True, wall=40 * 60)),
+    "smoke-orch":    ("subagents", dict(level="orchestrator", turns=30, sub_turns=8, max_subs=40, open=True, tsnap=150, wall=40 * 60, pool=30)),
+    "smoke-iso":     ("swarm_iso", dict(n=3, turns=8, select_turns=4, open=True, wall=40 * 60)),
+    "smoke-b":       ("single",    dict(turns=20, wall=40 * 60, snap=10, countdown=True)),
+    "smoke-swarm":   ("swarm",     dict(n=3, turns=8, closer_turns=3, tsnap=150, wall=40 * 60)),
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
     "mix-plan":      ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40, planner=("glm-5.3", "high"))),
     "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),
@@ -87,7 +100,8 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     strat, spec = ADAPTS[adapt]
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
     ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
-    ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))    # runs without a stated budget get no "N turns left" warnings from any agent
+    ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))
+    ctx.force_countdown = bool(spec.get("countdown"))    # runs without a stated budget get no "N turns left" warnings from any agent
     t0, err = time.time(), None
     stop_snaps = threading.Event()
     if spec.get("tsnap"):                 # clock-driven snapshots of the shared working tree, for methods with several agents
@@ -117,7 +131,7 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     ends = [e for e in ctx.events if e["kind"] == "agent_end"]
     res = dict(task=tid, model=model, effort=effort, adapt=adapt, seed=seed, score=ev.get("score", 0.0), eval=ev,
                usage=meter.totals(), usage_by_role={k: summarize(v) for k, v in by_role.items()}, wall_s=wall,
-               agents=len(ends), agent_turns=sum(e["turns"] for e in ends), stops=collections.Counter(e["stop"].split(":")[0] for e in ends),
+               agents=len({e["agent"] for e in ends}), agent_turns=sum({e["agent"]: e["turns"] for e in ends}.values()), stops=collections.Counter(e["stop"].split(":")[0] for e in ends),
                uncommitted_files_at_end=dirty, agent_commits=ncommits, error=err,
                routes=collections.Counter(c["route"] for c in meter.calls), finished=time.time())
     (out / "result.json").write_text(json.dumps(res, indent=1))
