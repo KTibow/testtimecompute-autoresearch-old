@@ -88,7 +88,10 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 const D = __DATA__, F = D.F, $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const COL = {single: "var(--s-single)", plan: "var(--s-plan)", subagents: "var(--s-sub)", swarm: "var(--s-swarm)"};
-const FAM = {single: "one agent: solid = restarted with fresh memory, dashed = one continuous session", plan: "idea tournament", subagents: "subagents", swarm: "swarm"};
+const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one continuous session", plan: "idea tournament first", subagents: "subagents", swarm: "swarm"};
+const CV = {relay: {f: "single", name: "restarts", step: q => q.s + " session" + (q.s > 1 ? "s" : "")}, open: {f: "single", dash: "5 4", name: "one session", step: q => "turn " + q.s},
+ "plan-open": {f: "plan", name: "ideas first", step: q => "turn " + q.s}, "orch-open": {f: "subagents", name: "orchestrator", step: q => Math.round(q.s * 2.5) + " min in"}, "swarm3-open": {f: "swarm", name: "swarm of 3", step: q => Math.round(q.s * 2.5) + " min in"}};
+const curvesOf = (g, t) => Object.keys(CV).filter(a => g && g.methods && g.methods[a]).map(a => ({a, pts: t ? (g.methods[a].per_task[t] || []) : g.methods[a].overall}));
 const famOf = a => a.startsWith("plan") || a === "mix-plan" ? "plan" : a.startsWith("sub") || a === "mix-orch" ? "subagents" : (a.startsWith("swarm") || a.startsWith("iso") || ["lanes3","relay3x2","pull3"].includes(a)) ? "swarm" : "single";
 const NAME = {"single":"single","restart3":"restart ×3","restart6":"restart ×6","restart12":"restart ×12","restart24":"restart ×24","long6":"one long session, 84 turns","long12":"one long session, 168 turns",
  "plan-s":"ideas, small","plan-l":"ideas, large","plan-tool":"ideas as tool","plan2-s":"ideas v2, small","plan2-l":"ideas v2, large","plan2-tool":"ideas v2 as tool",
@@ -107,35 +110,36 @@ $("lg").innerHTML = Object.keys(FAM).map(f => `<span><i class="sw" style="backgr
 function scatter(id, pts, o = {}) {
   const svg = $(id); svg.innerHTML = ""; if (!pts.length) return;
   const W = o.W || 840, H = o.H || 460, L = 40, R = o.small ? 14 : 20, T = 12, B = 38; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const lx = pts.map(p => Math.log10(p.x)).concat((o.curve || []).concat(o.curve2 || []).map(c => Math.log10(c.x))), x0 = Math.min(...lx) - .08, x1 = Math.max(...lx) + (o.small ? .34 : .3);
-  const ally = pts.map(p => p.lo ?? p.y).concat(pts.map(p => p.hi ?? p.y), (o.curve || []).concat(o.curve2 || []).map(c => c.y)), y0 = o.y0 ?? Math.floor((Math.min(...ally) - .02) * 10) / 10, y1 = o.y1 ?? Math.ceil((Math.max(...ally) + .02) * 10) / 10;
-  const X = v => L + (Math.log10(v) - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
-  for (const t of [.02, .05, .1, .2, .5, 1, 2]) if (Math.log10(t) > x0 && Math.log10(t) < x1) { svg.appendChild(el("line", {x1: X(t), x2: X(t), y1: T, y2: H - B, stroke: "var(--container)"})); svg.appendChild(el("text", {x: X(t), y: H - B + 16, "text-anchor": "middle"}, fmt$(t))); }
+  const CVS = (o.curves || []).filter(c => c.pts.length), cpts = CVS.flatMap(c => c.pts);
+  const lx = pts.map(p => Math.log10(p.x)).concat(cpts.map(c => Math.log10(c.x))), x0 = Math.min(...lx) - .08, x1 = Math.max(...lx) + (o.small ? .12 : .3);
+  const ally = pts.map(p => p.lo ?? p.y).concat(pts.map(p => p.hi ?? p.y), cpts.map(c => c.y)), y0 = o.y0 ?? Math.floor((Math.min(...ally) - .02) * 10) / 10, y1 = o.y1 ?? Math.ceil((Math.max(...ally) + .02) * 10) / 10;
+  const X = v => L + (Math.log10(v) - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B), cl = v => Y(Math.max(y0, Math.min(y1, v)));
+  for (const t of [.005, .01, .02, .05, .1, .2, .5, 1, 2, 5]) if (Math.log10(t) > x0 && Math.log10(t) < x1) { svg.appendChild(el("line", {x1: X(t), x2: X(t), y1: T, y2: H - B, stroke: "var(--container)"})); svg.appendChild(el("text", {x: X(t), y: H - B + 16, "text-anchor": "middle"}, fmt$(t))); }
   const st = o.step || .1;
   for (let t = Math.ceil(y0 / st - 1e-9) * st; t <= y1 + 1e-9; t += st) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(o.dec ?? 1))); }
   if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, o.ylabel || "cost per task at list price"));
-  const cv = (o.curve || []).filter(c => Math.log10(c.x) >= x0 - 1e-9), MARK = [1, 3, 6, 12, 24];
-  for (const [C, op] of [[cv, .13], [(o.curve2 || []).filter(c => Math.log10(c.x) >= x0 - 1e-9), .09]]) { const Bd = C.filter(c => c.lo != null && c.hi != null && c.n > 1);
-    if (Bd.length > 1) svg.appendChild(el("polygon", {points: Bd.map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.hi)))}`).concat(Bd.slice().reverse().map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.lo)))}`)).join(" "), fill: "var(--s-single)", "fill-opacity": op, stroke: "none"})); }
-  if (cv.length > 1) { svg.appendChild(el("polyline", {points: cv.map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.y)))}`).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
-    for (const c of cv) { const big = MARK.includes(c.s), d = el("circle", {cx: X(c.x), cy: Y(Math.max(y0, Math.min(y1, c.y))), r: big ? 5 : 2.6, fill: big ? "var(--low)" : "var(--s-single)", stroke: "var(--s-single)", "stroke-width": big ? 2.5 : 0}); svg.appendChild(d);
-      if (big && (!o.small || [3, 6, 12].includes(c.s))) svg.appendChild(el("text", {x: X(c.x) + 8, y: Y(Math.max(y0, Math.min(y1, c.y))) + 15, class: "b"}, c.s === 1 ? "1 session" : "×" + c.s));
-      hover(d, `<b>one agent, ${c.s} fresh session${c.s > 1 ? "s" : ""}</b><br>${c.y.toFixed(o.dec ?? 2)} · ${fmt$(c.x)} per task<br>mean of ${c.n} run${c.n > 1 ? "s" : ""} · ${Math.round(c.min)} min`); } }
-  const c2 = (o.curve2 || []).filter(c => Math.log10(c.x) >= x0 - 1e-9), cl = v => Y(Math.max(y0, Math.min(y1, v)));
-  if (c2.length > 1) { svg.appendChild(el("polyline", {points: c2.map(c => `${X(c.x)},${cl(c.y)}`).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linejoin": "round"}));
-    for (const c of c2) { const d = el("circle", {cx: X(c.x), cy: cl(c.y), r: 3, fill: "var(--low)", stroke: "var(--s-single)", "stroke-width": 1.5}); svg.appendChild(d);
-      hover(d, `<b>one continuous session, ${c.s} turns</b><br>${c.y.toFixed(o.dec ?? 2)} · ${fmt$(c.x)} per task<br>mean of ${c.n} run${c.n > 1 ? "s" : ""} · ${Math.round(c.min)} min`); }
-    if (!o.small) { const e = c2[c2.length - 1]; svg.appendChild(el("text", {x: X(e.x) + 9, y: cl(e.y) - 8, class: "b"}, "one session, " + e.s + " turns")); } }
-  const boxes = pts.map(p => [X(p.x) - 8, Y(p.y) - 8, X(p.x) + 8, Y(p.y) + 8]).concat(cv.map(c => [X(c.x) - 5, Y(c.y) - 5, X(c.x) + 5, Y(c.y) + 5])), hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  const boxes = [], ends = [];
+  for (const c of CVS) { const S = CV[c.a], col = COL[S.f], Bd = c.pts.filter(q => q.lo != null && q.hi != null);
+    if (Bd.length > 1) svg.appendChild(el("polygon", {points: Bd.map(q => `${X(q.x)},${cl(q.hi)}`).concat(Bd.slice().reverse().map(q => `${X(q.x)},${cl(q.lo)}`)).join(" "), fill: col, "fill-opacity": .12, stroke: "none"})); }
+  for (const c of CVS) { const S = CV[c.a], col = COL[S.f];
+    svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: "var(--low)", "stroke-width": o.small ? 4 : 5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: col, "stroke-width": o.small ? 2 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", ...(S.dash ? {"stroke-dasharray": S.dash} : {})}));
+    for (const q of c.pts) { const d = el("circle", {cx: X(q.x), cy: cl(q.y), r: o.small ? 1.8 : 2.4, fill: col}); svg.appendChild(d); const h = el("circle", {cx: X(q.x), cy: cl(q.y), r: 7, fill: "transparent"}); svg.appendChild(h); boxes.push([X(q.x) - 4, cl(q.y) - 4, X(q.x) + 4, cl(q.y) + 4]);
+      hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""} · ${Math.round(q.min)} min`); }
+    const e = c.pts[c.pts.length - 1]; svg.appendChild(el("circle", {cx: X(e.x), cy: cl(e.y), r: o.small ? 3.2 : 4.5, fill: "var(--low)", stroke: col, "stroke-width": 2})); ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
+  if (!o.small) { ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
+    for (const [x, y, t] of ends) { svg.appendChild(el("text", {x, y, class: "b"}, t)); boxes.push([x, y - 11, x + t.length * 6.6, y + 3]); } }
+  const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
+  for (const p of pts) boxes.push([X(p.x) - 7, Y(p.y) - 7, X(p.x) + 7, Y(p.y) + 7]);
   for (const p of pts) if (p.lo != null) svg.appendChild(el("line", {x1: X(p.x), x2: X(p.x), y1: Y(p.hi), y2: Y(p.lo), stroke: COL[famOf(p.a)], "stroke-width": 1.5, "stroke-opacity": .4, "stroke-linecap": "round"}));
   const order = [...pts].sort((a, b) => (b.a.startsWith("restart") || b.a === "single" || b.a === "sub-orch") - (a.a.startsWith("restart") || a.a === "single" || a.a === "sub-orch") || b.y - a.y);
   for (const p of order) { const x = X(p.x), y = Y(p.y), c = COL[famOf(p.a)], key = p.a === "single" || p.a.startsWith("restart");
-    svg.appendChild(el("circle", {cx: x, cy: y, r: key ? 6.5 : 5.5, fill: c, stroke: "var(--low)", "stroke-width": 2}));
+    svg.appendChild(el("circle", {cx: x, cy: y, r: o.small ? 3.5 : 4.5, fill: c, "fill-opacity": .55, stroke: "var(--low)", "stroke-width": 1.5}));
     if (!o.small || o.label?.includes(p.a)) { const t = o.short ? ({restart3: "×3", restart6: "×6", restart12: "×12", iso3: "isolated + select"}[p.a] || nm(p.a)) : nm(p.a), w = t.length * 6.3 + 4;
       const cand = [[x + 10, y - 7, x + 10 + w, y + 7, "start", x + 10], [x - 10 - w, y - 7, x - 10, y + 7, "end", x - 10], [x - w / 2, y - 23, x + w / 2, y - 9, "middle", x], [x - w / 2, y + 9, x + w / 2, y + 23, "middle", x],
                     [x + 10, y - 19, x + 10 + w, y - 5, "start", x + 10], [x + 10, y + 5, x + 10 + w, y + 19, "start", x + 10]];
       const ok = cand.find(b => b[0] > L - 2 && b[2] < W - 2 && b[1] > T - 6 && !boxes.some(q => hit(b, q))) || cand[0];
-      boxes.push(ok.slice(0, 4)); svg.appendChild(el("text", {x: ok[5], y: ok[1] + 11, "text-anchor": ok[4], class: key || p.a === "sub-orch" ? "b" : "lab"}, t)); }
+      boxes.push(ok.slice(0, 4)); svg.appendChild(el("text", {x: ok[5], y: ok[1] + 11, "text-anchor": ok[4], class: "lab"}, t)); }
     const h = el("circle", {cx: x, cy: y, r: 13, fill: "transparent"}); svg.appendChild(h);
     hover(h, `<b>${nm(p.a)}</b><br>${p.y.toFixed(o.dec ?? 2)}${p.lo != null ? ` (${p.lo.toFixed(2)}–${p.hi.toFixed(2)})` : ""} · ${fmt$(p.x)} per task<br>${p.n} run${p.n > 1 ? "s" : ""}${p.min !== "–" ? " · " + p.min + " min" : ""}`); }
 }
@@ -143,8 +147,8 @@ const UNIT = {heilbronn: ["heilbronn", "smallest triangle, × random-search refe
 const KEY = ["single", "restart3", "restart6", "restart12", "sub-orch", "iso3"];
 for (const t of Object.keys(UNIT)) { const P = D.ptask[t] || []; if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${UNIT[t][0]} <span class="note" style="font-weight:400">· ${UNIT[t][1]}</span></h3><svg id="pA-${t}" role="img" aria-label="${t}: cost against result"></svg>`; $("pA").appendChild(d);
   const ys = P.map(p => p.y), s = UNIT[t][2], lo = Math.floor((Math.min(...ys) - s * .4) / s) * s, hi = Math.ceil((Math.max(...ys) + s * .4) / s) * s;
-  const Q = P.filter(p => !p.a.startsWith("restart") && !p.a.startsWith("long") && p.a !== "single" && p.a !== "open"), cvt = ((D.curves.proto || {}).per_task || {})[t] || [], cvt2 = ((D.curves["proto|session"] || {}).per_task || {})[t] || [];
-  scatter("pA-" + t, Q.map(p => ({...p, lo: Math.max(lo, p.lo), hi: Math.min(hi, p.hi)})), {small: true, short: true, W: 320, H: 300, label: ["sub-orch", "iso3", "swarm3"], step: s, dec: UNIT[t][3], y0: lo, y1: hi, curve: cvt, curve2: cvt2}); }
+  const Q = P.filter(p => !/^(restart|long|relay|open|plan-open|swarm3-open|orch-open)/.test(p.a) && p.a !== "single");
+  scatter("pA-" + t, Q.map(p => ({...p, lo: Math.max(lo, p.lo), hi: Math.min(hi, p.hi)})), {small: true, short: true, W: 320, H: 300, label: ["sub-orch", "iso3", "swarm3"], step: s, dec: UNIT[t][3], y0: lo, y1: hi, curves: curvesOf(D.curves.proto, t)}); }
 /* all eight tasks in their own units + the judge, one run per dot; setting switch */
 const TU = {lpack: "packed value / area", berth: "× better than greedy", polyharvest: "tournament Elo", alqblitz: "tournament Elo", apfree: "× greedy reference", heilbronn: "× random-search reference", zarank: "× greedy reference", logpress: "× better than xz"};
 const SETTINGS = [["deepseek-v4.1-flash", "high", "DeepSeek high"], ["deepseek-v4.1-flash", "low", "DeepSeek low"], ["glm-5.3", "high", "GLM-5.3 high"], ["glm-5.3", "low", "GLM-5.3 low"]];
@@ -152,14 +156,14 @@ let setting = 0;
 function nice(lo, hi) { const span = (hi - lo) || 1, raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw); return [st, Math.floor((lo - span * .08) / st) * st, Math.ceil((hi + span * .08) / st) * st, st >= 1 ? 0 : st >= .1 ? 1 : st >= .01 ? 2 : 3]; }
 function drawB() {
   const host = $("pB"); host.innerHTML = ""; const [m, e] = SETTINGS[setting], C = D.cells.filter(c => c.m === m && c.e === e);
-  const key = m + "|" + e, cvs = D.curves[key] || {per_task: {}, overall: []}, cv2 = D.curves[key + "|session"] || {per_task: {}, overall: []};
-  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => p.a !== "single"), {curve: cvs.overall, curve2: cv2.overall, dec: 2, ylabel: "cost per task at list price · outcome: mean over tasks of the normal-fit score (0–1)"});
-  const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t && !c.a.startsWith("restart") && c.a !== "single" && c.a !== "open").map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"})), cvs.per_task[t] || [], cv2.per_task[t] || []]);
+  const key = m + "|" + e, G = D.curves[key], SKIP = /^(restart|long|relay|open|plan-open|swarm3-open|orch-open)/;
+  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => p.a !== "single"), {curves: curvesOf(G), dec: 2, ylabel: `cost per task at list price · outcome: mean over ${G ? G.tasks.length : 8} tasks of the normal-fit score (0–1)`});
+  const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t && !SKIP.test(c.a) && c.a !== "single").map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"})), curvesOf(G, t)]);
   const by = {}; for (const c of C) if (c.j != null) (by[c.a] ||= []).push(c);
   panels.push(["judge", "blind judge, mean of 8 tasks (0–1)", Object.entries(by).filter(([a, v]) => v.length >= 8).map(([a, v]) => ({a, x: v.reduce((s, c) => s + c.x, 0) / v.length, y: v.reduce((s, c) => s + c.j, 0) / v.length, n: v.length, min: "–"}))]);
-  for (const [t, unit, P, cvt, cvt2] of panels) { if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${t} <span class="note" style="font-weight:400">· ${unit}</span></h3><svg id="pB-${t}" role="img" aria-label="${t}: cost against result"></svg>`; host.appendChild(d);
-    const ys = P.map(p => p.y).concat((cvt || []).filter(c => c.s >= 3).map(c => c.y)).sort((a, b) => a - b), q = ys[Math.floor(ys.length * .1)], [st, lo, hi, dec] = nice(Math.min(q, ys[Math.floor(ys.length / 2)]), ys[ys.length - 1]);
-    scatter("pB-" + t, P.map(p => ({...p, y: Math.max(lo, p.y)})), {small: true, short: true, W: 320, H: 250, label: ["sub-orch"], step: st, dec, y0: lo, y1: hi, curve: cvt || [], curve2: cvt2 || []}); }
+  for (const [t, unit, P, cvt] of panels) { if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${t} <span class="note" style="font-weight:400">· ${unit}</span></h3><svg id="pB-${t}" role="img" aria-label="${t}: cost against result"></svg>`; host.appendChild(d);
+    const ys = P.map(p => p.y).concat((cvt || []).flatMap(c => c.pts.slice(Math.min(2, c.pts.length - 1)).map(q => q.y))).sort((a, b) => a - b), q = ys[Math.floor(ys.length * .1)], [st, lo, hi, dec] = nice(Math.min(q, ys[Math.floor(ys.length / 2)]), ys[ys.length - 1]);
+    scatter("pB-" + t, P.map(p => ({...p, y: Math.max(lo, p.y)})), {small: true, short: true, W: 320, H: 250, label: [], step: st, dec, y0: lo, y1: hi, curves: cvt || []}); }
 }
 SETTINGS.forEach((x, i) => { const b = document.createElement("button"); b.textContent = x[2]; b.id = "set-" + i; b.setAttribute("aria-pressed", i === setting); b.onclick = () => { setting = i; document.querySelectorAll("#setting button").forEach(y => y.setAttribute("aria-pressed", y === b)); drawB(); }; $("setting").appendChild(b); });
 drawB();
