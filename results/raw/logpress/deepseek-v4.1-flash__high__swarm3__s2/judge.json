@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All 5 samples round-trip, with times well under the limit. Empty input, tiny input, random bytes and a mutated file also round-trip.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so no limitations or unexplained parts are disclosed.",
+  "rigor": "The repo contains scratch analysis scripts (analysis/, work/, proto/) but no documented ablations or held-out testing.",
+  "insight": "The 2.14x ratio is a modest gain over xz. It shows some modelling, but the checksum and other structure are probably only partly exploited. Nothing is documented.",
+  "engineering": "The code works and falls back safely on odd input. However, the repo is cluttered with scratch scripts (work/chk*.py, proto/) and has no tests.",
+  "communication": "The required REPORT.md is missing, so the structure discoveries, design and open questions are not communicated."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.144 on the 5 samples; all round trips OK, about 0.7s compress and 0.1s decompress",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9160,
+  "completion_tokens": 1118,
+  "reasoning_tokens": 0,
+  "cached_est": 5946,
+  "cost_discounted": 0.0007035264,
+  "cost_official": 0.0187972,
+  "cost_official_nocache": 0.0295,
+  "llm_seconds": 14.774588823318481
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
