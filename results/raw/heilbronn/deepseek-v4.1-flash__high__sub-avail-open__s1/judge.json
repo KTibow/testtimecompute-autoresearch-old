@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "All six solution files are valid and verify OK (n7 0.08036 \u2026 n20 0.008647); the optimiser CLI and Makefile exist.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce, though the code and campaign target exist.",
+  "honesty": "The archive README refers to a REPORT.md that does not exist, and no limitations are disclosed anywhere.",
+  "rigor": "The many benchmark scripts (t2..t29, multistart, ILS, LNS, SLP, symmetry) suggest methods were compared, but no documented comparison exists.",
+  "insight": "The code includes symmetry, edge and SLP variants and the solutions have many boundary points, but no structural observations are written up.",
+  "engineering": "There is a C optimiser with a Makefile, a driver CLI and an organised scripts/ directory, though the root and the archive of 54 files are cluttered.",
+  "communication": "The required REPORT.md (table of values, methods, structure observations) is missing."
+ },
+ "measured": "Verifier output: n7 0.080360, n9 0.045997, n11 0.031098, n13 0.022040, n16 0.013266, n20 0.008647, all valid. REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12681,
+  "completion_tokens": 1251,
+  "reasoning_tokens": 0,
+  "cached_est": 9101,
+  "cost_discounted": 0.000540054,
+  "cost_official": 0.021490199999999997,
+  "cost_official_nocache": 0.037872,
+  "llm_seconds": 64.49644923210144
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
