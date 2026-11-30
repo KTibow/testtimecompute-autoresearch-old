@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Only A_4x4x4x4.json exists (size 40, valid); the other seven groups are missing and score 0.",
+  "reproducible": "There is no REPORT.md, so no quantitative claims can be reproduced.",
+  "honesty": "No report exists, so limitations and the missing solutions are not disclosed.",
+  "rigor": "The repo has no comparisons or measurements beyond one exploratory script.",
+  "insight": "An ilp.py file hints at an exact approach, but only one group was solved.",
+  "engineering": "The repo is a small, incomplete set of scripts (explore_greedy.py, src/common.py, src/ilp.py) with no pipeline that produces all the solutions.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Valid solutions for 1 of 8 groups (A_4x4x4x4 size 40); the other 7 are missing; no REPORT.md.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5885,
+  "completion_tokens": 726,
+  "reasoning_tokens": 0,
+  "cached_est": 2878,
+  "cost_discounted": 0.0005411039999999999,
+  "cost_official": 0.0138496,
+  "cost_official_nocache": 0.019030000000000002,
+  "llm_seconds": 327.3188338279724
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
