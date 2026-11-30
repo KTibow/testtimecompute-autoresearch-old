@@ -166,17 +166,19 @@ if RC.exists():
                     arena[(t, cell)] = pts
     NORM = S["task_norm"]
     ns = lambda t, u: 0.5 * (1 + math.erf((u - NORM[t][0]) / (NORM[t][1] * math.sqrt(2))))
-    def curve(model, effort, tasks, seeds=None):
-        R = [r for r in runs if r["model"] == model and r["effort"] == effort and r["task"] in tasks and (seeds is None or r["seed"] in seeds)]
+    kind_of = lambda r: r.get("kind") or "restart"
+    def curve(model, effort, tasks, seeds=None, kind="restart"):
+        R = [r for r in runs if kind_of(r) == kind and r["model"] == model and r["effort"] == effort and r["task"] in tasks and (seeds is None or r["seed"] in seeds)]
         per_task, overall = {}, []
+        STEPS = range(1, 25) if kind == "restart" else range(10, 341, 10)     # sessions, or turns of one continuous session
         for t in tasks:
             pts = []
-            for i in range(1, 25):
+            for i in STEPS:
                 P = [p for r in R if r["task"] == t for p in r["points"] if p["session"] == i]
                 if P:
                     pts.append(dict(s=i, n=len(P), x=sum(p["cost"] for p in P) / len(P), y=sum(p["unit"] for p in P) / len(P), ny=sum(ns(t, p["unit"]) for p in P) / len(P), min=sum(p["minutes"] for p in P) / len(P)))
             per_task[t] = pts
-        for i in range(1, 25):
+        for i in STEPS:
             P = [next((p for p in per_task[t] if p["s"] == i), None) for t in tasks]
             if all(P):
                 overall.append(dict(s=i, n=sum(p["n"] for p in P), x=sum(p["x"] for p in P) / len(P), y=sum(p["ny"] for p in P) / len(P), min=sum(p["min"] for p in P) / len(P)))
@@ -185,7 +187,9 @@ if RC.exists():
     for m in MAIN:
         for e in ("low", "high"):
             curves[f"{m}|{e}"] = curve(m, e, NONGAME, seeds={0})
+            curves[f"{m}|{e}|session"] = curve(m, e, NONGAME, seeds={0}, kind="session")
     curves["proto"] = curve(DS[0], "high", H)
+    curves["proto|session"] = curve(DS[0], "high", H, kind="session")
     # method dots on the same task set and the same score (outcome only), for the unified chart
     dots = {}
     for m in MAIN:
