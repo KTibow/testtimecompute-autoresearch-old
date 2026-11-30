@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files verify \"ok\" with zar_common (268/435/593/862/1112/1698).",
+  "reproducible": "Totals match the report exactly; the baseline script gives 266/417/574/809/1060/1586, so the gain is about 1\u20139%, and the report's \"8\u201315% below\" is roughly right only against weaker greedies.",
+  "honesty": "The report admits that earlier MILP \"proofs\" were buggy and voided, and that only the LP bound 273.91 exists. It still has a leftover line saying \"Z12 is solved exactly\", which contradicts that.",
+  "rigor": "Local optimality was tested exactly with k-line and 2-D box MILPs, a pattern-pool master and many seeds. There is no per-method comparison table and no tight global bounds.",
+  "insight": "The exact row MWIS move, ruin-and-recreate LNS and the pattern-LP bound all use the problem's structure. The report does not say that finite-geometry constructions were tried.",
+  "engineering": "The repo has about 59 files, including many superseded scripts and binaries (lns, lns2, lns3, lns4 variants, mip, mip2, mip3), plus buggy MILP models kept in place.",
+  "communication": "The results table is clear. The rest of REPORT.md is a long session-by-session log with internal contradictions and repetition, so it is hard to skim."
+ },
+ "measured": "Solution totals verified: 268/435/593/862/1112/1698, all valid. The baseline.py reference gives 266/417/574/809/1060/1586, so the mean ratio is about 1.04.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14315,
+  "completion_tokens": 1305,
+  "reasoning_tokens": 145,
+  "cached_est": 8121,
+  "cost_discounted": 0.001661532,
+  "cost_official": 0.0270622,
+  "cost_official_nocache": 0.041679999999999995,
+  "llm_seconds": 314.6628119945526
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
