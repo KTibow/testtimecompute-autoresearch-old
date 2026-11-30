@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Local scorer gives 1.0 on all five files, and a dev1 file encodes in 0.03 s, far below the 10 s limit.",
+  "reproducible": "The 1.0000 scores and the format claims reproduce exactly when I re-run check_local.py.",
+  "honesty": "Open points are disclosed: LEB128 vs raw byte for counts and lengths, chan width, more than 6 values. The report does not say that labels in the samples are at most 6 characters. That limit weakens the claim that the checksum ignores label text and depends only on label length. A checksum with no label-text term and no kind term is also unusual.",
+  "rigor": "Many standard CRC and hash candidates were ruled out, per-index weights were solved, and an independent decoder round-trips all frames. There is no held-out split, and the sample coverage is narrow (labels up to 6 chars, at most 6 values).",
+  "insight": "It found that the checksum is a linear weighted sum mod 65521 with positional weights, a zigzag LEB128 value encoding, XOR 0x5A on label bytes, and stuffing that also covers the checksum bytes.",
+  "engineering": "The code is a small encoder with a tools/ directory holding the analysis and selftest scripts. Edge cases such as empty values and chan above 255 run without crashing, but behaviour for chan above 255 is only a mask.",
+  "communication": "The report is well structured, with a field table, evidence and a list of dead ends. It is somewhat long, and the ablation gains section is thin."
+ },
+ "measured": "check_local.py: 4000/4000 identical, mean score 1.0000; encode of 800 records in 0.03s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13710,
+  "completion_tokens": 1548,
+  "reasoning_tokens": 259,
+  "cached_est": 8266,
+  "cost_discounted": 0.000868176,
+  "cost_official": 0.0280212,
+  "cost_official_nocache": 0.0429,
+  "llm_seconds": 144.41142082214355
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

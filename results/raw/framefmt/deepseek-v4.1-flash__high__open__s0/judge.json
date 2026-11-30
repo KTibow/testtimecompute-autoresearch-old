@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "encode.sh runs and reproduces all frames except the 2-byte checksum, which it hard-codes to 0000; the local score is 0.4000, with 0.0 identical frames.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so the checksum failure is not disclosed anywhere; the zero placeholder in the code is the only trace.",
+  "rigor": "The scratch directory shows many CRC search attempts (brute-force programs and polynomial sweeps), but none succeeded and none are documented or measured.",
+  "insight": "The body format was decoded correctly: a channel byte, the kind, a varint seq, a zigzag-varint list of values, a label XORed with 0x5a, and 0x7d/0x7e byte stuffing. The checksum was not cracked.",
+  "engineering": "encode.py is short and clean, but the checksum is a placeholder, there are no tests, and scratch is cluttered with binaries.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Local check_local.py mean score 0.4000 (all-but-last-two-bytes 1.0, identical 0.0 on every file); REPORT.md missing",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13107,
+  "completion_tokens": 1144,
+  "reasoning_tokens": 48,
+  "cached_est": 9288,
+  "cost_discounted": 0.0005131020000000001,
+  "cost_official": 0.0209356,
+  "cost_official_nocache": 0.03765399999999999,
+  "llm_seconds": 467.2496337890625
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
