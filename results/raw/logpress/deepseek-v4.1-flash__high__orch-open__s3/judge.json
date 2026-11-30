@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "Round trip OK on all 5 samples at mean ratio 6.28 in about 0.5s each; random, empty and mutated inputs also round-trip.",
+  "reproducible": "There is no REPORT.md, so no claims exist to check; only the scorer's 6.28 is measurable.",
+  "honesty": "The required report is missing, so nothing discloses limitations or unexplained parts; only scattered analysis notes exist.",
+  "rigor": "The many analysis/chk_* scripts and notes suggest extensive hypothesis testing, but no ablation is presented and I did not check them in depth.",
+  "insight": "A 6.3x ratio against xz shows real structure was found (checksums, affine fits, timestamps, state), though I did not inspect the model in detail.",
+  "engineering": "The fallback handles non-matching input and the run is fast; the tree is cluttered with many scratch analysis scripts and a .scratch directory.",
+  "communication": "The REPORT.md deliverable is absent."
+ },
+ "measured": "Mean ratio vs xz -9e = 6.282 on the 5 samples; all round trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9442,
+  "completion_tokens": 1154,
+  "reasoning_tokens": 0,
+  "cached_est": 5983,
+  "cost_discounted": 0.0008004240000000001,
+  "cost_official": 0.0196546,
+  "cost_official_nocache": 0.030424,
+  "llm_seconds": 896.4687345027924
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
