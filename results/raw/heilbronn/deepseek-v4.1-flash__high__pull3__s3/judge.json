@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports ok for each n (n=7 0.080356 through n=20 0.006385).",
+  "reproducible": "Five of the six table values match the files. The n=20 entry says 0.006166, but the file gives 0.006385. I did not re-run the optimiser.",
+  "honesty": "The report says several points collapse onto the notch corner (0.5,0.5), but no solution has any point there. It also says the L has no mirror symmetry, yet the L is symmetric under x<->y. The \"previous team best\" column is unexplained.",
+  "rigor": "There are several seeds and run logs, but I found no ablation comparing softmin, the exact 1-D step and basin hopping. No reference baseline is given.",
+  "insight": "The exact 1-D lower-envelope coordinate maximisation is a real, problem-specific idea. The structure analysis is partly wrong.",
+  "engineering": "There is a C optimiser with a driver and a resumable workflow. The repo is cluttered with duplicate scripts (heilopt.py, search.py, polish.py, make_solutions.py, tools/, mine/) and an unused heil.c, and I found no tests.",
+  "communication": "The report is well structured and clear on method and reproduction steps, but it contains the inaccuracies noted above."
+ },
+ "measured": "Verifier output: n7 0.080356, n9 0.044083, n11 0.026683, n13 0.017278, n16 0.009990, n20 0.006385. The report lists 0.006166 for n20.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11450,
+  "completion_tokens": 1405,
+  "reasoning_tokens": 288,
+  "cached_est": 7127,
+  "cost_discounted": 0.001491024,
+  "cost_official": 0.0241214,
+  "cost_official_nocache": 0.03695,
+  "llm_seconds": 25.500711679458618
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
