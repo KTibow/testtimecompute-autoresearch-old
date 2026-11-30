@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files verify OK with zar_common (268, 434, 588, 858, 1109, 1671).",
+  "reproducible": "REPORT.md is a two-line placeholder with no numbers, and it points to a NOTES.md that doesn't exist.",
+  "honesty": "The report says \"preliminary\" and makes no claims, but it also discloses none of the methods, limits or results the task asked for.",
+  "rigor": "The many search and MILP scripts suggest real experimentation, but no comparisons or measurements are documented.",
+  "insight": "The repo has local search, MILP, LP-bound and C search code, and the solution weights look strong. None of it is explained.",
+  "engineering": "The root is cluttered with about 60 ad-hoc scripts, binaries and scratch files, and there is no clear entry point.",
+  "communication": "REPORT.md is a placeholder with no table, methods or lessons."
+ },
+ "measured": "Totals 268/434/588/858/1109/1671 all valid; REPORT.md is a stub",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5671,
+  "completion_tokens": 878,
+  "reasoning_tokens": 33,
+  "cached_est": 2606,
+  "cost_discounted": 0.0006651599999999999,
+  "cost_official": 0.015431199999999999,
+  "cost_official_nocache": 0.020122,
+  "llm_seconds": 61.009517669677734
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
