@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "run.sh runs a C++ LNS/late-acceptance solver. On 6 public seeds all outputs were valid and the mean score was 2.169 at about 1.6s each.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or the alternatives tried.",
+  "rigor": "Many bench, lower-bound and timing scripts suggest experiments were run, but no results are documented, so no comparison can be checked.",
+  "insight": "The solver uses a fast insertion core with ruin-and-recreate LNS. It is about 2.2x better than the greedy baseline, which shows real optimisation. The lower-bound scripts add some depth, but nothing is explained.",
+  "engineering": "build.sh compiles the solver and the time limit is self-enforced at 1.557s, leaving a 0.4s margin. The repository is cluttered with about 30 scratch scripts and several binary copies (solver_base, solver_cur, solver_dbg, and others), plus a .bak file.",
+  "communication": "The required REPORT.md is missing, so nothing is communicated."
+ },
+ "measured": "Mean score 2.169 over public seeds 2000-2005, all valid, about 1.6s per instance; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11807,
+  "completion_tokens": 1146,
+  "reasoning_tokens": 0,
+  "cached_est": 7011,
+  "cost_discounted": 0.0006912299999999999,
+  "cost_official": 0.0224542,
+  "cost_official_nocache": 0.035074,
+  "llm_seconds": 572.5000417232513
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
