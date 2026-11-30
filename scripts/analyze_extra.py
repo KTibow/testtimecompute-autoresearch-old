@@ -130,7 +130,8 @@ for ad in sorted({c["adapt"] for c in C}):
     if len(R) >= 6:
         v = [c["pct"] for c in R]; m = sum(v) / len(v); se = st.stdev(v) / math.sqrt(len(v))
         tm = {t: [c["pct"] for c in R if c["task"] == t] for t in H}
-        proto.append(dict(adapt=ad, n=len(R), pct=m, lo=m - 1.96 * se, hi=m + 1.96 * se, rel=sum(c["rel"] for c in R) / len(R),
+        rv = [c["rubric"] for c in R if c["rubric"] is not None]; rm = sum(rv) / len(rv); rse = st.stdev(rv) / math.sqrt(len(rv))
+        proto.append(dict(adapt=ad, n=len(R), pct=m, lo=m - 1.96 * se, hi=m + 1.96 * se, rubric=rm, rlo=rm - 1.96 * rse, rhi=rm + 1.96 * rse, rel=sum(c["rel"] for c in R) / len(R),
                           wtok=math.exp(sum(math.log(c["weighted_tokens"]) for c in R if c.get("weighted_tokens")) / max(1, sum(1 for c in R if c.get("weighted_tokens")))),
                           cost=sum(c["cost"] for c in R) / len(R), minutes=sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60,
                           by_task={t: (sum(x) / len(x) if x else None) for t, x in tm.items()}))

@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "raw"
 ARENA = {"polyharvest", "alqblitz"}
 PER_INSTANCE = {"apfree": "sizes", "heilbronn": "areas", "zarank": "weights"}
-FAMILY = {"single": "single", "restart3": "single", "plan-s": "plan", "plan-l": "plan", "plan-tool": "plan", "mix-plan": "plan", "plan2-s": "plan", "plan2-l": "plan", "plan2-tool": "plan", "iso3": "swarm", "iso3-relay": "swarm", "pull3": "swarm", "iso3-lanes": "swarm", "lanes3": "swarm", "relay3x2": "swarm", "restart6": "single", "restart12": "single", "restart24": "single",
+FAMILY = {"single": "single", "restart3": "single", "plan-s": "plan", "plan-l": "plan", "plan-tool": "plan", "mix-plan": "plan", "plan2-s": "plan", "plan2-l": "plan", "plan2-tool": "plan", "iso3": "swarm", "iso3-relay": "swarm", "pull3": "swarm", "iso3-lanes": "swarm", "lanes3": "swarm", "relay3x2": "swarm", "restart6": "single", "long6": "single", "long12": "single", "restart12": "single", "restart24": "single",
           "sub-avail": "subagents", "sub-enc": "subagents", "sub-orch": "subagents", "mix-orch": "subagents",
           "swarm3": "swarm", "swarm6": "swarm", "swarm3-notalk": "swarm"}
 
@@ -93,6 +93,9 @@ for task in sorted({r["task"] for r in rows}):
     for r in R:   # percentile rank with ties averaged
         below = sum(k < r["outcome_key"] for k in ks); eq = sum(k == r["outcome_key"] for k in ks)
         r["pct"] = (below + 0.5 * (eq - 1)) / max(1, len(ks) - 1) if len(ks) > 1 else 0.5
+# arena runs that finished after the last tournament are not ranked yet: leave them out instead of counting them as last
+pending = [r for r in rows if r["task"] in ARENA and r.get("arena_elo") is None and r["adapt"] in ("restart6", "restart12", "restart24") and (ROOT / "results" / f"arena_{r['task']}.json").exists()]
+rows = [r for r in rows if r not in pending]
 for r in rows:
     r["rubric"] = 0.5 * r["pct"] + 0.5 * r["judge"] if r["judge"] is not None else None
     r.pop("eval")
@@ -154,7 +157,7 @@ effects = {a: dict(n=len(v), d_rubric=mean(x["d_rubric"] for x in v), d_rubric_c
                    cost_x=gmean(x["cost_x"] for x in v), wtok_x=gmean(x["wtok_x"] for x in v), time_x=gmean(x["time_x"] for x in v),
                    by_task={t: mean(x["d_pct"] for x in v if x["task"] == t) for t in sorted({x["task"] for x in v})}) for a, v in paired.items()}
 
-out = dict(n_cells=len(rows), n_judged=sum(r["judge"] is not None for r in rows), configs=configs, effects=effects, cells=rows)
+out = dict(n_pending_arena=len(pending), n_cells=len(rows), n_judged=sum(r["judge"] is not None for r in rows), configs=configs, effects=effects, cells=rows)
 (ROOT / "results" / "summary.json").write_text(json.dumps(out, indent=0, default=str))
 with open(ROOT / "results" / "cells.csv", "w", newline="") as f:
     cols = ["task", "model", "effort", "adapt", "raw", "rel", "pct", "judge", "rubric", "cost", "cost_nocache", "cost_disc", "in_tok", "out_tok", "reason_tok", "weighted_tokens", "calls", "agents", "turns", "wall_s", "crit_path_s", "model_s", "board_posts", "delegations", "commits"]
