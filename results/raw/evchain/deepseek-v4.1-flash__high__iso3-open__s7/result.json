@@ -1,0 +1,98 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "iso3-open",
+ "seed": 7,
+ "score": 0.0,
+ "eval": {
+  "score": 0.0,
+  "per_instance": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "msgs": [
+   "missing predict.sh",
+   "missing predict.sh",
+   "missing predict.sh",
+   "missing predict.sh",
+   "missing predict.sh",
+   "missing predict.sh"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 348,
+  "prompt_tokens": 20503533,
+  "completion_tokens": 1044647,
+  "reasoning_tokens": 924299,
+  "cached_est": 20243749,
+  "cost_discounted": 0.024751267620000003,
+  "cost_official": 0.9694120349999997,
+  "cost_official_nocache": 3.7023181500000035,
+  "llm_seconds": 8112.378916978836
+ },
+ "usage_by_role": {
+  "I1": {
+   "calls": 112,
+   "prompt_tokens": 7182520,
+   "completion_tokens": 338937,
+   "reasoning_tokens": 302382,
+   "cached_est": 7095726,
+   "cost_discounted": 0.00724213942,
+   "cost_official": 0.32281719000000003,
+   "cost_official_nocache": 1.2807402,
+   "llm_seconds": 2602.7328679561615
+  },
+  "I2": {
+   "calls": 112,
+   "prompt_tokens": 6617113,
+   "completion_tokens": 398886,
+   "reasoning_tokens": 358210,
+   "cached_est": 6540375,
+   "cost_discounted": 0.007683552619999998,
+   "cost_official": 0.3489479250000001,
+   "cost_official_nocache": 1.23189855,
+   "llm_seconds": 2868.704283475876
+  },
+  "I3": {
+   "calls": 112,
+   "prompt_tokens": 6602457,
+   "completion_tokens": 302568,
+   "reasoning_tokens": 262032,
+   "cached_est": 6520674,
+   "cost_discounted": 0.009681609319999998,
+   "cost_official": 0.29161835999999985,
+   "cost_official_nocache": 1.1719093499999997,
+   "llm_seconds": 2489.2465991973877
+  },
+  "selector": {
+   "calls": 12,
+   "prompt_tokens": 101443,
+   "completion_tokens": 4256,
+   "reasoning_tokens": 1675,
+   "cached_est": 86974,
+   "cost_discounted": 0.00014396626,
+   "cost_official": 0.0060285600000000005,
+   "cost_official_nocache": 0.01777005,
+   "llm_seconds": 151.695166349411
+  }
+ },
+ "wall_s": 3246.3600339889526,
+ "agents": 4,
+ "agent_turns": 348,
+ "stops": {
+  "max_turns": 4
+ },
+ "uncommitted_files_at_end": "3",
+ "agent_commits": "1",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 348
+ },
+ "finished": 1796074719.1093428
+}
