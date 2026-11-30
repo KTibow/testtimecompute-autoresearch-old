@@ -65,9 +65,11 @@ class Session:
             attempt += 1
             route = routes[ri % len(routes)]
             body["model"] = route
-            _gate()
+            _tg = time.time(); _gate(); gate_s = locals().get("gate_s", 0.0) + time.time() - _tg
             try:
+                _ts = time.time()
                 msg, usage, served = _stream(body, self.sid, timeout)
+                stream_s = time.time() - _ts
                 if not msg.get("content") and not msg.get("tool_calls"):
                     empties = locals().get("empties", 0) + 1
                     if empties < 3:
@@ -104,7 +106,8 @@ class Session:
                    cached_est=cached_est, cost_discounted=usage.get("cost", 0) or 0,
                    cost_official=((pt - cached_est) * pin + cached_est * pin * CACHE_READ_RATIO + ct * pout) / 1e6,
                    cost_official_nocache=(pt * pin + ct * pout) / 1e6,
-                   llm_seconds=time.time() - t0, attempts=attempt + 1)
+                   llm_seconds=time.time() - t0, attempts=attempt + 1,
+                   gate_seconds=gate_s, model_seconds=stream_s)      # pacing wait, and the successful model call alone (for critical-path time)
         self.prev_total, self.last_prompt_tokens = pt + ct, pt
         self.meter.add(rec)
         return msg

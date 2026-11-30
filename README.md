@@ -130,6 +130,37 @@ least 0.65, *complete* = score at least 0.95. A wave-1 conclusion counts as gene
 its reference in the same direction on the new tasks with an interval (or exact test) excluding no difference on at
 least one of them and no significant reversal on any.
 
+**Wave 3: the large-budget condition (written before any wave-3 run; wave 1 was seen in interim form).** Interim
+wave 1 showed that at 336 turns, with budgets stated, every arm sits at the single agent's level on logpress
+(medians 2.86 to 3.08) and cracking is rare (4 of 43), while hidden ceilings wreck swarms and restarts. Cracking had
+appeared earlier only at larger budgets (`orch-open`, about 1,400 turns, 4 of 4; `swarm6-open`, 680 turns, 2 of 4).
+Wave 3 therefore runs every arm at a STATED total of 1,344 agent turns on logpress, 8 runs per arm. "Stated" here
+means: the budget is in the prompt, a reminder of the remaining turns is shown every 56 turns, and a countdown at
+10, 4 and 1.
+
+| Arm | What it is | Turns |
+|---|---|---|
+| `single-b1344` | one session | 1344 |
+| `restart8-b1344` | 8 consecutive fresh-context sessions, files kept ("session i of 8") | 8 x 168 |
+| `swarm3-b448`, `swarm6-b224`, `swarm8-b168` | self-organised peers in one repository with board and wiki, 8-turn closer | 3 x 448, 6 x 224, 8 x 168 (+8) |
+| `notalk8` | 8 independent members in private copies with the plain single-agent prompt (teammates not mentioned), no selector; the team's score is its best member by the hidden grader (Zanichelli and Leech's definition) | 8 x 168 |
+| `orch-b1344` | lead that inspects and delegates; one stated pool shared with subagents (at most 168 turns each). Deviation from `orch-b336`: the last 134 turns (10%) are reserved for the lead, who then gets `bash` and `write_file` to integrate | 1344 |
+
+`single-1344` (hidden ceiling, 6 runs) is the hidden counterpart. If `framefmt` and `evchain` keep their admission,
+the same arms are run on them with 6 runs each as a second block.
+
+| # | Hypothesis | Rule (cracked = score > 4, Fisher exact, two-sided, alpha 0.05) |
+|---|---|---|
+| H1 | Teams of 6 to 8 crack more often than `single-b1344` (their "the single agent goes stale") | replicated if `swarm6-b224` or `swarm8-b168` is above `single-b1344` at p < 0.05; not replicated if neither is above in point estimate; otherwise inconclusive |
+| H2 | `restart8-b1344` is at least as good as every team | replicated if no team arm is above it at p < 0.05 and its cracked rate is at least the best team's minus one run; not replicated if a team is above it at p < 0.05 |
+| H3 | `notalk8` (best member) cracks less often than `swarm8-b168` | replicated at p < 0.05 in that direction; reversed at p < 0.05 the other way; otherwise inconclusive |
+| H4 | A team of N finishes N^lambda sooner, lambda between 0.6 and 0.9 | lambda = ln(T_single / T_team) / ln N, with T the critical-path model time (sum of model-call seconds along the longest agent, excluding rate-limit waits and harness time), not wall-clock; point estimate inside the range |
+| H5 | Cracked rate rises from 336 to 1,344 turns for every arm that exists at both (`single-b`, `restart8-b`, `swarm3-b`, `orch-b`) | per arm, p < 0.05; pooled over the four arms as a secondary test |
+
+Power, stated plainly: with 8 runs per arm the exact test detects roughly 0.1 against 0.8 (power about 0.8); a gap
+such as 0.25 against 0.75 has power about 0.4 and will come out inconclusive, to be settled by a top-up of the two
+arms concerned, decided before looking at anything but the cracked counts.
+
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
 layer that is derivable from the samples but not readable from any logged field. Their layers, the reference score
@@ -142,6 +173,8 @@ cracked rate is the primary outcome in wave 2, compared between arms with Fisher
 `open-continue` and `open-push` with the fix, 8 runs each on logpress and heilbronn, compared with the earlier `open`
 runs (hypothesis: no difference, since few sessions call `done` before the ceiling; a difference of means with a
 95% interval excluding 0 on heilbronn, or a shipped / cracked rate differing at p < 0.05 on logpress, rejects it).
+
+**Admission results.** `qsched` excluded (pilots 1.00 x 4). `cutline` excluded (sd/mean 0.034, no reference clearly above the pilot maximum). `framefmt` admitted (0.40, 1.00, 0.40, 0.40). `evchain` admitted (0.32, 0.41, 0.32, 0.32; sd/mean 0.11; reference 1.00). `oshop` admitted by the letter of the rule only (1.41, 0.00, 1.61, 1.46: the spread comes from one run that delivered malformed files; among the three valid runs sd/mean is 0.06) and is treated as WEAK evidence wherever it is reported.
 
 **Pilots for the second task set** are `open` (hidden 336) single sessions, seeds 0-3, on `qsched`, `cutline`, `oshop`.
 

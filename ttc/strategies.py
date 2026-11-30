@@ -151,6 +151,13 @@ def subagents(ctx, spec):
     def delegate(args, agent):
         with ctx.lock:
             n["k"] += 1; k = n["k"]
+        if getattr(ctx, "pool", None) and ctx.pool.get("reserve") and ctx.pool["left"] <= ctx.pool["reserve"]:
+            # the reserved final allotment: no more subagents; the lead gets write tools to integrate
+            from .agent import BASH, WRITE
+            if "bash" not in [t["function"]["name"] for t in agent.tools]:
+                agent.tools[:0] = [BASH, WRITE]; ctx.event(kind="lead_integrates", left=ctx.pool["left"])
+            return (f"delegation is closed: the remaining {ctx.pool['left']} turns are reserved for you. You now have `bash` and `write_file` yourself: "
+                    "integrate what the subagents left, verify the deliverable against the interface contract, write REPORT.md, commit, and call done.")
         if k > spec.get("max_subs", 12) or (getattr(ctx, "pool", None) and ctx.pool["left"] <= 0):
             return "delegation budget exhausted."
         brief = str(args.get("task", ""))
@@ -161,6 +168,8 @@ def subagents(ctx, spec):
         ctx.event(kind="delegate", n=k, brief=brief[:1500])
         out = sub.loop(f"Overall task (for context only):\n<task>\n{ctx.task_text}\n</task>\n\nYour assignment from the lead:\n<assignment>\n{brief}\n</assignment>")
         tail = f"\n[shared budget: {ctx.pool['left']} turns left for you and all subagents together]" if spec.get("pool_stated") else ""
+        if spec.get("reserve") and ctx.pool["left"] <= ctx.pool["reserve"]:
+            tail += " Delegation is now closed; call `delegate` once more to receive your own tools for the final integration."
         return f"[subagent sub{k} finished after {sub.turns} turns, stop={sub.stop_reason}]\n{out}"[:6000] + tail
     dtool = fn("delegate", "Hand a self-contained assignment to a subagent. It shares the repository but starts with NO memory of your conversation: the brief must "
                "contain everything needed (goal, files to create/modify, interfaces, how to verify, what to report back). Returns the subagent's final report.",
@@ -179,6 +188,9 @@ def subagents(ctx, spec):
     if spec.get("pool_stated"):
         lsys += (f"\nThe budget of {spec['pool']} turns is SHARED: every turn of every subagent counts against it, as do your own. A subagent gets at most {sub_turns} turns. "
                  "Each delegate result tells you how many turns are left; when none are left everything stops, so have a working, committed deliverable well before that.")
+        if spec.get("reserve"):
+            lsys += (f"\nThe last {spec['reserve']} turns of the budget are reserved for you: once only that many are left, running subagents are stopped, delegation closes, "
+                     "and you receive `bash` and `write_file` to integrate, verify and commit the final deliverable yourself.")
     Agent(ctx, "lead", lsys + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
 
 SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.
@@ -510,4 +522,40 @@ def islands(ctx, spec):
             jail.run(ctx.workdir, "cp REPORT.md /tmp/R 2>/dev/null; git checkout -q HEAD~1 -- . 2>&1 | tail -1; cp /tmp/R REPORT.md 2>/dev/null; git add -A; git commit -qm 'harness: restored best measured deliverable' 2>&1 | tail -1", author="harness")
             ctx.event(kind="guard_restore", before=before, after=after)
 
-STRATEGIES = dict(islands=islands, swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
+def notalk(ctx, spec):
+    """Independent members, each in a private copy with the plain single-agent prompt (no mention of the others) and 1/n of the
+    budget. No selector: the team's result is its best member by the task's hidden grader (Zanichelli and Leech's no-talk team).
+    The harness installs that member's tree in the root so the run's score is the best member's; all member scores are logged."""
+    import shutil
+    from .runner import evaluate
+    tid = ctx.logdir.parent.parent.name
+    n, turns = spec.get("n", 8), spec.get("turns", 168)
+    dirs = []
+    for i in range(n):
+        d = ctx.workdir.parent / f"member{i + 1}"
+        shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
+    def go(i):
+        time.sleep(i * 6)
+        sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
+        Agent(sub, f"M{i + 1}", _core(spec, turns), max_turns=turns).loop(task_prompt(ctx))
+    _run_all(go, n)
+    scores = []
+    for d in dirs:
+        jail.run(d, "git add -A && git commit -qm 'harness: end of member run' 2>/dev/null; true", author="harness")
+        try:
+            scores.append(evaluate(tid, d).get("score", 0.0))
+        except Exception:
+            scores.append(0.0)
+    best = max(range(n), key=lambda j: scores[j])
+    (ctx.logdir / "members.json").write_text(json.dumps(dict(hidden=scores, best=best + 1)))
+    ctx.event(kind="members", hidden=scores, best=best + 1)
+    for p in dirs[best].iterdir():
+        if p.name == ".git":
+            continue
+        dst = ctx.workdir / p.name
+        if dst.exists():
+            shutil.rmtree(dst) if dst.is_dir() else dst.unlink()
+        shutil.copytree(p, dst, ignore=shutil.ignore_patterns("__pycache__", "target")) if p.is_dir() else shutil.copy(p, dst)
+    jail.run(ctx.workdir, f"git add -A && git commit -qm 'harness: best member (M{best + 1}) by the hidden grader' 2>&1 | tail -1", author="harness")
+
+STRATEGIES = dict(notalk=notalk, islands=islands, swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)

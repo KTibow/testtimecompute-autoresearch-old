@@ -63,6 +63,16 @@ ADAPTS = {
     "restart8-b":    ("restart",   dict(k=8, turns=42, wall=330 * 60, snap=42)),                                            # STATED: "session i of 8", 42 turns each with countdown
     "iso3-open":     ("swarm_iso", dict(n=3, turns=112, select_turns=12, open=True, wall=330 * 60)),                        # hidden 112 each; selector told 12
     "islands3":      ("islands",   dict(n=3, rounds=4, per=28, select_turns=12, open=True, wall=330 * 60)),                 # hidden 4 x 28 each; closer told 12
+    # wave 3: every arm at a STATED total of 1,344 agent turns; agents get a budget reminder every 56 turns and a countdown at 10, 4, 1
+    "single-b1344":   ("single",    dict(turns=1344, snap=10, wall=26 * 3600, countdown=True, budget_every=56)),
+    "restart8-b1344": ("restart",   dict(k=8, turns=168, snap=168, wall=26 * 3600, countdown=True, budget_every=56)),
+    "swarm3-b448":    ("swarm",     dict(n=3, turns=448, closer_turns=8, tsnap=150, wall=26 * 3600, countdown=True, budget_every=56)),
+    "swarm6-b224":    ("swarm",     dict(n=6, turns=224, closer_turns=8, tsnap=150, wall=26 * 3600, countdown=True, budget_every=56)),
+    "swarm8-b168":    ("swarm",     dict(n=8, turns=168, closer_turns=8, tsnap=150, wall=26 * 3600, countdown=True, budget_every=56)),
+    "notalk8":        ("notalk",    dict(n=8, turns=168, wall=26 * 3600, countdown=True, budget_every=56)),                                        # team score = best member by the hidden grader, no selector
+    "orch-b1344":     ("subagents", dict(level="orchestrator", turns=1344, sub_turns=168, max_subs=40, tsnap=150, pool=1344, pool_stated=True, reserve=134, wall=26 * 3600, countdown=True, budget_every=56)),
+    "smoke-notalk":   ("notalk",    dict(n=3, turns=6, wall=40 * 60, countdown=True, budget_every=2)),
+    "smoke-orchr":    ("subagents", dict(level="orchestrator", turns=45, sub_turns=8, max_subs=40, tsnap=150, wall=40 * 60, pool=45, pool_stated=True, reserve=12, countdown=True, budget_every=4)),
     # 20-turn smoke tests of the above (not analysed)
     "smoke-islands": ("islands",   dict(n=3, rounds=2, per=10, select_turns=4, open=True, wall=40 * 60)),
     "smoke-orch":    ("subagents", dict(level="orchestrator", turns=30, sub_turns=8, max_subs=40, open=True, tsnap=150, wall=40 * 60, pool=30)),
@@ -106,7 +116,8 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
     ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
     ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))
-    ctx.force_countdown = bool(spec.get("countdown"))    # runs without a stated budget get no "N turns left" warnings from any agent
+    ctx.force_countdown = bool(spec.get("countdown"))
+    ctx.budget_every = int(spec.get("budget_every", 0))    # runs without a stated budget get no "N turns left" warnings from any agent
     t0, err = time.time(), None
     stop_snaps = threading.Event()
     if spec.get("tsnap"):                 # clock-driven snapshots of the shared working tree, for methods with several agents

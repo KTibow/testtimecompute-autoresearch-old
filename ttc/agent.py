@@ -170,6 +170,12 @@ class Agent:
             left = self.max_turns - self.turns
             if left in (10, 4, 1) and (self.max_turns < 300 or getattr(self.ctx, "force_countdown", False)) and not getattr(self, "quiet", False) and not getattr(self.ctx, "no_countdown", False):
                 note.append(f"[harness] You have {left} turn(s) left. Make sure the deliverable works, commit, then call done.")
+            be = getattr(self.ctx, "budget_every", 0)      # stated-budget runs: remind the agent of its remaining budget at regular intervals
+            pl = getattr(self.ctx, "pool", None)
+            if be and pl is not None and self.name == pl.get("lead"):          # the lead of a shared pool sees the pool, every turn
+                note.append(f"[shared budget: {pl['left']} turns left for you and all subagents together]")
+            elif be and left > 10 and left % be == 0 and not getattr(self, "quiet", False):
+                note.append(f"[harness] Budget check: {left} of your {self.max_turns} turns are left.")
             if self.ctx.deadline - time.time() < 150:
                 note.append("[harness] Time is almost up: commit now and call done.")
             if self.pre_turn:
