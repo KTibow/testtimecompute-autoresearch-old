@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files exist and verify as valid with apfree_common.py (sizes 42, 32, 72, 54, 62, 47, 320, 256).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce and no documented way to regenerate the results.",
+  "honesty": "With no report, nothing is disclosed about limitations or what was tried.",
+  "rigor": "The code has several search variants (tabu, ILP, local search), but no comparisons or measurements are written up. I did not examine them in depth.",
+  "insight": "The sizes in J (320) and K (256) suggest some product or lift structure was used, but I did not inspect the code, and no insight is documented.",
+  "engineering": "There are several separate scripts (solve, final_solve, tabu, localsearch, apsearch, run_ilp), with no documentation of which one produced the final files.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 files valid; sizes A=42, D=32, E=72, F=54, G=62, I=47, J=320, K=256; REPORT.md missing.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 6579,
+  "completion_tokens": 1091,
+  "reasoning_tokens": 299,
+  "cached_est": 2878,
+  "cost_discounted": 0.001143732,
+  "cost_official": 0.0188876,
+  "cost_official_nocache": 0.024068000000000003,
+  "llm_seconds": 363.19242668151855
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
