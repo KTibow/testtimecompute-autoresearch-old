@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "The run.sh and solver build and run. All 20 public seeds were valid at about 1.4s each, and an empty instance is handled.",
+  "reproducible": "There is no REPORT.md. The notes in research/ claim 0.3087-0.3119 on seeds 1000-1019, which is close to the 0.3083 I measured, but they are scattered across files.",
+  "honesty": "The research notes are candid: they report neutral and negative results, such as compaction having no effect and solver5 scoring -0.0024. There is no consolidated report to check against, though.",
+  "rigor": "Several solver variants were compared across two seed sets (1000-1019 and 1020-1039), with diagnostics and an oracle-placement study. Seed noise was acknowledged.",
+  "insight": "The oracle-placement study found that the loss comes from which circles are selected, not from how tightly they are packed. The solver also uses LNS ruin-and-recreate. The scores gained little over the earlier variants.",
+  "engineering": "The solver has a build script with fallbacks, a Python fallback, and a time-budget safety margin. The tree is cluttered with many solver binaries and experiment variants, and the extra directories hold stale files.",
+  "communication": "The required REPORT.md is missing. The reader has to piece the approach together from five separate notes files."
+ },
+ "measured": "Mean 0.3083 on seeds 1000-1019 (20/20 valid, 1.4s each)",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18089,
+  "completion_tokens": 1241,
+  "reasoning_tokens": 0,
+  "cached_est": 11607,
+  "cost_discounted": 0.00170946,
+  "cost_official": 0.027695400000000002,
+  "cost_official_nocache": 0.048588,
+  "llm_seconds": 90.99459838867188
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
