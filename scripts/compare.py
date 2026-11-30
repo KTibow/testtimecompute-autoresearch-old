@@ -105,3 +105,18 @@ if __name__ == "__main__":
     C("relay vs keep going", "relay", "keep going", group=GROUP)
     full["contrasts_without_logpress"] = dict(con); con = con_all
     full["contrasts"] = con; (ROOT / "results" / "effects.json").write_text(json.dumps(full, indent=1))
+    # the same comparison on the blind judge's rubric score (0-100, all eight tasks), against the pooled keep-going sessions
+    import numpy as np
+    rows = [(GROUP.get(c["adapt"], c["adapt"]), c["task"], 100 * c["judge"]) for c in S["cells"] if c["model"] == "deepseek-v4.1-flash" and c["effort"] == "high" and c.get("judge") is not None and (c["adapt"] in ("single", "relay") or "open" in c["adapt"])]
+    ms = ["keep going"] + sorted({r[0] for r in rows} - {"keep going"}); ts = sorted({r[1] for r in rows})
+    X = np.zeros((len(rows), len(ts) + len(ms) - 1)); y = np.array([r[2] for r in rows])
+    for i, r in enumerate(rows):
+        X[i, ts.index(r[1])] = 1
+        if r[0] != "keep going": X[i, len(ts) + ms.index(r[0]) - 1] = 1
+    b, *_ = np.linalg.lstsq(X, y, rcond=None); res = y - X @ b; df = len(rows) - X.shape[1]; cov = (res @ res / df) * np.linalg.pinv(X.T @ X)
+    print("\njudge score (0-100), against keep-going sessions")
+    full["judge"] = {}
+    for j, m in enumerate(ms[1:]):
+        e, se = b[len(ts) + j], math.sqrt(cov[len(ts) + j, len(ts) + j]); full["judge"][m] = dict(n=sum(r[0] == m for r in rows), effect=round(e, 1), lo=round(e - 1.98 * se, 1), hi=round(e + 1.98 * se, 1))
+        print(f"  {m:18s} {full['judge'][m]}")
+    (ROOT / "results" / "effects.json").write_text(json.dumps(full, indent=1))
