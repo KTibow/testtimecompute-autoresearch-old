@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.03571428571428571,
+ "why": {
+  "works": "compress.sh and decompress.sh don't exist, and check_local.py reports the round trip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so no numbers can be checked.",
+  "honesty": "There is no report, so nothing is disclosed.",
+  "rigor": "The repo has no ablations or comparisons, only a stray crccrack tool.",
+  "insight": "The crccrack.c file hints that the author looked for a CRC field, but no model was delivered.",
+  "engineering": "No compressor, decompressor or fallback exists.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 on the 5 samples (round trip failed on every file because the scripts are missing).",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5547,
+  "completion_tokens": 703,
+  "reasoning_tokens": 0,
+  "cached_est": 2644,
+  "cost_discounted": 0.000543552,
+  "cost_official": 0.0133648,
+  "cost_official_nocache": 0.018124,
+  "llm_seconds": 84.75928926467896
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

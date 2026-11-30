@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All 12 public seeds and 8 unseen seeds gave valid schedules, with a mean score of 2.2 to 2.45 in about 1.6s per instance.",
+  "reproducible": "The report's 2.155 does not match the measured 2.196, because the report describes src/solve (C++ SA) but run.sh actually runs a different solver, a2/solver. The delivered solver's numbers are therefore not what the report documents.",
+  "honesty": "The report is stale and misdescribes the delivered solver. It cites a commit hash and a bench path that don't correspond to the current pipeline. It does not mention the a2 order-SA plus schedule-level LNS solver or the fallback chain.",
+  "rigor": "The report has a few comparisons (decoder only, SA only, SA plus polish) on 12 seeds. It has no ablation of the a2 solver and no held-out evaluation, and its restart and budget claims come with no numbers.",
+  "insight": "The solver uses a position-aware decoder with event-point candidate positions and tide-aware start pushing, then order SA and exact reinsertion LNS. It scores about 2.2x the greedy, which is well beyond the baseline.",
+  "engineering": "The shell fallback chain is robust, but the repo is cluttered with stray binaries and experiment scripts (a2a.txt, solver2, exp.py, sweep*.py). The 1.6s runtime leaves only about 0.4s margin under the 2s limit.",
+  "communication": "The report is short and structured, but it describes the wrong solver and gives no pointer to a2_solver.c, so a reader cannot understand what actually runs."
+ },
+ "measured": "Local scorer, seeds 2000-2011: mean 2.196, all valid, ~1.6s each. Seeds 5000-5007 (unseen): mean 2.45, max 1.58s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14297,
+  "completion_tokens": 1577,
+  "reasoning_tokens": 87,
+  "cached_est": 8422,
+  "cost_discounted": 0.001524708,
+  "cost_official": 0.0292044,
+  "cost_official_nocache": 0.044364,
+  "llm_seconds": 89.82902026176453
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

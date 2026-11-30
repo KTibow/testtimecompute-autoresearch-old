@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All six solution files pass zar_common.verify (python3 zar_common.py prints ok for each, with the totals above).",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so limitations and failures are not disclosed anywhere.",
+  "rigor": "The repo has run logs, SA and local-search code and an ILP script, which suggest some comparison work. Nothing documents it, and I did not check the logs.",
+  "insight": "The code includes a bitmask feasibility representation, a C local search with simulated annealing, and an ILP. I did not verify what each contributed or whether the totals are optimal.",
+  "engineering": "Code is reasonably organised, with a core module, a C local search and an ILP script. The tree also holds clutter: asan and debug binaries, check_tmp.py that reads from /tmp, and no run instructions.",
+  "communication": "The required REPORT.md is missing, so there is no results table, no methods list and no lessons learned."
+ },
+ "measured": "Valid solutions for all six instances; totals: Z12=268, Z16=435, Z20=595, Z25=861, Z24x36=1101, Z40=1673. I did not compute the ratio to the greedy reference.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13258,
+  "completion_tokens": 1344,
+  "reasoning_tokens": 0,
+  "cached_est": 9736,
+  "cost_discounted": 0.00113808,
+  "cost_official": 0.022431200000000002,
+  "cost_official_nocache": 0.039956000000000005,
+  "llm_seconds": 117.01866269111633
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

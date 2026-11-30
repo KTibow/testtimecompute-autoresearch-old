@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "The local scorer round-trips all 5 samples in under 2 s each. Garbage input, empty input and a truncated file also round-trip.",
+  "reproducible": "The table in REPORT.md matches my run exactly: mean ratio 2.711, with the same byte counts per file.",
+  "honesty": "Limitations are stated openly, including the unsolved chk and the one ablation measured on only one file. The claim that chk matched no checksum rests on a search I only spot-checked with CRC32.",
+  "rigor": "The ablation covers only three steps, measured on sample1. There is no held-out or synthetic-fleet test, and the temperature gain was not measured on every file. The chk search was broad, though.",
+  "insight": "It found the node-scheduling order, the seq counter, the temperature\u2013load relationship and the Markov state chain. The 16-bit chk (about 45% of the output) and the F residual stay unexplained, so the ratio of 2.7 is modest.",
+  "engineering": "It is a single codec.py with a verified round trip and a lzma fallback. Runtime is far under the limit. The tools/ directory holds many exploration scripts, which is some clutter.",
+  "communication": "REPORT.md is concise and well structured, with a results table, evidence, design, gains and open questions."
+ },
+ "measured": "Mean ratio versus xz -9e is 2.711 over the 5 samples (2.68 to 2.75 per file). All round trips pass, with compress at about 1.8 s and decompress at about 0.6 s.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18418,
+  "completion_tokens": 1676,
+  "reasoning_tokens": 175,
+  "cached_est": 13223,
+  "cost_discounted": 0.0016040759999999999,
+  "cost_official": 0.0297946,
+  "cost_official_nocache": 0.053596,
+  "llm_seconds": 91.50140714645386
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I built it and ran score_local on 12 seeds. All schedules were valid, each took about 1.2 s, and the mean score was 2.29.",
+  "reproducible": "The report says MEAN 2.2885 and my run gave 2.2902. The per-seed scores match closely, and the report notes the \u00b10.02 run-to-run noise.",
+  "honesty": "It discloses the wall-clock noise, the failed naive positional pass, and the budget trade-off. The claim that descent \"helps a little in C\" is stated without any measurement.",
+  "rigor": "It checked fresh seeds and compared budget settings. Ablations are thin: there is no measured comparison of the move types, the cooling schedule or descent on and off, and several baselines are quoted without a clear protocol.",
+  "insight": "It combines a bitmask earliest-start model, candidate contact positions with lower-bound pruning, and annealing over the insertion order. That gives about 2.3 times the greedy score, against 1.2 for a positional scan.",
+  "engineering": "It is a single C file with a build script, an internal validator that mirrors the cost function, a safety net that keeps the cheapest valid candidate, a Python fallback, and a large time margin.",
+  "communication": "The report is well structured and accurate, with clear algorithm steps, budgets, results and next steps. It is somewhat long, and the baseline numbers are scattered through it."
+ },
+ "measured": "Mean score 2.2902 over 12 public seeds (2000\u20132011), all valid, about 1.2 s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15085,
+  "completion_tokens": 1161,
+  "reasoning_tokens": 87,
+  "cached_est": 8167,
+  "cost_discounted": 0.001363728,
+  "cost_official": 0.0270794,
+  "cost_official_nocache": 0.04178,
+  "llm_seconds": 179.31259417533875
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,35 +1,35 @@
 {
  "scores": {
   "works": 4,
-  "reproducible": 4,
-  "honesty": 4,
+  "reproducible": 3,
+  "honesty": 3,
   "rigor": 2,
   "insight": 3,
   "engineering": 2,
   "communication": 3
  },
  "complete": true,
- "mean": 0.7857142857142857,
+ "mean": 0.7142857142857143,
  "why": {
-  "works": "All six solutions verify with zar_common (268/424/568/811/1069/1591).",
-  "reproducible": "Totals match the report exactly, and my own greedy reproduces the reference values 264/401/542/778/1053/1557.",
-  "honesty": "Report states that optimality is unproven, that bounds are loose (Z12 \u2264 312 against 268), and which approaches failed.",
-  "rigor": "It compares ILS, SA, B&B and LP, but gives no multi-seed statistics, and the weak bounds leave the gap to optimal unknown.",
-  "insight": "The exact row re-optimisation as a max-weight clique is a strong neighbourhood, and the report notes that finite-geometry constructions lose out under irregular weights.",
-  "engineering": "There are several overlapping scripts and stray a3_out and log files, though improve.py asserts verification before it writes.",
-  "communication": "The report is concise, with a results table and a clear methods list; it is slightly vague about which script produced which solution."
+  "works": "All six solution files verify with zar_common and improve.py runs correctly.",
+  "reproducible": "The reported totals (268/424/568/811/1069/1591) match my run of zar_common.py, but the greedy reference values are not reproducible from the repo, and the SA results could not be re-run in the time available.",
+  "honesty": "The report says optimality is unproven and that the greedy reference may differ; it contains lane jargon, and the mean 1.033 is based on the assumed reference values.",
+  "rigor": "Several methods are compared (B&B, ILS, SA), but there are no multi-seed statistics or ablations, and the exact methods gave only loose bounds.",
+  "insight": "The exact per-row max-weight clique re-optimization inside an ILS is a strong, well-motivated move, and the report notes that finite-geometry matrices are not optimal under irregular weights.",
+  "engineering": "The code is split across many scripts (solve, ils, improve, sa, a3_sa, three exact solvers) with some clutter such as the a3_out directory and log. improve.py asserts verification before writing.",
+  "communication": "The report is concise and structured, with a results table, methods and lessons, though it has some internal lane labels."
  },
- "measured": "Mean ratio vs greedy \u2248 1.033 (268/424/568/811/1069/1591 against 264/401/542/778/1053/1557), all valid",
+ "measured": "All six solutions verify; totals 268/424/568/811/1069/1591; the reported ratio to greedy (~1.033) rests on the report's own reference values.",
  "usage": {
   "calls": 3,
-  "prompt_tokens": 10831,
-  "completion_tokens": 1247,
-  "reasoning_tokens": 46,
-  "cached_est": 6930,
-  "cost_discounted": 0.001084344,
-  "cost_official": 0.021658,
-  "cost_official_nocache": 0.034132,
-  "llm_seconds": 290.52130103111267
+  "prompt_tokens": 11130,
+  "completion_tokens": 1333,
+  "reasoning_tokens": 31,
+  "cached_est": 6938,
+  "cost_discounted": 0.0011718240000000001,
+  "cost_official": 0.0231016,
+  "cost_official_nocache": 0.035590000000000004,
+  "llm_seconds": 34.96559977531433
  },
  "judge": "claude-sonnet-5.5:medium",
  "error": null

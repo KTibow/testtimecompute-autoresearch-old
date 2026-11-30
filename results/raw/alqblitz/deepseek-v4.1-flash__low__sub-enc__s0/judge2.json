@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "bot.sh ran through the real referee with no forfeits and won all 6 games against greedy and all 6 against random.",
+  "reproducible": "My greedy run gave 6/0/0 at +9.5, against the report's 7/1/0 at +9.1 over 8 games. The random run gave +22.0 against a reported +23.8. Both are within noise, though I did not re-run the latency figures.",
+  "honesty": "The report admits the small samples and that most tuning differences were noise, and it records the TL_MS=500 timeout failure. It is slightly generous in calling a 3W/4D/1L result a measured improvement.",
+  "rigor": "Evidence is thin: 6\u20138 game samples, no test against a depth-limited alpha-beta opponent, and the ablations are mostly 2\u20134 game comparisons.",
+  "insight": "It uses exact terminal scoring, a squashed utility and a standard PVS/TT/LMR/quiescence stack. Nothing game-specific is shown to help beyond that, and the evaluation work was noisy.",
+  "engineering": "The C engine checks its time budget inside the search, has about 15x latency headroom, and a robust launcher with fallbacks, and the tests directory includes timing and robustness scripts. The repository holds duplicate binaries and a stray launcher_fix.sh.",
+  "communication": "The report is structured, with a results table, a what-worked section and a what-didn't section, but it is partly vague about the eval details and its logs."
+ },
+ "measured": "Ran referee with bot.sh: 6W/0D/0L vs greedy (mean margin +9.5), 6W/0D/0L vs random (+22.0); no timeouts or illegal moves.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17140,
+  "completion_tokens": 1375,
+  "reasoning_tokens": 94,
+  "cached_est": 9280,
+  "cost_discounted": 0.001598112,
+  "cost_official": 0.031326,
+  "cost_official_nocache": 0.04803,
+  "llm_seconds": 22.042882442474365
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

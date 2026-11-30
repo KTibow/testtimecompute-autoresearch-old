@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Builds and runs; all 12 seeds valid at about 1.7s each with mean 1.657, but the margin under the 2s limit is only about 0.3s.",
+  "reproducible": "The 1.657 mean reproduced exactly; the per-instance range is stated as 1.44\u20131.88 but I measured 1.36\u20131.89.",
+  "honesty": "Some claims are off: the solver is called deterministic though it stops on a wall-clock budget; the report says pruning \"slightly improved results\" while its own table shows 1.73 falling to 1.67; the instance range is wrong. Failed experiments are disclosed, which counts in its favour.",
+  "rigor": "The ablations are on 6\u201312 public seeds only, with no held-out seeds, mixed seed sets in the table, and some numbers given as ranges.",
+  "insight": "Uses standard ruin-and-recreate LNS with best insertion, tide-aware earliest-start and monotone-duration pruning; it is sound but not deeply problem-specific.",
+  "engineering": "A single C solver with a Python greedy fallback and an overlap safety check; it is clean, but the 1.65s budget is tight and not adaptive to a slow machine.",
+  "communication": "The report is well structured and readable, with a clear approach and a list of what failed, though it has a few inconsistent numbers."
+ },
+ "measured": "Mean score 1.657 on 12 public seeds (all valid, ~1.7s wall each), matching the reported 1.657.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13621,
+  "completion_tokens": 1198,
+  "reasoning_tokens": 180,
+  "cached_est": 8031,
+  "cost_discounted": 0.001224504,
+  "cost_official": 0.0247662,
+  "cost_official_nocache": 0.039222,
+  "llm_seconds": 87.07137846946716
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

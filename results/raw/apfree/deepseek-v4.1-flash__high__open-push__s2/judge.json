@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.03571428571428571,
+ "why": {
+  "works": "No solutions/ directory exists; the scorer shows all eight groups missing, so every group scores 0.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about results or limitations.",
+  "rigor": "No documented comparisons or results exist.",
+  "insight": "No deliverable or write-up shows any structural insight; only unused search scripts are present.",
+  "engineering": "Search code exists (ls.c, ilp.py, search.py), but it produced no outputs and the tree is cluttered with an unexplained binary named 'ls'.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "All 8 groups have size 0 (missing solutions/ directory and no REPORT.md)",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5905,
+  "completion_tokens": 770,
+  "reasoning_tokens": 0,
+  "cached_est": 2878,
+  "cost_discounted": 0.000569904,
+  "cost_official": 0.014329600000000001,
+  "cost_official_nocache": 0.01951,
+  "llm_seconds": 95.07966685295105
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

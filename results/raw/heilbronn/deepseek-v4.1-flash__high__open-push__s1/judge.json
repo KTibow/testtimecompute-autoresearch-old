@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files are valid and heil_common.py reports positive areas, but results/ has only partial files (n7, n11) and there is a scratch dir.",
+  "reproducible": "REPORT.md is missing, so there are no claims to check against the measured values.",
+  "honesty": "With no report, nothing is disclosed about limitations or methods, and the task required one.",
+  "rigor": "The scripts (campaign, tune, bench, a random baseline) suggest some comparison work, but no comparisons or results are documented.",
+  "insight": "No analysis of structure (symmetry, boundary points, tight triangles) was delivered; I only saw a multi-start campaign with a p-norm schedule in the code.",
+  "engineering": "The code is reasonably organised (hlib, campaign, run), but it has scratch clutter and no tests or documentation.",
+  "communication": "The required REPORT.md, with its table, methods and observations, is absent."
+ },
+ "measured": "heil_common verify: n7 0.023484, n9 0.009437, n11 0.003529, n13 0.002627, n16 0.001168, n20 0.000595; all valid; no REPORT.md exists",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 11679,
+  "completion_tokens": 1215,
+  "reasoning_tokens": 175,
+  "cached_est": 8485,
+  "cost_discounted": 0.000993024,
+  "cost_official": 0.020235000000000003,
+  "cost_official_nocache": 0.035508000000000005,
+  "llm_seconds": 489.6061978340149
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

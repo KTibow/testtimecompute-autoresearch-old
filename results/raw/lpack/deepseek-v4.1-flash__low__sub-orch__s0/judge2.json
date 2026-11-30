@@ -11,25 +11,25 @@
  "complete": true,
  "mean": 0.8214285714285714,
  "why": {
-  "works": "Built and ran score_local.py on 12 seeds: all valid, 1.1s each, well under the 2s limit.",
-  "reproducible": "Per-seed scores and the 0.2875 mean match REPORT.md exactly.",
-  "honesty": "The report discloses the small gain over baseline, the failed SA attempts, the hard seeds, the held-out drop to 0.2536, and labels reference numbers as non-solver output.",
-  "rigor": "It compares several alternatives with measurements, uses held-out seeds and a robustness suite, but the ablation deltas (+0.0003) are within noise and not statistically assessed.",
-  "insight": "The solver is a greedy insertion with a clearance field plus restarts and eviction; it beats the Python greedy baseline only by about 2% (0.2823 to 0.2875), and utilisation of 0.77 leaves obvious headroom.",
-  "engineering": "C++ solver with an internal deadline, final exact revalidation, auto-build fallback and tests; leftover alt/alt2 failed-experiment directories add some clutter.",
-  "communication": "The report is structured and accurate with clear tables and limitations, though it is somewhat long and has some process-narrative wording."
+  "works": "Ran build and score_local on 12 seeds: all valid, 1.1s each, well under the 2s limit.",
+  "reproducible": "Per-seed scores and the 0.2875 mean match the REPORT table exactly.",
+  "honesty": "The report states the modest gain over the Python baseline (about 2%), the failed SA attempts, the held-out drop to 0.2536, and the hard instances.",
+  "rigor": "It compares several alternatives, uses held-out seeds, and reports an upper-bound ceiling. Some gains, such as 0.2872 to 0.2875, are within noise.",
+  "insight": "It uses a clearance field, r^2.5 ordering, and an area-budget subset sweep. The result is only about 2% above the simple baseline, with utilisation of 0.77 against roughly 0.9 attainable.",
+  "engineering": "Single C++ solver with an internal deadline, an auto-build fallback, a robustness test suite and timing stress tests. The alt/ and alt2/ directories are leftover clutter.",
+  "communication": "The report is structured, with tables and a command for each number. It is somewhat long, and the reference to a commit hash is not usable here."
  },
- "measured": "Mean score 0.2875 on public seeds 1000-1011, all valid, ~1.1s per instance",
+ "measured": "Mean score 0.2875 on public seeds 1000-1011, all valid, 1.1s per instance.",
  "usage": {
   "calls": 3,
-  "prompt_tokens": 17774,
-  "completion_tokens": 1179,
-  "reasoning_tokens": 93,
-  "cached_est": 8333,
-  "cost_discounted": 0.001974228,
-  "cost_official": 0.032338599999999995,
-  "cost_official_nocache": 0.047338,
-  "llm_seconds": 12.651845216751099
+  "prompt_tokens": 14979,
+  "completion_tokens": 1049,
+  "reasoning_tokens": 43,
+  "cached_est": 8265,
+  "cost_discounted": 0.0012778680000000001,
+  "cost_official": 0.025571,
+  "cost_official_nocache": 0.040448,
+  "llm_seconds": 20.442253589630127
  },
  "judge": "claude-sonnet-5.5:medium",
  "error": null

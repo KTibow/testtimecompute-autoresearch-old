@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "No compress.sh or decompress.sh exist; the local scorer fails every round trip (ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so no numbers can be reproduced.",
+  "honesty": "Nothing was delivered, so there is nothing to assess for honesty.",
+  "rigor": "No experiments or ablations are present.",
+  "insight": "No analysis of the data format was delivered.",
+  "engineering": "/work contains only check_local.py and samples/, with no code.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py. compress.sh, decompress.sh and REPORT.md are missing, and all 5 round trips failed.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5674,
+  "completion_tokens": 753,
+  "reasoning_tokens": 0,
+  "cached_est": 2701,
+  "cost_discounted": 0.000588792,
+  "cost_official": 0.0140162,
+  "cost_official_nocache": 0.018878,
+  "llm_seconds": 79.74729871749878
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

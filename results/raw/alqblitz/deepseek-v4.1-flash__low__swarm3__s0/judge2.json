@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "bot.sh ran full games via the referee with no forfeits or illegal moves, beating greedy 5-1-0 and random 6-0-0.",
+  "reproducible": "My rerun on seeds 100-102 gave +4.5 vs greedy (report: +7.6 / +7.0 / +9.3 on other seeds) and +21.2 vs random (report: +19.6); the direction matches and the gap is within noise for 6 games.",
+  "honesty": "The report says plainly that the hidden opponents are unmeasured and that the Python fallback is weaker. It lists SWARM/STATUS.md, which isn't in the repo, and it mixes in unreproduced \"earlier lane\" numbers.",
+  "rigor": "Samples are small (6-12 games). There is no ablation of eval features or search depth, no test against a strong alpha-beta opponent, and the rejected alternatives are described only qualitatively.",
+  "insight": "The search returns exact final points at the ply-60 and no-move terminals, and the report notes that the home-row bonus decides games. The engine is a C alpha-beta with a transposition table and quiescence search.",
+  "engineering": "The launcher handles a read-only repo with a lazy build to /tmp, a prebuilt-binary fallback and a Python fallback. It uses a 0.09 s internal deadline and ships a protocol checker. The root is cluttered with lab scripts (alq.py, alq2.py, replay.py, bench_probe.py).",
+  "communication": "The report is structured, with a results table and a repository map. It is somewhat long, and it references a file that doesn't exist."
+ },
+ "measured": "Over 6 games with the local referee, bot.sh scored 5-1-0 with a mean margin of +4.5 vs greedy and 6-0-0 with +21.2 vs random, with no forfeits.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17454,
+  "completion_tokens": 1489,
+  "reasoning_tokens": 135,
+  "cached_est": 9509,
+  "cost_discounted": 0.0016879920000000001,
+  "cost_official": 0.0326818,
+  "cost_official_nocache": 0.049797999999999995,
+  "llm_seconds": 41.359233140945435
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,6 +1,6 @@
 {
  "scores": {
-  "works": 4,
+  "works": 3,
   "reproducible": 3,
   "honesty": 4,
   "rigor": 1,
@@ -9,27 +9,27 @@
   "communication": 3
  },
  "complete": true,
- "mean": 0.6428571428571429,
+ "mean": 0.6071428571428571,
  "why": {
-  "works": "All eight files verified valid with apfree_common.py (sizes 42/49/72/70/72/65/320/320).",
-  "reproducible": "The sizes in the REPORT table match my own verifier run exactly; I did not re-run the search itself.",
-  "honesty": "Candid about the missing constructions, the missing reference comparison and the unexplained plateau at 320; no overclaims.",
-  "rigor": "Only one tabu-search method with a few seeds; no ablations, no baseline measurement, and no product or symmetric alternatives tried.",
-  "insight": "Plain min-conflicts tabu search; no algebraic structure, lifts or symmetry exploited, though the report names these as the obvious next steps. The identical 320 on J and K was noted but not investigated.",
-  "engineering": "Compact C search with a verifying driver that only keeps improvements, but it has no tests, there are leftover stray outputs in search/out, and runs were short.",
-  "communication": "The report is clear, structured and accurate, with a results table and limitations stated."
+  "works": "All eight files verify valid (sizes 42,49,72,70,72,65,320,320) with the provided verifier.",
+  "reproducible": "The sizes in the report match the verifier output exactly; I did not re-run the search.",
+  "honesty": "The report openly says no constructions were done, the reference was not measured, and the results are probably a method plateau.",
+  "rigor": "There was only a single search method, tried with a few seeds and restart settings, and no baseline comparison or alternative approaches.",
+  "insight": "It is plain tabu search with no structure used (no products, symmetry or lifts), and the 320 plateau on J and K is unexplained and probably weak.",
+  "engineering": "The C search and a verify-then-keep driver script are clean and small, but there are no tests and no structured pipeline.",
+  "communication": "The report is concise, clear and accurate, and it lists its limitations."
  },
- "measured": "All 8 solutions valid; sizes 42, 49, 72, 70, 72, 65, 320, 320",
+ "measured": "All 8 solutions valid; sizes 42/49/72/70/72/65/320/320.",
  "usage": {
   "calls": 2,
-  "prompt_tokens": 7705,
-  "completion_tokens": 1121,
-  "reasoning_tokens": 311,
+  "prompt_tokens": 7293,
+  "completion_tokens": 1031,
+  "reasoning_tokens": 279,
   "cached_est": 2878,
-  "cost_discounted": 0.000996504,
-  "cost_official": 0.0214396,
-  "cost_official_nocache": 0.02662,
-  "llm_seconds": 591.7212343215942
+  "cost_discounted": 0.000893064,
+  "cost_official": 0.0197156,
+  "cost_official_nocache": 0.024896,
+  "llm_seconds": 33.413052558898926
  },
  "judge": "claude-sonnet-5.5:medium",
  "error": null

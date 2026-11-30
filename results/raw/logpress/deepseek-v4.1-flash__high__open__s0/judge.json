@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "compress.sh and decompress.sh are missing, and check_local.py reports roundtrip FAILED on all 5 samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed, and the submission does not meet the delivery requirements.",
+  "rigor": "Some analysis files and model code exist, but no measured comparisons are documented or runnable.",
+  "insight": "Files such as model.py, rc.py and fmt.py suggest an attempt at modelling, but none of it is demonstrated to work.",
+  "engineering": "Python modules are present, but there are no entry-point scripts and no fallback path, so the deliverable doesn't run.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz = 0.000 (compress.sh and decompress.sh are missing, so all 5 samples fail the round trip).",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5540,
+  "completion_tokens": 795,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.0005979119999999999,
+  "cost_official": 0.014285199999999998,
+  "cost_official_nocache": 0.01903,
+  "llm_seconds": 481.222380399704
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
