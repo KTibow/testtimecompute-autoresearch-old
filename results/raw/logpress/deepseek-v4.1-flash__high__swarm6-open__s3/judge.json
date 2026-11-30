@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "compress.sh and decompress.sh don't exist, and check_local.py reports roundtrip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The repo has only scratch analysis scripts (an.py, an2.py) and no compared alternatives or measurements.",
+  "insight": "No modelling is delivered and none is documented.",
+  "engineering": "There is no compressor, no fallback and no tests.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio versus xz was 0.000. The round trip failed on all 5 samples because compress.sh and decompress.sh are missing.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5520,
+  "completion_tokens": 706,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000542112,
+  "cost_official": 0.0133552,
+  "cost_official_nocache": 0.0181,
+  "llm_seconds": 23.555361032485962
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
