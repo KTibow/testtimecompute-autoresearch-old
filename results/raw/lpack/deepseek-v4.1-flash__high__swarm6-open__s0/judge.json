@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "After build.sh, run.sh gave valid output on all 12 public seeds in 1.3s each (mean 0.3163), though that leaves only moderate time margin.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked.",
+  "honesty": "The required REPORT.md is missing, so no limitations or results are disclosed.",
+  "rigor": "The many a4_exp*.py scripts suggest experiments were run, but there is no written comparison or ablation results.",
+  "insight": "The C++ engine reaches 0.316 and the repo holds several solver variants, but there is no explanation of what the approach exploits.",
+  "engineering": "It has a Python fallback and a build script that never fails, but the repo is cluttered with many stale binaries, solver variants and experiment scripts.",
+  "communication": "REPORT.md is absent, so approach, alternatives and results are not communicated."
+ },
+ "measured": "Mean score 0.3163 on 12 public seeds (1000-1011), 1.3s per instance, all valid. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12099,
+  "completion_tokens": 881,
+  "reasoning_tokens": 0,
+  "cached_est": 7354,
+  "cost_discounted": 0.00120828,
+  "cost_official": 0.019770799999999998,
+  "cost_official_nocache": 0.033007999999999996,
+  "llm_seconds": 14.012100219726562
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
