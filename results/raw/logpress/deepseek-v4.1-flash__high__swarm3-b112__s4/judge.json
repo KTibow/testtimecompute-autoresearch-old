@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All 5 samples round-trip, in about 1s each, with a mean ratio of 1.863. Garbage and empty input also round-trip.",
+  "reproducible": "The report's numbers (a ~4x ceiling, and a shipped path that is only lzma) do not match what I measured: 1.86x from a different, unreported codec. The field-entropy figures were not re-checked.",
+  "honesty": "The report says compress.sh takes the lzma path via tlc.py. In fact it runs a2/z.py, a model-based codec that the report never describes. The report is stale and misdescribes what ships, though it does admit a known bug.",
+  "rigor": "The report includes entropy measurements and a thorough negative search for the chk hash (CRCs, md5, sha, fnv and others). But the claimed per-idea gains were not measured end to end, and the shipped codec has no ablations.",
+  "insight": "It found real structure: fixed device periods with jitter classes, a seq counter, an AR(1) temperature, F derived from C with rounding jitter, and a state machine. It also showed chk is incompressible at 16 bits.",
+  "engineering": "The repo is cluttered with many scratch directories (a3 has dozens of analysis scripts, plus lane and probe). The shipped codec is a2/z.py while tlc.py is a broken, unused path. The fallback is safe and works.",
+  "communication": "The structure section is clear. The design and status sections point at the wrong code, and a reader would think the shipped result is lzma-only when it is actually 1.86x."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.863 on the 5 samples; round trip OK, ~1s per file.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 29862,
+  "completion_tokens": 1823,
+  "reasoning_tokens": 212,
+  "cached_est": 22554,
+  "cost_discounted": 0.00115224,
+  "cost_official": 0.037356799999999996,
+  "cost_official_nocache": 0.07795400000000001,
+  "llm_seconds": 344.88780975341797
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh at the repo root. The local scorer reports roundtrip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The attempt*/work directories hold many exploratory analysis scripts (regression and residual fits), but no compared results are written up.",
+  "insight": "The scratch scripts suggest some structure fitting was done, but nothing was delivered or documented.",
+  "engineering": "There is no deliverable and no fallback. The tree is cluttered with scratch directories.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio versus xz is 0.000. The root has no compress.sh or decompress.sh, and all 5 roundtrips failed.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8834,
+  "completion_tokens": 842,
+  "reasoning_tokens": 0,
+  "cached_est": 5717,
+  "cost_discounted": 0.00034847999999999997,
+  "cost_official": 0.0157974,
+  "cost_official_nocache": 0.026088,
+  "llm_seconds": 608.2331793308258
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
