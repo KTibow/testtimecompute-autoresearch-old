@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh crashes with MemoryError at import (src/codec.py line 57) and outputs 0 bytes; round trip fails.",
+  "reproducible": "There is no REPORT.md and so no numbers to reproduce.",
+  "honesty": "Nothing is documented, so no limitations are disclosed.",
+  "rigor": "No evidence of any comparison or ablation is delivered.",
+  "insight": "Source has band and timestamp modelling code, but nothing shows it works or helps.",
+  "engineering": "The tree is cluttered (a1, tc, analysis empty) and there is no fallback, so the crash at import time leaves no output.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "compress.sh on sample1 produced 0 bytes (MemoryError); the round trip failed, so the score is 0 against xz's 72108 bytes.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8997,
+  "completion_tokens": 959,
+  "reasoning_tokens": 0,
+  "cached_est": 5618,
+  "cost_discounted": 0.0010848,
+  "cost_official": 0.0174716,
+  "cost_official_nocache": 0.027584,
+  "llm_seconds": 278.2865700721741
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
