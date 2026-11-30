@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "check_local gives exact round trips on all 5 samples at about 0.3 s per file, and empty, random, truncated, shuffled and malformed inputs all round-trip through the fallback.",
+  "reproducible": "I measured a mean ratio of 2.998 and per-file sizes (24414, 23714, ...) that match the REPORT table exactly.",
+  "honesty": "The report says the chk field is unexplained and costs 12 KB, lists the failed attempts and the ideas that did not help, and gives residual headroom estimates. I found no overclaims.",
+  "rigor": "It runs many hypothesis tests (CRC families, GF(2) affine solve, ablations, entropy accounting per component). It has no held-out generalisation test, though the hidden files differ in device count and settings.",
+  "insight": "It finds that the file is an exact heap merge of per-device streams, that seq is a counter, that temperature follows an AR(1) model with a per-state equilibrium, and that F and load are tied to T. It could not crack chk, which is half the output.",
+  "engineering": "The code is compact and split cleanly into codec and range coder, with integer-exact prediction and a raw fallback. Timestamps are coded with xz rather than the adaptive coder, which leaves about 650 bytes on the table, and the model parameters are stored in the header.",
+  "communication": "REPORT.md is well structured, with a results table, evidence for each finding, a cost breakdown, negative results and open questions."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.998 on the 5 samples (round trips exact, ~0.3 s per file); robustness tests passed.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14411,
+  "completion_tokens": 1589,
+  "reasoning_tokens": 128,
+  "cached_est": 7500,
+  "cost_discounted": 0.0016686,
+  "cost_official": 0.031212,
+  "cost_official_nocache": 0.044712,
+  "llm_seconds": 225.55128955841064
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
