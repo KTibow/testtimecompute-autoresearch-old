@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solutions files exist and verify OK (n7 0.0804 ... n20 0.00852), far above the random-search values (~0.01 max for n=9).",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce and no documented run command.",
+  "honesty": "With no report, no limitations or results are disclosed.",
+  "rigor": "The repo has many search/polish scripts and run logs implying multiple methods, but no comparison is written up.",
+  "insight": "C searches and SLP polishing suggest real optimisation, but no structural observations are documented.",
+  "engineering": "Working code exists, but the root is cluttered with about 30 scripts, binaries, backup directories and no entry point or README.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Solution min areas: n7 0.080360, n9 0.045939, n11 0.030561, n13 0.022216, n16 0.014500, n20 0.008520; all valid; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8741,
+  "completion_tokens": 902,
+  "reasoning_tokens": 0,
+  "cached_est": 5633,
+  "cost_discounted": 0.00036954,
+  "cost_official": 0.0163626,
+  "cost_official_nocache": 0.026502,
+  "llm_seconds": 50.78393340110779
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

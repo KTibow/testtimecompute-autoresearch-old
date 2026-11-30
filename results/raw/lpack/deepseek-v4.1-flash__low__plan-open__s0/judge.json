@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Build and run.sh work; 12 seeds all valid at 1.3s, with a valid Python fallback.",
+  "reproducible": "Seeds 1000-1005 gave about 0.331, matching the reported 0.3311, and the deterministic solver reproduces run to run.",
+  "honesty": "The report separates public from unseen-seed scores (0.30-0.31 on unseen) and lists failures. The move table has a sloppy \"70/100\u2026\" cell.",
+  "rigor": "Ablations with standard errors, holdout seeds, 1000+ stress seeds, and many negative results (time scaling, knob sweeps).",
+  "insight": "Exact tangency/Apollonius kernel, notch-corner candidates, and a seed-position move that was shown to help. The search plateaus early and uses only 1.3 s of the 2 s limit.",
+  "engineering": "Compiled C++ with a gap tolerance, final re-validation, a fallback and a safe deadline. The repo has some extra scripts.",
+  "communication": "The report is structured and clear, with tables, though somewhat long and with one garbled table cell."
+ },
+ "measured": "Mean 0.3243 on public seeds 1000-1011 (first 6: ~0.331); all outputs valid, 1.3s per instance.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22084,
+  "completion_tokens": 1238,
+  "reasoning_tokens": 0,
+  "cached_est": 14614,
+  "cost_discounted": 0.000792372,
+  "cost_official": 0.0302428,
+  "cost_official_nocache": 0.056548,
+  "llm_seconds": 198.9853355884552
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
