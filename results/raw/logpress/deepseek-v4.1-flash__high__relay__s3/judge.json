@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No compress.sh or decompress.sh exists; check_local.py reports round-trip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so no numbers to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed.",
+  "rigor": "Only exploratory analysis scripts (an/, scratch/) are present, with no documented comparisons.",
+  "insight": "Analysis scripts hint at format exploration (e.g. CRC brute-forcing), but nothing is exploited in a working compressor.",
+  "engineering": "No deliverable scripts; the tree is clutter of scratch binaries and analysis files.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 (all 5 samples round-trip FAILED; no compress.sh/decompress.sh/REPORT.md present)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8844,
+  "completion_tokens": 853,
+  "reasoning_tokens": 0,
+  "cached_est": 5723,
+  "cost_discounted": 0.000977136,
+  "cost_official": 0.0159166,
+  "cost_official_nocache": 0.026217999999999998,
+  "llm_seconds": 18.502673149108887
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
