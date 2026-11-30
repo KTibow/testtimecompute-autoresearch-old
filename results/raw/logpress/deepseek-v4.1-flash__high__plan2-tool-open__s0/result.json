@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan2-tool-open",
+ "seed": 0,
+ "score": 2.9088161196868243,
+ "eval": {
+  "score": 2.9088161196868243,
+  "per_instance": [
+   2.884723154031335,
+   2.9243135174833736,
+   2.9069486169092116,
+   2.919279190323377
+  ],
+  "msgs": [
+   "ok 25339 vs xz 73096",
+   "ok 24509 vs xz 71672",
+   "ok 25631 vs xz 74508",
+   "ok 24306 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 354,
+  "prompt_tokens": 39866974,
+  "completion_tokens": 384890,
+  "reasoning_tokens": 200754,
+  "cached_est": 39140496,
+  "cost_discounted": 0.017260607619999993,
+  "cost_official": 0.9270131400000001,
+  "cost_official_nocache": 6.2109801,
+  "llm_seconds": 5161.135499238968
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 39847498,
+   "completion_tokens": 337190,
+   "reasoning_tokens": 156345,
+   "cached_est": 39140496,
+   "cost_discounted": 0.01668319257999999,
+   "cost_official": 0.8954717400000001,
+   "cost_official_nocache": 6.1794386999999995,
+   "llm_seconds": 4810.096162319183
+  },
+  "brainstorm1": {
+   "calls": 9,
+   "prompt_tokens": 10024,
+   "completion_tokens": 17253,
+   "reasoning_tokens": 15729,
+   "cached_est": 0,
+   "cost_discounted": 0.00022173646,
+   "cost_official": 0.0118554,
+   "cost_official_nocache": 0.0118554,
+   "llm_seconds": 133.01615405082703
+  },
+  "brainstorm2": {
+   "calls": 9,
+   "prompt_tokens": 9452,
+   "completion_tokens": 30447,
+   "reasoning_tokens": 28680,
+   "cached_est": 0,
+   "cost_discounted": 0.0003556785800000001,
+   "cost_official": 0.019686000000000002,
+   "cost_official_nocache": 0.019686000000000002,
+   "llm_seconds": 218.02318286895752
+  }
+ },
+ "wall_s": 5804.229936122894,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "5",
+ "agent_commits": "9",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 354
+ },
+ "finished": 1796041191.862884
+}
