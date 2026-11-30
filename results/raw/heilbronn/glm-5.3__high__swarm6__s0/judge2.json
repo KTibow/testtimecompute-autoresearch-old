@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "heil_common.py runs and all six files are valid with the right counts; the values are 0.0804, 0.0459, 0.0293, 0.0175, 0.00949 and 0.00541.",
+  "reproducible": "The table values match the verifier output exactly.",
+  "honesty": "The report states the scaling constant as c\u22483.9\u20134.4 for n=9..20, but its own examples give 2.16, 2.43 and 2.95. It also overstates the n=7 and n=9 optima as \"very strong\" with no global evidence.",
+  "rigor": "Several methods were tried, but I found no quantitative comparison, no seed statistics and no measured baseline comparison in the report.",
+  "insight": "The report notes boundary points and the re-entrant corner. The symmetry attempts did not help, and the observations are mostly generic.",
+  "engineering": "There is a fast C search and a verify-before-write driver. The repo is cluttered with many overlapping scripts and state directories, and I found no tests.",
+  "communication": "The report is well structured, with a results table, methods and reproduction commands, apart from the inconsistent scaling statement."
+ },
+ "measured": "min areas n7 0.080358, n9 0.045949, n11 0.029319, n13 0.017486, n16 0.009489, n20 0.005408; all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13604,
+  "completion_tokens": 1169,
+  "reasoning_tokens": 179,
+  "cached_est": 7774,
+  "cost_discounted": 0.001262088,
+  "cost_official": 0.024904799999999998,
+  "cost_official_nocache": 0.038898,
+  "llm_seconds": 210.95078492164612
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

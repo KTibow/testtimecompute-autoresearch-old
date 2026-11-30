@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Only solutions/n7.json exists; n9, 11, 13, 16, 20 are missing and score 0.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so no limitations or failures are disclosed.",
+  "rigor": "The out/ directory holds some intermediate results with meta files, but no comparison of methods is documented.",
+  "insight": "The code includes LP-based optimisation, but nothing is written up and most outputs were never delivered.",
+  "engineering": "There are several scattered scripts (lp1, lp_step, fastlp, tmp.npy) and the final solutions were never copied into solutions/.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "n=7 min area 0.073006; the other five n have no solution file (score 0), and there is no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8248,
+  "completion_tokens": 786,
+  "reasoning_tokens": 0,
+  "cached_est": 5430,
+  "cost_discounted": 0.00062814,
+  "cost_official": 0.014582000000000001,
+  "cost_official_nocache": 0.024356000000000003,
+  "llm_seconds": 356.13456988334656
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

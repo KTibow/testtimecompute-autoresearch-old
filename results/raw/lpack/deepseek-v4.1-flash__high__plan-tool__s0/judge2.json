@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All 12 public seeds gave valid output (mean 0.3222), but each run takes 1.7s of the 2s limit, which leaves a thin margin.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "No documented comparison of alternatives or ablations; only stray diag.py, ub.py and tmpi files hint at some experiments.",
+  "insight": "A compiled C++ search gets about 0.32, and ub.py suggests an upper-bound analysis, but nothing documents the ideas or whether they helped.",
+  "engineering": "The C++ source and a build script exist, but run.sh falls back to a fallback.py that doesn't exist, build.sh isn't executable, and the tree has clutter (tmpi, diag.py).",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean 0.3222 over 12 public seeds, all valid, 1.7s each; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9815,
+  "completion_tokens": 954,
+  "reasoning_tokens": 40,
+  "cached_est": 6190,
+  "cost_discounted": 0.001106736,
+  "cost_official": 0.018028,
+  "cost_official_nocache": 0.02917,
+  "llm_seconds": 271.74723720550537
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

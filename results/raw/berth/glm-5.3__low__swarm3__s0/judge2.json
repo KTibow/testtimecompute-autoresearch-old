@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Valid output on all seeds in about 1.3s, with a fallback to the greedy, but the improvement is modest.",
+  "reproducible": "REPORT claims MEAN 1.6604 for seeds 2000-2009, but score_local.py gives 1.1687 and a rebuilt binary gives 1.152; per-seed values differ greatly (e.g. seed 2001 is 1.50, not 2.16).",
+  "honesty": "The headline numbers are overstated by about 0.5 and are presented as measured on a specific commit; the report is otherwise upfront about the decoder bottleneck.",
+  "rigor": "The report lists several variants with scores on 10 seeds, but those scores are not reproducible and no noise or held-out evaluation is given.",
+  "insight": "Order plus position representation with an exact decoder and SA, plus a WSPT start; reasonable but generic, and it doesn't exploit the tidal structure much.",
+  "engineering": "Works with a time budget, a fallback and a build script, but the tree has clutter (sc_tmp.py, solver.py, beam.py, fallback.py, a committed binary).",
+  "communication": "The report is clearly structured and concise, but its key numbers are wrong."
+ },
+ "measured": "score_local.py 10 2 gives MEAN 1.1687 (REPORT claims 1.6604); a rebuilt binary gives 1.152",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18259,
+  "completion_tokens": 1504,
+  "reasoning_tokens": 95,
+  "cached_est": 13117,
+  "cost_discounted": 0.001465812,
+  "cost_official": 0.027947400000000004,
+  "cost_official_nocache": 0.051558,
+  "llm_seconds": 389.97202610969543
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Built and ran score_local: all seeds valid at 1.3s each (2s limit), fallback present.",
+  "reproducible": "Measured MEAN 2.126 on seeds 2000-2005 vs reported 2.04-2.06 (slightly better, time-seeded noise); 2006-2011 gave 2.09.",
+  "honesty": "Report discloses the broken A3 solver, rejected alternatives and bugs candidly.",
+  "rigor": "Compared three solvers on public and holdout seeds with repeated runs, but there are no component ablations (e.g. of the LNS, the noise or the initial orders).",
+  "insight": "The decoder exploits duration monotonicity in distance for pruning and handles tide snapping; the ruin-and-recreate LNS roughly doubles the greedy score.",
+  "engineering": "Solid C solver with a safety margin and self-healing build, but the repo is cluttered with dead alternates (a3 broken, solver_a2, t.py, a binary).",
+  "communication": "The report is clear and structured, with a comparison table and pitfalls, though it is slightly wordy and includes historical clutter."
+ },
+ "measured": "MEAN 2.126 on seeds 2000-2005 (2.09 on 2006-2011), all valid, 1.3s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14519,
+  "completion_tokens": 1076,
+  "reasoning_tokens": 0,
+  "cached_est": 8436,
+  "cost_discounted": 0.001224396,
+  "cost_official": 0.024613200000000002,
+  "cost_official_nocache": 0.039798,
+  "llm_seconds": 340.81106543540955
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

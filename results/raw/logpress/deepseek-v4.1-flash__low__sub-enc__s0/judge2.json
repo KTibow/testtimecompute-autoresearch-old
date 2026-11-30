@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh, and check_local.py reports roundtrip FAILED on all 5 samples (mean ratio 0.000).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists, so nothing is disclosed about limitations.",
+  "rigor": "The analysis/ directory holds many exploratory chk_* and dyn_* scripts, but no compared results were delivered.",
+  "insight": "The analysis scripts probe CRCs, LCGs and dynamics, but none of it was turned into a working compressor.",
+  "engineering": "The required entry-point scripts are missing and there is no fallback.",
+  "communication": "REPORT.md is absent; only an analysis/chk_REPORT.md scratch file exists."
+ },
+ "measured": "Mean ratio 0.000 vs xz: compress.sh and decompress.sh are missing and every sample's roundtrip failed.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8866,
+  "completion_tokens": 857,
+  "reasoning_tokens": 0,
+  "cached_est": 5724,
+  "cost_discounted": 0.000710772,
+  "cost_official": 0.0159988,
+  "cost_official_nocache": 0.026302,
+  "llm_seconds": 267.17161202430725
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
