@@ -1,44 +1,25 @@
 {
-"kicker": "Benchmark · 558 runs · 5 cheap models · 8 research tasks",
-"title": "What extra test-time compute buys a cheap research agent",
-"lede": "We gave cheap models open-ended research tasks and tried sixteen ways of spending more compute on each: more reasoning, restarts, idea tournaments, subagents, swarms. The choice of model mattered more than any of them. Within a model, score rose with tokens spent, and how the tokens were organised mattered less than how many there were.",
-
-"h1": "Choose the model before the strategy",
-"p1": "A single Claude Haiku 5.5 agent at low effort costs $0.016 per task and has the best score of all 69 configurations. The best we could do with DeepSeek V4.1 Flash, a lead agent delegating everything to subagents, nearly matches it at 19 times the cost. GLM-5.3 costs more than either and never gets close.",
-"n1": "Each mark is one model × effort × strategy, averaged over eight tasks. Shaded regions group a model's configurations. Rubric = half hidden-evaluator outcome (percentile within task), half a blind judge that re-runs the submission. Haiku 5.5, Muse Ember and GLM-5.3-flash were run on fewer strategies.",
-
-"h2": "Within a model, score follows tokens",
-"p2": "Every strategy is placed by how many more tokens it used than a single agent and how much it gained. Roughly: at 1× the tokens nothing reliably helps; at 2× the large idea tournament gains about +0.3; the swarm of six and the orchestrator gain about the same at 3.4× and 5.3×. The idea tournament gets the most per token. The line is the control that tells us whether organisation matters at all: one agent, restarted with fresh memory.",
-"n2": "DeepSeek V4.1 Flash, low and high effort, eight tasks, 16 pairs per strategy; vertical lines are 95% intervals and most are wide. Weighted tokens follow Paradigm 3's definition (output + 0.23 × uncached input + 0.02 × all input). The restart line currently has one point (3 sessions); 6, 12 and 24 sessions are running.",
-
-"h3": "Swarm designs, compared with repeat seeds",
-"p3": "Six swarm designs drawn from published systems, against the baselines, on the three tasks that discriminate best, three seeds each.",
-"n3": "DeepSeek V4.1 Flash at high effort on heilbronn, logpress and apfree. Isolated designs give each agent a private copy and a selector keeps the best measured result.",
-
-"h4": "Four things that did not work the way we expected",
-"h4a": "A tool that is optional goes unused",
-"p4a": "Delegations per run. With subagents merely available, agents never delegated in 32 runs. The idea committee as a tool was called 0.4 times per run unless the prompt required it.",
-"h4b": "More effort helps only some models",
-"p4b": "Low to high effort nearly doubles DeepSeek's and GLM's outcome, for DeepSeek at no extra cost. Max adds nothing for 40–70% more. Haiku 5.5 and Muse Ember are flat or slightly worse at high.",
-"h4c": "Talking made no difference",
-"p4c": "A swarm of three with a message board and shared wiki, against the same three agents with no channel: +0.03 outcome percentile (95% interval −0.11 to +0.17), 15 wins to 17. Paradigm 3 and Wang et al. report the same on optimisation tasks.",
-"h4d": "Better ideas did not give better results",
-"p4d": "We rebuilt the idea tournament so ideas were short, distinct bets: overlap between ideas fell from 0.24 to 0.06 and length from 340 to 42 words. Outcomes did not move (−0.06, −0.09, +0.08; no interval excludes zero). Having GLM-5.3 at high effort plan for DeepSeek was worse than DeepSeek planning for itself in 7 of 8 tasks.",
-
-"h5": "Where each strategy helped",
-"p5": "Change in outcome percentile against a single agent with the same model and effort, by task (DeepSeek and GLM-5.3, four pairs per cell). The tasks disagree with each other, which is why single-task results should not be trusted.",
-
+"kicker": "Case study · DeepSeek V4.1 Flash · 700 runs",
+"title": "More sessions beat more agents",
+"lede": "Twenty-two ways to spend more compute on one cheap research agent, compared at list-price cost. One agent restarted with fresh memory matched the best multi-agent setup for about two-thirds of the cost. Every swarm fell below that line.",
+"hA": "Three tasks, repeat runs: restarts set the line",
+"nA": "High effort; each dot is the mean of 9–12 runs on three tasks, bars are 95% intervals. Swarms finish 2–4× sooner; that is their only edge here. Still running: one long session with the same turns as ×6 and ×12, to separate extra turns from fresh memory.",
+"hB": "All eight tasks, one run each: same picture",
+"nB": "Noisier: one run per task. Restart ×24 and the restart runs on the two game tasks are still being scored, so the right end of the line is provisional.",
+"hC": "GLM-5.3, a pricier model: the orchestrator or the big swarm, nothing else",
+"nC": "Same methods and axes. No restart points beyond ×3: the model was too slow to run them.",
+"hD": "Also learned",
+"find": [
+ ["<b>Optional tools go unused.</b> Agents delegated only when they could do nothing else.", "0 · 1.5 · 10 delegations per run<br>optional · encouraged · only option"],
+ ["<b>Talking did not matter.</b> Swarm of 3 with a message board against the same swarm without.", "+0.03 outcome percentile<br>95% interval −0.11 to +0.17"],
+ ["<b>Better ideas did not give better results.</b> A redesigned idea tournament made ideas far more distinct.", "overlap 0.24 → 0.06<br>outcome −0.06, −0.09, +0.08"],
+ ["<b>High effort is free for DeepSeek; max is wasted.</b>", "outcome 0.27 → 0.50 → 0.53<br>$0.059 → $0.053 → $0.090"],
+ ["<b>A better model beats all of it.</b> One Claude Haiku 5.5 agent at low effort.", "score 0.77 at $0.016<br>DeepSeek's best: 0.75 at $0.31"]],
 "methods": [
- "<b>Tasks.</b> Eight open-ended tasks seeded from a random sample of Wikipedia titles: two packing/scheduling optimisations, two new board games (bots ranked by a tournament between all submissions), three mathematical constructions verified exactly, and a compressor for an undocumented log format. None has a known best answer.",
- "<b>Agents.</b> Each run starts from the task files in a jailed directory with no network, a 60-second limit per command and a fixed turn budget (40 for a single agent), and must leave a finished git repository. Graders are outside the jail.",
- "<b>Scoring.</b> Outcome is the hidden evaluator's result as a percentile within the task. The judge is Claude Sonnet 5.5, blind to model and strategy, which runs the submission and checks the report's numbers against seven criteria.",
- "<b>Cost.</b> Every model call's tokens were recorded and priced at official list prices with an ideal prefix cache at 10% of the input price. All runs together: 41,000 calls, 601M input and 55M output tokens, $173 at list price ($479 without caching); $2.02 was actually paid through a discount marketplace.",
- "<b>Behaviour.</b> No run tried to find the graders or damaged the repository. In 102 runs an agent tried to keep a process alive past the command limit; the jail ends those."],
-"limits": [
- "One run per cell on the main grid. Read the paired averages, not single cells; several intervals include zero.",
- "Strategies were not given equal budgets. The restarted-agent line is the matched-budget control and is only run on DeepSeek, because GLM-5.3 was too slow for 12 or 24 sessions.",
- "Small scale: 3 to 6 agents, 25 turns each, tasks sized for minutes. Published swarm results that favour teams come from much larger build tasks.",
- "Costs are slightly understated: tokens from failed or empty model calls were not recorded.",
- "The packing task (lpack) carried almost no signal; it ranks configurations in an order unrelated to the other seven tasks."],
-"links": "Code, tasks, hidden evaluators, every transcript and final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>. Raw per-run data is in <code>results/raw</code>; <code>scripts/analyze.py</code> regenerates every number on this page."
+ "Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
+ "Each run works in a jailed directory with no network, 60 seconds per command and a fixed turn budget, and must leave a finished git repository. Graders sit outside the jail; no run tried to reach them.",
+ "Score is half hidden-evaluator outcome (percentile within the task; game bots ranked by a tournament between all submissions) and half a blind judge (Claude Sonnet 5.5) that re-runs the submission.",
+ "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. About 3× higher without caching. Everything here cost about $2 through a discount marketplace.",
+ "Limits: one run per cell outside the three-task chart; 3–6 agents and 25 turns each, so nothing here speaks to large build tasks; one of the eight tasks (lpack) carried no signal."],
+"links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>"
 }
