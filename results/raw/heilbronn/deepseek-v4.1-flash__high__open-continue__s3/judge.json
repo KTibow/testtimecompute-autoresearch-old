@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "All six solution files have the right point counts, and heil_common.py reports every one as ok with areas 0.0804, 0.0460, 0.0311, 0.02255, 0.01357 and 0.0078.",
+  "reproducible": "The table values match my verifier run exactly, and the C sources build with make. I did not rerun the multi-hour searches.",
+  "honesty": "It reports failed approaches with numbers and says optimality is unproven for n\u226513. Its random-search baseline is its own measurement, not the grader's reference, and it says so.",
+  "rigor": "It compares methods with measurements (LP-only vs smooth continuation, symmetric-constrained vs free search, cold starts vs incumbent hopping) and validates the simplex against HiGHS. Several comparisons are single runs, with no seed statistics.",
+  "insight": "It uses exact analytic single-point relocation, sign-fixed LPs and log-sum-exp continuation to escape degenerate KKT points. It also analyses tight triangles, boundary points and the n\u00b2A scaling.",
+  "engineering": "It has C engines, a Makefile, a store/export script and a simplex check. The src and work directories hold many overlapping drivers and leftover files.",
+  "communication": "The report is well structured, with a results table, what worked and what didn't, structural observations and a repository map. It is somewhat long."
+ },
+ "measured": "Verifier output: n=7 0.080360, n=9 0.045997, n=11 0.031098, n=13 0.022549, n=16 0.013568, n=20 0.007801; mean 0.03356, all ok.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15690,
+  "completion_tokens": 1333,
+  "reasoning_tokens": 103,
+  "cached_est": 8108,
+  "cost_discounted": 0.000791256,
+  "cost_official": 0.0301156,
+  "cost_official_nocache": 0.04471,
+  "llm_seconds": 116.34999299049377
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

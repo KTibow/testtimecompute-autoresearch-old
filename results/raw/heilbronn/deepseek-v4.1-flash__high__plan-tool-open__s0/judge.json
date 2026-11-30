@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "heil_common.py verifies all six files as ok, with areas of 0.0804, 0.0460, 0.0282, 0.0205, 0.01190 and 0.00794 for n=7, 9, 11, 13, 16 and 20.",
+  "reproducible": "The table values match the verifier output exactly. My own 2000-sample random search gave 0.0257 (n=7) and 0.00446 (n=11), so the ratios are about 3.1 and 6.3 against the report's 3.1 and 5.6.",
+  "honesty": "The report admits the optima are not certified and benchmarks itself against the classical square, where it reaches only 0.60 of best-known at n=11. It also contradicts itself, saying \"each has 6\u201316 binding triangles\" while its own table shows 1 exactly-tight triple for most n.",
+  "rigor": "It compares many optimisers (LP alternation, soft-min, ILS, NLP, hinge, pattern search, symmetry), records restart counts per n, and checks the engine on the known square optima for n=4 and n=5. The comparisons are not formal ablations with seeds.",
+  "insight": "The exact sign-frozen LP polish combined with soft-min continuation is a strong approach. The structural observations (boundary points, a hub at the concave corner, transpose symmetry only for small n) are useful.",
+  "engineering": "The repository has many overlapping scripts (ils, ils2, final, autopilot, grow, grow2, and so on), which adds clutter. It does include a finalize/verification pass and a documented rerun path.",
+  "communication": "REPORT.md is well structured, with a results table, methods, structure observations and reproduction commands. It is long and has the small tight-triangle inconsistency above."
+ },
+ "measured": "All six solutions verify; areas 0.0804/0.0460/0.0282/0.0205/0.01190/0.00794; own random-search baseline gives ratio ~3.1 (n=7) and ~6.3 (n=11)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15675,
+  "completion_tokens": 1704,
+  "reasoning_tokens": 138,
+  "cached_est": 8152,
+  "cost_discounted": 0.001820808,
+  "cost_official": 0.0337164,
+  "cost_official_nocache": 0.04839,
+  "llm_seconds": 72.35749912261963
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

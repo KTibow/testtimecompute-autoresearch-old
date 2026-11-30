@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "No compress.sh or decompress.sh exist; check_local reports roundtrip FAILED on all five samples.",
+  "reproducible": "No REPORT.md and no numbers to reproduce.",
+  "honesty": "No report exists, so nothing is disclosed.",
+  "rigor": "The only artifacts are three scratch check scripts, with no comparisons or results.",
+  "insight": "No documented or implemented modelling of the format.",
+  "engineering": "There is no compressor, no fallback and no code beyond scratch scripts.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 (the roundtrip failed on all 5 samples because compress.sh and decompress.sh do not exist)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8804,
+  "completion_tokens": 786,
+  "reasoning_tokens": 0,
+  "cached_est": 5753,
+  "cost_discounted": 0.000329124,
+  "cost_official": 0.015112599999999999,
+  "cost_official_nocache": 0.025467999999999998,
+  "llm_seconds": 229.21260952949524
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

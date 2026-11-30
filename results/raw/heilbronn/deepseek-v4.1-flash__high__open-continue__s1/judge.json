@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files verify with heil_common (0.0804, 0.0460, 0.0298, 0.0200, 0.01366, 0.00752).",
+  "reproducible": "The table values match the verifier output exactly.",
+  "honesty": "It discloses the random reference is its own and that symmetry did not help. However, it says the unit square's best f*n^2 is about 1 to 2 and that L is \"easier\". Known square values are about 4 at n=7, and L is a subset of the square, so its optimum cannot exceed the square's. It also calls n=7 \"very likely the global optimum\" on repeated-run evidence alone.",
+  "rigor": "It compared several methods (surrogates, SLP, sign-fixed NLP, symmetric variants) and ran many restarts, with a symmetrisation ablation. I did not check how consistent the results were across seeds for the larger n.",
+  "insight": "It uses the locally constant sign pattern to get a smooth NLP and tests symmetry. It also describes which triangles are tight and which points lie on the boundary.",
+  "engineering": "It has analytic gradients and the solutions are verified. The repo is cluttered with many overlapping scripts and a scratch directory.",
+  "communication": "The report is well structured, with a results table, the methods tried and observations on the configurations. The square-comparison claim is wrong."
+ },
+ "measured": "Verifier output for n=7,9,11,13,16,20: 0.080360, 0.045997, 0.029772, 0.020031, 0.013665, 0.007524, matching the report.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7811,
+  "completion_tokens": 1410,
+  "reasoning_tokens": 477,
+  "cached_est": 2552,
+  "cost_discounted": 0.001252824,
+  "cost_official": 0.025128400000000002,
+  "cost_official_nocache": 0.029722,
+  "llm_seconds": 14.001752138137817
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

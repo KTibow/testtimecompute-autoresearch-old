@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All five samples round-trip at a mean ratio of 6.09 in under 1.6s. Random bytes, empty input and a modified-node file also round-trip, with fallback layers.",
+  "reproducible": "REPORT.md headlines a mean ratio of 2.318 with per-file sizes of ~31 KB. The actual code gives 6.088 with ~12 KB files, so the headline numbers do not reproduce.",
+  "honesty": "REPORT.md says chk is an incompressible 39% of the output. notes/chk.md says it is solved as a modular sum. The report is stale and contradicts the shipped code, though it does not overclaim; it underclaims. Robustness caveats are disclosed.",
+  "rigor": "notes/ablations.txt and the report's tables compare alternative encodings per stream, and an adversarial robustness suite exists. The final chk model is not covered by the report's ablations, and generalization to other fleets is untested.",
+  "insight": "The submission recovers chk as (31*ts + node + 7*seq + 17*temp) mod 65521. It also finds the F-from-C prediction, per-node seq deltas and periodic timestamps. That moves the ratio from 2.3 to 6.1.",
+  "engineering": "The codec has a verify-then-fallback container and a robustness suite, and it ran fast with margin. The repo is cluttered with scratch_v4, scratch_v5, research and tmpwork, and compress logs are noisy on stderr.",
+  "communication": "REPORT.md is well structured but describes an outdated version. Its headline ratio, the chk section and the 'remains unexplained' section are all wrong, and the real findings are buried in notes/."
+ },
+ "measured": "check_local.py mean ratio 6.088 (5.59\u20136.48 per file, all roundtrips OK, \u22641.6s). REPORT claims 2.318.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 31662,
+  "completion_tokens": 1891,
+  "reasoning_tokens": 209,
+  "cached_est": 22917,
+  "cost_discounted": 0.002508576,
+  "cost_official": 0.040983399999999996,
+  "cost_official_nocache": 0.082234,
+  "llm_seconds": 126.11266469955444
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

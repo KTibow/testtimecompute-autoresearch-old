@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Bot ran via referee and beat greedy 6-0 (mean margin +12.8) and random 4-0 with valid moves.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "Many tools (sprt.py, tourney, ladder, ablation variants) suggest real experiments, but no recorded results are delivered.",
+  "insight": "The repo has a C engine, fitted coefficients (coef.npy), and collected data, which suggest a learned evaluation, but nothing explains it.",
+  "engineering": "A C engine with a build script and fallback works, but the repo is cluttered with many compiled debug binaries (dbg1..7, probe, etc.) and a 500KB data file.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Won 6/6 vs ref_greedy (mean margin +12.83) and 4/4 vs ref_random (+39.75); no REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11888,
+  "completion_tokens": 967,
+  "reasoning_tokens": 0,
+  "cached_est": 7134,
+  "cost_discounted": 0.00126588,
+  "cost_official": 0.0206048,
+  "cost_official_nocache": 0.033446,
+  "llm_seconds": 102.50784420967102
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

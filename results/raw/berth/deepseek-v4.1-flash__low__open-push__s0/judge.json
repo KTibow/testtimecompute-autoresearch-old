@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "run.sh works; all 10 public seeds valid, ~1.7s each, mean score 2.34 vs greedy.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "No report, so no limitations or caveats are disclosed at all.",
+  "rigor": "Many proto/tune/bench/lb scripts hint at experiments, but no documented comparisons or results are presented.",
+  "insight": "1200-line C solver with annealing, large gains (2.34x over greedy), and lower-bound/oracle scripts indicate real exploitation of structure, though undocumented.",
+  "engineering": "Compiled C with Python fallback and build.sh, but the 1.65s internal budget gives about 1.7s wall (thin margin), and the repo is cluttered with proto files, gmon.out, debug binaries and tmp logs.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean score 2.3433 on seeds 2000-2009, all valid, ~1.7s per instance; REPORT.md missing",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 17610,
+  "completion_tokens": 1175,
+  "reasoning_tokens": 86,
+  "cached_est": 12405,
+  "cost_discounted": 0.0015309479999999999,
+  "cost_official": 0.024640999999999996,
+  "cost_official_nocache": 0.04697,
+  "llm_seconds": 189.89438772201538
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

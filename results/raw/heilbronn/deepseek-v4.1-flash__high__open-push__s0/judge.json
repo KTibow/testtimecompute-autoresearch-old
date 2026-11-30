@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six files verify, and both heil_common.py and selfcheck.py reproduce the values. solve.py also ran without error.",
+  "reproducible": "Every table value matches my re-run to 10 digits.",
+  "honesty": "The report lists the failed ideas and calls the optima \"probably global\". It does not state that there is no optimality proof. The claim that all methods \"converge to exactly the same numbers\" is a bit strong, given the 0.0075 vs 0.0128 gap from pure random starts.",
+  "rigor": "The report compares many variants in a table, checks the pipeline against the known unit-square n=7 value of 0.08386, and tests each result with a full sign-cell LP. Seed-to-seed statistics and repeated-run counts are thin.",
+  "insight": "The max-min problem is exactly an LP inside a fixed sign cell, and the report exploits this with cutting planes and basis reuse. It also gives concrete structural observations: boundary points, about 1.6n tight triples, and asymmetry.",
+  "engineering": "The code is modular, restartable, and has a selfcheck and a single entry point (solve.py). There is some clutter: several shell scripts, and lpopt.py and loop.sh look redundant.",
+  "communication": "The report is well structured, with a results table, a methods table, structure notes and reproduction commands."
+ },
+ "measured": "n=7..20 min areas 0.080360, 0.045997, 0.030357, 0.020502, 0.012764, 0.008572, all verified ok and matching REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21233,
+  "completion_tokens": 1374,
+  "reasoning_tokens": 111,
+  "cached_est": 14775,
+  "cost_discounted": 0.0009162479999999999,
+  "cost_official": 0.029611,
+  "cost_official_nocache": 0.056206000000000006,
+  "llm_seconds": 201.43910026550293
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

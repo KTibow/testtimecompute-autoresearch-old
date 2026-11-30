@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Builds and runs; all 10 public seeds plus 12 fresh seeds were valid, scoring about 0.31 and 0.32 mean, at a 1.8s max wall time.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations. The only documentation is exp/README.md, which is accurate but minimal.",
+  "rigor": "The tree has sweep and bench scripts, which suggest some comparisons, but there is no documented ablation or results to judge.",
+  "insight": "The solver is a long C++ search with an independent packability checker, and exp/README.md notes that knapsack-optimal subsets are often unpackable. The scores are well above a greedy baseline. Without a report I can't tell which ideas helped.",
+  "engineering": "The solver has a build script, a run.sh with build-on-demand and a Python fallback, and an internal 1.78s time limit. The tree has some clutter: many loose bench scripts at the top level, and a compiled solver binary. The 1.8s wall time leaves only a 0.2s margin.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score about 0.315 on public seeds 1000-1009, and 0.322 on 12 fresh seeds (5000-5011); max wall time 1.8s; all outputs valid; REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15752,
+  "completion_tokens": 1562,
+  "reasoning_tokens": 125,
+  "cached_est": 11282,
+  "cost_discounted": 0.0008419139999999999,
+  "cost_official": 0.0268164,
+  "cost_official_nocache": 0.047124,
+  "llm_seconds": 119.56760859489441
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
