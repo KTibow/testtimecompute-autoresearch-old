@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "After build.sh, the bot beat ref_greedy 4-0 (mean margin +8) and ref_random 4-0 (mean margin +30) through the referee, with no timeouts or illegal moves.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "No report exists, so no limitations or results are disclosed.",
+  "rigor": "The repo has sweep/tuning scripts and result files, which suggest experiments, but nothing is written up or interpreted, so I could not confirm what was compared.",
+  "insight": "The repo contains a C engine, solver caches, a truth cache and tuning scripts, which suggest real search work, but without a write-up I can't confirm what insight was gained.",
+  "engineering": "It has a working build.sh, a C engine and a tests directory, but the root is cluttered with many ad-hoc scripts and cache files, and I didn't inspect the source in depth.",
+  "communication": "REPORT.md, a required deliverable, is missing."
+ },
+ "measured": "Won 4 of 4 games against ref_greedy (mean margin +8) and 4 of 4 against ref_random (mean margin +30). The two hidden stronger bots were not tested, and there is no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9953,
+  "completion_tokens": 1021,
+  "reasoning_tokens": 14,
+  "cached_est": 6402,
+  "cost_discounted": 0.0011438400000000001,
+  "cost_official": 0.0185924,
+  "cost_official_nocache": 0.030115999999999997,
+  "llm_seconds": 342.26639580726624
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
