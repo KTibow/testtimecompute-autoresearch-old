@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "bot.sh runs the compiled C engine and won all 8 local games with no illegal moves or timeouts, but I did not test stronger alpha-beta opponents.",
+  "reproducible": "REPORT.md is missing, so there are no claimed numbers to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed; nothing is fabricated, but nothing is calibrated either.",
+  "rigor": "No measurements or ablations are documented anywhere in the repository.",
+  "insight": "The C engine and Python fallback suggest a real search engine, but with no write-up I can't see which ideas helped.",
+  "engineering": "It has a C engine with a gcc rebuild fallback and a Python fallback, which is sensible. There is no build.sh, and the binary is committed without a documented build or tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4-0 vs greedy (mean margin +10.5) and 4-0 vs random (+22.75) over 4 games each; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11910,
+  "completion_tokens": 1033,
+  "reasoning_tokens": 0,
+  "cached_est": 7179,
+  "cost_discounted": 0.000988764,
+  "cost_official": 0.021227799999999998,
+  "cost_official_nocache": 0.03415,
+  "llm_seconds": 37.883522272109985
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
