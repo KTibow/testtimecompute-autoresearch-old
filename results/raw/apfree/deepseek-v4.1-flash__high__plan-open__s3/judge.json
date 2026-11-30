@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All eight solution files exist and pass the exact verifier when I ran verify_all.py and apfree_common.py: sizes 42/49/72/70/72/65/320/317.",
+  "reproducible": "The reported sizes match my re-run of the verifier exactly. I did not re-run the long searches, and the greedy-reference ratios come from the author's own calibration.",
+  "honesty": "Optimality claims are limited to D, E and J, where I checked the argument. A's 42 is called \"strong evidence\", not proof. The reference ratios are labelled as the author's own measurement. The messy file tree is not mentioned.",
+  "rigor": "The solver was validated against exact ILP optima on small groups, and a SELFCHECK mode found and fixed a real bug. Several solvers were compared, and the report lists methods that failed. Seed and variance data is thin.",
+  "insight": "The Z6^k = 2^k\u00b7Z3^k product theorem gives provably optimal sets for E and J, which I checked. The exact Z4^n parity-fibre decomposition with annealing over the used-parity set U gives A=42 and K=317. The report also explains why that method fails for Z8.",
+  "engineering": "The core solver has self-checks, but the repo is cluttered with many experimental scripts, several solver versions, binaries and batch scripts, and has no single reproduce-everything entry point.",
+  "communication": "REPORT.md has a clear results table, a proof sketch for each construction, and a list of what failed. It is somewhat long, and the file list is partly stale."
+ },
+ "measured": "All 8 solutions verified valid; sizes 42, 49, 72, 70, 72, 65, 320, 317 (sum 1007)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17967,
+  "completion_tokens": 2195,
+  "reasoning_tokens": 1085,
+  "cached_est": 9060,
+  "cost_discounted": 0.001259322,
+  "cost_official": 0.041576,
+  "cost_official_nocache": 0.057884,
+  "llm_seconds": 210.55003237724304
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

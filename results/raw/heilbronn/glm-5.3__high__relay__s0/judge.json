@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "All six solution files are valid, and heil_common.py reports ok with min areas 0.0784, 0.0381, 0.0239, 0.0169, 0.0108 and 0.0066.",
+  "reproducible": "The REPORT table (0.0602, 0.0304, 0.0122, 0.0087, 0.0053, 0.0026) does not match the shipped solutions, which are 30-150% higher, and the report.py it names is missing.",
+  "honesty": "The report is stale and misleading: it understates the achieved values, cites a nonexistent script, and says the symmetric search always ended below the incumbent, which I could not confirm. It also gives no numbers on the quality of the optimisation.",
+  "rigor": "It lists many methods but gives no per-method comparison, seed statistics or ablation numbers, and its structural claims are only loosely quantified.",
+  "insight": "It uses a good toolbox (SLP, exact LPs, a symmetric subspace, a crossover pool) and makes sensible structural observations about boundary points and the notch edges.",
+  "engineering": "The repo is cluttered with about 25 overlapping scripts, scratch work files and stray solutions/n3.json, and it has no single entry point or tests.",
+  "communication": "The report is well structured, but its headline table is wrong and it gives no per-method result numbers."
+ },
+ "measured": "heil_common.py min areas: n7 0.078436, n9 0.038078, n11 0.023888, n13 0.016855, n16 0.010821, n20 0.006606 (REPORT.md table is lower and stale)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12396,
+  "completion_tokens": 1197,
+  "reasoning_tokens": 143,
+  "cached_est": 7296,
+  "cost_discounted": 0.001179504,
+  "cost_official": 0.023629199999999996,
+  "cost_official_nocache": 0.036762,
+  "llm_seconds": 289.0832767486572
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "I ran score_local.py on 6 seeds. All schedules were valid and the mean score was 2.34, but each run takes about 1.4s, which leaves a thin margin under the 2s limit, and build.sh uses -march=native.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The repo holds many experiment scripts and solver variants (bench*.py, exp*.py, solver2 to solver8), which suggests some comparison work. None of it is documented or summarised.",
+  "insight": "The solver beats greedy by a wide margin (mean score 2.34), so it exploits real structure. Without a write-up I can't tell which ideas helped.",
+  "engineering": "run.sh and build.sh work and run.sh rebuilds the binary if it is missing. The tree is cluttered with many stale solver versions and binaries, and the 1.4s fixed time budget leaves limited margin.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 2.3407 on public seeds 2000-2005, about 1.4s per instance; REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11314,
+  "completion_tokens": 993,
+  "reasoning_tokens": 49,
+  "cached_est": 6932,
+  "cost_discounted": 0.00094044,
+  "cost_official": 0.0200804,
+  "cost_official_nocache": 0.032558,
+  "llm_seconds": 36.634578466415405
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

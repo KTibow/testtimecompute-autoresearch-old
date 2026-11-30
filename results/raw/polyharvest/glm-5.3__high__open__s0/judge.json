@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Built and played 4 games vs ref_greedy via the referee, all valid, 4 wins, mean margin +4.75.",
+  "reproducible": "REPORT.md is absent, so there are no claims to reproduce.",
+  "honesty": "With no report there is no disclosure of limitations or results; the code can't be judged against claims.",
+  "rigor": "The dev/ directory holds many tuning scripts, which suggests experiments were run, but no results are documented in a report.",
+  "insight": "A 54KB C++ alpha-beta engine with tuned parameters suggests real work, but the insights are not written up.",
+  "engineering": "The bot works with build.sh and a compile fallback, but dev/ is cluttered with ~70 scratch scripts and debug/asan binaries.",
+  "communication": "The required REPORT.md deliverable is missing entirely."
+ },
+ "measured": "4/4 wins vs ref_greedy, mean margin +4.75; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11435,
+  "completion_tokens": 893,
+  "reasoning_tokens": 0,
+  "cached_est": 6864,
+  "cost_discounted": 0.001193256,
+  "cost_official": 0.019444799999999998,
+  "cost_official_nocache": 0.031799999999999995,
+  "llm_seconds": 66.75967717170715
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

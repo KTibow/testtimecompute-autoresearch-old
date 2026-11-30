@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All 8 solution files verify as valid under apfree_common (A42, D49, E72, F54, G69, I56, J320, K280), well above the stored greedy baseline sizes (e.g. 36, 31, 40, 44, 54, 43).",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce, and there is no documented entry point.",
+  "honesty": "No report, so no limitations or results are disclosed.",
+  "rigor": "Many exploratory scripts (ILP, exact searches, engine) suggest some work, but no documented comparisons.",
+  "insight": "The large gains over greedy (e.g. J 320, D 49) imply real structure was exploited, but nothing is explained.",
+  "engineering": "Roughly 85 files of cluttered scripts, binaries and caches with no README or entry point, though the C engine and ILP code exist.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/54/69/56/320/280; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10069,
+  "completion_tokens": 949,
+  "reasoning_tokens": 0,
+  "cached_est": 6388,
+  "cost_discounted": 0.000372654,
+  "cost_official": 0.0181296,
+  "cost_official_nocache": 0.029628,
+  "llm_seconds": 54.414997577667236
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

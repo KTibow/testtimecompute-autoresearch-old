@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solution files are valid and `python3 heil_common.py` prints ok for each n, with min areas from 0.0804 (n=7) to 0.00756 (n=20).",
+  "reproducible": "The reported areas match the verifier output to 6 digits for every n; I did not re-run the search itself.",
+  "honesty": "The report lists negative results and is open about baselines, but it makes \"near-optimal\" and \"stable local optima\" claims on thin evidence and gives no global-optimality evidence. One passage is garbled (\"least one of the arms is full\").",
+  "rigor": "Many methods were compared (SLP, lexicographic, symmetric, rupture, boundary-only, nullspace) and a random-search baseline was run. There are no multi-seed statistics, and the optimality claims rest on a 20% LP bound.",
+  "insight": "It uses an exact one-point LP, joint 2-point LP moves, diagonal symmetry and a boundary analysis, and it explains why the optima are rigid and boundary-heavy.",
+  "engineering": "src/ holds about 50 scripts, many of them near-duplicate experiments (try1, try2, sym2, sym3, slp2, slp3, ...), and there are no tests. The monotone publishing and the verifier check are sound.",
+  "communication": "The report has a clear results table, a methods list, negative results, structural observations and a repo layout, but it is long and has a garbled sentence."
+ },
+ "measured": "Official verifier: n7=0.080360, n9=0.045997, n11=0.027580, n13=0.019491, n16=0.012184, n20=0.007563, all ok and matching REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15414,
+  "completion_tokens": 1238,
+  "reasoning_tokens": 122,
+  "cached_est": 7832,
+  "cost_discounted": 0.001508052,
+  "cost_official": 0.029110399999999998,
+  "cost_official_nocache": 0.043207999999999996,
+  "llm_seconds": 332.8119971752167
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
