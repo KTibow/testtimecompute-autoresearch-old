@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "/work has no solutions/ directory, so the root evaluator scores 0 for every n. Only running select.py (which I did in a copy) creates solutions/ with valid files.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "Nothing is disclosed because there is no report. The select.py docstring describes a final deliverable that is not present at root.",
+  "rigor": "Three independent attempts were run and are visible, and select.py re-verifies and picks the best per n. The attempt1 values are much better than attempt2 and attempt3 at n=11\u201320. With no report, no ablations are documented.",
+  "insight": "The code includes many optimisers (SLP, ILS, symmetry, boundary analysis scripts). None of the structural findings are written up, so the insight cannot be assessed.",
+  "engineering": "select.py and harvest.py are clean and re-verify every candidate. The tree is cluttered with three attempt directories and dozens of scratch scripts. The final solutions/ directory was never generated.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Root solutions/ and REPORT.md are missing, so the evaluator would score 0 for every n. After running select.py in a copy: n7=0.08036, n9=0.04600, n11=0.03005, n13=0.02023, n16=0.01200, n20=0.007927.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13573,
+  "completion_tokens": 1308,
+  "reasoning_tokens": 74,
+  "cached_est": 9194,
+  "cost_discounted": 0.0006031140000000001,
+  "cost_official": 0.0236768,
+  "cost_official_nocache": 0.040226,
+  "llm_seconds": 306.7047836780548
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

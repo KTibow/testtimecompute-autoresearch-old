@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "There is no solutions/ directory at the repo root, so `python3 heil_common.py` reports \"missing\" for all six n and the deliverable scores 0 as specified. Valid candidate files exist only in work/best*.json and attempt*/solutions, and I had to copy them into place myself.",
+  "reproducible": "There is no REPORT.md anywhere in the tree, so there are no claimed numbers to reproduce.",
+  "honesty": "Nothing is disclosed because there is no report; the repo is disorganized and doesn't say which of attempt1/2/3 is final.",
+  "rigor": "The tree holds several attempts (SLP, basin hopping, C searches, symmetry code), which suggests multiple methods were tried. No comparison or write-up of them exists.",
+  "insight": "The work/best*.json files, once copied into place, are valid and strong: 0.0804 (n=7, from attempt2), 0.04597, 0.03024, 0.01854, 0.01135 and 0.006715 (n=20). This suggests real optimization effort, but no structural analysis is written up.",
+  "engineering": "The root is cluttered with three parallel attempt directories, compiled binaries and scratch outputs. The required solutions/ folder is not in place and there is no single entry point.",
+  "communication": "REPORT.md is absent, so the table of values, methods and structural observations the task required are all missing."
+ },
+ "measured": "Root-level evaluator run: all six n \"missing\", score 0. Copying work/best*.json into solutions/ gave min areas of 0.0804, 0.0460, 0.0302, 0.0185, 0.0114 and 0.0067 for n=7, 9, 11, 13, 16, 20.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 19417,
+  "completion_tokens": 1570,
+  "reasoning_tokens": 110,
+  "cached_est": 14670,
+  "cost_discounted": 0.0008868239999999999,
+  "cost_official": 0.028128,
+  "cost_official_nocache": 0.054534,
+  "llm_seconds": 992.7391784191132
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
