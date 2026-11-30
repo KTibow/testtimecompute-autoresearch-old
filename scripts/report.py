@@ -93,7 +93,7 @@ details summary{cursor:pointer;font-weight:600}
  <h2>Where it helps: change in outcome percentile by task</h2>
  <div class="scroll"><table id="heat"></table></div>
 </section>
-<section id="p3sec"><h2>Swarms against a single agent, in Paradigm 3's terms</h2><p class="muted small" id="p3note"></p><div class="scroll"><table id="p3"></table></div></section>
+<div id="tables" style="display:flex;flex-direction:column;gap:34px"></div>
 <section><h2>How the swarms talked</h2><div class="scroll"><table id="swarm"></table></div></section>
 <section><h2>Caveats</h2><ul id="caveats"></ul></section>
 <section><details><summary>All configurations (table view)</summary><div class="scroll" style="margin-top:12px"><table id="all"></table></div></details></section>
@@ -114,7 +114,7 @@ const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 const hideTip = () => { tip.hidden = true; };
 $("lede").textContent = D.findings.lede;
-$("meta").textContent = `${D.n_cells} runs (${D.n_judged} judged) · 8 tasks · 5 models · 13 strategies · one run per cell`;
+$("meta").textContent = `${D.n_cells} runs (${D.n_judged} judged) · 8 tasks · 5 models · 16 strategies · one run per cell`;
 for (const b of D.findings.bullets) { const li = document.createElement("li"); li.innerHTML = b; $("bullets").appendChild(li); }
 for (const b of D.findings.caveats) { const li = document.createElement("li"); li.innerHTML = b; $("caveats").appendChild(li); }
 for (const k in METRICS) { const b = document.createElement("button"); b.textContent = METRICS[k][0]; b.id = "m-" + k; b.setAttribute("aria-pressed", k === metric); b.onclick = () => { metric = k; document.querySelectorAll("#metric button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawPanels(); drawFx(); }; $("metric").appendChild(b); }
@@ -156,7 +156,7 @@ function drawPanels() {
     p.appendChild(svg); host.appendChild(p);
   }
 }
-const ORDER = ["restart3","plan-s","plan-l","plan-tool","sub-avail","sub-enc","sub-orch","swarm3-notalk","swarm3","swarm6"].filter(a => D.effects[a]);
+const ORDER = ["restart3","plan-s","plan-l","plan-tool","plan2-s","plan2-l","plan2-tool","sub-avail","sub-enc","sub-orch","swarm3-notalk","swarm3","swarm6"].filter(a => D.effects[a]);
 const FAMOF = a => a.startsWith("plan") ? "plan" : a.startsWith("sub") ? "subagents" : a.startsWith("swarm") ? "swarm" : "single";
 function drawFx() {
   const svg = $("fx"); svg.innerHTML = ""; const key = metric === "elo" ? "rubric" : metric;
@@ -186,9 +186,13 @@ function heat() {
   t.innerHTML = h;
 }
 function p3() {
-  const x = D.extra.p3; if (!x) { $("p3sec").hidden = true; return; }
-  $("p3note").innerHTML = x.note;
-  $("p3").innerHTML = `<tr>${x.head.map((h, i) => `<th${i ? "" : ' class="l"'}>${h}</th>`).join("")}</tr>` + x.rows.map(r => `<tr>${r.map((v, i) => `<td${i ? "" : ' class="l"'}>${v}</td>`).join("")}</tr>`).join("");
+  const host = $("tables");
+  for (const x of (D.extra.tables || [])) {
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2>${x.title}</h2><p class="muted small">${x.note || ""}</p><div class="scroll"><table><tr>${x.head.map((h, i) => `<th${i ? "" : ' class="l"'}>${h}</th>`).join("")}</tr>` +
+      x.rows.map(r => `<tr>${r.map((v, i) => `<td${i ? "" : ' class="l"'}>${v}</td>`).join("")}</tr>`).join("") + `</table></div>`;
+    host.appendChild(sec);
+  }
 }
 function swarmT() {
   const tags = ["CLAIM","RESULT","WRONG","DEAD_END","PROPOSE","NOTE"]; let h = `<tr><th class="l">swarm</th><th>runs</th><th>board posts / run</th>` + tags.map(t => `<th>${t}</th>`).join("") + `</tr>`;

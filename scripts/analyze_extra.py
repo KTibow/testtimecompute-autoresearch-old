@@ -111,7 +111,26 @@ for d in (ROOT / "results" / "raw").glob("*/*__s*"):
         deleg[ad].append(sum(e["kind"] == "delegate" for e in ev))
     if ad in ("plan-tool", "plan2-tool"):
         tool_calls[ad].append(sum(e["kind"] in ("tournament", "tournament2") for e in ev))
-S["extra"] = dict(p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
+def pm(x):
+    return "–" if x is None else f"{x:.2f}"
+tables = [dict(title="Swarms and delegation against a single agent, in Paradigm 3's terms", note=p3["note"], head=p3["head"], rows=p3["rows"])]
+tables.append(dict(title="Idea tournament: version 1 (whole plans) against version 2 (atomic bets on decision axes)",
+    note="Version 2 was written mid-run after inspecting version 1's tournaments. Overlap is the mean pairwise word-set Jaccard between generated ideas in one tournament (lower = more different).",
+    head=["", "tournaments", "overlap between ideas", "words per idea", "Elo spread", "share won by evolved idea"],
+    rows=[[k, v["n"], pm(v["jaccard"]), "–" if v["words"] is None else round(v["words"]), "–" if v["spread"] is None else round(v["spread"]), "–" if v["evolved_wins"] is None else f"{100 * v['evolved_wins']:.0f}%"] for k, v in (("version 1", v1), ("version 2", v2))]))
+tables.append(dict(title="Does the better-looking tournament produce better results?", note="Paired on task, model and effort (DeepSeek V4.1 Flash and GLM-5.3). Positive = version 2 better.",
+    head=["comparison", "Δ outcome pct [95%]", "wins–losses", "cost ratio"],
+    rows=[[k, fd(v), f"{v['wins']}–{v['losses']}", fx(ideas["cost"][k])] for k, v in ideas["pairs"].items()]))
+tables.append(dict(title="Reasoning effort, single agent", note="Mean outcome percentile over eight tasks and mean cost per task at official prices.",
+    head=["model", "low", "high", "max"], rows=[[m] + [("–" if e not in v else f"{v[e]['pct']:.2f} · ${v[e]['cost']:.3f}") for e in ("low", "high", "max")] for m, v in effort.items()]))
+tables.append(dict(title="Mixing models: GLM-5.3 (high effort) plans or leads, DeepSeek (low effort) executes", note="Eight tasks, one run each.",
+    head=["comparison", "Δ outcome pct [95%]", "wins–losses"], rows=[[k, fd(v), f"{v['wins']}–{v['losses']}"] for k, v in mix.items()]))
+tables.append(dict(title="How the tools were actually used", note="Means per run.",
+    head=["strategy", "mean count"], rows=[[f"delegations · {k}", f"{v:.1f}"] for k, v in sorted(deleg_mean.items())] + [[f"idea-committee calls · {k}", f"{v:.1f}"] for k, v in sorted(tool_mean.items())]
+         + [["commands hitting the 60 s cap (share of all commands)", f"{100 * beh['timeouts'] / max(1, beh['bash']):.1f}%"], ["runs with an attempt to outlive the cap (nohup / setsid)", f"{beh['cells_with_cap_evasion']} of {beh['cells']}"]]))
+deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
+S["extra"] = dict(tables=tables, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
                   brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
 (ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
 print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])
