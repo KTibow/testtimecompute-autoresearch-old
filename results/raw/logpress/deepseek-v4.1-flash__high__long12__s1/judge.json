@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "check_local round-trips all 5 samples, ~0.7s compress and 0.1s decompress, and random, empty and off-format inputs also round-trip via the fallback.",
+  "reproducible": "I measured a mean ratio of 2.493, matching the report's 2.49, and per-sample sizes are consistent with the report's stream breakdown.",
+  "honesty": "Failed attempts (range coder at 0.61) and the unexplained chk are disclosed, but the claim that chk is a hard floor is somewhat overconfident.",
+  "rigor": "There is extensive chk hypothesis testing (CRC brute force, GF(2), differential tests) and a measured progression of versions, but no held-out validation and the adaptive coder was tried only weakly.",
+  "insight": "It found the merged per-device streams, the AR(1) temperature model, the load/F relations and the jitter structure, but it feeds the residuals to LZMA instead of a tuned context-mixing model, so gains stop at about 2.5x.",
+  "engineering": "Compression verifies the model path by decoding it and falls back to raw LZMA, but the repo is cluttered with dead code (src/mach, codec, model and about 40 ana scripts and binaries) and uses Python wrappers.",
+  "communication": "REPORT.md is well structured with evidence, a stream table and a progression table, though somewhat long."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.493 over the 5 samples (2.43\u20132.57), round trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14066,
+  "completion_tokens": 1358,
+  "reasoning_tokens": 155,
+  "cached_est": 7491,
+  "cost_discounted": 0.001742184,
+  "cost_official": 0.0282282,
+  "cost_official_nocache": 0.041712,
+  "llm_seconds": 30.204290628433228
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
