@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All eight files verify with apfree_common (42,49,72,68,72,61,320,344) and make_solutions.py regenerates A, D, E, J, K.",
+  "reproducible": "Reported sizes match my run exactly. F, G and I are kept as found by search and cannot be regenerated deterministically, and greedy_baseline.py crashes with a NameError.",
+  "honesty": "The report labels F, G, I and K as open and calls D likely optimal rather than proved. The \"proved optimal\" claims for E and J rest on a sound CRT argument, but A's proof is only an exhaustive class-model run that I did not re-run.",
+  "rigor": "It compares methods (SA temperature, breakout, greedy, class model) and gives measured gains, such as G going from 67 to 72 with a hotter SA. It has no multi-seed statistics and no external upper bounds for F, G or I.",
+  "insight": "It uses the CRT split of Z6^n into Z2^n and Z3^n, the elliptic-quadric/anisotropic-form construction for Z7^3, and the 2-torsion fibre structure. It also builds an exact class model for Z4^n.",
+  "engineering": "The C and Python tools work and there is a run_all script. The tree is cluttered with a scratch directory of 169 files and several experimental variants, and the baseline script is broken.",
+  "communication": "REPORT.md has a clear results table, theory, a methods verdict table, structural observations and reproduction commands."
+ },
+ "measured": "All 8 solutions valid; sizes 42/49/72/68/72/61/320/344, matching REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17386,
+  "completion_tokens": 1975,
+  "reasoning_tokens": 746,
+  "cached_est": 9455,
+  "cost_discounted": 0.002011932,
+  "cost_official": 0.037503,
+  "cost_official_nocache": 0.054522,
+  "llm_seconds": 259.30565428733826
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
