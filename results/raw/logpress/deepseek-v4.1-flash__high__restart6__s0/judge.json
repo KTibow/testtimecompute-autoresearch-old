@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "Ran check_local.py: all 5 round-trips exact, mean ratio 2.672, ~1-2 s compress; random and empty inputs round-trip via fallback.",
+  "reproducible": "Main table claims 2.246 mean (31.9 KB) but I measured 2.672 (27.2 KB); the later Session 6 section's 27,205 B figure matches, so the report contradicts itself.",
+  "honesty": "Unexplained chk and unimplemented arithmetic-coder idea are openly disclosed, but stale headline numbers are left uncorrected.",
+  "rigor": "Many hypotheses tested for chk (CRCs, hashes, LCG) and residual entropies compared, but there is no held-out or ablation table and no hidden-fleet generalisation test.",
+  "insight": "Found the seq counter, F-from-C derivation and per-node deltas, but chk (37-44% of output) is stored raw and the content streams are only LZMA-coded, with no real statistical modelling.",
+  "engineering": "Self-verifying fallback to plain LZMA is good, but the repo is cluttered with many an*.py scratch scripts, binaries, a pickle and a duplicate tlc2.py.",
+  "communication": "The structure table is clear, but there are two sections numbered 3 and conflicting result tables, which confuses the reader."
+ },
+ "measured": "mean ratio 2.672 vs xz -9e over the 5 samples (REPORT headline says 2.246)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13769,
+  "completion_tokens": 1281,
+  "reasoning_tokens": 69,
+  "cached_est": 7253,
+  "cost_discounted": 0.0014083799999999999,
+  "cost_official": 0.0272926,
+  "cost_official_nocache": 0.040348,
+  "llm_seconds": 427.5210041999817
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
