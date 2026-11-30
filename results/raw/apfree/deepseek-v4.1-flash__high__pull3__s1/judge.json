@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5714285714285714,
+ "why": {
+  "works": "All eight files verify with apfree_common (sizes 42/49/72/64/68/65/320/256).",
+  "reproducible": "The report table is stale: it gives G=67 and I=56, but the files contain 68 and 65. It also says A comes from a 32 lift, while the file holds 42. Most other numbers match.",
+  "honesty": "It admits the greedy reference is only a proxy and that I is below it. The table is inconsistent with the submitted files. K=256 is weak, since the 42-element set in Z_4^4 would give a larger product, and the report doesn't flag this.",
+  "rigor": "It has exact ILP optima on small groups and a bug it caught itself. Comparisons across methods and seeds are thin, and the reference was a self-made proxy.",
+  "insight": "It uses the 2-torsion fiber lemma, product constructions and the paraboloid for Z_7^3. These are real structure and gave big gains on E and J.",
+  "engineering": "It includes a C++ local search, an ILP and a verifier. The directory is cluttered with many scripts (run, run2, scan, scan2, construct, construct2, finalize2) and binaries.",
+  "communication": "The report is well structured and explains the key facts clearly. Its results table is outdated and contradicts the final files."
+ },
+ "measured": "Verifier shows all 8 files valid: sizes 42, 49, 72, 64, 68, 65, 320, 256. The report's table lists F=64, G=67, I=56, so it is stale for G and I.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8678,
+  "completion_tokens": 1077,
+  "reasoning_tokens": 153,
+  "cached_est": 2878,
+  "cost_discounted": 0.0010868639999999999,
+  "cost_official": 0.0229456,
+  "cost_official_nocache": 0.028126,
+  "llm_seconds": 273.7289264202118
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

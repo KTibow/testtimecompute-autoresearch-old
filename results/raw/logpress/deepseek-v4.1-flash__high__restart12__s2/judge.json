@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round-trips all five samples at about 2.55x vs xz in ~1.3s, and random and empty inputs also round-trip.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The work/ directory holds ablate.py and analysis scripts, which suggest some experiments, but there is no written evidence of what was compared.",
+  "insight": "A 2.5x gain over xz suggests real field modelling, but the structure is undocumented and the gain is modest.",
+  "engineering": "The fallback works, but the repo is cluttered with four tlc versions, many scratch scripts in work/, and an.py at the top level.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz of 2.545 on the 5 samples; all round-trips OK, about 1.3s compress and 0.3s decompress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8894,
+  "completion_tokens": 982,
+  "reasoning_tokens": 0,
+  "cached_est": 5846,
+  "cost_discounted": 0.00065671,
+  "cost_official": 0.0170852,
+  "cost_official_nocache": 0.027608,
+  "llm_seconds": 300.5417478084564
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
