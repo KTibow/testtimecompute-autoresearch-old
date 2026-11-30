@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files verify ok by my run of apfree_common.py (42, 49, 72, 70, 72, 63, 320, 344).",
+  "reproducible": "The reported sizes match the verifier exactly, but I did not re-run the searches and the repo has many ad hoc campaign scripts.",
+  "honesty": "The report calls D (49 in Z_7^3) \"optimal\" by Jamison/Brouwer-Schrijver, a bound that concerns blocking sets and does not obviously prove a 3-AP-free maximum. It also gives no upper-bound or quality statements for A, F, G, I or K.",
+  "rigor": "The incremental cost function was checked against brute force on 17 groups, the lift theorem on 60 random instances, and exact ILP runs on small groups. There are no per-method ablations or seed statistics for the large groups.",
+  "insight": "It uses the real structure: lifting from the odd-order quotient (72 = 8\u00b79, 320 = 16\u00b720) with a proof that Z_6^3 is optimal at 72, a paraboloid construction, and a product plus LNS polish for K.",
+  "engineering": "The C++ engine is exact and tested, but the root is cluttered with many campaign scripts, a stray file named \"-o\", and build, runs and camp directories with no single entry point to regenerate the solutions.",
+  "communication": "The report is concise and has a clear table, but it is thin on the search details for A, F, G and I, has no comparison of methods, and says little about next steps."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/70/72/63/320/344",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12655,
+  "completion_tokens": 2196,
+  "reasoning_tokens": 1059,
+  "cached_est": 7965,
+  "cost_discounted": 0.000871782,
+  "cost_official": 0.032933000000000004,
+  "cost_official_nocache": 0.04727,
+  "llm_seconds": 569.5385146141052
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
