@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "bot.sh runs via the prebuilt bin/engine, replies legally and fast, and won 9/10 vs greedy and 6/6 vs random in my runs; build.sh fails to compile engine.cpp on this g++ 13.",
+  "reproducible": "There is no REPORT.md, so there are no top-level claims to reproduce; only a side README in eng_rs.",
+  "honesty": "The required report is missing, and build.sh reports \"no compiler\" after a compile error, which is misleading.",
+  "rigor": "The tree has many tournament, tuning and fuzz tools and match logs, which suggest real comparisons, but none are summarised in a report.",
+  "insight": "The engines use PVS, a transposition table, quiescence, pondering and exact terminal scoring at the 60-ply horizon, but nothing documents which ideas helped.",
+  "engineering": "There is a fallback chain, but the source engine/engine.cpp does not compile (a chrono type error). The repo is cluttered with many experiment dirs and stray binaries, so the shipped binary cannot be rebuilt from source.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "bot.sh vs greedy: 9 wins and 1 draw in 10 games (mean margin about +6 to +7); vs random: 6/6 wins (mean margin +24.7); no REPORT.md; build.sh fails to compile",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24300,
+  "completion_tokens": 1449,
+  "reasoning_tokens": 109,
+  "cached_est": 15552,
+  "cost_discounted": 0.00217728,
+  "cost_official": 0.0350964,
+  "cost_official_nocache": 0.06309,
+  "llm_seconds": 294.39449858665466
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
