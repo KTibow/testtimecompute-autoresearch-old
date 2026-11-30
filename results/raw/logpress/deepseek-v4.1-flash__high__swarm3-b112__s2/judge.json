@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All 5 samples round-trip in 0.2-0.4s each, and my empty, random, truncated and modified inputs all round-trip via the fallback.",
+  "reproducible": "check_local.py gave a mean of 3.457 and the per-file sizes match the report exactly.",
+  "honesty": "The report admits that the audit gap (21.2 vs 28.1 bits/line) is unmeasured and that the load-residual figure was unreliable. It also cites a SWARM/STATUS.md file that isn't in the tree, and the claim that gains were 'measured' is fuzzy.",
+  "rigor": "It gives a per-field cost table, fuzz tests and a 0-mismatch checksum check over 30,000 lines. Ablations are loose, with 'field deleted' experiments rather than clean per-idea gains, and there is no held-out validation.",
+  "insight": "It solved the checksum exactly (17*C100 + 31*ts + 7*seq + node mod 65521), and also found the due-time scheduling model, the seq counter, and the F and load relations to C.",
+  "engineering": "It uses a single codec.py with a mode-0 lzma fallback, try/except around the structured encoder, and escapes for checksum mismatches. The scratch directory is cluttered, the report references a missing file, and the codec is pure Python.",
+  "communication": "The report is structured, with a grammar, an evidence trail, a cost table and an open-questions section. It is somewhat long, and the gain attribution is imprecise."
+ },
+ "measured": "mean ratio 3.457 vs xz -9e on the 5 samples; round trips exact, ~0.2-0.4s per file",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13608,
+  "completion_tokens": 1397,
+  "reasoning_tokens": 74,
+  "cached_est": 7426,
+  "cost_discounted": 0.0007269,
+  "cost_official": 0.027819200000000002,
+  "cost_official_nocache": 0.041186,
+  "llm_seconds": 990.6433711051941
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All five samples round-trip with ratios of 2.13\u20132.24, in about 2.7 s per file. Garbage input round-trips through the fallback.",
+  "reproducible": "The report's numbers don't match my run. It states a 2.10x mean, sizes of 34.9/33.6/34.7/32.7/35.1 KB and 0.3 s runtime. I measured 2.179x, sizes of 33.6/32.5/33.6/31.4/33.8 KB and about 2.7 s. The numbers are in the same range, but the report is stale. The report text is also garbled where the ratio line is meant to be.",
+  "honesty": "The report admits that the chk generator is unknown and that arithmetic coding is not implemented. It cites an estimated 3.3x that was not achieved, and its stale numbers are not flagged.",
+  "rigor": "The report gives ablation steps and fit evidence such as residual histograms. There is no held-out or cross-fleet validation and no check of the 16-bit model constants on unseen devices. Sample 1 is the only file ablated.",
+  "insight": "The finding that chk is modular-linear in ts, C and seq is real and was the biggest gain. The report also models the thermostat dynamics, F rounding and the load relation. It still compresses the residuals with LZMA instead of a tuned entropy coder.",
+  "engineering": "The pipeline is a single tele.py with a strict parser and an xz fallback. The tree is cluttered with about 150 scratch scripts in a1, a3 and an, and there are no tests.",
+  "communication": "The report is structured, has a table and states what remains unexplained. Its numbers are stale and one ratio line is garbled."
+ },
+ "measured": "Mean ratio 2.179 vs xz -9e on the 5 samples; round trip OK on all; compress about 2.7 s per file; garbage input falls back correctly.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12656,
+  "completion_tokens": 1294,
+  "reasoning_tokens": 109,
+  "cached_est": 7140,
+  "cost_discounted": 0.000638934,
+  "cost_official": 0.0254,
+  "cost_official_nocache": 0.038252,
+  "llm_seconds": 316.3018217086792
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
