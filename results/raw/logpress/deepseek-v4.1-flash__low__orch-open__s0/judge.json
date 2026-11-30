@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All 5 samples round-trip at mean ratio 3.138 in under 1 s; empty and random inputs fall back and round-trip correctly.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked; only scattered notes/ scripts exist.",
+  "honesty": "The notes (e.g. chk3.md) state the 16-bit chk is unpredictable, but the required report with unexplained items is missing.",
+  "rigor": "The notes show exhaustive chk searches with positive controls, and the build/ directory holds many experiments; there is no visible held-out validation.",
+  "insight": "The compressor reaches about 3.1x versus xz, with chk (about 12 kB/file of random bits) as the floor, so it models the rest of the line well.",
+  "engineering": "It has a fallback for mixed line endings and malformed input, a tests directory and fast runtimes, but build/ and scratch_f are cluttered with dozens of experiment scripts.",
+  "communication": "The required REPORT.md is absent, so a reader has to dig through notes/ to understand the approach."
+ },
+ "measured": "Mean ratio 3.138 vs xz -9e over the 5 samples, all round-trips OK, about 0.4 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10508,
+  "completion_tokens": 1196,
+  "reasoning_tokens": 48,
+  "cached_est": 5975,
+  "cost_discounted": 0.001377648,
+  "cost_official": 0.022220999999999998,
+  "cost_official_nocache": 0.032976000000000005,
+  "llm_seconds": 65.32742667198181
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
