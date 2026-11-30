@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round trip OK on all 5 samples (mean 2.989x vs xz, ~2s), and also on random, truncated and modified inputs.",
+  "reproducible": "REPORT.md is a 47-byte stub with no numbers to reproduce.",
+  "honesty": "The report only says \"work in progress\", so it discloses nothing about structure, limits or unexplained parts.",
+  "rigor": "No ablations or held-out evaluation are documented; the scratch analysis scripts are unexplained.",
+  "insight": "A 3x gain over xz suggests some real structure is modelled, but none of it is documented.",
+  "engineering": "Fallback works, but the repo is cluttered with scratch files and a debug codec (tlcodec_dbg.py, numcode_u.py).",
+  "communication": "The required report (structure, design, gains, unexplained parts) is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.989 on the 5 samples; all round trips OK.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9093,
+  "completion_tokens": 1129,
+  "reasoning_tokens": 0,
+  "cached_est": 6030,
+  "cost_discounted": 0.000897,
+  "cost_official": 0.018622,
+  "cost_official_nocache": 0.029476000000000002,
+  "llm_seconds": 30.069455862045288
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
