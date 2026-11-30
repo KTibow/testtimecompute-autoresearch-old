@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "build.sh compiles and run.sh gave valid output on all 12 seeds at 1.5s each, with a 0.5s margin under the 2s limit.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "The required REPORT.md is missing, so nothing is disclosed about limitations or results.",
+  "rigor": "The tools/ scripts and many solver variants suggest some comparison work, but none of it is documented or has results I could check.",
+  "insight": "The many solver variants (SA, local search, hybrid, anchors) suggest a non-trivial approach, but I saw no written explanation of what helped.",
+  "engineering": "The repo is cluttered with stray binaries (gmon.out, solver2, solver3, etc.), duplicate versioned sources and no tests, though the build works.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean 0.3231 over seeds 1000-1011, all valid, 1.5s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10741,
+  "completion_tokens": 888,
+  "reasoning_tokens": 0,
+  "cached_est": 6188,
+  "cost_discounted": 0.0008949720000000001,
+  "cost_official": 0.0192236,
+  "cost_official_nocache": 0.030362,
+  "llm_seconds": 119.70750117301941
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
