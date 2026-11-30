@@ -347,9 +347,17 @@ def swarm_iso(ctx, spec):
     for i, d in enumerate(dirs):
         jail.run(d, "git add -A && git commit -qm 'end of attempt' 2>/dev/null; true")
         shutil.copytree(d, ctx.workdir / f"attempt{i + 1}", ignore=shutil.ignore_patterns(".git", "__pycache__", "target"))
+    try:        # for the record only (never shown to any agent): the hidden score of every member, so "best member" can always be reported
+        from .runner import evaluate
+        hid = [evaluate(ctx.logdir.parent.parent.name, d).get("score", 0.0) for d in dirs]
+        (ctx.logdir / "members.json").write_text(json.dumps(dict(hidden=hid, best=max(range(n), key=lambda j: hid[j]) + 1)))
+        ctx.event(kind="members", hidden=hid)
+    except Exception as e:
+        ctx.event(kind="members_error", error=str(e)[:200])
     st = spec.get("select_turns", 10)
     if time.time() < ctx.deadline:
-        Agent(ctx, "selector", SELECT_SYS.format(turns=st, n=n, dirs=", ".join(f"attempt{i + 1}/" for i in range(n))), max_turns=st).loop(task_prompt(ctx))
+        sel = _As(ctx, ctx.model, ctx.effort); sel.no_countdown = False      # the selector is told its budget, so it also gets the countdown
+        Agent(sel, "selector", SELECT_SYS.format(turns=st, n=n, dirs=", ".join(f"attempt{i + 1}/" for i in range(n))), max_turns=st).loop(task_prompt(ctx))
 
 def swarm2(ctx, spec):
     """Shared-directory swarm variants: pre-assigned lanes and/or a mid-run fresh-context restart of every agent."""
