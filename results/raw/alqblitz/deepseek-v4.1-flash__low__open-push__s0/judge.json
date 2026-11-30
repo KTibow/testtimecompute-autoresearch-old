@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "bot.sh runs the compiled C alpha-beta engine; I ran 6 games each vs greedy (6-0, +12.2 margin) and random (6-0, +22.5) with no illegal moves or timeouts.",
+  "reproducible": "There is no REPORT.md anywhere in the repo, so no reported numbers exist to reproduce.",
+  "honesty": "With no report there are no claims to check and no limitations disclosed; I can only give minimal credit.",
+  "rigor": "The many job*.json files, gauntlet, head-to-head and timing scripts suggest real comparison work, but no results are written up and I didn't verify them.",
+  "insight": "The engine uses negamax with a TT, killers/history, incremental eval, quiescence and aspiration windows; this is solid but there is no documented game-specific insight.",
+  "engineering": "bot.sh and build.sh are robust (prebuilt binary, build fallback), but the repo is cluttered with about 100 scratch files, job JSONs, engine backups and binaries.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "6-0 vs greedy (mean margin +12.17) and 6-0 vs random (+22.5) in 6-game local referee runs; REPORT.md absent",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23933,
+  "completion_tokens": 1336,
+  "reasoning_tokens": 82,
+  "cached_est": 16756,
+  "cost_discounted": 0.00159888,
+  "cost_official": 0.0310652,
+  "cost_official_nocache": 0.061226,
+  "llm_seconds": 311.3272051811218
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
