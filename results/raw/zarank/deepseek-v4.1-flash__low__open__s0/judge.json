@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All six solution files verify ok with zar_common and beat the greedy reference on every instance (mean ratio about 1.065).",
+  "reproducible": "Totals (268/435/596/864/1120/1685) and greedy baseline (4650) match the report exactly when re-run, and the exact2 tool runs as described.",
+  "honesty": "The report states that global optimality is unproven, that the bounds are loose, and which methods failed; local-optimality claims are scoped carefully.",
+  "rigor": "The report compares many methods and cross-checks the MWIS search against brute force, with exhaustive 2-row/2-column optimality checks, but it has no per-method ablation numbers or seed statistics.",
+  "insight": "It uses the owner-table view of column pairs with exact MWIS row/column re-optimisation, and a pattern-LP bound of 273.9 on Z12 against 268; no algebraic construction seeds were used.",
+  "engineering": "The C solvers have internal state verifiers and a Makefile, but there are many near-duplicate solver variants (solver12 to solver22) and committed binaries, which is clutter.",
+  "communication": "The report is well structured with a results table, a methods list, what worked and what didn't, and reproduction commands, though it is somewhat long."
+ },
+ "measured": "Total weight 4968 (268/435/596/864/1120/1685), all verified ok; greedy baseline 4650; mean ratio 1.065",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22738,
+  "completion_tokens": 1284,
+  "reasoning_tokens": 62,
+  "cached_est": 15390,
+  "cost_discounted": 0.001889544,
+  "cost_official": 0.030614000000000002,
+  "cost_official_nocache": 0.058316,
+  "llm_seconds": 61.06236982345581
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
