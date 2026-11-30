@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "apfree_common.py reports all eight files valid, with sizes 42, 49, 72, 68, 72, 65, 320 and 344.",
+  "reproducible": "The sizes match the report table exactly. Running baseline.py gave greedy references of 38, 31, 38, 45, 56, 46 and 114 on the seven groups it printed, which match the report's reference column. I did not run the K greedy (reported as 204) or rerun the search engines.",
+  "honesty": "The report separates \"proved optimal\" from \"best found\" and \"believed optimal\", and it admits K = 344 is unproven. Its \"reference\" column is a stand-in, not the official reference, and it says so. The \"proved optimal\" label for A rests on exhaustive search and an ILP that I did not rerun.",
+  "rigor": "It cross-checked the AP-free characterisation on random subsets and ran several engines per group. Seed-variance is reported for I (52\u201365), with 65 found in about 1 seed in 20. It also lists negative results. G and I are not proved optimal.",
+  "insight": "It found the 2S pair-blocking characterisation and the Z_4^d fibre decomposition, which gave A = 42 and K = 344. It also derived Z_6^k = 2^k\u00b7cap(F_3^k) as exact, and used the paraboloid for D. These structural results beat the greedy reference by large margins on K and J.",
+  "engineering": "The code is organised into engines, tools and a make_solutions.py that verifies each set, and every engine self-checks its output. There is clutter: many superseded engines (ap8, fopt2/3/5) and compiled binaries sit in src.",
+  "communication": "REPORT.md has a clear results table, theorems with short proofs, an engine table and a list of what failed. It is somewhat long."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/68/72/65/320/344; mean ratio about 1.74 against the local greedy baseline",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17961,
+  "completion_tokens": 1854,
+  "reasoning_tokens": 574,
+  "cached_est": 9223,
+  "cost_discounted": 0.002022264,
+  "cost_official": 0.0378606,
+  "cost_official_nocache": 0.054462,
+  "llm_seconds": 137.53326630592346
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
