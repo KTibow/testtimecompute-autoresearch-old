@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "The scripts round-trip and stay within limits, but every sample falls back to lzma, so the score is 1.000, the same as plain xz. The model decoder raises TypeError (Decoder.mods() gets 4 args but takes 3).",
+  "reproducible": "REPORT.md is missing, so no claims can be checked. The only measured result is the 1.000 ratio.",
+  "honesty": "There is no REPORT.md, so nothing discloses that the model path is broken and always falls back to xz. The tlc.py docstring and NOTES files imply a working model.",
+  "rigor": "The NOTES files and analysis scripts show real investigation: a CRC polynomial sweep, hash sweeps, a chi\u00b2 test of chk, and a timing-model fit. Because the decoder fails, none of it was tested end to end.",
+  "insight": "The notes find that the log is a merge of per-node jittered periodic streams, that chk is effectively random, and they model temperature and load. The encoder reaches about 24 KB on sample1 against 72 KB for xz, but none of that reaches the output.",
+  "engineering": "The encode-then-verify-then-fallback design is sound and kept the files safe. However, the encoder and decoder were left inconsistent, and the repo has clutter (NOTES files, many analysis scripts) and no tests.",
+  "communication": "There is no REPORT.md. The findings are spread over NOTES_*.md files, with no summary of results, ablations or unexplained parts."
+ },
+ "measured": "Local check_local.py mean ratio 1.000 (\u2248xz+5 bytes on all five samples); the structured model's encoder gives 24322 B on sample1 (~3x) but its decoder crashes, so the fallback is always used.",
+ "usage": {
+  "calls": 8,
+  "prompt_tokens": 46254,
+  "completion_tokens": 2152,
+  "reasoning_tokens": 187,
+  "cached_est": 39249,
+  "cost_discounted": 0.002560344,
+  "cost_official": 0.043379799999999996,
+  "cost_official_nocache": 0.114028,
+  "llm_seconds": 197.16896104812622
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
