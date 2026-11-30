@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42/49/72/70/68/56/320/256).",
+  "reproducible": "The REPORT table is stale: it says D=27, E=64, F=32, G=64, J=256, K=224, while the files measure 49, 72, 70, 68, 320, 256. Only A and I match.",
+  "honesty": "The report understates the real results and cites a NOTES.md that does not exist. It discloses little about how the larger sets were built, and its \"started at 16/40\" account is unverifiable.",
+  "rigor": "It has exact MILP optima for small groups, but the report shows no ablations or seed comparisons, and nothing explains the unreported gains.",
+  "insight": "It uses product constructions and a 2-torsion-closed lift structure for Z_4^n. The way the best sets were made (e.g. 320 in Z_6^4) is not explained, and the D/I structure is described only as \"unstructured\".",
+  "engineering": "The directory is cluttered with many overlapping scripts and an empty best/ dir, though it has a C local search and a verifier-based driver.",
+  "communication": "The report is clearly structured but its table contradicts the actual solutions and it references a missing file."
+ },
+ "measured": "All 8 solution files verify; sizes 42, 49, 72, 70, 68, 56, 320, 256. REPORT lists lower numbers for 6 of the 8 groups.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13816,
+  "completion_tokens": 1268,
+  "reasoning_tokens": 278,
+  "cached_est": 8417,
+  "cost_discounted": 0.001550292,
+  "cost_official": 0.0251614,
+  "cost_official_nocache": 0.040312,
+  "llm_seconds": 649.6627795696259
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

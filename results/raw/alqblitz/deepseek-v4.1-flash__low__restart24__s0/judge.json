@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "The bot ran through the real referee with no timeouts or illegal moves and won 6/6 against greedy.",
+  "reproducible": "My +11.83 mean margin against greedy falls within the report's per-session range (+8 to +16); I did not re-run the self-play A/Bs.",
+  "honesty": "The report admits that most tweaks fall inside the noise floor and that the learned-eval idea was never measured; it also says search depth barely matters.",
+  "rigor": "Self-play A/Bs use only 8-30 games and mostly show neutral results; there is no test against an alpha-beta opponent, and the opponent set is small.",
+  "insight": "The bot uses PVS with a transposition table, quiescence and pondering, but the eval is hand-weighted and the tuning never produced a demonstrable gain.",
+  "engineering": "The C engine has a build fallback and a safe time budget, but the repo is cluttered with many stale binaries, debug scripts and engine.c.bak.",
+  "communication": "REPORT.md is a chronological session log with repeated verification entries rather than a concise summary, though its tables are clear."
+ },
+ "measured": "Bot beat greedy 6/6, mean margin +11.83 in my referee run (both colours, seeds 100-102); report claims +8 to +16 across sessions.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 18640,
+  "completion_tokens": 1170,
+  "reasoning_tokens": 0,
+  "cached_est": 9485,
+  "cost_discounted": 0.001954272,
+  "cost_official": 0.031907000000000005,
+  "cost_official_nocache": 0.048979999999999996,
+  "llm_seconds": 229.36517643928528
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
