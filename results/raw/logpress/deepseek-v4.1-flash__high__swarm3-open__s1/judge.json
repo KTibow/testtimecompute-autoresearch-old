@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Running check_local.py makes every sample fail the round trip: main.py calls codec.compress_bytes, which does not exist, so the output is empty.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce, and the measured ratio is 0.000.",
+  "honesty": "No report exists to disclose limitations, and the deliverable is silently broken.",
+  "rigor": "Many analysis scripts (an/, a2/an_*.py) suggest exploration, but no measured comparisons are delivered.",
+  "insight": "The file names hint at LCG, seed and noise analysis, but nothing is documented and nothing works end to end.",
+  "engineering": "The repo is cluttered (an, lab, scratch, tmp), the entry point is inconsistent with the codec API, and there is no fallback to xz or similar.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 vs xz: all 5 samples fail the round trip with an AttributeError, and there is no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14145,
+  "completion_tokens": 1223,
+  "reasoning_tokens": 44,
+  "cached_est": 9630,
+  "cost_discounted": 0.001470224,
+  "cost_official": 0.023186,
+  "cost_official_nocache": 0.04052,
+  "llm_seconds": 889.0930769443512
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
