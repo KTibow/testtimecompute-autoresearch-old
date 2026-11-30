@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "I ran zar_common.py. All six solution files verify as OK, but the repo has no run script or documented entry point.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations, bounds or methods. The only record is a one-line MILP log with a 9% gap for Z12.",
+  "rigor": "The code suggests greedy, LNS, MILP and decomposition attempts, but no comparisons or ablations are written up. milp_bounds.log has only a single Z12 line.",
+  "insight": "The code includes C++ LNS, a MILP and a decomposition approach, which is more than a plain greedy. Nothing documents which ideas helped.",
+  "engineering": "The code is split into several modules with compiled binaries and init/inst data directories. It has no README, no tests and no documented workflow.",
+  "communication": "The required REPORT.md is absent, so there is no results table, method description or lessons learned."
+ },
+ "measured": "Totals: Z12 268, Z16 435, Z20 589, Z25 851, Z24x36 1100, Z40 1678. All are valid. I had no reference greedy to compare against.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8572,
+  "completion_tokens": 940,
+  "reasoning_tokens": 0,
+  "cached_est": 5541,
+  "cost_discounted": 0.000744192,
+  "cost_official": 0.0165702,
+  "cost_official_nocache": 0.026543999999999998,
+  "llm_seconds": 226.43173503875732
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

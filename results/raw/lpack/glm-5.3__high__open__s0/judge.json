@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Builds and produces valid output on 12 public seeds, mean 0.3233, but at 1.7s of the 2s limit the margin is thin.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed or calibrated.",
+  "rigor": "No documented comparison of alternatives or ablations; only helper scripts (check_fill.py, draw.py) are present.",
+  "insight": "The 409-line C optimizer clearly goes beyond greedy, but without a report its ideas and their effect are undocumented.",
+  "engineering": "Single C file with a build.sh and a run.sh that takes a time flag, giving a clean working pipeline, though the 0.3s time margin is tight.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean score 0.3233 on 12 public seeds, each run taking 1.7s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9831,
+  "completion_tokens": 954,
+  "reasoning_tokens": 31,
+  "cached_est": 6199,
+  "cost_discounted": 0.001113192,
+  "cost_official": 0.0180438,
+  "cost_official_nocache": 0.029202,
+  "llm_seconds": 640.0996005535126
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
