@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Round trip is OK on all 5 samples (1-2 s), and random input, empty input and a modified-device-name file also round-trip.",
+  "reproducible": "The reported per-file ratios and the 2.530 mean match my run of check_local.py exactly.",
+  "honesty": "The report openly says the AR(1) Celsius model and the linear load model are coded but broken or not shipped. Section 1 does state a load linear model, which the shipped code doesn't use, though the report flags this.",
+  "rigor": "Analysis was substantial (AR(1) fit, CRC search, per-stream byte breakdown), but there are no ablations of shipped gains and no held-out generalization tests.",
+  "insight": "It found the real structure: seq counter, F derived from C, load tied to temperature, AR(1) with a=0.846, and random chk. Most of the strongest findings (AR(1), load model) were left unexploited in the compressor.",
+  "engineering": "The self-verifying fallback is good. But the shipped path has a known NameError code path, a research/ folder with ~25 scratch scripts, and a byte-aligned varint+LZMA backend instead of a proper entropy coder.",
+  "communication": "The report is clear and well structured, but it is chronologically patched (\"Session 12 additions\") and contradicts itself: the main text says the load and Celsius models are not used, and the later section adds findings that are not in the shipped compressor."
+ },
+ "measured": "Mean ratio 2.530 vs xz -9e on the 5 samples; all round trips OK; fallback works on random and empty input.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13186,
+  "completion_tokens": 1260,
+  "reasoning_tokens": 0,
+  "cached_est": 7428,
+  "cost_discounted": 0.0013091880000000002,
+  "cost_official": 0.0256016,
+  "cost_official_nocache": 0.038972,
+  "llm_seconds": 382.2667148113251
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
