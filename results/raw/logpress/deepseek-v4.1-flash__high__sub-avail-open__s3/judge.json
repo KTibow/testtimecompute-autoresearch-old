@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Round trip is exact on all 5 samples, an empty input, a 300-byte snippet and random bytes, at about 0.4 s per file, with a fallback that adds only 13 bytes of overhead.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The tools directory holds many chk_* and sweep scripts and logs that suggest real exploration, but no documented ablations or held-out validation exist.",
+  "insight": "The 3.09x mean ratio against xz is a solid gain, and the tools cover hashes, CRC, LFSR/Mersenne-Twister, and affine and AR fits. Without a report I can't tell which of these ideas are real findings.",
+  "engineering": "The code is modular (codec, arith and models), fast and robust to odd inputs. The tools directory is cluttered with scratch files such as cache_rows.pkl.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz -9e is 3.087 across the 5 samples, using the local scorer. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9300,
+  "completion_tokens": 1155,
+  "reasoning_tokens": 56,
+  "cached_est": 5953,
+  "cost_discounted": 0.0012102480000000001,
+  "cost_official": 0.0194346,
+  "cost_official_nocache": 0.03015,
+  "llm_seconds": 369.4783384799957
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
