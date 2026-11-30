@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran apfree_common.py. All eight files are valid, and the sizes are well above the greedy baselines.",
+  "reproducible": "The sizes in the REPORT table match my verifier run exactly.",
+  "honesty": "D=49 is called \"optimal\" because it equals the AG(3,7) cap bound. That conflates caps with 3-AP-free sets. A quick greedy search of my own found a 3-AP-free set of size 10 in Z_7^2, against a cap bound of 8, so the optimality claim is unjustified. The other disclosures (tabu \"best found\", the failed approaches) are candid.",
+  "rigor": "The Z_4^n formula was checked exhaustively for n=4 and checked against brute force. Tabu, SA and ILP were compared, and the MIS bug was found and fixed. The optimality claims for D and the 2-group parts are weakly justified.",
+  "insight": "The parity/offset decomposition for Z_4^n and the Z_6^n = Z_2^n \u00d7 Z_3^n reduction are real structural results. They gave provably or exactly optimal sets for A, E, J and K.",
+  "engineering": "The repository is cluttered with many engine and run scripts (engine1\u20136, runeng1\u20136, scratch.py) and compiled binaries. It has little organisation or testing, although the core pieces were validated.",
+  "communication": "REPORT.md is structured, has a clear results table, and states the theory, the failures and the code layout. The D optimality claim is misleading."
+ },
+ "measured": "All 8 files verify; sizes 42/49/72/68/69/65/320/320, matching the report.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16336,
+  "completion_tokens": 1989,
+  "reasoning_tokens": 684,
+  "cached_est": 9837,
+  "cost_discounted": 0.001701888,
+  "cost_official": 0.0348554,
+  "cost_official_nocache": 0.052562,
+  "llm_seconds": 48.133203983306885
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
