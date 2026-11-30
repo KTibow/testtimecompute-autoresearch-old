@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples in under 1 s each, and empty and random inputs also round-trip via the fallback.",
+  "reproducible": "The measured mean ratio is 6.079 against the reported 6.080, and the per-file sizes match to within 1 byte.",
+  "honesty": "The report lists open items such as the 2100 ms constant, the chk jitter and the noise floor. However, the \"out-of-sample\" evidence comes from the author's own re-implemented generator, so it is somewhat circular, and the report presents it as strong proof.",
+  "rigor": "The report has per-idea gains, an entropy-vs-uniform check of the jitter, a transition-matrix check, and 18 adversarial inputs. The held-out validation uses a self-built generator rather than real unseen data.",
+  "insight": "It reverse-engineered the per-device scheduling with uniform jitter, the Markov state machine, the chk accumulator and the temperature/F relationship. That gives about 6x over xz at 15.8 bits per line, close to the residual noise floor it identified.",
+  "engineering": "It uses a strict parser with an xz fallback, a self-verifying decode before emitting, and escape codes for out-of-table values. The pure Python implementation is fast, but the work/ directory is cluttered with scratch scripts.",
+  "communication": "The report is well structured, with a results table, a field-by-field grammar, ablations and an unexplained-items section. It is a bit long."
+ },
+ "measured": "Mean ratio versus xz -9e is 6.079 over the 5 samples, all round-trips OK, 0.4\u20130.9 s compress time.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13842,
+  "completion_tokens": 1178,
+  "reasoning_tokens": 35,
+  "cached_est": 7396,
+  "cost_discounted": 0.000799386,
+  "cost_official": 0.0261512,
+  "cost_official_nocache": 0.039464,
+  "llm_seconds": 33.10518288612366
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

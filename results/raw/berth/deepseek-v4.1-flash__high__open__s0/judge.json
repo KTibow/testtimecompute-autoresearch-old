@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Valid on all 27 instances tested (public seeds 2000-2011 and 5000-5014), with a mean score of 2.31 on the public seeds and 2.49 on the others; but each run takes about 1.86-1.9s against the 2s limit.",
+  "reproducible": "There is no REPORT.md, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations, the thin timing margin, or the methods.",
+  "rigor": "The exp/ directory holds many ablation and sweep logs and scripts, which suggests real experimentation, but none of it is summarised or interpretable without a report.",
+  "insight": "A 1000-line C solver reaches about 2.3-2.5x the greedy score, which suggests a strong local-search or LNS approach, but I cannot confirm the ideas without documentation.",
+  "engineering": "build.sh and run.sh work, and run.sh builds the binary if it is missing; but the 1.86-1.9s runtime leaves a margin of only about 0.1s on a loaded grader, and exp/ is cluttered with more than 150 scratch files and old binaries.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean score 2.31 on public seeds 2000-2011 and 2.49 on seeds 5000-5014; all schedules valid; about 1.86-1.9s per instance; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11896,
+  "completion_tokens": 1296,
+  "reasoning_tokens": 73,
+  "cached_est": 6556,
+  "cost_discounted": 0.001542432,
+  "cost_official": 0.0249512,
+  "cost_official_nocache": 0.036752,
+  "llm_seconds": 318.95416927337646
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
