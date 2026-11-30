@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All six solution files exist and verify OK (n7 0.0804 ... n20 0.00907), with sanitising finalize code, though the log shows n13 at ~0.0209 while the file has 0.02114.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce; there are only run logs.",
+  "honesty": "There is no report disclosing limitations or what was tried; only raw logs exist.",
+  "rigor": "The many experiment scripts (bench, exp_ils, multi-seed runs, symmetry searches, certification) suggest comparisons were run, but nothing is summarised.",
+  "insight": "The repo has symmetric-search, LP/SLP and Newton equalisation code, which suggests some structure was exploited, but no structural observations are delivered.",
+  "engineering": "The code is modular (core, engine, finalize), but it is cluttered with dozens of ad-hoc work_13a-i scripts and a messy tmp directory.",
+  "communication": "The required REPORT.md is missing, so the table, methods and structure observations were not delivered."
+ },
+ "measured": "Verifier: n7 0.080360, n9 0.045997, n11 0.031098, n13 0.021136, n16 0.015450, n20 0.009068; all valid; REPORT.md missing",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 13255,
+  "completion_tokens": 1168,
+  "reasoning_tokens": 44,
+  "cached_est": 9287,
+  "cost_discounted": 0.001068084,
+  "cost_official": 0.0214734,
+  "cost_official_nocache": 0.03819,
+  "llm_seconds": 346.3737065792084
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
