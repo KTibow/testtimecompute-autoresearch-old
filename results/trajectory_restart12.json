@@ -1,0 +1,766 @@
+[
+ {
+  "task": "heilbronn",
+  "cell": "deepseek-v4.1-flash__high__restart12__s0",
+  "traj": [
+   {
+    "session": 1,
+    "commit": "ce05fcf3",
+    "score": 7.953002104268208,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 2,
+    "commit": "ce05fcf3",
+    "score": 7.953002104268208,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 3,
+    "commit": "c1d548d3",
+    "score": 8.33458448168868,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 4,
+    "commit": "c1d548d3",
+    "score": 8.33458448168868,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 5,
+    "commit": "15a22089",
+    "score": 8.36168604816348,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 6,
+    "commit": "69394842",
+    "score": 8.36168604816348,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 7,
+    "commit": "993457c3",
+    "score": 8.36168604816348,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 8,
+    "commit": "b8665a24",
+    "score": 8.49810749117064,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 9,
+    "commit": "9ac45d06",
+    "score": 8.548586755971492,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 10,
+    "commit": "7b451c6c",
+    "score": 8.548586755971492,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 11,
+    "commit": "7b451c6c",
+    "score": 8.548586755971492,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 12,
+    "commit": "35ddf81f",
+    "score": 8.550711926416641,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   }
+  ],
+  "final": 8.550711926416641,
+  "notes": "# NOTES - session 10\n\n## State (verified with `python3 heil_common.py`, all six files OK, unchanged this session)\nn=7 0.0803596725 | n=9 0.0459962518 | n=11 0.0297593753 | n=13 0.0219759992 | n=16 0.0140516067 | n=20 0.0086138090\n\nNo improvement found in session 10, but several *quantitative* facts were established that\nexplain why the incumbents are hard to beat and where the remaining head-room is.\n\n## What was built this session: `fpush.py` (fast two-stage basin search)\n`python3 fpush.py <n> <seconds> <seed> [tag]`\n* Stage A: vectorised analytic-gradient penalty pushes (`penalty()`/`push()`), L-BFGS-B with\n  F = sum max(0, m* - a_T)^2 + K*(notch/box violation)^2. Measured cost: ~1.1 ms per\n  ratcheted push sequence at n=13 and n=20 (i.e. ~900 pushes/s), 10-100x cheaper than escape.py.\n* Stage B: `lns.polish(keep=...)+H.polish` applied only to candidates within 0.2% of the incumbent.\nMeasured polish costs: n=16 full SLP 0.06 s; n=20 full SLP 3.5 s, keep=60 SLP 0.72 s.\n\n## Measured findings (all verified in this session)\n* Random/penalty-only starts are hopeless far from the optimum: from random starts at n=20 the best\n  value after 800-iteration pushes is 0.0022 (0.0029 after full SLP) vs incumbent 0.00861 \u2014 4x short.\n  Median random start at n=20 is 2e-5. So global random multistart cannot reach the incumbent regime;\n  only *warm* starts (incumbent + noise) get there, and those reproduce the incumbent (17067 pushes at\n  n=20, 4279 at n=7: zero improvement).\n* Tight-triple counts at the incumbents (# triples within 2% of the min): n=7:7/35, n=9:11/84,\n  n=11:29/165, n=13:18/286, n=16:28/560, n=20:34/1140. The n=20 optimum is thus a ~34-fold degenerate\n  vertex -> the LP active-set is huge and SLP steps are tiny.\n* Boundary structure of the incumbents: n=7 and n=9 are strongly symmetric (rotational 4/8-fold:\n  n=9 has points (1,.2374),(.9445,.5),(.5,.9445),(.2374,1),(0,.6999),(0,.1754),(.1754,0),(.6999,0)\n  plus centre (.4157,.4157) \u2014 a regular octagon-like ring with one centre point); n=11 is a\n  3x3-like lattice (values are multiples of 1/6 and 1/7: 0.1666,0.3333,0.5,0.6667 plus 0.0357,0.1429,\n  0.2501,0.3929,0.6072,0.6429,0.8572) \u2014 a hexagonal/rational lattice, NOT 4-fold symmetric;\n  n=13,16,20 are asymmetric with 1-2 points per edge and points on the notch edges x=.5 / y=.5.\n  Symmetry is confirmed suboptimal for n>=11 (session 5 sym.py result, re-confirmed by inspection).\n\n## Most promising next step for session 11\n1. n=11 sits on a *rational lattice* (denominators 6,7). Worth a directed search: enumerate\n   2-D lattices / boundary offsets with parameters (a,b) rational and maximise over the continuous\n   parameters with the combinatorial lattice fixed \u2014 this could jump off the current local max.\n   Check n=7 (0.1647 ~ 1/6, 0.2912, 0.4595 ~ 11/24) and n=9 (0.1754, 0.2374, 0.5, 0.6999) likewise,\n   they may also be lattice-like with a slightly perturbed generator.\n2. Sustained `escape.py` at n=16/n=20 with the checkpointed pool (runs/ and solutions/) as start\n   population, 50s slots, multiple seeds \u2014 session 9 showed this is the only method that ever moved\n   n=11/n=13. Combine with fpush stage-A for cheap diversification of *warm* starts.\n3. Do not expect gains from random multistart: measured 4x gap at n=20.\n\n## Confirmed dead ends (do not repeat)\nfull SLP, active-set randomised SLP, equalise-and-push centering, lexicographic SLP,\ntranspose-symmetric SLP, softmin/log-sum-exp annealing, greedy delete-and-reinsert LNS,\nplain target-driven random multistart (this session, quantified above).\nBackground jobs do not survive tool calls.\n",
+  "subjects": [
+   "task scaffold",
+   "Baseline: multi-resolution best-response optimiser + verified solutions + report",
+   "session 3: exact line-arrangement best-response optimiser (opt/br.c), re-verified solutions, updated report/notes",
+   "Session 5: SLP multistart improves n=11 to 0.028784; symmetric-SLP experiment (sym.py) shows symmetry is strongly suboptimal for n>=11",
+   "session 6: fast active-set SLP, greedy-insertion multistart, exact single-point relocation LNS; no improvement, incumbents confirmed stationary",
+   "Session 7: LNS pool search (lns.py) and soft-min surrogate experiment; symmetry audit; no value change, all six solutions re-verified",
+   "session 8: lexicographic SLP + centering optimiser (both confirm stationarity of incumbents), hybrid push8 improves n=16 to 0.0140516067; docs updated",
+   "session 9: target-driven smooth-penalty 'feasibility pump' (escape.py) escapes the SLP stationary points; n=11 0.028784->0.029759 (+3.4%), n=13 0.021742->0.021976 (+1.1%)",
+   "session 9: document the feasibility-pump escape method and measured values in REPORT.md/NOTES.md",
+   "Session 10: fpush.py fast two-stage basin search; quantified degeneracy and structure of incumbents (no value change, all six re-verified)",
+   "session 11: exact one-point best-response coordinate ascent (br.py) improves n=11 to 0.0297607, n=13 to 0.0220141, n=16 to 0.0140516",
+   "harness: auto-commit of uncommitted work at end of run"
+  ]
+ },
+ {
+  "task": "heilbronn",
+  "cell": "deepseek-v4.1-flash__high__restart12__s2",
+  "traj": [
+   {
+    "session": 1,
+    "commit": "d995d163",
+    "score": 6.677518140079567,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 2,
+    "commit": "07edaa9c",
+    "score": 6.688346039120968,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 3,
+    "commit": "89904bc1",
+    "score": 6.909571039619535,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 4,
+    "commit": "89904bc1",
+    "score": 6.909571039619535,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 5,
+    "commit": "6f68da04",
+    "score": 6.9174348514562745,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 6,
+    "commit": "faf98def",
+    "score": 6.9174348514562745,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 7,
+    "commit": "73709a1b",
+    "score": 6.9174348514562745,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 8,
+    "commit": "ea8f9e18",
+    "score": 6.917435057985461,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 9,
+    "commit": "dca4d5a4",
+    "score": 6.917435057985461,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 10,
+    "commit": "dca4d5a4",
+    "score": 6.917435057985461,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 11,
+    "commit": "2ed146d9",
+    "score": 6.917435057985461,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 12,
+    "commit": "9e0e8c82",
+    "score": 6.917435057985461,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   }
+  ],
+  "final": 6.917435057985461,
+  "notes": "# NOTES (session 12) \u2014 READ THIS FIRST\n\n## Deliverable state: VERIFIED, unchanged from sessions 3\u201311\n`python3 heil_common.py` prints all six \"ok\". These six files are the best known and\nare the exact 1-point optima (proved with `./eng imp`), 2-point (`pair.py`) and\n3-point (`triple.py`) optima, and first-order joint LP optima (`lpdir.py`/\n`dirascent.py`).\n\n| n | min triangle area | ratio vs random-search ref (`ref.py`) |\n|---|---|---|\n| 7 | 0.080360 | 4.83 |\n| 9 | 0.045997 | 9.82 |\n| 11 | 0.026547 | 7.29 |\n| 13 | 0.018324 | 12.21 |\n| 16 | 0.010692 | 37.65 |\n| 20 | 0.006134 | 22.06 |\n\nMean ratio \u2248 **15.64**.\n\n## What session 12 tried and what it showed\n1. **Joint (all-triangle) nonlinear programme** \u2014 `nlp.py`: maximise t subject to\n   `0.5*|cross_k| >= t` for every one of the C(n,3) triangles, with orientation signs\n   frozen and fixed region branch per point (x<=0.5 or y<=0.5), analytic Jacobian\n   (finite-difference verified), solved with SLSQP. This is the exact multi-point\n   second-order step that sessions 8/9 flagged as \"still untried\".\n   * **Result: no improvement.** From every incumbent SLSQP either stays flat\n     (`before == after` to ~1e-9) or is pushed to the iteration limit while drifting\n     *downward* (0.0804 -> 0.0724 at n=7, 0.0460 -> 0.0394 at n=9) because the\n     non-smooth `-t` objective + many nearly-degenerate constraints make the KKT\n     system ill-conditioned. So the incumbents are, as far as this exact joint\n     formulation can tell, joint local optima \u2014 consistent with the first-order LP\n     certificates from session 8.\n   * Verdict: **dead end** for improvement; valuable as a confirmation.\n2. **Lattice / structured interior configurations** (`lat.py`, since deleted):\n   scanned ~10^4 affine lattices clipped to R for n=7..20. Every lattice in R has\n   collinear triples (rows/columns of the lattice) -> min area exactly 0, i.e.\n   10^4\u201310^5 times worse than the incumbents. Confirms good solutions must be\n   boundary-dominated and irregular.\n\n## Structural facts about the incumbents (accumulated, still valid)\n* Boundary usage 6/7, 8/9, 6/11, 5/13, 4/16, 6/20; no collinear triples.\n* Many simultaneously tight triangles (7, 4, 14, 13, 9, 24 respectively); every tight\n  set contains a triangle spanning the notch (one vertex at x=0.5 or y=0.5 with the\n  other two across the two arms).\n* n=9 is exactly mirror-symmetric about the diagonal y=x; n=7 is not exactly symmetric\n  despite a mirror-like look (0.067 for the symmetric variant vs 0.0804).\n* n^2\u00b7t decays smoothly 3.94 -> 2.45 across the six n \u2014 no n looks under-optimised\n  relative to its peers.\n\n## Most promising next step for a future session\n* Branch-and-bound over **boundary edge-patterns**: enumerate which of the six L-edges\n  each point sits on (6^n, pruned by symmetry) and for each pattern solve the reduced\n  max-min exactly (small, smooth) before the 1-point ascent. This is the only channel\n  that could reach a combinatorially *different* boundary arrangement; everything\n  local (1-point, 2-/3-point, first-order joint, exact joint NLP) already says the\n  incumbents are optimal.\n* Alternative: interval/Lasserre level-1 bound per n to prove optimality rather than\n  improve \u2014 but no score upside.\n\n## Reproducing / tooling\n    python3 heil_common.py        # verify the six deliverables (must print all \"ok\")\n    python3 ref.py                # random-search reference values\n    make eng && ./eng imp         # exact 1-point optimality check (no moves)\n    python3 nlp.py check 7 9 11   # joint all-triangle NLP from the incumbents\n    python3 promote.py work/best_9.json:9   # verify-then-replace promotion\n    gcc -O2 -march=native -o sa sa.c -lm && ./sa run 20 200000 1 r /tmp/t.json\n\n**Rule:** never overwrite `solutions/` without `promote.py` (verify + strictly better).\n",
+  "subjects": [
+   "task scaffold",
+   "Heilbronn L-shape: SA+SLP+hill-climb solver and first valid solutions for all n",
+   "session 2: notes on state; keep session-1 solutions",
+   "session 3: opt.py kick-and-polish toolkit, search driver, notes and report",
+   "session 5: exact single-point relocation, LNS/hop/mix search, symmetry negative result, report",
+   "session 6: exact pair/3-point optimality proofs, kick+multistart searches, report",
+   "session 7: determinant-sign LP relaxation (invalid, documented), perturb-and-ascent multi-start (3436 restarts, no gain), notes and report",
+   "session 8: sound first-order LP direction analysis (n=7,9 are first-order optima; 11,13,16,20 have first-order escapes worth ~1e-9), random-search reference, report+notes",
+   "session 9: C engine with exact single-point arrangement search (negative result: incumbents are exact 1-point optima; multistart ~5x below incumbents), Makefile, atomic solution writes",
+   "session 9: NOTES.md and REPORT.md updated with exact 1-point optimality proof, multistart statistics, next step (QP/second-order step)",
+   "session 11: promote improved n=7 (0.082389) and n=9 (0.051896) from SA runs",
+   "session 11: fix invalid SA boundary sampler + infeasible moves, verify-gated atomic promotion, docs; incumbents unchanged and re-verified",
+   "session 12: exact joint all-triangle NLP (nlp.py) confirms incumbents are joint local optima; lattice hypothesis refuted; docs"
+  ]
+ },
+ {
+  "task": "heilbronn",
+  "cell": "deepseek-v4.1-flash__high__restart12__s3",
+  "traj": [
+   {
+    "session": 1,
+    "commit": "a6e7cfdc",
+    "score": 4.975425914722359,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 2,
+    "commit": "510dd110",
+    "score": 5.979130249421517,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 3,
+    "commit": "510dd110",
+    "score": 5.979130249421517,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 4,
+    "commit": "e1d42161",
+    "score": 6.609627719680433,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 5,
+    "commit": "e1d42161",
+    "score": 6.609627719680433,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 6,
+    "commit": "f923f561",
+    "score": 7.404523795251078,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 7,
+    "commit": "0dfe724c",
+    "score": 7.404523795251078,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 8,
+    "commit": "0dfe724c",
+    "score": 7.404523795251078,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 9,
+    "commit": "0dfe724c",
+    "score": 7.404523795251078,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 10,
+    "commit": "88da4032",
+    "score": 7.4082452348559755,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 11,
+    "commit": "2987e787",
+    "score": 7.471105952165396,
+    "committed_in_session": true,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   },
+   {
+    "session": 12,
+    "commit": "2987e787",
+    "score": 7.471105952165396,
+    "committed_in_session": false,
+    "msgs": "{7: 'ok', 9: 'ok', 11: 'ok', 13: 'ok', 16: 'ok', 20: 'ok'}"
+   }
+  ],
+  "final": 7.471105952165396,
+  "notes": "# NOTES (session 7)\n\n## Current state -- all six solutions verified by `python3 heil_common.py`\n\n| n  | min area  | ratio rho | symmetric about y=x? |\n|----|-----------|-----------|----------------------|\n| 7  | 0.080360  | 5.25      | yes                  |\n| 9  | 0.045997  | 4.97      | yes                  |\n| 11 | 0.029772  | 4.80      | no                   |\n| 13 | 0.020278  | 4.57      | no                   |\n| 16 | 0.012452  | 4.25      | yes                  |\n| 20 | 0.006191  | 3.30      | yes                  |\n\n(rho = value / (area(R)/n^2) = value / (0.75/n^2).)  Nothing changed in session 7 --\nall six values are unchanged, but the \"next step\" proposed in session 6 was carried\nout and failed, see below.\n\n## Reproducing\n* `python3 run_hs.py SECONDS SEED [n ...]` -- symmetric reduced engine `hs.py`\n  (fundamental domain of the mirror y=x, per-point mode = fixed coord / box, exact\n  max-min SLSQP with analytic Jacobian, LSE spreader, exact LP coordinate sweep,\n  mode-string perturbed multistart). Reproduces all incumbents in seconds.\n* `python3 search.py BUDGET SEED [n ...]` -- full-space `core.py` pipeline (needed for\n  the asymmetric n=11, n=13).\n* `python3 climb.py n SECONDS SEED` (new, session 7) -- the session-6 \"next step\":\n  mode-string hill climb over all Hamming-1 neighbours of the incumbent's mode string\n  plus random Hamming-2/3 ones, each solved from **deterministic equidistributed\n  starts** (4 fractions x 2 shrink factors) plus 2 random starts and the packed\n  incumbent. Writes pool/climb_n<n>.json / solutions/n<n>.json only on improvement.\n\n## Session 7 result: mode hill climb is a dead end\n* n=20, seeds 1 and 3, 35 s + 50 s (~400 distinct mode strings, several starts each):\n  no improvement over 0.006190602.\n* n=16, seed 2, 50 s (~320 mode strings): no improvement over 0.012451611.\nSo the incumbent configurations sit in a very strong local optimum of *both* the\ncontinuous variables and the mode (boundary-structure) space: every reachable mode\nstring with the same or Hamming-1 different structure converges back to (at most)\nthe incumbent value. Improvement at n=16/n=20 needs a genuinely different basin\n(triangular-lattice / Poisson-disk starts inside R were never tried systematically),\nnot a mode tweak.\n\n## Best next steps for session 8\n1. **Lattice starts**: place subsets of a triangular lattice of step ~2*sqrt(A/n)\n   with aspect/orientation free, then SLSQP; this is the standard way to reach the\n   non-obvious basins in Heilbronn problems and is untried here.\n2. **Threshold / feasibility formulation**: for a target t, minimise\n   sum_i max(0, t-area_i)^2 or solve a SOCP-style relaxation; bisect t. Better\n   conditioned than maximising the min under active-set growth.\n3. **Perturb-and-reoptimise with the LP sweep only** (cheap, exact per-point moves,\n   accepts plateaus via random moves of 2-3 points) as a simulated annealer at n=20.\n4. n=11 and n=13 are asymmetric and were only reached by the general engine -- more\n   full-space multistart there is still the cheapest place to gain.\n",
+  "subjects": [
+   "task scaffold",
+   "Baseline: LSE/push/SLSQP multi-start search, first solutions for all n",
+   "Faster exact max-min SLSQP optimizer (opt.py, run.py); n9 0.0390->0.0460",
+   "Add distance-repulsion inits; n16 0.0081->0.0123, n20 0.0030->0.0039",
+   "core.py mode-based exact max-min optimizer + search.py; verified all six solutions, report/notes updated",
+   "session5 wip: n16 0.012452, n20 0.006191 via symmetric search",
+   "add hs.py symmetric reduced engine + run_hs.py multistart driver",
+   "session 6: symmetric reduced engine hs.py + driver, report/notes updated (n16 .012452, n20 .006191)",
+   "session 7: mode-string hill climb with deterministic starts (climb.py); no improvement, notes/report updated",
+   "session9 wip: LNS improvements n16 0.0124788, n20 0.00619079; dmax/lns/exp8 tools",
+   "session11: promote best n=20 (0.0063727 from pool/sa_n20); add big.py/mix.py ensemble search",
+   "harness: auto-commit of uncommitted work at end of run"
+  ]
+ },
+ {
+  "task": "logpress",
+  "cell": "deepseek-v4.1-flash__high__restart12__s0",
+  "traj": [
+   null,
+   null,
+   null,
+   null,
+   {
+    "session": 5,
+    "commit": "f9849d09",
+    "score": 0.9999862132632279,
+    "committed_in_session": true,
+    "msgs": "['ok 73097 vs xz 73096', 'ok 71673 vs xz 71672', 'ok 74509 vs xz 74508', 'ok 70957 vs xz 70956']"
+   },
+   {
+    "session": 6,
+    "commit": "f9849d09",
+    "score": 0.9999862132632279,
+    "committed_in_session": false,
+    "msgs": "['ok 73097 vs xz 73096', 'ok 71673 vs xz 71672', 'ok 74509 vs xz 74508', 'ok 70957 vs xz 70956']"
+   },
+   {
+    "session": 7,
+    "commit": "f9849d09",
+    "score": 0.9999862132632279,
+    "committed_in_session": false,
+    "msgs": "['ok 73097 vs xz 73096', 'ok 71673 vs xz 71672', 'ok 74509 vs xz 74508', 'ok 70957 vs xz 70956']"
+   },
+   {
+    "session": 8,
+    "commit": "f9849d09",
+    "score": 0.9999862132632279,
+    "committed_in_session": false,
+    "msgs": "['ok 73097 vs xz 73096', 'ok 71673 vs xz 71672', 'ok 74509 vs xz 74508', 'ok 70957 vs xz 70956']"
+   },
+   {
+    "session": 9,
+    "commit": "f9849d09",
+    "score": 0.9999862132632279,
+    "committed_in_session": false,
+    "msgs": "['ok 73097 vs xz 73096', 'ok 71673 vs xz 71672', 'ok 74509 vs xz 74508', 'ok 70957 vs xz 70956']"
+   },
+   {
+    "session": 10,
+    "commit": "f8ebc5eb",
+    "score": 2.5569055604575897,
+    "committed_in_session": true,
+    "msgs": "['ok 28869 vs xz 73096', 'ok 27816 vs xz 71672', 'ok 29086 vs xz 74508', 'ok 27746 vs xz 70956']"
+   },
+   {
+    "session": 11,
+    "commit": "f8ebc5eb",
+    "score": 2.5569055604575897,
+    "committed_in_session": false,
+    "msgs": "['ok 28869 vs xz 73096', 'ok 27816 vs xz 71672', 'ok 29086 vs xz 74508', 'ok 27746 vs xz 70956']"
+   },
+   {
+    "session": 12,
+    "commit": "6c5cfd67",
+    "score": 2.5569055604575897,
+    "committed_in_session": true,
+    "msgs": "['ok 28869 vs xz 73096', 'ok 27816 vs xz 71672', 'ok 29086 vs xz 74508', 'ok 27746 vs xz 70956']"
+   }
+  ],
+  "final": 2.5569055604575897,
+  "notes": "# NOTES (state at end of session 12)\n\n## Deliverable status (unchanged code, still the best known)\n`compress.sh` / `decompress.sh` -> `tlc.py c|d` (pure python3, ~0.9 s compress / 0.1 s decompress per file).\nRound-trips all 5 samples exactly. Measured `python3 check_local.py`:\n\n| file | xz -9e | ours | ratio |\n|---|---|---|---|\n| sample1 | 72108 | 28783 | 2.505 |\n| sample2 | 71788 | 28024 | 2.562 |\n| sample3 | 72812 | 28975 | 2.513 |\n| sample4 | 70272 | 27423 | 2.563 |\n| sample5 | 71900 | 28649 | 2.510 |\n| **mean** | | | **2.530** |\n\nFallback: model path only accepted after an in-process decode-verify; otherwise `L` + xz(raw).\n\n## NEW findings this session (all measured, research/a*.py, research/chk.py)\n1. **Temperature is weak AR(1), not a random walk.** Regressing `c_t = a*c_{t-1} + b` per\n   (device,state) over all 5287 same-state device-consecutive pairs gives **a = 0.846 +- 0.008 for every\n   one of the 84 (device,state) pairs** (exceptions: only tiny-count pairs, n<6). Residual std 34.3\n   centi-degrees, and its entropy is **H = 7.11 bits** (vs ~9.5 bits for the plain first difference the\n   current compressor codes). Per state: IDLE 7.08, RUN 7.07, RUN_HI 6.85, COOL 6.89, FAULT 6.13.\n   So a*(1-0.85) is a *global* constant: the only per-(device,state) parameter is b (the AR fixed\n   point / level), which is very well conditioned (`b = a*level`). Expected saving: `e` stream\n   7596 -> ~ 6000*7.11/8/0.5 ... i.e. roughly 7600 -> ~5800 bytes after an order-0 coder, more with a\n   proper coder. This is the single biggest remaining win (~1-2 KB).\n   (Attempt with a spring towards a *global* target, `a=0.15` style, is much worse: H 7.12 minimum at\n   a=0.15 only when the target is fitted per pair - that is exactly the same AR(1) model, so USE AR(1).)\n2. **`chk` is genuinely 16 uniformly random bits.** No CRC16 (all 8 common polynomials, invert/normal\n   order, 3 init values, xorout 0/FFFF) on prefix / ts+seq / core fields matches more than 1/200 lines\n   by chance; nibble histogram flat (each ~1500 of 24000); 5763 distinct values in 6000 lines\n   (expected 5740 for uniform); xor-with-previous also ~uniform. **Confirmed hard floor = 12000 bytes.**\n3. **Timestamp gaps**: global successive-line gap is 0..346 ms, min 0, never negative, and it is\n   essentially uniform over 0..17 for the fast devices - i.e. lines are emitted in true ts order and the\n   interleaving is driven by per-device jitter. Per-device gap width: 250-period devices have jitter\n   +-2, +-6 or +-12 depending on the device (not on the period class: both 250 and 500 devices show\n   +-1, +-3 and +-12), 5000-period devices have a relative width of ~+-12/5000. So jitter is drawn per\n   device with its own `width` and `gap = P + randint(-width, width)`; the earliest-next rule reproduces\n   93% of the emission order (378/6000 mismatches, 85 exact ties).\n4. Load: `load = round(0.012*C_centi - 18.46) + u`, u ~ uniform on about [-3,3] (H 2.84). The linear\n   model is already in the code but only on the broken `cvar>=2` path.\n5. F is fully derived: F_tenths = round(1.8*C+32) plus a wobble with H = 1.365 bits (60% zeros).\n\n## Known bugs / dead ends\n* `encode_model(..., cvar=2)` raises `NameError: stidx` (target table built before `stidx` exists).\n  The load-linear and spring-temperature models therefore never run; `do_compress` only tries cvar 0/1.\n* Streams are byte-aligned varints + one LZMA pass; ~0.5-1 bit/value wasted vs a range coder.\n* Bigger state tables per device (`pairs` keys) must be transmitted: ~84 pairs * ~2 bytes = 170 bytes,\n  cheap compared with the ~1.5 kB gain.\n\n## Most promising next steps (in order)\n1. Fix cvar=2 and replace the spring with the **AR(1)** model: header carries per-(device,state)\n   `b; pred = (846*c_prev)/1000 + b; residual -> e`. Verify H ~ 7.1 and the stream size drop.\n2. `load_pred = round(A*c + B)` with A,B fitted (0.012 / -18.46) -> `l` 3216 -> ~2200 (H 2.84 -> 2130 B).\n3. Replace varint+LZMA by a binary adaptive range coder with per-stream contexts (order-0/1 on the\n   residual magnitude + per-device context). Worth another 15-20% on e/l/f/t.\n4. `chk` (12060 B) cannot be improved: write it as raw bytes, never through the coder.\n5. Anything new MUST keep the decode-verify + xz fallback and be re-measured with `check_local.py`.\n",
+  "subjects": [
+   "task scaffold",
+   "Session 5 start: model compressor (30.6KB on sample1) with xz fallback; round-trip bug present",
+   "Session 5: model compressor round-trips; ratio 2.53 (xz 1.0)",
+   "Session 10: NOTES.md + REPORT.md with verified measurements and next steps",
+   "Session 12: verified AR(1) temperature model (a=0.846, H 7.11), chk irreducibility, ordering/jitter facts"
+  ]
+ },
+ {
+  "task": "logpress",
+  "cell": "deepseek-v4.1-flash__high__restart12__s1",
+  "traj": [
+   {
+    "session": 1,
+    "commit": "0e9afaa9",
+    "score": 1.387748514555043,
+    "committed_in_session": true,
+    "msgs": "['ok 73047 vs xz 73096', 'ok 71624 vs xz 71672', 'ok 74458 vs xz 74508', 'ok 27837 vs xz 70956']"
+   },
+   {
+    "session": 2,
+    "commit": "0e9afaa9",
+    "score": 1.387748514555043,
+    "committed_in_session": false,
+    "msgs": "['ok 73047 vs xz 73096', 'ok 71624 vs xz 71672', 'ok 74458 vs xz 74508', 'ok 27837 vs xz 70956']"
+   },
+   {
+    "session": 3,
+    "commit": "0e9afaa9",
+    "score": 1.387748514555043,
+    "committed_in_session": false,
+    "msgs": "['ok 73047 vs xz 73096', 'ok 71624 vs xz 71672', 'ok 74458 vs xz 74508', 'ok 27837 vs xz 70956']"
+   },
+   {
+    "session": 4,
+    "commit": "0e9afaa9",
+    "score": 1.387748514555043,
+    "committed_in_session": false,
+    "msgs": "['ok 73047 vs xz 73096', 'ok 71624 vs xz 71672', 'ok 74458 vs xz 74508', 'ok 27837 vs xz 70956']"
+   },
+   {
+    "session": 5,
+    "commit": "212da190",
+    "score": 2.681971545805074,
+    "committed_in_session": true,
+    "msgs": "['ok 27605 vs xz 73096', 'ok 26559 vs xz 71672', 'ok 27798 vs xz 74508', 'ok 26270 vs xz 70956']"
+   },
+   {
+    "session": 6,
+    "commit": "b9f10526",
+    "score": 2.681971545805074,
+    "committed_in_session": true,
+    "msgs": "['ok 27605 vs xz 73096', 'ok 26559 vs xz 71672', 'ok 27798 vs xz 74508', 'ok 26270 vs xz 70956']"
+   },
+   {
+    "session": 7,
+    "commit": "89a81c8e",
+    "score": 2.681971545805074,
+    "committed_in_session": true,
+    "msgs": "['ok 27605 vs xz 73096', 'ok 26559 vs xz 71672', 'ok 27798 vs xz 74508', 'ok 26270 vs xz 70956']"
+   },
+   {
+    "session": 8,
+    "commit": "89a81c8e",
+    "score": 2.681971545805074,
+    "committed_in_session": false,
+    "msgs": "['ok 27605 vs xz 73096', 'ok 26559 vs xz 71672', 'ok 27798 vs xz 74508', 'ok 26270 vs xz 70956']"
+   },
+   {
+    "session": 9,
+    "commit": "412413cf",
+    "score": 2.606821422549937,
+    "committed_in_session": true,
+    "msgs": "['ok 28373 vs xz 73096', 'ok 27416 vs xz 71672', 'ok 28555 vs xz 74508', 'ok 27005 vs xz 70956']"
+   },
+   {
+    "session": 10,
+    "commit": "412413cf",
+    "score": 2.606821422549937,
+    "committed_in_session": false,
+    "msgs": "['ok 28373 vs xz 73096', 'ok 27416 vs xz 71672', 'ok 28555 vs xz 74508', 'ok 27005 vs xz 70956']"
+   },
+   {
+    "session": 11,
+    "commit": "412413cf",
+    "score": 2.606821422549937,
+    "committed_in_session": false,
+    "msgs": "['ok 28373 vs xz 73096', 'ok 27416 vs xz 71672', 'ok 28555 vs xz 74508', 'ok 27005 vs xz 70956']"
+   },
+   {
+    "session": 12,
+    "commit": "bb639815",
+    "score": 2.606821422549937,
+    "committed_in_session": true,
+    "msgs": "['ok 28373 vs xz 73096', 'ok 27416 vs xz 71672', 'ok 28555 vs xz 74508', 'ok 27005 vs xz 70956']"
+   }
+  ],
+  "final": 2.606821422549937,
+  "notes": "# NOTES (session 7 handover)\n\n## Current state (measured, `python3 check_local.py`)\nmean ratio **2.675** vs xz -9e (per file 2.636 / 2.703 / 2.658 / 2.714 / 2.663),\nround-trip OK on all 5 samples, compress ~0.3-0.4 s, decompress ~0.1 s.\n`tlc.py` = model compressor + LZMA-raw fallback (mode byte after magic `TLG1`).\nInterface: `compress.sh` / `decompress.sh` -> `python3 tlc.py c|d`; `build.sh` is a no-op.\nNothing was broken this session; no code change was committed (see dead ends).\n\n## Format facts established\nLine: `<ts_ms> <dev nNN> fw=A.B.C seq=NNNN <STATE> t=<cc.cc>C/<f.f>F load=<n>% chk=<hhhh>[ err=EXXX]`\n- devices per file vary (12,16,18,23,26 in samples 4,2,1,5,3) -> never hard-code.\n- 5 states (IDLE, RUN, RUN_HI, FAULT, COOL), err set {E101,E204,E507} rare/empty.\n- File = stable merge (sorted by ts) of per-device streams; per device period\n  250/500/1000/2000/5000 ms +-2 ms jitter. Per device: seq increments by +1 mod 10^width,\n  fw constant, payload lost at wrap.\n- chk: 16-bit, ~12.5 bits entropy (5763 unique / 6000 in sample1). Re-tested this session:\n  crc32 lo/hi, adler32, fnv1a lo/hi, sum, xor, md5/sha1/sha256/blake2b/blake2s (first 2,\n  last 2, first 4 hex, last 4 hex) over 7 message layouts (full line with/without \\n,\n  without chk, dev+seq, ts+dev+seq, all digits, pipe-joined fields) -> NO match.\n  Confirmed: no two lines share the same (dev,state,tC,tF,load) key so we cannot test\n  \"same input -> same chk\" directly; 5763 distinct values is consistent with a PRNG/digest.\n  Stored as 12000 raw bytes. THIS IS THE BIGGEST REMAINING TARGET (~12 kB of 27 kB).\n- f(F) = round(c10*0.18 + 320) +-{-1,0,1,2}: residual stream (1400 B). OK.\n- load: corr(load, c10) = 0.992..0.993 for every sample. Best single global fit\n  round(a*c10+b) over a=0.0100..0.0140, b=-25..25 gives residual entropy\n  **H = 2.90 bits** (a=0.0121 or 0.0119, b=-24/-25) on all five samples.\n  Current code instead delta-codes load per device: measured delta entropy ~3.95-4.00 bits.\n  => switching to residual coding should save ~1.3 bits/line ~= 1 kB per file (not done yet).\n- Temperature: random walk. d1 entropy ~9.4-9.5 bits, d2 entropy ~8.45-8.48 bits on\n  *marginal* counts (note: earlier report claimed d2 was worse after LZMA; marginals now\n  suggest a proper arithmetic coder on d2 could be better than LZMA on d1 -- untested).\n- ts deltas: modal period +-2 ms, plus occasional gaps that are multiples of the period\n  (1000/2000/5000 seen) -> model delta as k*period + small jitter instead of raw delta.\n\n## Measured stream sizes (sample1, current code, after LZMA)\nparams 298, tsd 2734, ties 39, tcs 6753, tfs 1400, lds 3169, sts 780, ers 158, chk 12004.\ntotal 27357.\n\n## Dead ends\n- crc/hash-family reconstruction of chk (see above, now tested much more broadly).\n- LZMA-raw on delta-2 temperatures is worse than on delta-1 (measured 10248 B vs 9898 B).\n  Marginal entropies say d2 is lower, so the loss is LZMA's, not the model's.\n- Session 7 started a binary range coder (`rc.py`: carryless 32-bit coder + adaptive\n  bit models + Elias-style uint code). The first smoke test FAILED to round-trip\n  (encoder/decoder disagreed) and it was reverted rather than shipped broken.\n  Bug is most likely in `enc_uint`/`dec_uint` (the mantissa loop ranges over\n  `range(L-2,-1,-1)` while decoding visits the same bits but the model node indexing\n  `ctx + 64 + (L<<6)` is shared across different bit positions -> collisions; use a\n  per-position table or a proper bit tree). Fix that first, re-run the smoke test,\n  then use the coder for tcs/lds/tfs.\n\n## Most promising next steps (ordered by expected gain / risk)\n1. **load as residual vs round(0.0121*c10-25)**: ~1 kB/file, low risk, only touches lds.\n   Encode residual with a small static Huffman/varint; keep the fallback path untouched.\n2. **Range-code tcs d2 with context = previous d1 bucket** instead of LZMA-on-varints:\n   potential 1.5-2 kB on the 6.7 kB tcs stream. Needs the fixed range coder.\n3. ts deltas as (quotient by period, jitter): maybe 0.5-1 kB on tsd.\n4. chk: only a real break (finding the PRNG seed/digest) would pay, ~12 kB.\n   Worth one more systematic attempt: many generators do `chk = crc16(...)` over the\n   *previous* line's chk plus fields, or a LCG/xorshift keyed by (device, seq).\n   Try: chk[i] vs a per-device LCG in seq (test if chk sequence per device is a\n   xorshift/LCG output); and check whether chk depends only on (dev, seq).\n\n# NOTES (session 12 handover)\n\n## Current state (measured, `python3 check_local.py` after this session)\nmean ratio **2.675** vs xz -9e (2.636 / 2.703 / 2.658 / 2.714 / 2.663), round-trip OK on all 5,\n~0.4 s compress / 0.1 s decompress. `tlc.py` is the committed model compressor (HEAD version);\n`compress.sh`/`decompress.sh` -> `python3 tlc.py c|d`; LZMA-raw fallback (mode 1) for anything\nthat does not parse. Nothing was broken this session; the arc experiment was reverted (see below).\n\n## chk: now *provably* not a linear/CRC-style function (session 12, new evidence)\n* GF(2) affine test: fit chk (16 bits) as an affine function of *all* bits of the line\n  (prefix, prefix+suffix, line with chk removed, with/without '\\n', with previous chk bits)\n  by Gaussian elimination. Rank ~144/504 unknowns with **5855/6000 inconsistent rows**;\n  adding the previous line's chk still inconsistent (710/1200). A CRC over any subset of the\n  bytes is an affine function, so **no CRC/linear hash over any of these layouts can be the answer**.\n* Berlekamp-Massey on the per-device chk bit stream: linear complexity = 400 for 800 bits\n  (maximal) -> not an LFSR / not a linear recurrence in seq either.\n* chk bits are balanced (3001 vs 2999 ones on bit 0, all 16 bits within +-70 of 3000),\n  5763 distinct/6000 values, so ~15.9 bits/value; stored as 2 raw bytes (12 004 B of the\n  27 357 B total). **Conclusion: treat chk as incompressible; do not spend more sessions on it**\n  unless a non-linear generator (e.g. a PRNG keyed by dev,seq through a nonlinear mix) can be\n  guess",
+  "subjects": [
+   "task scaffold",
+   "baseline: model-based telemetry compressor with LZMA fallback (round-trip OK)",
+   "wip: seq width handling, delta-2 temp coding, per-device state runs",
+   "docs: report and notes with measured results, chk investigation",
+   "docs: session 7 findings (chk re-tested, load relation quantified, range coder reverted)",
+   "fix: MRES scoping bug broke decode (round-trip FAILED -> OK)",
+   "session12: prove chk is not linear (GF(2) fit + Berlekamp-Massey); revert arc experiment; notes"
+  ]
+ },
+ {
+  "task": "logpress",
+  "cell": "deepseek-v4.1-flash__high__restart12__s2",
+  "traj": [
+   null,
+   null,
+   {
+    "session": 3,
+    "commit": "7c2b2348",
+    "score": 2.5313153229665213,
+    "committed_in_session": true,
+    "msgs": "['ok 29455 vs xz 73096', 'ok 27772 vs xz 71672', 'ok 29517 vs xz 74508', 'ok 27950 vs xz 70956']"
+   },
+   {
+    "session": 4,
+    "commit": "7c2b2348",
+    "score": 2.5313153229665213,
+    "committed_in_session": false,
+    "msgs": "['ok 29455 vs xz 73096', 'ok 27772 vs xz 71672', 'ok 29517 vs xz 74508', 'ok 27950 vs xz 70956']"
+   },
+   {
+    "session": 5,
+    "commit": "7c2b2348",
+    "score": 2.5313153229665213,
+    "committed_in_session": false,
+    "msgs": "['ok 29455 vs xz 73096', 'ok 27772 vs xz 71672', 'ok 29517 vs xz 74508', 'ok 27950 vs xz 70956']"
+   },
+   {
+    "session": 6,
+    "commit": "0c8cc642",
+    "score": 2.5313153229665213,
+    "committed_in_session": true,
+    "msgs": "['ok 29455 vs xz 73096', 'ok 27772 vs xz 71672', 'ok 29517 vs xz 74508', 'ok 27950 vs xz 70956']"
+   },
+   {
+    "session": 7,
+    "commit": "0c8cc642",
+    "score": 2.5313153229665213,
+    "committed_in_session": false,
+    "msgs": "['ok 29455 vs xz 73096', 'ok 27772 vs xz 71672', 'ok 29517 vs xz 74508', 'ok 27950 vs xz 70956']"
+   },
+   {
+    "session": 8,
+    "commit": "be1ec6cc",
+    "score": 2.5686382220930675,
+    "committed_in_session": true,
+    "msgs": "['ok 29070 vs xz 73096', 'ok 27354 vs xz 71672', 'ok 29088 vs xz 74508', 'ok 27519 vs xz 70956']"
+   },
+   {
+    "session": 9,
+    "commit": "be1ec6cc",
+    "score": 2.5686382220930675,
+    "committed_in_session": false,
+    "msgs": "['ok 29070 vs xz 73096', 'ok 27354 vs xz 71672', 'ok 29088 vs xz 74508', 'ok 27519 vs xz 70956']"
+   },
+   {
+    "session": 10,
+    "commit": "be1ec6cc",
+    "score": 2.5686382220930675,
+    "committed_in_session": false,
+    "msgs": "['ok 29070 vs xz 73096', 'ok 27354 vs xz 71672', 'ok 29088 vs xz 74508', 'ok 27519 vs xz 70956']"
+   },
+   {
+    "session": 11,
+    "commit": "be1ec6cc",
+    "score": 2.5686382220930675,
+    "committed_in_session": false,
+    "msgs": "['ok 29070 vs xz 73096', 'ok 27354 vs xz 71672', 'ok 29088 vs xz 74508', 'ok 27519 vs xz 70956']"
+   },
+   {
+    "session": 12,
+    "commit": "be1ec6cc",
+    "score": 2.5686382220930675,
+    "committed_in_session": false,
+    "msgs": "['ok 29070 vs xz 73096', 'ok 27354 vs xz 71672', 'ok 29088 vs xz 74508', 'ok 27519 vs xz 70956']"
+   }
+  ],
+  "final": 2.571614868718346,
+  "notes": "# NOTES (session 6)\n\n## Current state (deliverable works, committed)\n- `src/tlc.py` : python codec; `compress.sh` / `decompress.sh` wrap it.\n- check_local.py on the 5 samples: **MEAN RATIO 2.511** (per file 2.483/2.554/2.470/2.595/2.451).\n  Sizes 29045 / 28111 / 29479 / 27077 / 29332 vs xz-9e 72 kB.\n  Speed: 0.5 s compress, 0.05 s decompress per 450 kB file; limits are 10 s -> lots of headroom.\n- Safety: magic `TLG2` + mode byte; mode 0 = plain xz(raw) (fallback for anything unparsable),\n  mode 1 = modelled blob, mode 2 = modelled blob + the 12 kB chk stream appended raw.\n  The encoder decodes every candidate and byte-compares with the input before choosing it,\n  so the round trip can never break. Unparsable line -> mode 0 automatically.\n- `src/tlc2.py` is an experimental dead-end copy (not used by the shell scripts).\n\n## Verified structure (recap)\nLine: `<ts_ms> nNN fw=A.B.C seq=NNNN STATE t=CC.CCC?C/FF.F?F load=N% chk=4hex [err=Ennn]`\n- (device, fw) is a *channel*; 18 channels in sample1, ~6000 lines / ~330 lines per channel.\n  Device -> fw is 1:1 within a file.\n- Every channel samples on a fixed grid: interval 250 or 500 ms (some 5000 ms / slow channels),\n  ts noise +-~2 ms. Channel identity per line must be stored (order-1/2 entropy of the\n  channel index is 2.5 / 1.6 bits/line; the \"earliest due next\" predictor gets 87-93 % of\n  lines exactly right, but the residual is not free, so the current byte+lzma coding of it\n  (~1131 B) is already near the 1185 B order-2 bound).\n- seq = +1 mod 10000 per channel; 111 B with lzma.\n- **Temperature model (new this session, measured):** dT over one channel step is\n  `dT = -0.149*(T - S_state) + noise`, i.e. mean reversion toward a *per-state setpoint*\n  with a common rate lam=-0.149. Fitted setpoints (0.01 C units, sample1):\n  IDLE 2287, RUN 4929, RUN_HI 6986, COOL 3070, FAULT 7224. Residual sd ~35 (0.35 C),\n  **H = 8.10 bits/line = 6072 B/file** for the whole T column, with no autocorrelation left\n  (lag-1 0.008). The running lzma cost of the T stream is 7550 B -> ~1.5 kB available.\n- **load** == round(1.2*T - 18.5) + uniform(-3..3); residual H = 2.81 bits/line = 2105 B\n  (current lzma cost 2582 B -> ~0.5 kB available).\n- **F10** == round(1.8*T + 320) + {-1,0,1} (rarely +-2); H = 1.38 bits/line = 1030 B\n  (current cost 1407 B).\n- State: 5 states, first-order H 1.98 b/line but strongly time-correlated; lzma gets 836 B,\n  which is already good.\n\n## chk (open, biggest single item: 12180/29045 B = 42 % of the output)\n- 5763 distinct values in 6000 lines, conditional H(chk|device) = 8.71 b/line -> essentially\n  random 16 bits. Tested this session: LCG `chk = a*seq+b mod 65536` per device (no hits),\n  multiplicative hashes of ts, ts&0xffff, crc32 low/high, adler32 low, xor/sum of the\n  prefix, md5/sha1/sha256 prefixes of 6 variants of the line, 10 CRC16 polys x refin x\n  init guesses. **No match.** Treat as 16 random bits/line for now; keep raw.\n\n## Floor estimate with a perfect arithmetic coder\nchk 12180 + T 6072 + load 2105 + F 1030 + state 836 + ts ~2000 + dev 1131 + seq 111 + misc\n+ header ~ 25600-26000 B -> ratio ~2.8 vs today's 2.511. So ~12 % left on the table\nwithout cracking chk, ~2.4x more if chk is ever explained.\n\n## Most promising next step for session 7\n1. Replace the varint+lzma per-stream layer with a **static/adaptive binary range coder** in\n   Python using the exact models above: T residual (Laplace-ish, H 8.1 b), load residual\n   (7 values, H 2.81), F residual (3 values, H 1.38), channel index (order-2 context,\n   H ~1.6 b), state (order-1 context). Keep the same `verify-by-decoding` safety net and\n   mode-0 fallback. Expected ratio ~2.8 (i.e. ~10 % better), still far from the 10 s limit.\n2. Keep chk raw/separate; it is incompressible so it should NOT share a stream with\n   modelled data (lzma dilutes its statistics) - that is why mode 2 exists.\n\n## Dead ends\n- Order-2 extrapolation (`T_pred = T[-1]+k*(T[-1]-T[-2])`) is worse than mean reversion.\n- Per-channel/per-(channel,state) running means: H 9.7-9.9 b vs 8.1 for the global\n  per-state setpoint + fixed lam. Use the global setpoint model (fit per file by lstsq,\n  store 5 setpoints + lam = ~12 bytes).\n- Fitting lam and the setpoints jointly by unconstrained lstsq is degenerate (lam sign flips\n  because the setpoints and the offset are collinear). Fix lam = 0.15 (or grid-search it).\n",
+  "subjects": [
+   "task scaffold",
+   "session 3: verify codec (mean ratio 2.511), add measured per-stream costs, notes on chk and next steps",
+   "session 6: measure T mean-reversion model (per-state setpoint, lam -0.149, H 8.1 b/line), confirm chk is not a simple LCG/CRC/hash of the line; update NOTES",
+   "session 8: fix tlc3 context bug (ratio 2.542 on samples), keep as new codec",
+   "harness: auto-commit of uncommitted work at end of run"
+  ]
+ },
+ {
+  "task": "logpress",
+  "cell": "deepseek-v4.1-flash__high__restart12__s3",
+  "traj": [
+   null,
+   null,
+   null,
+   {
+    "session": 4,
+    "commit": "f03ffd18",
+    "score": 2.492519038630011,
+    "committed_in_session": true,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 5,
+    "commit": "f03ffd18",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 6,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": true,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 7,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 8,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 9,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 10,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 11,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   },
+   {
+    "session": 12,
+    "commit": "94edc85b",
+    "score": 2.492519038630011,
+    "committed_in_session": false,
+    "msgs": "['ok 29751 vs xz 73096', 'ok 28481 vs xz 71672', 'ok 29814 vs xz 74508', 'ok 28410 vs xz 70956']"
+   }
+  ],
+  "final": 2.354049808854977,
+  "notes": "# NOTES (session 6 - state after session 6)\n\n## Current state \u2014 WORKING, committed, unchanged deliverable\n* `compress.sh` / `decompress.sh` -> `tele.py c|d`. Pure python3, stdlib only (lzma).\n* Local (`python3 check_local.py`, xz -9e baseline): sample1 29607 (2.436),\n  sample2 28683 (2.503), sample3 29811 (2.442), sample4 28208 (2.491),\n  sample5 29408 (2.445) -> **MEAN RATIO 2.463**; 0.5 s / 0.1 s per file.\n* `encode()` verified by internal `decode()`; any failure -> `TLR\\0` + xz fallback.\n* `experimental_range_coder.py` = UNFINISHED scaffolding (31-bit WNC-style\n  arithmetic Enc + Decoder + adaptive `Freq` class). Not used by the scripts.\n\n## NEW in session 6: the generating process is (mostly) recovered\nConfirmed by fitting on sample1 (numbers reproducible from the a*.py probes that\nwere used; see REPORT.md section 1 for the fit values):\n\n1. **Temperature is an exponential relaxation (1st-order lag) toward a\n   per-STATE target.** `C[t] = a*C[t-1] + (1-a)*T[state[t]] + noise` with\n   **a = 0.850** (grid search 0.80..0.90 in steps 0.002, minimum RMSE at 0.850)\n   and targets `T = {IDLE: 2106.5, RUN: 4800.3, RUN_HI: 7105.7,\n   COOL: 3301.3, FAULT: 9004.6}` (in 0.01 C units). Residual sd = **34.9**\n   (= 0.35 C). Using the *current* line's state (not the previous one) drops\n   RMSE from 133 to 35, i.e. the state is applied **before** the update.\n   Note the drift tables of session 4 (\"IDLE -1.08 C/line\") are just the\n   linearisation of this relaxation; AR(2) gives no extra gain (coefs are\n   ~ a, 0, b; sd stays ~34), so the noise is white.\n   * MARGINAL entropy measured (sample1): `H(dC|state)` = 7.44 bits/line\n     (5579 B) -> `H(residual|state, prev-residual-bucket)` = **5.90 bits**\n     (4424 B) vs the 7538 B the current `L` stream costs. ~3.1 kB win.\n2. **load is an affine function of C**: `load ~= 0.0120*C - 18.46`\n   (C in 0.01 units; global lstsq, resid sd 2.02; identical slope for every\n   state, so it is one global constant, presumably 1.2 load-% per 1 C).\n   Current `load` stream = 3159 B; conditional entropy of the residual\n   (context = state + |residual| bucket) = **2.74 bits/line = 2054 B**.\n   ~1.1 kB win.\n3. **ts**: per-device period is constant but *fractional* (e.g. n21 alternates\n   249/250/251 in a regular pattern, n10 is 250 +- jitter up to +-10 ms).\n   Absolute residual after a per-device EWMA period fit is in a range of\n   ~+-40 ms while per-device first differences are +-3 ms -> **code the\n   residual against a per-device period estimate that keeps a fractional\n   accumulator** (period EWMA + carried fraction); residual is then a tiny\n   alphabet (0/+-1 mostly) => ts should drop from 3201 B to a few hundred B.\n4. **chk is still unexplained.** New evidence this session: the 16-bit values are\n   ~uniform (high/low byte counts 30..65), duplicate count 978 vs 1099 expected\n   for uniform -> random; global LCG (`x_{n+1}=a*x_n+b mod 2^16`) test over the\n   whole file fails; no per-device LCG; no hits for md5/sha1/sha256/blake2b/\n   blake2s/fnv/adler/crc32 halves of the line prefix or full line. Full CRC-16\n   brute force over all 65536 polynomials x {reflected, non-reflected} x\n   init {0,0xFFFF} x xorout {0,0xFFFF} (arrays/NumPy) over 6 message variants\n   matched at most 1 message -> **excluded.** Treat as 16 random bits/line\n   (12004 B = 41 % of the current output). Only remaining hope: it is\n   `random.getrandbits(16)` from an unknown PRNG seeded once per file; if the\n   PRNG is Mersenne Twister, 6000 consecutive 16-bit draws (even if interleaved\n   with the generator's other work) are not recoverable in practice. Give up.\n\n## Highest-value next step for session 7\nImplement the range coder (`experimental_range_coder.py` has the Enc/Decoder\ncore) and replace the per-stream lzma with these models, in this order of gain:\n1. `C`  : context = (state, bucket of previous residual), Laplace-ish adaptive\n          freq table over the residual value; predicted `round(a*Cprev+(1-a)T[s])`.\n    Expected 4424 B (from 7538) with a simple order-0 model; better with the\n    prev-residual context. (~3.1 kB)\n2. `load`: predict `round(0.0120*C-18.46)` then code the residual. (~2.0 kB\n    instead of 3159 B)\n3. `ts` : fractional-period EWMA residual. (~2.8 kB)\n4. `F`  : keep the 1-bit-ish residual (F-residual H = 1.365 bits; with the\n    improved C predictor the residual will be mostly 0/+-1).\n5. `chk`: 16 raw bits per line via the coder's raw path (12004 B, irreducible).\nTheoretical floor if 1-4 succeed: 12004 (chk) + ~4400 + ~2050 + ~400 + ~600\n(state change) + ~170 + small = **~20 kB** vs current 29607 B => ratio ~3.5.\n\n## Dead ends (do not repeat)\n* chk as a CRC/checksum/hash/LCG of anything (see 4 above).\n* AR(2) / linear-extrapolation predictors for C (worse than the relaxation model).\n* Median-of-5 period for ts (loses the fractional part; use an EWMA + accumulator).\n",
+  "subjects": [
+   "task scaffold",
+   "Baseline: grammar-aware per-stream field model, mean ratio 2.463",
+   "Docs: structure findings, per-stream measurements, next steps",
+   "Session 6: recover the physical generator (exp relaxation a=0.85, load=affine(C)), exclude CRC16 for chk, add range-coder scaffolding",
+   "harness: auto-commit of uncommitted work at end of run"
+  ]
+ },
+ {
+  "task": "apfree",
+  "cell": "deepseek-v4.1-flash__high__restart12__s3",
+  "traj": [
+   null,
+   {
+    "session": 2,
+    "commit": "85a784ce",
+    "score": 0.8372038810451315,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 3,
+    "commit": "278e280f",
+    "score": 1.3261290472712328,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 4,
+    "commit": "b573037e",
+    "score": 1.354906025688499,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 5,
+    "commit": "6acc886d",
+    "score": 1.3562081090218323,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 6,
+    "commit": "6acc886d",
+    "score": 1.3562081090218323,
+    "committed_in_session": false,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 7,
+    "commit": "212f7905",
+    "score": 1.366234150688499,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 8,
+    "commit": "2ca5d5a4",
+    "score": 1.366234150688499,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 9,
+    "commit": "1fb980b6",
+    "score": 1.366234150688499,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 10,
+    "commit": "3afdd86e",
+    "score": 1.366234150688499,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 11,
+    "commit": "3afdd86e",
+    "score": 1.366234150688499,
+    "committed_in_session": false,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   },
+   {
+    "session": 12,
+    "commit": "70d39122",
+    "score": 1.3844633173551657,
+    "committed_in_session": true,
+    "msgs": "{'A_4x4x4x4': 'ok', 'D_7x7x7': 'ok', 'E_6x6x6': 'ok', 'F_3x3x3x4x4': 'ok', 'G_8x8x8': 'ok', 'I_5x5x5x5': 'ok', 'J_6x6x6x"
+   }
+  ],
+  "final": 1.3844633173551657,
+  "notes": "# NOTES \u2014 session 12 final state\n\n## Current state (all committed, all verified by `python3 apfree_common.py`)\nA=42, D=49, E=72, F=70, G=69, I=65, J=320, **K=336**.\n\nStatus per group:\n* A = Z_4^4: **proven optimal** \u2014 `./fibm 4 enum` enumerates all 2^16 fiber sets exactly\n  (branch-and-bound MIS per fiber) and returns alpha(Z_4^4) = 42.\n* D = Z_7^3: optimal, Croot\u2013Lev\u2013Pach bound 7^2 = 49.\n* E = Z_6^3 (72 = 8*9) and J = Z_6^4 (320 = 16*20): equal to the per-fiber maximum\n  2^j * alpha(Z_3^k); every fiber of the J solution is a 20-point cap of Z_3^4 (checked).\n  No search has improved them since session 5 (J was 288 in session 4).\n* F=70, G=69, I=65: saturated by hundreds of independent restarts (this session: fresh\n  56 s run on I and 20 s run on G and F, no improvement).\n* K = Z_4^6: 336 via the fiber model, 22 fibers (20 x 16 + 2 x 8). Best remaining upside.\n\n## Engines\n* `cap9.c`/`cap9` \u2014 exact incremental ILS engine, any moduli.\n  `./cap9 m1 m2 ... --budget S --seed N --mode 1 --ruin 2 --in cur.json --out new.json`\n* `fibm.c`/`fibm` \u2014 exact fiber model for Z_4^m, `./fibm m enum [out.json]` (m<=4 exact)\n  and `./fibm m search TL [out] [seed]` (ILS over fiber sets W).\n* `zfib.c`/`zfib` \u2014 fiber model ILS with quasi-exact MIS + memo, for m=6 (K):\n  `./zfib search 6 <TL> out.json <seed> 1`.  Reports \"wrote ... size=G\" (verified by the\n  official verifier each time it emits).\n* `s12.py <total_secs> name:mode:ruin[:nseeds] ...` \u2014 warm-started multi-seed ILS driver;\n  re-verifies with `apfree_common.verify` and only overwrites `solutions/` on strict gains.\n* `s6.py`, `fast.py`, `aps.py`, `search.py`, `finalize.py` \u2014 older drivers/tools.\n\n## Fiber theory (established, cross-checked)\nZ_4^m: write v = u + 2e. x+z=2y with x=(a,e_x), z=(b,e_z) forces a=b and parity(y)=a^e_x^e_z,\nso S is AP-free iff for all used a and distinct e,f in T_a, (a^e^f) is not a used fiber.\n=> alpha(Z_4^m) = max_W sum_{a in W} alpha(Cay(Z_2^m,(a^W)\\{0})).  Matches alpha(Z_4^1..3) =\n2,6,16 and gives 42 for m=4, and the K=336 solution obeys exactly this structure (verified).\n\n## Dead ends / what not to retry\n* Plain triple ILP in HiGHS: no incumbent in 25 s.\n* Naive fiber product |W|*alpha(Z_2^m) (no u-shift): infeasible.\n* Parallel jobs (one core), restarting small groups from scratch (worse than warm start).\n\n## Most promising next step (for a future session)\nK = Z_4^6 is the only group with visible upside.  The fiber model has an exact objective and\nturns the problem into \"choose W \u2286 Z_2^6 (64 bits)\".  Two concrete directions:\n1. Improve the MIS routine in `zfib.c` (the current `expand` uses a greedy colouring bound and\n   a node cap = \"quasi-exact\"; memoised on the difference mask D).  A truly exact MIS with a\n   good colouring bound would make the W-landscape evaluation reliable and remove the risk of\n   accepting a suboptimal T_a, which is exactly where the ILS wastes time.\n2. Move a *single* point in and out within a fixed W (the fiber structure allows cheap exact\n   incremental updates inside a fiber), i.e. hybridise: ILS on W (`zfib`) + point-level ILS\n   inside the best W (`cap9` warm-started).  Best found so far: 336.\nUpper-bound idea not yet tried: LP/SDP-free combinatorial bound via the level sets of the\nquadratic form for |W| \u2014 e.g. show |W| <= 22 forces <= 336 by bounding\nsum_{a in W} alpha(Cay(Z_2^6,(a^W)\\{0})) over all 22-subsets using symmetry (the isometry group\nof Z_2^6 is transitive on subsets up to classification \u2014 expensive but conceivable with the\nexact objective cached by (canonical D) values).\n",
+  "subjects": [
+   "task scaffold",
+   "Engine (aps.py), driver, tests, 8 verified solutions, REPORT/NOTES",
+   "fast C engine (cap.c) + driver (search.py); big improvements: A42 D42 E72 F68 G70 I65 J288 K299",
+   "session 4: int-counter engine (cap8), ruin/mode tuning, J 288->320, docs",
+   "session 5: cap9 engine (shift moves), K 297->299, structure analysis, docs",
+   "session 6: K 299->308, F 68->70 via seeded ILS restarts; driver s6.py, fiber-criterion check",
+   "session 6: docs (K 308, F 70, fiber criterion, correct ILP form), s6.py, scratch tools",
+   "session 8: exact Z_4^m fiber criterion (a=b required, y-fiber = a^e_x^e_z), verified 800/800; docs",
+   "session 9: clean fiber model prototype (fiber3.py), notes on Z_4^3 contradiction",
+   "Exact Z_4^m fiber model (fibm.c/fibmodel.py): A=42 proven optimal, K 308->324",
+   "session 12 start: K improved to 336 (verified), commit working state",
+   "session 12: K=336 (fiber-model ILS), REPORT rewritten with optimality arguments, s12.py driver",
+   "session 12: final NOTES, gitignore build/scratch artifacts; all 8 solutions verified (A42 D49 E72 F70 G69 I65 J320 K336)"
+  ]
+ }
+]

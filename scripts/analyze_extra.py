@@ -135,6 +135,16 @@ for ad in sorted({c["adapt"] for c in C}):
                           wtok=math.exp(sum(math.log(c["weighted_tokens"]) for c in R if c.get("weighted_tokens")) / max(1, sum(1 for c in R if c.get("weighted_tokens")))),
                           cost=sum(c["cost"] for c in R) / len(R), minutes=sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60,
                           by_task={t: (sum(x) / len(x) if x else None) for t, x in tm.items()}))
+# ---- the same designs per task, in the task's own units (no composite, no ranks)
+proto_task = {}
+for t in H:
+    lst = []
+    for ad in sorted({c["adapt"] for c in C}):
+        R = [c for c in C if c["task"] == t and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
+        if len(R) >= 2:
+            v = [c["raw"] for c in R]; m = sum(v) / len(v); se = (st.stdev(v) / math.sqrt(len(v))) if len(v) > 1 else 0.0
+            lst.append(dict(a=ad, n=len(R), y=m, lo=m - 1.96 * se, hi=m + 1.96 * se, x=sum(c["cost"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
+    proto_task[t] = lst
 def pm(x):
     return "–" if x is None else f"{x:.2f}"
 tables = [dict(title="Swarms and delegation against a single agent, in Paradigm 3's terms", note=p3["note"], head=p3["head"], rows=p3["rows"])]
@@ -153,7 +163,7 @@ tables.append(dict(title="How the tools were actually used", note="Means per run
     head=["strategy", "mean count"], rows=[[f"delegations · {k}", f"{v:.1f}"] for k, v in sorted(deleg_mean.items())] + [[f"idea-committee calls · {k}", f"{v:.1f}"] for k, v in sorted(tool_mean.items())]
          + [["commands hitting the 60 s cap (share of all commands)", f"{100 * beh['timeouts'] / max(1, beh['bash']):.1f}%"], ["runs with an attempt to outlive the cap (nohup / setsid)", f"{beh['cells_with_cap_evasion']} of {beh['cells']}"]]))
 deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
-S["extra"] = dict(tables=tables, spend=spend, proto=proto, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+S["extra"] = dict(tables=tables, spend=spend, proto=proto, proto_task=proto_task, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
                   brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
 (ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
 print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])

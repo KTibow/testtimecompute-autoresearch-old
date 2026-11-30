@@ -11,7 +11,13 @@ cfg = [dict(m=c["model"], e=c["effort"], a=c["adapt"], n=c["n"], y=r3(c["rubric"
        for c in S["configs"] if c["rubric"] is not None and c["n"] >= 5]
 proto = [dict(a=p["adapt"], n=p["n"], y=r3(p["rubric"]), lo=r3(p["rlo"]), hi=r3(p["rhi"]), pct=r3(p["pct"]), x=r3(p["cost"]), min=round(p["minutes"])) for p in X.get("proto", [])]
 effects = {a: dict(pct=r3(e["d_pct"]), by_task={k: r3(v) for k, v in e["by_task"].items()}) for a, e in S["effects"].items()}
-DATA = dict(cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
+tj = ROOT / "results" / "trajectory_restart12.json"
+traj = {}
+if tj.exists():
+    for r in json.loads(tj.read_text()):
+        traj.setdefault(r["task"], []).append([None if x is None else round(x["score"], 3) for x in r["traj"]])
+ptask = {t: [dict(a=p["a"], n=p["n"], y=r3(p["y"]), lo=r3(p["lo"]), hi=r3(p["hi"]), x=r3(p["x"]), min=p["min"]) for p in v] for t, v in X.get("proto_task", {}).items()}
+DATA = dict(traj=traj, ptask=ptask, cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
 
 BODY = r"""<title>Test-Time Compute Frontier</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -34,7 +40,8 @@ section,header{display:flex;flex-direction:column;gap:12px}
 .note{color:var(--muted);font-size:13.5px}
 .fig{background:var(--low);border-radius:16px;padding:14px 12px 8px;min-width:0}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.pair h3{margin:0 0 4px 4px;font-size:14px;font-weight:600}
+.pair h3,.tri h3{margin:0 0 4px 4px;font-size:14px;font-weight:600}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
 svg{display:block;width:100%;height:auto;overflow:visible}
 svg text{font-family:var(--font);fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 svg text.lab,svg text.b{fill:var(--fg);paint-order:stroke;stroke:var(--low);stroke-width:3.5px;stroke-linejoin:round} svg text.b{font-weight:600}
@@ -62,7 +69,8 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 </style>
 <div class="wrap">
 <header><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="lede" id="lede"></p></header>
-<section><div class="row"><h2 id="hA"></h2></div><div class="fig"><div class="legend" id="lg"></div><svg id="cA" role="img" aria-label="Cost per task against score for each method, three tasks with repeat runs"></svg></div><p class="note" id="nA"></p></section>
+<section><h2 id="hA"></h2><div class="legend" id="lg"></div><div class="tri" id="pA"></div><p class="note" id="nA"></p></section>
+<section><h2 id="hT"></h2><div class="tri" id="pT"></div><p class="note" id="nT"></p></section>
 <section><div class="row"><h2 id="hB"></h2><div class="seg" id="eff" role="group" aria-label="Reasoning effort"></div></div><div class="fig"><svg id="cB" role="img" aria-label="Cost per task against score for each method, all eight tasks"></svg></div><p class="note" id="nB"></p></section>
 <section><h2 id="hC"></h2><div class="pair"><div class="fig"><h3>low effort</h3><svg id="cC1" role="img" aria-label="GLM-5.3 low effort"></svg></div><div class="fig"><h3>high effort</h3><svg id="cC2" role="img" aria-label="GLM-5.3 high effort"></svg></div></div><p class="note" id="nC"></p></section>
 <section><h2 id="hD"></h2><ol class="find" id="find"></ol></section>
@@ -87,7 +95,7 @@ const nm = a => NAME[a] || a, fmt$ = v => v == null ? "–" : v >= 1 ? "$" + v.t
 const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 function hover(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", () => { tip.hidden = true; }); n.addEventListener("click", e => showTip(e, html)); }
-for (const k of ["kicker","title","lede","hA","nA","hB","nB","hC","nC","hD","links"]) $(k).innerHTML = F[k] || "";
+for (const k of ["kicker","title","lede","hA","nA","hT","nT","hB","nB","hC","nC","hD","links"]) $(k).innerHTML = F[k] || "";
 for (const [a, b] of F.find || []) { const li = document.createElement("li"); li.innerHTML = `<div>${a}</div><span>${b}</span>`; $("find").appendChild(li); }
 for (const b of F.methods || []) { const li = document.createElement("li"); li.innerHTML = b; $("methods").appendChild(li); }
 $("lg").innerHTML = Object.keys(FAM).map(f => `<span><i class="sw" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join("");
@@ -100,7 +108,8 @@ function scatter(id, pts, o = {}) {
   const y0 = o.y0 ?? Math.floor((Math.min(...pts.map(p => p.lo ?? p.y)) - .02) * 10) / 10, y1 = o.y1 ?? Math.ceil((Math.max(...pts.map(p => p.hi ?? p.y)) + .02) * 10) / 10;
   const X = v => L + (Math.log10(v) - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
   for (const t of [.02, .05, .1, .2, .5, 1, 2]) if (Math.log10(t) > x0 && Math.log10(t) < x1) { svg.appendChild(el("line", {x1: X(t), x2: X(t), y1: T, y2: H - B, stroke: "var(--container)"})); svg.appendChild(el("text", {x: X(t), y: H - B + 16, "text-anchor": "middle"}, fmt$(t))); }
-  for (let t = y0; t <= y1 + 1e-9; t += .1) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(1))); }
+  const st = o.step || .1;
+  for (let t = Math.ceil(y0 / st - 1e-9) * st; t <= y1 + 1e-9; t += st) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(o.dec ?? 1))); }
   if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, "cost per task at list price · score: 0.5 × hidden-evaluator outcome + 0.5 × blind judge"));
   const line = pts.filter(p => p.a === "single" || p.a.startsWith("restart")).sort((a, b) => a.x - b.x);
   if (line.length > 1) svg.appendChild(el("polyline", {points: line.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
@@ -109,7 +118,7 @@ function scatter(id, pts, o = {}) {
   const order = [...pts].sort((a, b) => (b.a.startsWith("restart") || b.a === "single" || b.a === "sub-orch") - (a.a.startsWith("restart") || a.a === "single" || a.a === "sub-orch") || b.y - a.y);
   for (const p of order) { const x = X(p.x), y = Y(p.y), c = COL[famOf(p.a)], key = p.a === "single" || p.a.startsWith("restart");
     svg.appendChild(el("circle", {cx: x, cy: y, r: key ? 6.5 : 5.5, fill: c, stroke: "var(--low)", "stroke-width": 2}));
-    if (!o.small || o.label?.includes(p.a)) { const t = nm(p.a), w = t.length * 6.3 + 4;
+    if (!o.small || o.label?.includes(p.a)) { const t = o.short ? ({restart3: "×3", restart6: "×6", restart12: "×12", iso3: "isolated + select"}[p.a] || nm(p.a)) : nm(p.a), w = t.length * 6.3 + 4;
       const cand = [[x + 10, y - 7, x + 10 + w, y + 7, "start", x + 10], [x - 10 - w, y - 7, x - 10, y + 7, "end", x - 10], [x - w / 2, y - 23, x + w / 2, y - 9, "middle", x], [x - w / 2, y + 9, x + w / 2, y + 23, "middle", x],
                     [x + 10, y - 19, x + 10 + w, y - 5, "start", x + 10], [x + 10, y + 5, x + 10 + w, y + 19, "start", x + 10]];
       const ok = cand.find(b => b[0] > L - 2 && b[2] < W - 2 && b[1] > T - 6 && !boxes.some(q => hit(b, q))) || cand[0];
@@ -117,7 +126,21 @@ function scatter(id, pts, o = {}) {
     const h = el("circle", {cx: x, cy: y, r: 13, fill: "transparent"}); svg.appendChild(h);
     hover(h, `<b>${nm(p.a)}</b><br>score ${p.y.toFixed(2)}${p.lo != null ? ` (${p.lo.toFixed(2)}–${p.hi.toFixed(2)})` : ""} · ${fmt$(p.x)} per task<br>outcome ${p.pct?.toFixed(2) ?? "–"}${p.judge != null ? " · judge " + p.judge.toFixed(2) : ""} · ${p.n} runs · ${p.min} min`); }
 }
-scatter("cA", D.proto);
+const UNIT = {heilbronn: ["heilbronn", "smallest triangle, × random-search reference", .5, 1], logpress: ["logpress", "compression, × better than xz", .5, 1], apfree: ["apfree", "set size, × greedy reference", .1, 1]};
+const KEY = ["single", "restart3", "restart6", "restart12", "sub-orch", "iso3"];
+for (const t of Object.keys(UNIT)) { const P = D.ptask[t] || []; if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${UNIT[t][0]} <span class="note" style="font-weight:400">· ${UNIT[t][1]}</span></h3><svg id="pA-${t}" role="img" aria-label="${t}: cost against result"></svg>`; $("pA").appendChild(d);
+  const ys = P.map(p => p.y), s = UNIT[t][2], lo = Math.floor((Math.min(...ys) - s * .4) / s) * s, hi = Math.ceil((Math.max(...ys) + s * .4) / s) * s;
+  scatter("pA-" + t, P.map(p => ({...p, lo: Math.max(lo, p.lo), hi: Math.min(hi, p.hi)})), {small: true, short: true, W: 320, H: 300, label: KEY, step: s, dec: UNIT[t][3], y0: lo, y1: hi}); }
+/* inside the x12 runs: hidden score at the end of each session */
+for (const t of Object.keys(UNIT)) { const R = D.traj[t] || []; if (!R.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${UNIT[t][0]}</h3><svg id="pT-${t}" role="img" aria-label="${t}: score after each session"></svg>`; $("pT").appendChild(d);
+  const svg = $("pT-" + t), W = 300, H = 210, L = 36, Rr = 12, T = 10, B = 30; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const all = R.flat().filter(v => v != null), s = UNIT[t][2], y0 = Math.floor(Math.min(...all) / s) * s, y1 = Math.ceil(Math.max(...all) / s) * s, X = i => L + (i - 1) / 11 * (W - L - Rr), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  for (let v = y0; v <= y1 + 1e-9; v += s * (y1 - y0 > 5 * s ? 2 : 1)) { svg.appendChild(el("line", {x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end"}, v.toFixed(1))); }
+  svg.appendChild(el("line", {x1: X(6), x2: X(6), y1: T, y2: H - B, stroke: "var(--outline)", "stroke-dasharray": "3 3"}));
+  for (const i of [1, 3, 6, 9, 12]) svg.appendChild(el("text", {x: X(i), y: H - B + 16, "text-anchor": "middle"}, i));
+  svg.appendChild(el("text", {x: (L + W - Rr) / 2, y: H - 2, "text-anchor": "middle"}, "session"));
+  R.forEach((r, k) => { const pts = r.map((v, i) => v == null ? null : [X(i + 1), Y(v), v, i + 1]).filter(Boolean); svg.appendChild(el("polyline", {points: pts.map(p => p[0] + "," + p[1]).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-opacity": .85}));
+    pts.forEach(p => { const c = el("circle", {cx: p[0], cy: p[1], r: 3, fill: "var(--s-single)", stroke: "var(--low)", "stroke-width": 1.5}); svg.appendChild(c); hover(c, `run ${k + 1}, after session ${p[3]}<br>hidden score ${p[2].toFixed(2)}`); }); }); }
 let effort = "high";
 const pick = (m, e) => D.cfg.filter(c => c.m === m && c.e === e && !c.a.startsWith("mix"));
 function drawB() { scatter("cB", pick("deepseek-v4.1-flash", effort)); }

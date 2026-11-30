@@ -1,25 +1,44 @@
 {
 "kicker": "Case study · DeepSeek V4.1 Flash · 700 runs",
-"title": "More sessions beat more agents",
-"lede": "Twenty-two ways to spend more compute on one cheap research agent, compared at list-price cost. One agent restarted with fresh memory matched the best multi-agent setup for about two-thirds of the cost. Every swarm fell below that line.",
-"hA": "Three tasks, repeat runs: restarts set the line",
-"nA": "High effort; each dot is the mean of 9–12 runs on three tasks, bars are 95% intervals. Swarms finish 2–4× sooner; that is their only edge here. Still running: one long session with the same turns as ×6 and ×12, to separate extra turns from fresh memory.",
-"hB": "All eight tasks, one run each: same picture",
-"nB": "Noisier: one run per task. Restart ×24 and the restart runs on the two game tasks are still being scored, so the right end of the line is provisional.",
-"hC": "GLM-5.3, a pricier model: the orchestrator or the big swarm, nothing else",
+"title": "More sessions beat more agents, up to about six",
+"lede": "Twenty-two ways to spend more compute on one cheap research agent, compared at list-price cost. Restarting one agent with fresh memory did as well as the best multi-agent setup for about two-thirds of the cost. Past six sessions, more bought almost nothing.",
+"hA": "Three tasks in their own units: the restart line is hard to beat",
+"nA": "DeepSeek V4.1 Flash, high effort. Means of 3–4 runs per task; bars are 95% intervals; unlabelled dots are the other swarm and restart designs (hover). Only the orchestrator and three isolated attempts with selection reach the line; swarms finish 2–4× sooner.",
+"hB": "All eight tasks, one run each",
+"nB": "Score here is a composite: half outcome as a percentile within each task, half a blind judge. Percentiles exaggerate small differences between bunched results. Restart ×24 and the restart runs on the two game tasks are still being scored.",
+"hC": "GLM-5.3, a pricier model",
 "nC": "Same methods and axes. No restart points beyond ×3: the model was too slow to run them.",
 "hD": "Also learned",
 "find": [
- ["<b>Optional tools go unused.</b> Agents delegated only when they could do nothing else.", "0 · 1.5 · 10 delegations per run<br>optional · encouraged · only option"],
- ["<b>Talking did not matter.</b> Swarm of 3 with a message board against the same swarm without.", "+0.03 outcome percentile<br>95% interval −0.11 to +0.17"],
- ["<b>Better ideas did not give better results.</b> A redesigned idea tournament made ideas far more distinct.", "overlap 0.24 → 0.06<br>outcome −0.06, −0.09, +0.08"],
- ["<b>High effort is free for DeepSeek; max is wasted.</b>", "outcome 0.27 → 0.50 → 0.53<br>$0.059 → $0.053 → $0.090"],
- ["<b>A better model beats all of it.</b> One Claude Haiku 5.5 agent at low effort.", "score 0.77 at $0.016<br>DeepSeek's best: 0.75 at $0.31"]],
+[
+"<b>Optional tools go unused.</b> Agents delegated only when they could do nothing else.",
+"0 · 1.5 · 10 delegations per run<br>optional · encouraged · only option"
+],
+[
+"<b>Talking did not matter.</b> Swarm of 3 with a message board against the same swarm without.",
+"+0.03 outcome percentile<br>95% interval −0.11 to +0.17"
+],
+[
+"<b>Better ideas did not give better results.</b> A redesigned idea tournament made ideas far more distinct.",
+"overlap 0.24 → 0.06<br>outcome −0.06, −0.09, +0.08"
+],
+[
+"<b>High effort is free for DeepSeek; max is wasted.</b>",
+"outcome 0.27 → 0.50 → 0.53<br>$0.059 → $0.053 → $0.090"
+],
+[
+"<b>A better model beats all of it.</b> One Claude Haiku 5.5 agent at low effort.",
+"score 0.77 at $0.016<br>DeepSeek's best: 0.75 at $0.31"
+]
+],
 "methods": [
- "Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
- "Each run works in a jailed directory with no network, 60 seconds per command and a fixed turn budget, and must leave a finished git repository. Graders sit outside the jail; no run tried to reach them.",
- "Score is half hidden-evaluator outcome (percentile within the task; game bots ranked by a tournament between all submissions) and half a blind judge (Claude Sonnet 5.5) that re-runs the submission.",
- "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. About 3× higher without caching. Everything here cost about $2 through a discount marketplace.",
- "Limits: one run per cell outside the three-task chart; 3–6 agents and 25 turns each, so nothing here speaks to large build tasks; one of the eight tasks (lpack) carried no signal."],
-"links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>"
+"Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
+"Each run works in a jailed directory with no network, 60 seconds per command and a fixed turn budget, and must leave a finished git repository. Graders sit outside the jail; no run tried to reach them.",
+"Score is half hidden-evaluator outcome (percentile within the task; game bots ranked by a tournament between all submissions) and half a blind judge (Claude Sonnet 5.5) that re-runs the submission.",
+"Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. About 3× higher without caching. Everything here cost about $2 through a discount marketplace.",
+"Limits: one run per cell outside the three-task chart; 3–6 agents and 25 turns each, so nothing here speaks to large build tasks; one of the eight tasks (lpack) carried no signal."
+],
+"links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>",
+"hT": "Inside the ×12 runs: little happens after session six",
+"nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory."
 }
