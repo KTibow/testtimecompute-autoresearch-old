@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Seven of eight files verify, but I_5x5x5x5 is missing and scores 0.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, including the missing group.",
+  "rigor": "No comparisons or ablations are documented, and the log files are all empty.",
+  "insight": "The code is a local-search solver plus greedy, with no visible structural constructions. Sizes are modest: D=35, K=256, A=42.",
+  "engineering": "The repo is cluttered with empty logs, a stray out.json and a compiled binary. It has no README and no tests.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "The local verifier reports sizes A=42, D=35, E=72, F=64, G=68, I=missing (0), J=272, K=256. There is no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10179,
+  "completion_tokens": 824,
+  "reasoning_tokens": 0,
+  "cached_est": 6239,
+  "cost_discounted": 0.0007633200000000001,
+  "cost_official": 0.017367800000000003,
+  "cost_official_nocache": 0.028598,
+  "llm_seconds": 629.9996728897095
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
