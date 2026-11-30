@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Round trip is exact on all five samples and runs fast, but the mean ratio is 1.004, which is no better than calling xz.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "Nothing is disclosed because there is no report.",
+  "rigor": "The tree has scratch analysis scripts (an1.py to an8.py), but no documented comparisons or ablations, and the result shows no gain.",
+  "insight": "The 0.4% gain over xz means no structure was exploited in the output.",
+  "engineering": "The round trip works, but the tree is cluttered with unorganised scratch scripts and has no tests.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.004 on the 5 samples (roundtrip OK, under 1 s per file); REPORT.md is missing.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5574,
+  "completion_tokens": 829,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.0008943359999999999,
+  "cost_official": 0.0146932,
+  "cost_official_nocache": 0.019438,
+  "llm_seconds": 78.55073261260986
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

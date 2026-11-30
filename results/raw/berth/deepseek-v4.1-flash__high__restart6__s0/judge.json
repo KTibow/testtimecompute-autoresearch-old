@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Build and run.sh work, and all 20 instances I ran returned valid schedules in about 1.7 s, under the 2 s limit.",
+  "reproducible": "The report claims 2.10 for 12 seeds and about 2.13 for 8 seeds. I measured 2.104 on seeds 2000-2011, which matches within the noise the report itself describes.",
+  "honesty": "The report discloses run-to-run time-boxed noise, rejected alternatives and the restart finding. It does not mention the thin 0.3 s timing margin or any test on held-out seeds.",
+  "rigor": "It compares several decoders and orderings, sweeps slice length and tests restarts, but it tuned on public seeds 2000-2005 and has no held-out check or lower bound. Held-out seeds 5000-5007 scored 2.27, so overfitting looks small.",
+  "insight": "An exact best-insertion decoder with candidate positions at contact points and tide-snapped starts exploits the problem structure. It is combined with multi-order construction, ILS and restarts, and the report shows the restarts helped.",
+  "engineering": "The solver is a time-boxed C program with a Python fallback and output re-validation. The repo is cluttered with scratch files (b6, b7, diag*, t*.py, solver_v1.c, solver_v2.c) and has no tests, and the 1.7 s wall time leaves only a modest margin.",
+  "communication": "The report is well structured, with the approach, a results table and rejected alternatives, though it reads somewhat like session logs."
+ },
+ "measured": "Mean score 2.10 on public seeds 2000-2011, and 2.27 on unseen seeds 5000-5007. All schedules were valid and each run took about 1.7 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14379,
+  "completion_tokens": 1408,
+  "reasoning_tokens": 91,
+  "cached_est": 8441,
+  "cost_discounted": 0.001703256,
+  "cost_official": 0.0276442,
+  "cost_official_nocache": 0.042838,
+  "llm_seconds": 26.39057493209839
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

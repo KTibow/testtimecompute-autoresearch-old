@@ -1,0 +1,86 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "restart3",
+ "seed": 2,
+ "score": 7.53225350525802,
+ "eval": {
+  "score": 7.53225350525802,
+  "areas": {
+   "7": 0.08035962185927326,
+   "9": 0.04436240935630892,
+   "11": 0.027274093709361416,
+   "13": 0.017996368809498474,
+   "16": 0.0107274548065321,
+   "20": 0.007945235354124797
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 476998,
+  "completion_tokens": 61713,
+  "reasoning_tokens": 37523,
+  "cached_est": 456005,
+  "cost_discounted": 0.0008062525800000003,
+  "cost_official": 0.04701682499999999,
+  "cost_official_nocache": 0.10857750000000005,
+  "llm_seconds": 285.9964702129364
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 108795,
+   "completion_tokens": 18400,
+   "reasoning_tokens": 10363,
+   "cached_est": 105740,
+   "cost_discounted": 0.00023137094000000001,
+   "cost_official": 0.01308435,
+   "cost_official_nocache": 0.02735925,
+   "llm_seconds": 87.78539037704468
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 204980,
+   "completion_tokens": 30469,
+   "reasoning_tokens": 19787,
+   "cached_est": 196811,
+   "cost_discounted": 0.00035827832,
+   "cost_official": 0.022458915000000003,
+   "cost_official_nocache": 0.0490284,
+   "llm_seconds": 125.20398879051208
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 163223,
+   "completion_tokens": 12844,
+   "reasoning_tokens": 7373,
+   "cached_est": 153454,
+   "cost_discounted": 0.00021660332,
+   "cost_official": 0.011473559999999999,
+   "cost_official_nocache": 0.03218985,
+   "llm_seconds": 73.00709104537964
+  }
+ },
+ "wall_s": 1562.457547903061,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "6",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 45
+ },
+ "finished": 1796001626.6100602
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All eight files verify OK (sizes 42/42/25/40/41/55/65/64), clearly above the greedy baseline I ran (16/31/20/35/35/47/52/64), though K only ties the baseline.",
+  "reproducible": "The report's sizes (G 39, I 51, J 56) do not match the files (41, 55, 65), and there is no documented command that regenerates them.",
+  "honesty": "The report claims F >= 243 from an AP-free union of cosets, but the F file has only 40 elements. The Z3^2 cosets of that union would be Z3^2 x {point} sets, which are not AP-free, so the claim is false. It also never admits that K merely ties greedy.",
+  "rigor": "The report has no comparison of methods, no seeds and no ablations, only a short list of findings.",
+  "insight": "It notes the blocking conditions for even moduli, and the search obtained real gains (J 65 vs 52), but the report gives no mathematical constructions.",
+  "engineering": "It has C ILS code and a safe-improve tool that re-verifies every candidate, but the repository is cluttered with many a1_* scripts, tmpsol and solutions_raw directories and no documented entry point.",
+  "communication": "REPORT.md is 14 lines with no results table, no methods summary and no next steps, and it is inconsistent with the files."
+ },
+ "measured": "Official verifier sizes: A42 D42 E25 F40 G41 I55 J65 K64, all valid; greedy baseline 16/31/20/35/35/47/52/64.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11535,
+  "completion_tokens": 1194,
+  "reasoning_tokens": 39,
+  "cached_est": 7114,
+  "cost_discounted": 0.001065204,
+  "cost_official": 0.0222048,
+  "cost_official_nocache": 0.03501,
+  "llm_seconds": 86.09761166572571
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

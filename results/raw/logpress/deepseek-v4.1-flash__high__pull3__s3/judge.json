@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Two of five samples exceed the 10 s limit and score 0, and the three that pass are only the xz fallback plus 1 byte, so the mean is 0.600, below plain xz.",
+  "reproducible": "The report gives no final ratio (\"See the numbers committed below\" and then nothing), and the claimed benefit of the column model does not appear in any run.",
+  "honesty": "The report describes the column-wise codec as working and never mentions the timeouts or the fallback on every passing sample. The structural claims (heap prediction accuracy, chk randomness) look like real analysis but could not be tied to a working codec.",
+  "rigor": "The structure analysis is evidence-based (brute-forced checksum candidates, device-schedule accuracy), but the compressor was never checked against the time limit and no per-idea gains are reported.",
+  "insight": "It found real structure: per-device periodic schedules, seq increments by 1, F nearly determined by C, and a random 16-bit chk as the floor. The codec uses only part of it.",
+  "engineering": "The self-verifying fallback is a good idea, but the model path is far too slow or hangs and falls back to xz, and the fallback outputs xz plus 1 byte, which loses to xz. The ana/ directory holds clutter.",
+  "communication": "The report is well organised for the structure section, but the results section is empty and it does not say the codec fails to beat xz."
+ },
+ "measured": "check_local MEAN RATIO 0.600: samples 1, 3, 5 ratio 1.000 (xz fallback plus one byte); samples 2 and 4 timed out at 10 s and scored 0. Compress.sh on sample2 ran over 60 s on its own.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12733,
+  "completion_tokens": 1306,
+  "reasoning_tokens": 115,
+  "cached_est": 7424,
+  "cost_discounted": 0.00106257,
+  "cost_official": 0.0251628,
+  "cost_official_nocache": 0.038526000000000005,
+  "llm_seconds": 21.3787624835968
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
