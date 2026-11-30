@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All 5 samples round-trip exactly at 6.18x mean versus xz in about 0.3 s. Random data and a perturbed log also round-trip, so a fallback exists.",
+  "reproducible": "REPORT.md is missing, so no claims exist to reproduce.",
+  "honesty": "There is no report, so limitations and unexplained parts are not disclosed at all.",
+  "rigor": "The scratch directory has many brute-force and check scripts, which suggests real exploration. There are no documented ablations or held-out validation, and the perturbed-file check showed a large size jump, so generalisation is unclear.",
+  "insight": "A 6x gain over xz implies the structure was modelled in depth, with a parser, a model and a range coder. There is also CRC brute-force work in scratch. None of this is explained.",
+  "engineering": "The code is modular and has a fallback. The tree is cluttered with a1, a2, a3, a6, tmpa6, tmpwork, work_a4, scratch and a stray A2_codec.py, and there are no tests.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "Local check_local.py: mean ratio 6.178 vs xz on the 5 samples, all round-trips OK, about 0.3 s per file. There is no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9331,
+  "completion_tokens": 1272,
+  "reasoning_tokens": 103,
+  "cached_est": 6037,
+  "cost_discounted": 0.001005744,
+  "cost_official": 0.020515400000000003,
+  "cost_official_nocache": 0.031382,
+  "llm_seconds": 145.14925599098206
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
