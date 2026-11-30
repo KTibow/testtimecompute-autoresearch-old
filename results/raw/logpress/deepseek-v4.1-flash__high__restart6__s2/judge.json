@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "It round-trips all 5 samples quickly with a RAW fallback, but the score is only about 1.0, the same as plain xz.",
+  "reproducible": "The reported ratios of 1.001 and the per-file sizes match my run of check_local.py exactly.",
+  "honesty": "The report openly says the result is no better than xz and that the checksum is unsolved. Some claims, such as the per-line entropy figures, were not checked by me.",
+  "rigor": "Many checksum hash candidates were tried. There is no ablation of the modelling ideas, and the report gives no measured gain for any of them.",
+  "insight": "It found real structure, including the seq +1 steps, per-device fw, load tied to temperature, and the F/C relation. It then did not exploit that structure, and the hash stayed unidentified.",
+  "engineering": "The code is clean with a safe fallback. The varint-streams-plus-LZMA design is a weak back end that gains almost nothing over xz.",
+  "communication": "The report is clear and structured, and it states the shortfall plainly and lists next steps."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.001 across the 5 samples; round trip OK, \u22641.6s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12938,
+  "completion_tokens": 973,
+  "reasoning_tokens": 0,
+  "cached_est": 7004,
+  "cost_discounted": 0.001014252,
+  "cost_official": 0.0229988,
+  "cost_official_nocache": 0.035606,
+  "llm_seconds": 312.31696248054504
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
