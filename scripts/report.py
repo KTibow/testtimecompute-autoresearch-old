@@ -74,7 +74,8 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 <header><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="lede" id="lede"></p></header>
 <section><h2 id="hA"></h2><div class="legend" id="lg"></div><div class="tri" id="pA"></div><p class="note" id="nA"></p></section>
 <section><h2 id="hT"></h2><div class="tri" id="pT"></div><p class="note" id="nT"></p></section>
-<section><div class="row"><h2 id="hB"></h2><div class="seg" id="setting" role="group" aria-label="Model and effort"></div></div><div class="tri" id="pB"></div><p class="note" id="nB"></p></section>
+<section><div class="row"><h2 id="hB"></h2><div class="seg" id="setting" role="group" aria-label="Model and effort"></div></div><div class="fig"><svg id="cU" role="img" aria-label="Cost per task against score across all eight tasks, one dot per method"></svg></div><p class="note" id="nU"></p>
+ <div class="tri" id="pB"></div><p class="note" id="nB"></p></section>
 <section><h2 id="hD"></h2><ol class="find" id="find"></ol></section>
 <section style="gap:14px">
  <details><summary>Method and limits</summary><ul id="methods"></ul></details>
@@ -97,7 +98,7 @@ const nm = a => NAME[a] || a, fmt$ = v => v == null ? "–" : v >= 1 ? "$" + v.t
 const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 function hover(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", () => { tip.hidden = true; }); n.addEventListener("click", e => showTip(e, html)); }
-for (const k of ["kicker","title","lede","hA","nA","hT","nT","hB","nB","hD","links"]) $(k).innerHTML = F[k] || "";
+for (const k of ["kicker","title","lede","hA","nA","hT","nT","hB","nU","nB","hD","links"]) $(k).innerHTML = F[k] || "";
 for (const [a, b] of F.find || []) { const li = document.createElement("li"); li.innerHTML = `<div>${a}</div><span>${b}</span>`; $("find").appendChild(li); }
 for (const b of F.methods || []) { const li = document.createElement("li"); li.innerHTML = b; $("methods").appendChild(li); }
 $("lg").innerHTML = Object.keys(FAM).map(f => `<span><i class="sw" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join("");
@@ -112,7 +113,7 @@ function scatter(id, pts, o = {}) {
   for (const t of [.02, .05, .1, .2, .5, 1, 2]) if (Math.log10(t) > x0 && Math.log10(t) < x1) { svg.appendChild(el("line", {x1: X(t), x2: X(t), y1: T, y2: H - B, stroke: "var(--container)"})); svg.appendChild(el("text", {x: X(t), y: H - B + 16, "text-anchor": "middle"}, fmt$(t))); }
   const st = o.step || .1;
   for (let t = Math.ceil(y0 / st - 1e-9) * st; t <= y1 + 1e-9; t += st) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(o.dec ?? 1))); }
-  if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, "cost per task at list price · score: 0.5 × hidden-evaluator outcome + 0.5 × blind judge"));
+  if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, o.ylabel || "cost per task at list price"));
   const line = pts.filter(p => p.a === "single" || p.a.startsWith("restart")).sort((a, b) => a.x - b.x);
   if (line.length > 1) svg.appendChild(el("polyline", {points: line.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
   const boxes = pts.map(p => [X(p.x) - 8, Y(p.y) - 8, X(p.x) + 8, Y(p.y) + 8]), hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
@@ -150,6 +151,7 @@ let setting = 0;
 function nice(lo, hi) { const span = (hi - lo) || 1, raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw); return [st, Math.floor((lo - span * .08) / st) * st, Math.ceil((hi + span * .08) / st) * st, st >= 1 ? 0 : st >= .1 ? 1 : st >= .01 ? 2 : 3]; }
 function drawB() {
   const host = $("pB"); host.innerHTML = ""; const [m, e] = SETTINGS[setting], C = D.cells.filter(c => c.m === m && c.e === e);
+  scatter("cU", D.cfg.filter(c => c.m === m && c.e === e && !c.a.startsWith("mix") && !c.a.startsWith("long")), {ylabel: "cost per task at list price · score: 0.5 × outcome (normal fit per task) + 0.5 × blind judge"});
   const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t).map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"}))]);
   const by = {}; for (const c of C) if (c.j != null) (by[c.a] ||= []).push(c);
   panels.push(["judge", "blind judge, mean of 8 tasks (0–1)", Object.entries(by).filter(([a, v]) => v.length >= 6).map(([a, v]) => ({a, x: v.reduce((s, c) => s + c.x, 0) / v.length, y: v.reduce((s, c) => s + c.j, 0) / v.length, n: v.length, min: "–"}))]);

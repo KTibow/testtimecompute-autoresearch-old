@@ -4,8 +4,8 @@
 "lede": "Twenty-two ways to spend more compute on one cheap research agent, compared at list-price cost. Restarting one agent with fresh memory did as well as the best multi-agent setup for about two-thirds of the cost. Past six sessions, more bought almost nothing.",
 "hA": "Three tasks in their own units: the restart line is hard to beat",
 "nA": "DeepSeek V4.1 Flash, high effort. Means of 3–4 runs per task; bars are 95% intervals; unlabelled dots are the other swarm and restart designs (hover). Only the orchestrator and three isolated attempts with selection reach the line; swarms finish 2–4× sooner.",
-"hB": "All eight tasks, in their own units",
-"nB": "One run per dot; the line joins one agent restarted ×3, ×6, ×12, ×24 where those have been scored. Dots off the bottom of a panel are failed runs, drawn at the edge. Restart runs on the two games are waiting for a tournament. GLM-5.3 was too slow for more than ×3.",
+"hB": "All eight tasks",
+"nB": "The same runs per task, in each task's own units. One run per dot; failed runs are drawn at the bottom edge. Restart runs on the two games are waiting for a tournament; GLM-5.3 was too slow for more than ×3.",
 "hD": "Also learned",
 "find": [
 [
@@ -38,5 +38,6 @@
 ],
 "links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>",
 "hT": "Inside the ×12 runs: little happens after session six",
-"nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory."
+"nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory.",
+"nU": "One dot per method, averaged over the eight tasks (one run each). Outcome is each task's result passed through a normal distribution fitted to that task, so no ranks. The line is one agent restarted ×3, ×6, ×12, ×24; its later points cover only the tasks scored so far."
 }
