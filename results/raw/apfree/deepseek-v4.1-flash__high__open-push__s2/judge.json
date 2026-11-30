@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran apfree_common.py and src/validate.py. All 8 files are valid, with sizes 42, 49, 72, 70, 72, 65, 320 and 336, matching the report table.",
+  "reproducible": "The sizes in the table match the solution files I verified. I did not re-run the searches, but the report gives a command for each group.",
+  "honesty": "The report separates proved optima (A, E, J) from heuristic results. It admits the greedy reference is the author's own re-implementation. It also records dead ends, including a wrong ILP model. The proofs themselves were not checked here.",
+  "rigor": "The search methods are compared against each other: tabu, SA, LNS with exact ILP, and products. A and the small blocks are certified exact. For D, F, G, I and K, the claim that the values cannot be beaten rests on search convergence, not proof.",
+  "insight": "It uses real structure. The free 2-torsion factor theorem gives J=320 against a greedy 131. The Z4^k reduction to a Cayley-graph independent-set problem makes A provably optimal and gives K=336. The quadratic-form graph gives D=49, far above what local search finds.",
+  "engineering": "The code is organised, with an independent validator and an audit build. The tree also holds compiled binaries, a scratch directory full of debug files, and logs, which is clutter.",
+  "communication": "REPORT.md is clear and structured: results table, theory, searches, dead ends and reproduction commands. It is somewhat long, and one report line was truncated in my view."
+ },
+ "measured": "All 8 solutions valid; sizes 42/49/72/70/72/65/320/336, with the report's mean ratio of about 1.47 vs its own greedy.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17265,
+  "completion_tokens": 1537,
+  "reasoning_tokens": 387,
+  "cached_est": 9211,
+  "cost_discounted": 0.0017445479999999998,
+  "cost_official": 0.033320199999999994,
+  "cost_official_nocache": 0.0499,
+  "llm_seconds": 448.5755281448364
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
