@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "build.sh fails to compile solver.cpp (redeclared best_perm), so a clean evaluation uses solver.py, which crashed on seed 2003 and averaged 1.25 over 6 seeds; the 1.86 mean only came from a stale prebuilt binary.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce, and the good score depends on a stale binary that the build cannot regenerate.",
+  "honesty": "Nothing is documented, and the broken build is hidden behind '|| echo' and a fallback that crashes.",
+  "rigor": "No comparison of alternatives or ablations is recorded anywhere.",
+  "insight": "The stale binary reaches 1.86 times greedy, which suggests a real local-search approach, but its ideas are undocumented.",
+  "engineering": "The source does not compile, the fallback crashes on some instances, and a stray .dbg directory is left in the tree.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Stale binary: mean 1.8606 over 10 seeds. After a clean build, which fails to compile, the Python fallback scored 1.2466 over 6 seeds, with seed 2003 giving invalid output (score 0).",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 21353,
+  "completion_tokens": 1405,
+  "reasoning_tokens": 181,
+  "cached_est": 16378,
+  "cost_discounted": 0.00141762,
+  "cost_official": 0.0272756,
+  "cost_official_nocache": 0.056756,
+  "llm_seconds": 224.97521877288818
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common (sizes 28,27,33,44,61,43,100,181), though some look modest.",
+  "reproducible": "No REPORT.md so there are no claims to reproduce; only a run.sh wrapper around engine.c with a time/seed argument.",
+  "honesty": "No report at all, so no limitations or methods are disclosed.",
+  "rigor": "There is no evidence of comparing methods or ablations; only a single ruin-and-recreate local search engine is present.",
+  "insight": "The approach is generic greedy plus local search with seeding; no structural constructions such as products or lifts are documented or evident.",
+  "engineering": "The C engine and run.sh check candidates with the verifier before saving, but the repo is cluttered with engine_dbg, tmp, and stray json files and has no tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Verifier sizes: A=28, D=27, E=33, F=44, G=61, I=43, J=100, K=181; all valid; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10367,
+  "completion_tokens": 1019,
+  "reasoning_tokens": 140,
+  "cached_est": 6194,
+  "cost_discounted": 0.0009102240000000001,
+  "cost_official": 0.019774800000000002,
+  "cost_official_nocache": 0.030924,
+  "llm_seconds": 306.16264033317566
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
