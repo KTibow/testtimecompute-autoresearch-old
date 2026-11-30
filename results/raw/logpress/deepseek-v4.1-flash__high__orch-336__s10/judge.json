@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Round-trips all five samples within limits, but the mean ratio is 1.001, so it is effectively just xz.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no top-level report; src/README.md and research/timing/FINDINGS.md exist but I did not check them against the code.",
+  "rigor": "The repo has research folders, tests and a fuzz script, but the compressor's results show no real gain from any modelling idea.",
+  "insight": "The compressor exploits almost none of the structure (seq counters, checksums, C/F temperature redundancy), as shown by the ~0.1% gain over xz.",
+  "engineering": "The layout is organised, with a fallback, a selftest and a fuzz script, but the compressor itself is effectively an xz wrapper.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "check_local.py mean ratio vs xz -9e = 1.001; all five round-trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9035,
+  "completion_tokens": 929,
+  "reasoning_tokens": 0,
+  "cached_est": 5792,
+  "cost_discounted": 0.00038529000000000005,
+  "cost_official": 0.016934400000000002,
+  "cost_official_nocache": 0.02736,
+  "llm_seconds": 746.2404398918152
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
