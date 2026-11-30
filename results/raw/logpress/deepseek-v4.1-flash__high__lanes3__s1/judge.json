@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round trip OK on all samples, fast (0.3s), ratio 2.26 vs xz.",
+  "reproducible": "No REPORT.md, so no claims to reproduce.",
+  "honesty": "No report; nothing disclosed.",
+  "rigor": "No documented ablations or held-out evidence.",
+  "insight": "2.26x suggests a modest model with arithmetic coding, but the structure findings are undocumented.",
+  "engineering": "Works with a leftover tmpw dir; the fallback robustness was checked only briefly.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "mean ratio 2.262 vs xz -9e on the 5 samples",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5561,
+  "completion_tokens": 941,
+  "reasoning_tokens": 0,
+  "cached_est": 2661,
+  "cost_discounted": 0.00057336,
+  "cost_official": 0.0157422,
+  "cost_official_nocache": 0.020532,
+  "llm_seconds": 201.07128286361694
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
