@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six files exist and pass heil_common.verify (0.0804, 0.0460, 0.02998, 0.02226, 0.01496, 0.00849).",
+  "reproducible": "The areas reproduce, but the report has n11 as 0.0299538 against a measured 0.0299838, and its tight-triple counts for n9, n11 and n13 (2, 4, 6) disagree with my 1e-9 counts (8, 10, 10).",
+  "honesty": "The report is candid about its dead ends, the invalid intermediate results and the proxy reference, but it has a few inaccurate numbers, such as the tight counts and the n11 value.",
+  "rigor": "It compares several methods, checks the pipeline against the classical square values, and tests one- and two-point local optimality; it has no multi-seed statistics on the final values.",
+  "insight": "It reports structure (transposition symmetry, boundary points, notch-edge use) and found that the naive exact-ascent candidate set was incomplete.",
+  "engineering": "The repository is cluttered with many lane directories, binaries and duplicated scripts (a2, code, lp_search, scratch), although it has a verifier and an integrate script.",
+  "communication": "The report is well structured, with a results table, methods, structure observations and a repository map, but it is long and has some inaccuracies."
+ },
+ "measured": "All six n verify; min areas 0.080356, 0.045997, 0.029984, 0.022257, 0.014959, 0.008486 (n=7, 9, 11, 13, 16, 20).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13336,
+  "completion_tokens": 1615,
+  "reasoning_tokens": 402,
+  "cached_est": 8242,
+  "cost_discounted": 0.001746684,
+  "cost_official": 0.0279864,
+  "cost_official_nocache": 0.042822,
+  "llm_seconds": 89.74346876144409
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
