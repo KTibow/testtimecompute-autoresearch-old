@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Round-trips all 5 samples in under 0.5s each and also handles random, empty and mutated input via an xz fallback.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations or unexplained parts.",
+  "rigor": "No ablations or comparisons are documented. The only evidence is the mean ratio from check_local.py.",
+  "insight": "A 2.25x gain over xz on samples with a 16-bit chk field suggests a context-mixing model that captures some structure. The chk field is probably not decoded, and the work is not documented.",
+  "engineering": "Code is compact and has a safe fallback. The decompress.sh logic is awkward, because a failed TL1 decode could leave partial output on stdout. There are no tests and no build script.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e is 2.246 on the 5 samples (range 2.21\u20132.28); all round trips OK.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10039,
+  "completion_tokens": 1288,
+  "reasoning_tokens": 153,
+  "cached_est": 6260,
+  "cost_discounted": 0.00112941,
+  "cost_official": 0.02169,
+  "cost_official_nocache": 0.032958,
+  "llm_seconds": 150.7761936187744
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
