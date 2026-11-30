@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round trips all 5 samples in 2-5s, with verified fallbacks, but build.sh doesn't compile bin/fold (it relies on a stale prebuilt binary).",
+  "reproducible": "REPORT.md does not exist, so no claims can be checked.",
+  "honesty": "There is no report, so nothing is disclosed about structure, limits or unexplained parts.",
+  "rigor": "The tree has many scratch analysis scripts (chk1-10, gf*, etc.) but no documented ablations or measured gains.",
+  "insight": "It has a structural model and a chk side-plane idea, but the mean ratio is only 1.386 vs xz, so little structure is exploited.",
+  "engineering": "The multi-candidate, self-verified container with fallbacks is sound, but the repo is cluttered with dozens of scratch files and build.sh is incomplete.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e is 1.386 over the 5 samples (per-file 1.37-1.40); all round trips OK; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12679,
+  "completion_tokens": 1066,
+  "reasoning_tokens": 102,
+  "cached_est": 7609,
+  "cost_discounted": 0.001100196,
+  "cost_official": 0.022321800000000003,
+  "cost_official_nocache": 0.036018,
+  "llm_seconds": 85.60822677612305
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
