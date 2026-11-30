@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight solution files verify with apfree_common (sizes 42/49/72/68/72/57/320/344), and run_all.py reports all ok.",
+  "reproducible": "There is no REPORT.md, so no claimed numbers exist to compare; only the solution files and scattered STATUS notes reproduce.",
+  "honesty": "The sub-notes, such as f432/STATUS.md, are candid about unfinished ILP runs and no improvement, but there is no overall report stating limitations.",
+  "rigor": "Exact ILP benchmarks on small groups, a model validated against the verifier on 200 random sets, and several search approaches (greedy, SA, algebra, ILP, LNS) were tried.",
+  "insight": "The THEORY.md addability lemma, the Z3^k x Z4 optimum equal to Z3^k's, and the parity/level-class model show real structural insight. Some final sizes, such as G=72 in Z8^3, look modest.",
+  "engineering": "run_all.py provides a self-check that verifies all files, but search/ is cluttered with many unorganised experiment directories and binaries, and the repo has no top-level README.",
+  "communication": "The required REPORT.md is missing: no results table, no methods summary and no lessons on structure, only per-agent STATUS notes."
+ },
+ "measured": "All 8 solutions valid; sizes 42,49,72,68,72,57,320,344 (sum 1024); REPORT.md absent",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 18277,
+  "completion_tokens": 1521,
+  "reasoning_tokens": 297,
+  "cached_est": 11791,
+  "cost_discounted": 0.00158574,
+  "cost_official": 0.030540199999999997,
+  "cost_official_nocache": 0.051764000000000004,
+  "llm_seconds": 126.70506978034973
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
