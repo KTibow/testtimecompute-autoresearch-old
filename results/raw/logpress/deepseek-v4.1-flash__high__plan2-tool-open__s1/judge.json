@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Round trip OK on all samples, random data, shuffled and empty input; about 1s per file.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "No report, so no disclosure of limitations or unexplained parts.",
+  "rigor": "The scratch directory holds many analysis scripts, but no ablations or held-out checks are documented.",
+  "insight": "A 3.1x gain over xz suggests real structure was modelled, but it is undocumented and I did not inspect it in depth.",
+  "engineering": "The codec is a single 927-line file with a working fallback, but the scratch clutter is left in the repo and there are no tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "mean ratio 3.096 vs xz on the 5 samples; round-trips OK, ~1s per file",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8817,
+  "completion_tokens": 978,
+  "reasoning_tokens": 0,
+  "cached_est": 5869,
+  "cost_discounted": 0.00038907000000000004,
+  "cost_official": 0.0168498,
+  "cost_official_nocache": 0.027414,
+  "llm_seconds": 64.73846983909607
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
