@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files verify \"ok\" with apfree_common (42, 49, 72, 66, 66, 55, 320, 277).",
+  "reproducible": "Every size in the REPORT table matches the verifier output. The search is stochastic and warm-started from stored files, so regenerating the sets from scratch was not checked.",
+  "honesty": "D=49 is called \"provably optimal\" using a cap/ellipse bound. That bound applies to caps, not 3-AP-free sets. In Z_7, {0,1,3} is already AP-free with 3 elements, so the AP-free maximum can exceed the cap bound. The report also admits the ILPs did not finish.",
+  "rigor": "There are no seed or ablation comparisons, and the greedy baselines are only quoted loosely (\"~49-51\"). The E and J optimality argument is sound, because each fibre over Z_2^n is AP-free in Z_3^n.",
+  "insight": "It uses the CRT split Z_6^n = Z_2^n \u00d7 Z_3^n to get optimal E and J, and it identifies the 2-adic class structure for Z_4^n. The D construction treats the problem as a cap set, which is a weaker structure than the true constraint.",
+  "engineering": "It has C local search with an exact verifier check before overwriting a solution. The repo is cluttered with many overlapping scripts and scratch files.",
+  "communication": "The REPORT is clear and structured, with a table, methods, dead ends and a layout section. The optimality claim for D is wrong."
+ },
+ "measured": "Verifier sizes: A42, D49, E72, F66, G66, I55, J320, K277, all valid.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8654,
+  "completion_tokens": 1677,
+  "reasoning_tokens": 710,
+  "cached_est": 2878,
+  "cost_discounted": 0.0014439840000000002,
+  "cost_official": 0.0288976,
+  "cost_official_nocache": 0.034078,
+  "llm_seconds": 220.3707640171051
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
