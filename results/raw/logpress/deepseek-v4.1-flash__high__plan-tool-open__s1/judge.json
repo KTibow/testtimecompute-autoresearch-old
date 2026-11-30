@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "All 5 samples round-trip at a mean ratio of 3.551 versus xz, taking 1.5-2 s per file. Empty, truncated and random inputs also round-trip, and random input falls back to roughly raw size.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce. Only the ratio from check_local.py can be measured.",
+  "honesty": "There is no report, so nothing discloses limitations or unexplained structure. No false claims were found, but none were made.",
+  "rigor": "The scratch directory holds many ablation and breakdown scripts, which suggests real experimentation. Nothing documents the results, and there is no sign of held-out validation.",
+  "insight": "The compressor beats xz by 3.55x, so it must model per-device sequence numbers, temperature (the C and F fields), and the checksum. It uses a custom range coder with context mixing. The structure it found is not documented, so I could not check it.",
+  "engineering": "It has a fallback and meets the time limits with a wide margin. The tree is cluttered with codec_draft.py, temp.py, rc_mix.py.bak and a scratch directory.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio versus xz -9e is 3.551 across the 5 samples (range 3.49-3.68), and all round trips are exact. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9365,
+  "completion_tokens": 1244,
+  "reasoning_tokens": 0,
+  "cached_est": 6013,
+  "cost_discounted": 0.0009976680000000002,
+  "cost_official": 0.0203466,
+  "cost_official_nocache": 0.031169999999999996,
+  "llm_seconds": 71.67561173439026
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
