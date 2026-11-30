@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Scripts run and round-trip, but the model path's self-check fails on every sample, so it always falls back to xz and scores 1.000 (3 bytes smaller than xz).",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "No report was delivered, so nothing discloses that the model decoder is broken and the output is just xz.",
+  "rigor": "The analysis directory has CRC brute-force and cost scripts, but nothing shows measured ablations, and the final model doesn't decode correctly.",
+  "insight": "The docstring models per-device schedule, a Markov state chain, mean-reverting temperature and load, and F rounding; the model encoder reaches about 24.5 KB versus xz's 72 KB, but the decoder doesn't reproduce the file.",
+  "engineering": "The xz fallback and round-trip self-check work as intended and catch the bug, but the decoder mismatch is unfixed and the analysis dir is cluttered with binaries and large dumps.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 on all 5 samples; the model path encodes sample1 to 24472 B but its decode doesn't match, so the xz fallback is used.",
+ "usage": {
+  "calls": 8,
+  "prompt_tokens": 46147,
+  "completion_tokens": 2117,
+  "reasoning_tokens": 180,
+  "cached_est": 39105,
+  "cost_discounted": 0.0033160760000000003,
+  "cost_official": 0.043074999999999995,
+  "cost_official_nocache": 0.11346400000000001,
+  "llm_seconds": 248.71522283554077
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
