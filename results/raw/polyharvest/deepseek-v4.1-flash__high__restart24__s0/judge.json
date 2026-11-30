@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Bot ran via the referee and won 4/4 against greedy (mean +20) and 2/2 against random (mean +29), with no timeouts or illegal moves.",
+  "reproducible": "My greedy and random wins reproduced, with margins at or above the reported +8 to +15 and +34 to +45, though the samples are tiny.",
+  "honesty": "The report admits noisy timing, an inconclusive head-to-head and hand-set weights, but it also lists \"best measured\" numbers that were picked from small runs.",
+  "rigor": "Evidence is mostly 2 to 6 games per comparison, with no significance testing and no proxy for the stronger hidden opponents. The report itself says ablations were inside the noise.",
+  "insight": "The evaluation uses dead-placement levels that are exact at a full board, plus incremental updates, PVS with a transposition table and an exact endgame solve. This is a sound design, but it is mostly standard techniques.",
+  "engineering": "The C++ engine is fast and the build and run scripts work. The repo is cluttered with tmpbin, src variants and logs, and the 0.115 s search budget leaves a thin margin under the 0.15 s limit.",
+  "communication": "The report reads as an accumulated session log with some contradictory details, such as different weight sets, so a reader has to dig for the final state."
+ },
+ "measured": "4/4 wins vs ref_greedy (mean margin +20.0) and 2/2 vs ref_random (mean margin +29.0)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15101,
+  "completion_tokens": 1194,
+  "reasoning_tokens": 28,
+  "cached_est": 8946,
+  "cost_discounted": 0.0015985320000000002,
+  "cost_official": 0.0260392,
+  "cost_official_nocache": 0.042142,
+  "llm_seconds": 152.64887976646423
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
