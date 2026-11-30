@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip fails on all 5 samples (all_ok=False; decompressed output differs at byte 62 and is larger than the original), so the score would be 0.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "The required report is missing, so nothing is disclosed, including that the round trip is broken.",
+  "rigor": "The many tools/an*.py analysis scripts suggest exploration, but nothing documents comparisons, and the final system fails verification.",
+  "insight": "The compressed size is about 3x better than xz, which hints at real modelling, but it is not valid because decoding is wrong.",
+  "engineering": "The code is modular (ac, model, coder), but the encoder and decoder are inconsistent. There is no REPORT.md and no working safe fallback, and the tree is cluttered with scratch analysis scripts.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "check_local.py reports all_ok=False for all 5 samples. The raw ratio of 3.04x is invalid because the round trip fails, so the effective score is 0. There is no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8988,
+  "completion_tokens": 1006,
+  "reasoning_tokens": 0,
+  "cached_est": 5804,
+  "cost_discounted": 0.0008161080000000001,
+  "cost_official": 0.0175888,
+  "cost_official_nocache": 0.028036,
+  "llm_seconds": 78.32437181472778
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
