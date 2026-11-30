@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "All six solution files validate with heil_common (n7 0.08036 \u2026 n20 0.007607).",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or methods.",
+  "rigor": "There are many bench/exp scripts, but no documented comparison or results.",
+  "insight": "The sym* scripts suggest symmetry was explored, but no structural findings are written up.",
+  "engineering": "The repo is cluttered with about 60 overlapping scripts and has no clear entry point or README.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Min areas from heil_common: n7 0.080360, n9 0.045997, n11 0.027737, n13 0.019681, n16 0.012519, n20 0.007607. All valid; REPORT.md missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9076,
+  "completion_tokens": 813,
+  "reasoning_tokens": 0,
+  "cached_est": 5875,
+  "cost_discounted": 0.000349008,
+  "cost_official": 0.015707000000000002,
+  "cost_official_nocache": 0.026282,
+  "llm_seconds": 114.31308078765869
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
