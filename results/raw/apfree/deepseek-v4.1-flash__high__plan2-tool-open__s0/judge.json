@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files verify OK with sizes 42/49/72/68/72/58/320/314, but there is no single documented entry point.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce, and src is a cluttered pile of scripts.",
+  "honesty": "No report means no disclosure of limitations; only a THEORY.md in src exists.",
+  "rigor": "The many exact/ILP/anneal scripts suggest some exploration, but with no report there is no comparison or ablation to evaluate.",
+  "insight": "The scripts point to structural work (Z4 fibers, exact small cases, lifts) and the sizes look strong, but none of it is explained in a report.",
+  "engineering": "src holds about 100 unorganized files, including empty JSON outputs and a compiled binary, and no README or run instructions.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "All 8 files valid; sizes 42,49,72,68,72,58,320,314. No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9723,
+  "completion_tokens": 964,
+  "reasoning_tokens": 0,
+  "cached_est": 6151,
+  "cost_discounted": 0.000875178,
+  "cost_official": 0.0180142,
+  "cost_official_nocache": 0.029086,
+  "llm_seconds": 595.778475522995
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
