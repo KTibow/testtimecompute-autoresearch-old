@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "build.sh compiled, and run.sh gave valid output on all 12 seeds in about 1.5 s each, under the 2 s limit.",
+  "reproducible": "My 12-seed mean of 0.3238 falls inside the reported 0.322\u20130.329 range.",
+  "honesty": "The report lists ablations that failed, gives held-out seed results, and discloses the gap to the upper bound. The 1.5 s runtime leaves only a modest margin under the 2 s limit.",
+  "rigor": "It compares many alternatives with paired tests over 30 seeds, uses held-out seed sets, and computes upper bounds.",
+  "insight": "It builds contact-point candidates for the exact L-shaped container and runs randomized restarts plus LNS. It also found that a single greedy run already scores about 0.323, so the full search adds only a small gain.",
+  "engineering": "A C core sits behind a Python wrapper that re-validates every answer and falls back to a pure-Python greedy. The repo does contain some experiment scripts and clutter.",
+  "communication": "The report is structured, with a results table, a list of failed experiments and a risk section, though it is somewhat long."
+ },
+ "measured": "score_local.py 12 2 gave MEAN 0.3238 with all instances valid at about 1.5 s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14280,
+  "completion_tokens": 1031,
+  "reasoning_tokens": 62,
+  "cached_est": 8103,
+  "cost_discounted": 0.001197228,
+  "cost_official": 0.0242846,
+  "cost_official_nocache": 0.03887,
+  "llm_seconds": 160.7317349910736
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
