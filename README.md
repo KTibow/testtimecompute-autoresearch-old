@@ -9,33 +9,33 @@ list prices.
 (score, tokens, cost), `judge.json`, `logs.tar.gz` (every model call, every agent transcript, the swarm board) and
 `repo.tar.gz` (the final git repository the agents produced, with history).
 
-## Results (DeepSeek V4.1 Flash, high effort, six non-game tasks)
+## Results (DeepSeek V4.1 Flash, high effort, all eight tasks)
 
 Long runs have no stated turn budget (ceiling 336 turns). Differences are in points on a 0-100 normal-fit score, from
-a least-squares fit with a term per task, with 95% intervals; 13-17 runs per method. Run-to-run spread is about 20
+a least-squares fit with a term per task, with 95% intervals; 15-17 runs per method. Run-to-run spread is about 20
 points, so differences under roughly 10-15 points are not detectable. Numbers: `results/effects.json`
 (`python3 scripts/compare.py`).
 
 | Comparison | Difference | 95% interval |
 |---|---|---|
-| One session, no budget, vs 40-turn cap (13x the cost) | +29 | +14 to +44 |
-| Answer every "done" with "Continue." vs not | +9 | -6 to +24 |
-| Coaching on top of "continue" | +1 | -14 to +17 |
-| Fresh memory every 14 turns vs coached session (half the cost) | -35 | -50 to -20 |
-| Idea tournaments (6 variants, 85 runs) vs keep-going sessions | -2 | -11 to +6 |
-| Subagents (3 variants, 1.7x the cost) vs keep-going sessions | +3 | -6 to +13 |
-| Swarm of 3 vs keep-going sessions (same cost) | -18 | -29 to -8 |
-| ...the same without logpress, where no swarm of 3 delivered the scripts | -7 | -17 to +4 |
-| Message board and wiki vs none, swarm of 3 | -2 | -17 to +12 |
-| Swarm of 6 vs keep-going sessions (1.8x the cost) | +5 | -8 to +18 |
+| One session, no budget, vs 40-turn cap (13x the cost) | +27 | +14 to +41 |
+| Answer every "done" with "Continue." vs not | +7 | -7 to +20 |
+| Coaching on top of "continue" | +7 | -7 to +20 |
+| Fresh memory every 14 turns vs coached session (half the cost) | -36 | -50 to -23 |
+| Idea tournaments (6 variants) vs keep-going sessions | -2 | -10 to +6 |
+| Subagents (3 variants, 1.5x the cost) vs keep-going sessions | +4 | -5 to +13 |
+| Swarm of 3 vs keep-going sessions (same cost) | -15 | -25 to -6 |
+| ...the same without logpress, where no swarm of 3 delivered the scripts | -4 | -14 to +5 |
+| Message board and wiki vs none, swarm of 3 | -0 | -14 to +13 |
+| Swarm of 6 vs keep-going sessions (1.8x the cost) | +6 | -7 to +18 |
 
-- With no budget stated the agent rarely stops: 2 of 16 high-effort runs (4 of 8 at low effort) said "done" before the
+- With no budget stated the agent rarely stops: 2 of 17 high-effort runs (4 of 8 at low effort) said "done" before the
   ceiling, so "continue" has little to act on.
 - Fresh-memory restarts never produced a working compressor on logpress in 3 of 4 runs; at an equal spend of $0.20
   the difference to one session is not detectable.
-- Not yet included: the two game tasks for long runs (their tournament is being rerun), and about 20 of 344 planned
-  long runs that did not finish.
-
+- The blind judge agrees that restarts (-33) and swarms of 3 (-24) do worse, but rates a 40-turn run the
+  same as a 336-turn one (+1, -10 to +13): the gain from running longer is in the measured outcome only.
+- Game ratings for the long runs come from a tournament with 6 games per bot and are noisy.
 
 ## What is in the repository
 

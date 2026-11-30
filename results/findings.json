@@ -1,68 +1,68 @@
 {
- "kicker": "Case study · DeepSeek V4.1 Flash · 1,056 runs",
+ "kicker": "Case study · DeepSeek V4.1 Flash · 1,061 runs",
  "title": "Let it run. Nothing else added a detectable gain",
- "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran for up to 336 turns with no stated budget and was re-scored along the way. Removing a 40-turn cap was worth about 29 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory made it worse.",
+ "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran for up to 336 turns with no stated budget and was re-scored along the way. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory made it worse.",
  "hA": "",
  "nA": "",
- "hB": "Cost against outcome, six tasks",
- "nB": "The same runs per task. The two game tasks show only the earlier 40-turn runs; ratings for the long runs are still being computed.",
+ "hB": "Cost against outcome",
+ "nB": "The same runs per task, in each task's own units. The two games are rated by a tournament between every submission and its snapshots (6 games per bot, so those ratings are noisy).",
  "hD": "Differences at the end of the run",
  "find": [
   [
    "<b>Removing the turn cap.</b> One session with no stated budget, against a 40-turn cap. About 13× the cost.",
-   "+29 points<br>95% interval +14 to +44"
+   "+27 points<br>95% interval +14 to +41"
   ],
   [
    "<b>It rarely stops by itself.</b> With no budget stated, few runs said “done” before the 336-turn ceiling.",
-   "2 of 16 at high effort<br>4 of 8 at low effort"
+   "2 of 17 at high effort<br>4 of 8 at low effort"
   ],
   [
    "<b>Saying “continue”.</b> Every “done” answered with “Continue.”",
-   "+9 points<br>95% interval −6 to +24"
+   "+7 points<br>95% interval −7 to +20"
   ],
   [
    "<b>Coaching on top.</b> Advice on keeping notes, plus a nudge to try something new after each “done”.",
-   "+1 points<br>95% interval −14 to +17"
+   "+7 points<br>95% interval −7 to +20"
   ],
   [
    "<b>Fresh memory every 14 turns.</b> Same turns at half the cost, against the coached session. At an equal spend of $0.20 the difference is not detectable.",
-   "−35 points<br>95% interval −50 to −20"
+   "−36 points<br>95% interval −50 to −23"
   ],
   [
-   "<b>Idea tournaments.</b> Six variants, 85 runs, against the keep-going sessions.",
-   "−2 points<br>95% interval −11 to +6"
+   "<b>Idea tournaments.</b> Six variants, 96 runs, against the keep-going sessions.",
+   "−2 points<br>95% interval −10 to +6"
   ],
   [
-   "<b>Subagents.</b> Optional, encouraged, or the only way to act; 1.7× the cost.",
-   "+3 points<br>95% interval −6 to +13"
+   "<b>Subagents.</b> Optional, encouraged, or the only way to act; 1.5× the cost.",
+   "+4 points<br>95% interval −5 to +13"
   ],
   [
-   "<b>Swarm of 3.</b> Same cost as one agent. Most of the gap is one task where no swarm of 3 delivered the required scripts; without that task, −7 (−17 to +4).",
-   "−18 points<br>95% interval −29 to −8"
+   "<b>Swarm of 3.</b> Same cost as one agent. Most of the gap is one task where no swarm of 3 delivered the required scripts; without that task, −4 (−14 to +5).",
+   "−15 points<br>95% interval −25 to −6"
   ],
   [
    "<b>Message board.</b> A swarm of 3 with a board and shared wiki, against the same swarm with neither.",
-   "−2 points<br>95% interval −17 to +12"
+   "0 points<br>95% interval −14 to +13"
   ],
   [
    "<b>Swarm of 6.</b> Against one keep-going agent, at 1.8× the cost.",
-   "+5 points<br>95% interval −8 to +18"
+   "+6 points<br>95% interval −7 to +18"
   ],
   [
    "<b>The blind judge agrees on the losers, not on the gain.</b> Rubric score against keep-going sessions, eight tasks: fresh-memory restarts and swarms of 3 score lower; a 40-turn run scores the same as a 336-turn one.",
-   "restarts −34 · swarm of 3 −25<br>40 turns +1 (−11 to +12)"
+   "restarts −33 · swarm of 3 −24<br>40 turns +1 (−10 to +13)"
   ]
  ],
  "methods": [
   "Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
   "Each run works in a jailed directory with no network and 60 seconds per command, and must leave a finished git repository. Long runs have no stated turn budget, a ceiling of 336 turns for one agent (112 per swarm member or subagent) and a 5.5-hour clock.",
   "Scores: each task's hidden evaluator. Where one number is needed, a normal distribution is fitted to each task's results and the run's CDF value is used (0–100 points in the table). Differences come from a least-squares fit with a term per task; intervals are 95%. Run-to-run spread is about 20 points, so differences under about 10–15 points cannot be seen here.",
-  "Table: DeepSeek V4.1 Flash at high effort, six tasks, 13–17 runs per method (8 tasks × 1 run plus 3 repeats on three tasks, minus runs not finished in time). “Keep-going sessions” pools the two sessions that are told to continue.",
-  "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. All 1,056 runs cost about $7 through a discount marketplace ($514 at list price).",
-  "Limits: one cheap model; small tasks; swarms of 3–6. Multi-agent runs were snapshotted on a clock, single agents at turn boundaries. Snapshots of 78 long runs were too large to keep, so the lines rest on fewer runs than the table. The two game tasks are not yet in the table. A first attempt at the long runs hit an account rate limit and was discarded and rerun in full."
+  "Table: DeepSeek V4.1 Flash at high effort, all eight tasks, 15–17 runs per method (8 tasks × 1 run plus 3 repeats on three tasks). “Keep-going sessions” pools the two sessions that are told to continue.",
+  "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. All 1,061 runs cost about $7 through a discount marketplace ($521 at list price).",
+  "Limits: one cheap model; small tasks; swarms of 3–6. Multi-agent runs were snapshotted on a clock, single agents at turn boundaries. Snapshots of about a quarter of the long runs were too large to keep, so the lines rest on fewer runs than the table. Game ratings come from 6 games per bot. A first attempt at the long runs hit an account rate limit and was discarded and rerun in full."
  ],
  "links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>",
  "hT": "Inside the ×12 runs: little happens after session six",
  "nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory.",
- "nU": "Lines: mean over six tasks of a 0–1 score (a normal fit per task), re-scored along each run; rings mark the end of the run. Dot: one agent capped at 40 turns. Hover a line for its method. Lines use the 200 long runs whose snapshots were kept; the table below uses all 323."
+ "nU": "Lines: mean over six tasks of a 0–1 score (a normal fit per task), re-scored along each run; rings mark the end of the run. Dot: one agent capped at 40 turns. Hover a line for its method. Lines use the long runs whose snapshots were kept (about three in four); the table below uses all of them."
 }
