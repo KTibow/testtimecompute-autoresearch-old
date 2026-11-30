@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "Builds and runs; all 6 public seeds valid with mean 2.159, plus two unseen seeds valid; but wall time is 1.7s, leaving only ~0.3s margin against the 2s hard limit.",
+  "reproducible": "My MEAN 2.159 is slightly under the claimed 2.205 but within the reported \u00b10.03 noise (the solver is time-based and non-deterministic); the ~1.7s timing claim reproduces.",
+  "honesty": "It discloses noise levels and rejected ideas, but the Approach section still says 1.4s budget while the solver runs at ~1.7s, and the headline numbers are the best of several runs.",
+  "rigor": "Many paired multi-seed ablations (12\u201316 seeds), budget scaling, and awareness of noise, though most tuning is on the public seeds with no held-out check.",
+  "insight": "The solver combines breakpoint position candidates, a tide-aware serial decoder, a non-delay decoder, and structured destroy neighbourhoods, and reaches ~2.2x greedy; gains beyond that are incremental.",
+  "engineering": "The solver works and self-times, but the repo is cluttered with solver2/solverT/solver_eject0/solver_new copies, scratch scripts and result JSONs, and the 0.3s time margin is thin.",
+  "communication": "REPORT.md is a long session-by-session log with out-of-order sections and stale statements, so a peer has to dig for the final state."
+ },
+ "measured": "score_local.py 6 2 gave MEAN 2.1588, all valid at ~1.7s wall each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17099,
+  "completion_tokens": 1411,
+  "reasoning_tokens": 107,
+  "cached_est": 8654,
+  "cost_discounted": 0.00172506,
+  "cost_official": 0.0327308,
+  "cost_official_nocache": 0.048308000000000004,
+  "llm_seconds": 611.7011766433716
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

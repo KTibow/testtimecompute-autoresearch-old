@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "I ran zar_common.py and all six files verify; run_all.py runs and only saves improvements that verify.",
+  "reproducible": "The totals in the report match the files exactly. The ratios depend on a reference greedy the author guessed. A short re-run improved Z25 to 846, so the results are not fully converged.",
+  "honesty": "The report says the reference is a guess, admits no optimality proofs, and lists failed approaches (MILP, block DP, simulated annealing). Its \"tabu gave the biggest jumps\" claim comes with no ablation.",
+  "rigor": "There are no multi-seed statistics, no ablation table and no upper bounds. The exact MILP only ran on Z12, and the report gives only a vague comparison of methods.",
+  "insight": "Exact MWIS row/column re-optimisation and tabu search with forced-removal gains are sensible and exploit the problem structure. Finite-geometry constructions were only discussed, never used as starting points, and there are no bounds.",
+  "engineering": "The code is modular, with an incremental data structure, a verified-save driver and a sensible split into files. It has no tests, and some leftover experiments are mentioned in the report.",
+  "communication": "The report is clear and well structured, with a results table, a list of what worked and what didn't, and next steps."
+ },
+ "measured": "All six solutions verify. Totals are 268, 435, 589, 844, 1101 and 1655, which matches the report. A 4 s re-run raised Z25 to 846 (my scratch copy only). The report's mean ratio of about 1.053 is against its own guessed greedy reference.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12526,
+  "completion_tokens": 1414,
+  "reasoning_tokens": 328,
+  "cached_est": 7698,
+  "cost_discounted": 0.00157446,
+  "cost_official": 0.0253356,
+  "cost_official_nocache": 0.039192,
+  "llm_seconds": 43.15559458732605
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
