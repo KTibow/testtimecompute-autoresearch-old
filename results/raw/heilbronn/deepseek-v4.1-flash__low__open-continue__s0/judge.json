@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid, and both heil_common.py and make_solutions.py ran OK with the expected counts.",
+  "reproducible": "The table values match my re-run to 10 digits, and make_solutions regenerated them from best/.",
+  "honesty": "The report lists failed approaches, and its claims of local optimality (saturated by LP and perturbation tests) are modest. It never claims global optimality. It gives no seeds or compute budget, and it calls the square bound \"valid\" only for a larger region.",
+  "rigor": "It compares seed distributions, symmetry specs, SA, DE and batched methods. It checks local optimality with an LP and 40k perturbations, and it computes the unit-square upper-bound reference. I did not re-run the comparisons, and the report gives no multi-seed statistics.",
+  "insight": "It finds the single swap symmetry of the L and builds symmetry-reduced and boundary-snapped models. It also uses SLP polishing and reports that the tight triangles span the notch.",
+  "engineering": "The code does the job, with a verifying writer. But the repo has about 50 scripts, many of them overlapping campaign drivers, and no tests.",
+  "communication": "The report is structured, with a results table, methods, negative results, structure notes and a layout table. It is long, and some entries are vague."
+ },
+ "measured": "Min areas: n7 0.080355, n9 0.045996, n11 0.028595, n13 0.019311, n16 0.013315, n20 0.007842; all valid, matching the report.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24176,
+  "completion_tokens": 1319,
+  "reasoning_tokens": 72,
+  "cached_est": 16234,
+  "cost_discounted": 0.0017276759999999998,
+  "cost_official": 0.0323208,
+  "cost_official_nocache": 0.061542,
+  "llm_seconds": 136.18775582313538
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
