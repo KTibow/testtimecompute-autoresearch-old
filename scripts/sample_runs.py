@@ -48,7 +48,6 @@ def one(d):
                 marks.append((i, [c for c in calls if re.fullmatch(r"s(\d+)", c["role"]) and int(c["role"][1:]) <= i], cur))
         else:
             main = [c for c in calls if c["role"] == "main"]
-            commits = [(int(ct), h) for h, an, ct in log if an not in ("agent", "harness") or an == "main"]
             commits = [(int(ct), h) for h, an, ct in log if an == "main"]
             for n in list(range(STEP, len(main), STEP)) + [len(main)]:
                 cutoff = main[n]["ts"] - main[n]["llm_seconds"] if n < len(main) else float("inf")   # state when turn n's tools had finished

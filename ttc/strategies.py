@@ -16,7 +16,11 @@ def task_prompt(ctx):
 
 def single(ctx, spec):
     turns = spec.get("turns", 60)
-    Agent(ctx, "main", CORE.format(turns=turns), max_turns=turns).loop(task_prompt(ctx))
+    sys = CORE.format(turns=turns)
+    if spec.get("open"):   # no stated budget: the agent decides when it is finished (the harness ceiling is far away and not announced)
+        sys = sys.replace(f"Budget: {turns} tool-using turns.", "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not.")
+        assert "no turn budget" in sys
+    Agent(ctx, "main", sys, max_turns=turns).loop(task_prompt(ctx))
 
 def restart(ctx, spec):
     """Control from 'Swarms do not yet raise the roof': one agent, budget split into k sequential fresh sessions."""

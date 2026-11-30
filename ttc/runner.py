@@ -33,7 +33,7 @@ ADAPTS = {
     "restart6":      ("restart",   dict(k=6, turns=14, wall=150 * 60)),                   # single agent, ~2x a single agent's turns
     "long6":         ("single",    dict(turns=84, wall=150 * 60)),                        # same turns as restart6, ONE continuous session
     "long12":        ("single",    dict(turns=168, wall=210 * 60)),                       # same turns as restart12, one session
-    "open":          ("single",    dict(turns=336, wall=330 * 60)),                       # effectively uncapped: stops when the agent calls done
+    "open":          ("single",    dict(turns=336, wall=330 * 60, open=True)),                       # effectively uncapped: stops when the agent calls done
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
