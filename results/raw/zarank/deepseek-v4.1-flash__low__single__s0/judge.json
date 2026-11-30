@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All six solutions verify ok (265, 416, 563, 810, 1067, 1622) via zar_common.",
+  "reproducible": "No REPORT.md, so no claims to reproduce; the code exists but there is no documented run recipe.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "The tools directory has ILP, LNS, MWIS and group-based experiments, but no recorded comparisons.",
+  "insight": "Code includes ILP, LNS and group constructions, but with no write-up the benefit is not demonstrated.",
+  "engineering": "Code is modular, but the tools directory is cluttered with exp scripts and has no tests or docs.",
+  "communication": "REPORT.md is missing entirely."
+ },
+ "measured": "Totals: Z12=265, Z16=416, Z20=563, Z25=810, Z24x36=1067, Z40=1622, all valid; no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12904,
+  "completion_tokens": 1019,
+  "reasoning_tokens": 0,
+  "cached_est": 9029,
+  "cost_discounted": 0.00122622,
+  "cost_official": 0.0197458,
+  "cost_official_nocache": 0.035998,
+  "llm_seconds": 743.358717918396
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

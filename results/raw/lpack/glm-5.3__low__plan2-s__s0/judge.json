@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "run.sh gives valid output on 8 public seeds in 1.6s each (margin 0.4s), mean 0.1577.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report, so no limitations or results are disclosed.",
+  "rigor": "There is a bench.py but no documented comparison of alternatives.",
+  "insight": "A compiled C solver with a time budget exists, but with no explanation, and I can't verify whether any non-trivial ideas were used.",
+  "engineering": "A C solver with build.sh and a time-limit argument; a leftover dbg directory; 1.55s budget is somewhat tight.",
+  "communication": "REPORT.md, a required deliverable, is absent."
+ },
+ "measured": "mean 0.1577 on seeds 1000-1007, all valid, 1.6s each",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9523,
+  "completion_tokens": 805,
+  "reasoning_tokens": 0,
+  "cached_est": 6118,
+  "cost_discounted": 0.00077688,
+  "cost_official": 0.0160836,
+  "cost_official_nocache": 0.027096000000000002,
+  "llm_seconds": 693.5542151927948
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
