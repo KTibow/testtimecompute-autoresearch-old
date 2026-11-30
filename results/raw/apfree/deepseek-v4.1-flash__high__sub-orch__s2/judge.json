@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42,49,72,66,66,65,320,336), with constructions plus search yielding non-trivial sizes.",
+  "reproducible": "REPORT's table (40,27,72,54,64,50,320,256) does not match the actual solutions in 6 of 8 groups, and the report says it is a stale snapshot.",
+  "honesty": "The report flags itself as a snapshot and discloses the earlier bug and the unproven Z_5^3 bound, but it understates the final results and still says \"a later agent will update\", which is odd for a finished deliverable.",
+  "rigor": "Exact block maxima by ILP/B&B and a brute-force validator cross-check are real, but the report contains no comparison of the methods behind the final sizes.",
+  "insight": "It uses fiber factorisation over Z_2^k x odd cap, partial fibers, the Z_4 Boolean reduction and exact block maxima, and these give 72 and 320 and the 336 for K.",
+  "engineering": "It has a validator and a promote script that re-verifies candidates, but the directory is cluttered with binaries, a tmp file and many overlapping search scripts.",
+  "communication": "The report is structured and clear, but its headline table is outdated and it does not describe how the final improved sets were found."
+ },
+ "measured": "Verified sizes: A=42, D=49, E=72, F=66, G=66, I=65, J=320, K=336, all valid. The REPORT table is stale and wrong for 6 of the 8 groups.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8632,
+  "completion_tokens": 998,
+  "reasoning_tokens": 70,
+  "cached_est": 2878,
+  "cost_discounted": 0.001033944,
+  "cost_official": 0.0220636,
+  "cost_official_nocache": 0.027244,
+  "llm_seconds": 94.05166268348694
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
