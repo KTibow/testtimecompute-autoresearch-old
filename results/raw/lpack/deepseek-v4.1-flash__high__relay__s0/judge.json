@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Builds and runs valid on 12 public seeds, mean 0.293, 1.6s each (some margin under 2s, though tight on slower machines).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "No report exists to disclose approach, limitations or results.",
+  "rigor": "Many bench/analysis scripts exist, suggesting some comparisons, but nothing documented.",
+  "insight": "A compiled C++ solver with multiple versions and upper-bound scripts suggests non-trivial work, but it is undocumented.",
+  "engineering": "Has a build with fallback and a python fallback, but the repo is cluttered with scratch files and old binaries.",
+  "communication": "REPORT.md is missing, a required deliverable."
+ },
+ "measured": "Mean score 0.2929 over seeds 1000-1011, all valid, 1.6s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10156,
+  "completion_tokens": 853,
+  "reasoning_tokens": 0,
+  "cached_est": 6369,
+  "cost_discounted": 0.00144756,
+  "cost_official": 0.0173778,
+  "cost_official_nocache": 0.028842,
+  "llm_seconds": 406.97971749305725
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
