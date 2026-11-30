@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "bot.sh ran through the referee with no forfeits, using a C alpha-beta engine at 0.09s per move.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "engine_A/B/C binaries and match.py suggest some self-play comparisons, but no results are recorded.",
+  "insight": "The bot has a C alpha-beta search and an opening book, which is more than a baseline, but nothing documents what helped.",
+  "engineering": "The code is reasonably organised and has a build script and a compiled-binary fallback, but stray engine_A/B/C binaries are clutter and the build.sh regenerates the book with no documentation.",
+  "communication": "The required REPORT.md is absent, so nothing explains the approach or results."
+ },
+ "measured": "Bot beat greedy 6-0 (mean margin +12.0) and random 4-0 (+23.5) locally with no forfeits; REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 17663,
+  "completion_tokens": 1196,
+  "reasoning_tokens": 38,
+  "cached_est": 12493,
+  "cost_discounted": 0.001693872,
+  "cost_official": 0.0247986,
+  "cost_official_nocache": 0.047286,
+  "llm_seconds": 289.4492893218994
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
