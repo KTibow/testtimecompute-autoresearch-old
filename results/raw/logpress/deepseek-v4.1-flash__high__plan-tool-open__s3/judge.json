@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "I ran check_local.py and every sample reported \"roundtrip FAILED\", so the mean ratio is 0.000; decompress.sh also gives empty output.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "Nothing is disclosed, and the submission is in a broken state with no report.",
+  "rigor": "The tree has some exploratory artifacts (tools/ checksum searches, codec2 and codec3 variants), but no documented comparisons or ablations.",
+  "insight": "The compressor output is about 2.6x smaller than xz, which hints at a real model, but the decoder is broken and nothing is documented.",
+  "engineering": "The compressor writes debug traces to stderr and the decoder is broken. The tree is cluttered with a tmp/ directory, prebuilt binaries and several codec variants, and no fallback worked.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: roundtrip FAILED on all 5 samples. The compressed size is about 27 KB against 72 KB for xz, but the decoder output is wrong or empty.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21454,
+  "completion_tokens": 1281,
+  "reasoning_tokens": 40,
+  "cached_est": 13776,
+  "cost_discounted": 0.0012936240000000002,
+  "cost_official": 0.030921200000000003,
+  "cost_official_nocache": 0.055718000000000004,
+  "llm_seconds": 167.14679765701294
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
