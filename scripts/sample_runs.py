@@ -123,6 +123,6 @@ ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["
 cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
          and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]
 print(len(cells), "runs to sample;", len(done), "cached", flush=True)
-with cf.ThreadPoolExecutor(4) as ex:
+with cf.ThreadPoolExecutor(int(__import__("os").environ.get("SAMPLE_PAR", "4"))) as ex:
     for key, out in ex.map(one, cells):
         print(key, "ERR " + out["error"] if "error" in out else " ".join(f"{p['unit']:.2f}" for p in out["points"]), flush=True)

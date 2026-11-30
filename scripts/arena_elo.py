@@ -42,7 +42,7 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
             except Exception: pass
     refs = [l.split() for l in subprocess.run(["git", "-c", "safe.directory=*", "-C", str(w / "repo"), "for-each-ref", "--format=%(refname:short) %(objectname) %(tree)", "refs/snaps"], capture_output=True, text=True).stdout.splitlines()]
     seq = []
-    keep = set(thin([r[0].split("/")[-1] for r in refs], 8))      # at most 8 evenly spaced snapshots of a run play
+    keep = set(thin([r[0].split("/")[-1] for r in refs], 5))      # at most 5 evenly spaced snapshots of a run play
     for ref, commit, tree in refs:
         if ref.split("/")[-1] not in keep:
             continue
@@ -87,8 +87,19 @@ def game(job):
         jail.CORES.put(c1); jail.CORES.put(c2)
 
 jobs = [(a, b, s, True) for a, b, s in pairs] + [(a, b, s, False) for a, b, s in pairs]
-with cf.ThreadPoolExecutor(2) as ex:
-    games = list(ex.map(game, jobs))
+import os
+SH = os.environ.get("ARENA_SHARD")           # "i/n": play only every n-th game (tournament split over machines)
+if os.environ.get("ARENA_MERGE"):            # fit ratings from the games the shards played
+    games = [g for f in sorted((ROOT / "results").glob(f"arena_{task}.part*.json")) for g in json.loads(f.read_text())["games"]]
+    games = [g for g in games if g["x"] in bots and g["o"] in bots]
+    print(len(games), "games merged", flush=True)
+else:
+    if SH:
+        i, n = map(int, SH.split("/")); jobs = jobs[i::n]
+    with cf.ThreadPoolExecutor(2) as ex:
+        games = list(ex.map(game, jobs))
+    if SH:
+        (ROOT / "results" / f"arena_{task}.part{i}.json").write_text(json.dumps(dict(games=games, n_bots=len(names)))); print("shard done", len(games)); shutil.rmtree(tmp, ignore_errors=True); sys.exit(0)
 # Elo by iterated logistic fit on a soft outcome that includes the margin (like the hidden ladder score)
 elo = {n: 1200.0 for n in names}
 def outcome(g):
