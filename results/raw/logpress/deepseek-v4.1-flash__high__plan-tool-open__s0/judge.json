@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "The scripts round-trip, but the model codec's own decode fails (the 'decode fail at line 6000' message), so every file falls back to xz and scores 1.000 (xz size + 1 byte).",
+  "reproducible": "The report claims about 3.2x entropy budget and a 1.95x columnar result, but the delivered compressor measures a 1.000 mean ratio, and the report's \"work in progress\" header is still there.",
+  "honesty": "The report describes the model pipeline as the design and gives a 3.2x budget without saying the codec fails to decode and the fallback is always used; the compress.sh verify step hides this.",
+  "rigor": "The chk hash search is extensive and the F-given-C entropy is measured, but no end-to-end ablation of the compressor exists because it doesn't work.",
+  "insight": "The analysis found real structure: the scheduler with per-device periods, seq as prev+1, fw per device, F predicted from C, and chk as incompressible.",
+  "engineering": "The fallback and verify-then-choose design is safe, but the core codec has a decode bug, and build/ and research/ are cluttered with dozens of debug binaries.",
+  "communication": "The report is structured and readable, but it is misleading about the delivered result and is marked as work in progress."
+ },
+ "measured": "check_local.py mean ratio 1.000 (all 5 samples fall back to xz; the model codec's decode fails)",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 29374,
+  "completion_tokens": 1521,
+  "reasoning_tokens": 66,
+  "cached_est": 22154,
+  "cost_discounted": 0.0009249,
+  "cost_official": 0.0340808,
+  "cost_official_nocache": 0.073958,
+  "llm_seconds": 178.27324986457825
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

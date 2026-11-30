@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All 5 samples round-trip OK in ~0.2s; empty, random and mutated inputs also round-trip, with a fallback.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report means no limitations or unexplained parts are disclosed.",
+  "rigor": "The 'an' directory holds many analysis scripts (CRC, hash, affine and linear fits, cost meters), which suggests real exploration. There are no documented ablations and no held-out check.",
+  "insight": "The mean ratio is 2.96 versus xz, using a custom range coder and field models. The analysis scripts probe checksum and hash structure.",
+  "engineering": "The code is modular (rc, cmodel, logmodel, coder) and pure Python, and it is robust to bad input. Scratch binaries and a pycache are left in the tree, and there are no tests.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "Mean ratio vs xz -9e is 2.957 on the 5 samples (2.89\u20133.05 per file), with all round trips exact. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11153,
+  "completion_tokens": 1238,
+  "reasoning_tokens": 40,
+  "cached_est": 6283,
+  "cost_discounted": 0.0005938919999999999,
+  "cost_official": 0.023376599999999997,
+  "cost_official_nocache": 0.034685999999999995,
+  "llm_seconds": 115.66079759597778
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
