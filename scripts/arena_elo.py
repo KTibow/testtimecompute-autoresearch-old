@@ -92,6 +92,7 @@ SH = os.environ.get("ARENA_SHARD")           # "i/n": play only every n-th game 
 if os.environ.get("ARENA_MERGE"):            # fit ratings from the games the shards played
     games = [g for f in sorted((ROOT / "results").glob(f"arena_{task}.part*.json")) for g in json.loads(f.read_text())["games"]]
     games = [g for g in games if g["x"] in bots and g["o"] in bots]
+    played = {g["x"] for g in games} | {g["o"] for g in games}; names = [n for n in names if n in played]      # bots that arrived after the tournament are left unrated
     print(len(games), "games merged", flush=True)
 else:
     if SH:
