@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I built it and ran score_local on 12 seeds. Every output was valid, each run took 1.2 s against the 2 s limit, and the build has a fallback.",
+  "reproducible": "My mean of 0.3249 matches the reported 0.3250, and the per-seed scores match within about 0.003.",
+  "honesty": "Negative results and noise levels are disclosed. The claim that the result is at a \"practical ceiling\" relies on a loose fractional-knapsack bound, so it is somewhat overstated.",
+  "rigor": "The report compares many ablations on 36 instances across three seed sets. It also checks scaling with time and runs 1-swap and 2-swap probes. Several of the gains are within noise.",
+  "insight": "It uses exact tangency candidates, beam lookahead over the big circles, and ruin-and-recreate LNS. It also found that selection matters more than placement. The final gains over greedy are modest.",
+  "engineering": "It is a C++ solver with a wall-clock budget, a build script, a Python fallback and degenerate-input checks. A scratch directory is left in the repo.",
+  "communication": "The report is well structured, with an approach section, a table of what was tried, and per-seed results. It is somewhat long."
+ },
+ "measured": "Mean 0.3249 over public seeds 1000-1011 (report: 0.3250). All outputs were valid and each run took 1.2 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15948,
+  "completion_tokens": 1056,
+  "reasoning_tokens": 58,
+  "cached_est": 8165,
+  "cost_discounted": 0.0016883279999999998,
+  "cost_official": 0.027759,
+  "cost_official_nocache": 0.042455999999999994,
+  "llm_seconds": 402.8791868686676
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
