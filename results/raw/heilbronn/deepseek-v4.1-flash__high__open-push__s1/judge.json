@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solution files exist, have the right point counts, and pass heil_common.verify.",
+  "reproducible": "Running python3 heil_common.py gives values that match the REPORT table to the printed precision (e.g. n=7 0.080360, n=20 0.007096).",
+  "honesty": "The report discloses the invalid 4-fold-symmetry dead end, the weakness of SA, and that the optima are unproven and have no closed form.",
+  "rigor": "Several methods were compared (SA, softmin, SLP, symmetric subspace, templates), but I saw no quantitative per-seed statistics or reference-baseline comparison; the \"likely global optimum\" claim for n=7 rests on SLP restarts alone.",
+  "insight": "The report identifies the (x,y)->(y,x) symmetry as the decisive idea, uses SLP for the maximin problem, and describes boundary-heavy structure and many tied tight triangles.",
+  "engineering": "The tree has many scratch binaries and debug files (simpdbg, lptest, simplex_dbg) and an invalid sym4.py module left in place, though a driver, a run_all.py entry point, and a verifier are present.",
+  "communication": "The REPORT is well structured, with a results table, a methods list in order, and structural observations, but it is somewhat long and the repository clutter makes it harder to see which files matter."
+ },
+ "measured": "Ran heil_common.py: min areas n7 0.080360, n9 0.045997, n11 0.031098, n13 0.022549, n16 0.013171, n20 0.007096; all ok and matching the report.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13976,
+  "completion_tokens": 1170,
+  "reasoning_tokens": 68,
+  "cached_est": 7781,
+  "cost_discounted": 0.000650208,
+  "cost_official": 0.0256462,
+  "cost_official_nocache": 0.039652,
+  "llm_seconds": 432.79103446006775
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
