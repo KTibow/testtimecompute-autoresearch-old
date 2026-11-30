@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All six files are valid, and heil_common.py prints the reported areas (0.0799 down to 0.00672).",
+  "reproducible": "The deliverable values match exactly. My rerun of the random proxy gave slightly lower baselines than the report (n=7 0.0295 vs 0.0328), so the ratios would be a bit higher; this is timing noise.",
+  "honesty": "It states that the proxy ratio is not the grader's, and that one lane did not help. It does not flag that n=9 and n=20 have only 1 tight triple, which means they are likely not converged local optima.",
+  "rigor": "The only comparison is against a single random-search proxy with one seed. There are no per-method ablation numbers, no multi-seed statistics, and nothing to show how close the results are to optimal.",
+  "insight": "The report notes that points sit on the boundary and the re-entrant corner, and the method targets active triples. It does not exploit symmetry (it says the sets are not symmetric), and its structural analysis is thin and auto-generated.",
+  "engineering": "The code works and checkpoints only on improvement. The repo is cluttered with scratch files, solutions.bak, and several overlapping engines (a3_*, heil_*, engine, lib).",
+  "communication": "REPORT.md has a clear table, reproduce commands and per-n structure notes. The structure notes read as templated, and the report has some clutter."
+ },
+ "measured": "Verifier output: n7 0.079870, n9 0.044192, n11 0.029147, n13 0.021850, n16 0.012100, n20 0.006716, all ok. Random proxy rerun: 0.0295, 0.0121, 0.0055, 0.0027, 0.0013, 0.00063.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14214,
+  "completion_tokens": 1342,
+  "reasoning_tokens": 143,
+  "cached_est": 8204,
+  "cost_discounted": 0.00116756,
+  "cost_official": 0.027080800000000002,
+  "cost_official_nocache": 0.041847999999999996,
+  "llm_seconds": 426.2115476131439
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

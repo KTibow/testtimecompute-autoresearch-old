@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six files are valid and in R; heil_common.py prints 0.0803/0.0432/0.0258/0.0209/0.0120/0.00727.",
+  "reproducible": "REPORT's table (0.080060, 0.042133, 0.024889, ...) does not match the shipped files, which are all somewhat better; the report is stale, though the gaps are small and run in the favourable direction.",
+  "honesty": "It discloses failed ideas and an unexecuted script, but the headline numbers are stale and the \"reference\" baselines are the author's own early searches, not the real reference.",
+  "rigor": "Several proposal families were compared, with independent-restart baselines, a symmetry test, and fixed-point certificates across thousands of trials.",
+  "insight": "Uses the exact observation that the single-point move is an LP (with a two-box split for the non-convex L) and reports that the optima are asymmetric and that the boundary ansatz fails.",
+  "engineering": "The repo is cluttered with ~45 scripts from many sessions, including stray .npy files, a leftover _tab.md, and a \"blk.py? no\" line in the reproduction instructions.",
+  "communication": "The report is organised by session with a results table, but it is long, partly inconsistent with the files, and hard to follow."
+ },
+ "measured": "Verifier output: n7=0.080340, n9=0.043204, n11=0.025822, n13=0.020889, n16=0.011988, n20=0.007270, all valid; the REPORT table values are lower.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14280,
+  "completion_tokens": 1241,
+  "reasoning_tokens": 116,
+  "cached_est": 7944,
+  "cost_discounted": 0.001641612,
+  "cost_official": 0.0266708,
+  "cost_official_nocache": 0.04097,
+  "llm_seconds": 397.02650356292725
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

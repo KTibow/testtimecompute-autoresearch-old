@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six solution files verify ok via zar_common (268/435/595/833/1104/1654).",
+  "reproducible": "Totals reproduce exactly, but the \"reference greedy\" column (268, 423...) doesn't match the repo's own greedy (260, 407, 553, 792, 1061, 1577).",
+  "honesty": "Dead ends and the 7.9% MILP gap are disclosed, but the greedy-reference numbers are mislabeled (understating the gain) and the \"very strong local optima\" claim is unproven.",
+  "rigor": "Many methods were tried with some measured dead ends, but there are no seeds, no ablation table, and the only bound is for Z12.",
+  "insight": "Exact line repair via max-weight clique in LNS, a tight column-pair MILP model and a min-cut cover insertion are non-trivial ideas that gave gains over greedy.",
+  "engineering": "The repo has about 35 scripts (lns2..lns8, s9, s9b and others) with clutter and no clear single entry point or tests, though the core solver code works.",
+  "communication": "The report is structured with a table, methods, dead ends and next steps, but it carries confusing \"session\" history and the mislabeled reference column."
+ },
+ "measured": "Totals 268/435/595/833/1104/1654, all valid; the repo's greedy gives 260/407/553/792/1061/1577, so the mean ratio is about 1.04.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 16965,
+  "completion_tokens": 1479,
+  "reasoning_tokens": 183,
+  "cached_est": 12407,
+  "cost_discounted": 0.0011456700000000001,
+  "cost_official": 0.026387400000000002,
+  "cost_official_nocache": 0.04872,
+  "llm_seconds": 433.39949893951416
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

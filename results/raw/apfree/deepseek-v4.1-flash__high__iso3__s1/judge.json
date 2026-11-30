@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "`python3 apfree_common.py` shows all 8 root solutions valid with sizes 42/49/72/70/72/65/320/256, a merge of the best from the attempts.",
+  "reproducible": "There is no root REPORT.md, so no claims can be checked against it. The per-attempt reports disagree with the final files (attempt1 says F=54, G=67 and I=57; attempt2 says D=42, J=288 and K=212). The I=65 set matches neither report.",
+  "honesty": "The required REPORT.md is missing from the root. The attempt reports describe only their own sub-results and say nothing about how the final merged set was assembled, so they mislead about the submission.",
+  "rigor": "The attempt1 report compares methods with measurements: exact Z4^k optimum by fiber decomposition, and SA vs plain search gains reported in attempt2. There is no combined or final analysis.",
+  "insight": "The CRT construction for Z6^k (U \u00d7 cap), the exact Z4^k fiber decomposition (42 is optimal for Z4^4), the Z7^3 quadratic graph (49) and the Z4^6 product (256) are real structural insights.",
+  "engineering": "The tree is cluttered with three divergent attempts, stray binaries, a root-level src_ap5.c and a work/ directory of logs. It has no single reproducible pipeline for the final files.",
+  "communication": "The root has no REPORT.md and no final size table. A reader must dig through contradictory sub-reports to understand the result."
+ },
+ "measured": "Top-level solutions all verify: sizes 42, 49, 72, 70, 72, 65, 320, 256. There is no top-level REPORT.md, only the stale reports inside attempt1 and attempt2.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 30604,
+  "completion_tokens": 2214,
+  "reasoning_tokens": 486,
+  "cached_est": 22262,
+  "cost_discounted": 0.00201703,
+  "cost_official": 0.0432764,
+  "cost_official_nocache": 0.083348,
+  "llm_seconds": 236.12550020217896
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
