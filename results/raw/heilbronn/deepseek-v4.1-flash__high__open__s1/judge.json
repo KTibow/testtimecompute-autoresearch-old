@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files verify OK with heil_common, and solve.py prints the table.",
+  "reproducible": "n=7, 9, 11 and 16 match the report exactly, but n=13 (0.021163 vs 0.019454 reported) and n=20 (0.007902 vs 0.007819) do not, because the report is stale and the files are better than it claims.",
+  "honesty": "The report is candid about methods and failed attempts. The stale n=13 and n=20 numbers and the \"global optima or very close\" claim are not backed by evidence.",
+  "rigor": "It compares many methods, validates the machinery on the classical square problem, and reports restart counts. The n=13 result still changed late, which shows the search had not converged.",
+  "insight": "It uses sequential LP, transposition-symmetric reductions, the count of tied triangles (about 2n\u22127), and ruin-and-recreate moves with sideways acceptance that helped at n=13.",
+  "engineering": "The solve.py entry point works, but the repo has about 69 files with many overlapping core and lns variants, which is clutter.",
+  "communication": "The report is well structured with a table, layout, methods and structural observations, but its numbers are out of date for n=13 and n=20."
+ },
+ "measured": "Mean ratio vs the quick-random reference = 11.63x. Min areas: n7 0.08036, n9 0.04600, n11 0.030357, n13 0.021163, n16 0.012581, n20 0.007902.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13461,
+  "completion_tokens": 1173,
+  "reasoning_tokens": 125,
+  "cached_est": 7849,
+  "cost_discounted": 0.000618966,
+  "cost_official": 0.0245238,
+  "cost_official_nocache": 0.038652,
+  "llm_seconds": 60.24242115020752
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
