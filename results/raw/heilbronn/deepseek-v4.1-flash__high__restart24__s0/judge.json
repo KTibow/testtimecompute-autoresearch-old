@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All six solution files are valid, and `python3 heil_common.py` printed OK for each n with areas from 0.0803 (n=7) to 0.0073 (n=20).",
+  "reproducible": "The table values match my run exactly. I did not re-run the random-baseline comparison or the optimisers. My own boundary-point count for n=9 and n=11 differs from the report's, though that count may use different tolerances.",
+  "honesty": "The report lists failed methods and a stale script, and it calls the random baseline weaker than its own. However, it asserts 'confirmed optimality' and says 'converged to machine precision', and it describes the incumbents only as local maxima. The structural claims, such as boundary contact at the notch edges, are loosely supported.",
+  "rigor": "The report cites many independent multistart and hop campaigns (56k hops) with no improvement. It also lists several optimiser comparisons and a random-baseline measurement. No per-n seed statistics are shown.",
+  "insight": "It combines SLP maximin with active-set equalisation and a null-space walk. It identifies the equal-area plateau and the diagonal symmetry at n=9, which are real structural insights.",
+  "engineering": "The tree is cluttered: many campaign*.py variants, .bak files, several solution backup directories, compiled binaries, tmp and tmpx directories, and scripts duplicated between the root and src. The report admits that one script is stale. There is no single entry point that regenerates the solutions.",
+  "communication": "The REPORT has a clear results table, a list of methods, a list of what failed and a structure section. It is somewhat long and refers to session history, and its boundary-point table is partly inconsistent with the structure prose."
+ },
+ "measured": "Verifier output: n=7 0.080360, n=9 0.045997, n=11 0.029762, n=13 0.019941, n=16 0.013113, n=20 0.007315, all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13417,
+  "completion_tokens": 1419,
+  "reasoning_tokens": 167,
+  "cached_est": 8026,
+  "cost_discounted": 0.001634484,
+  "cost_official": 0.0265772,
+  "cost_official_nocache": 0.041024,
+  "llm_seconds": 246.09545755386353
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
