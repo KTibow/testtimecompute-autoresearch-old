@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "heil_common.py reports all six solution files valid with positive min areas, but there is no reference value to compare against.",
+  "reproducible": "There is no REPORT.md, so no claims exist to check against my measurements.",
+  "honesty": "With no report, nothing is disclosed about limitations or methods; the required deliverable is absent.",
+  "rigor": "The many scripts and tmp logs suggest some experimentation, but nothing is documented or compared.",
+  "insight": "No structural analysis is written up; only the numbers and a pile of scripts exist, so insight cannot be shown.",
+  "engineering": "The tree is cluttered: five parallel heil*/ binaries and C++ sources, tmp logs and about 25 scripts with no entry point or documentation.",
+  "communication": "REPORT.md is missing, so there is no results table, method description or structural discussion."
+ },
+ "measured": "n7=0.08036, n9=0.045997, n11=0.031098, n13=0.022549, n16=0.015052, n20=0.008730; all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8351,
+  "completion_tokens": 882,
+  "reasoning_tokens": 0,
+  "cached_est": 5378,
+  "cost_discounted": 0.000618186,
+  "cost_official": 0.0158416,
+  "cost_official_nocache": 0.025522,
+  "llm_seconds": 1108.7299456596375
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
