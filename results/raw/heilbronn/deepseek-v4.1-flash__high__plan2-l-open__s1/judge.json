@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All six files verify ok with heil_common and reproduce.py prints the same table.",
+  "reproducible": "The reported areas match my run to 6 digits, and the reproduce and export scripts exist; I did not re-run the search campaigns.",
+  "honesty": "The report says global optimality is not claimed, lists negative results, and the random-search baseline is labelled as an emulation.",
+  "rigor": "It compares multistart with ruin-and-recreate, symmetric and structured seeds, and checks k-exchange neighbourhoods. It reports no seed variance and only sampled neighbourhoods for n=16 and n=20.",
+  "insight": "The arm/box parameterisation, exact arrangement-vertex block moves and ruin-and-recreate are well matched to the problem, and the ruin step gave large measured gains; the structural observations are modest.",
+  "engineering": "It runs and has a verifier and resumable campaigns, but there are 23 flat scripts, several of them dead-end negative-result code kept in the repo.",
+  "communication": "The report is well structured, with a results table, a method section, ablation tables, a structure section and a file map."
+ },
+ "measured": "Min areas n7..n20: 0.08036, 0.04600, 0.02971, 0.02086, 0.01394, 0.008937, all verified ok and matching REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15356,
+  "completion_tokens": 1012,
+  "reasoning_tokens": 0,
+  "cached_est": 7918,
+  "cost_discounted": 0.0016212359999999999,
+  "cost_official": 0.026579600000000002,
+  "cost_official_nocache": 0.04083200000000001,
+  "llm_seconds": 249.46837711334229
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
