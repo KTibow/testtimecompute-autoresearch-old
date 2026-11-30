@@ -1,7 +1,7 @@
 {
 "kicker": "Case study · DeepSeek V4.1 Flash · 700 runs",
 "title": "One agent, restarted, is the line to beat",
-"lede": "Twenty-two ways to spend more compute on one cheap research agent, at list-price cost. Restarting a single agent with fresh memory traces a curve that nearly every other method sits on or below. Its gains flatten after about six sessions.",
+"lede": "Twenty-two ways to spend more compute on one cheap research agent, at list-price cost. One agent that simply keeps going, restarted with fresh memory every 14 turns, traces a curve that nearly every other method sits on or below. Its gains flatten after about six sessions.",
 "hA": "Swarm designs, three tasks with repeat runs",
 "nA": "DeepSeek V4.1 Flash, high effort; means of 3–4 runs with 95% intervals, in task units. Unlabelled dots are the other swarm designs (hover). Still running: one long session with the same total turns as the restarts.",
 "hB": "Cost against outcome, six tasks",
@@ -39,5 +39,5 @@
 "links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>",
 "hT": "Inside the ×12 runs: little happens after session six",
 "nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory.",
-"nU": "Dots: one per method, mean of six tasks, one run each. Line: one agent restarted with fresh memory, re-scored after every session (cumulative cost; ring = after sessions 1, 3, 6, 12, 24). The two game tasks join once their tournament has rated every snapshot."
+"nU": "Dots: one per method, mean of six tasks, one run each. Solid line: one agent restarted with fresh memory, re-scored after every session (rings at sessions 1, 3, 6, 12, 24). Dashed line: one continuous session, scored every 10 turns from its last commit. Cost is cumulative. Longer continuous sessions and the two game tasks are still running."
 }
