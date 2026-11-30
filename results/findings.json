@@ -1,7 +1,7 @@
 {
  "kicker": "Case study · DeepSeek V4.1 Flash · 1,061 runs",
  "title": "Let it run. Nothing else added a detectable gain",
- "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran with no stated budget and was re-scored along the way, but a hidden 336-turn ceiling cut off nearly every run, so these are 336-turn results, not uncapped ones. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory made it worse.",
+ "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran with no stated budget and was re-scored along the way, but a hidden 336-turn ceiling cut off nearly every run, so these are 336-turn results, not uncapped ones. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory looked worse. A follow-up shows the restart and swarm deficits came from hiding the budget from the agents; see the corrections below.",
  "hA": "",
  "nA": "",
  "hB": "Cost against outcome",
@@ -21,7 +21,7 @@
    "not measured"
   ],
   [
-   "<b>Fresh memory every 14 turns.</b> Same turns at half the cost, against the coached session. At an equal spend of $0.20 the difference is not detectable.",
+   "<b>Fresh memory every 14 turns.</b> Same turns at half the cost, against the coached session. At an equal spend of $0.20 the difference is not detectable. <b>Correction (interim):</b> this is mostly an artefact of hiding the budget. With eight fresh sessions told their budget, 10 of 11 runs built a real compressor; with it hidden, 1 of 12.",
    "−36 points<br>95% interval −50 to −23"
   ],
   [
@@ -33,7 +33,7 @@
    "+4 points<br>95% interval −5 to +13"
   ],
   [
-   "<b>Swarm of 3.</b> Same cost as one agent. Most of the gap is one task where no swarm of 3 delivered the required scripts; without that task, −4 (−14 to +5).",
+   "<b>Swarm of 3.</b> Same cost as one agent. Most of the gap is one task where no swarm of 3 delivered the required scripts; without that task, −4 (−14 to +5). <b>Correction (interim):</b> told their budget, swarms of 3 delivered in 12 of 12 runs (hidden: 1 of 8) and matched the single agent.",
    "−15 points<br>95% interval −25 to −6"
   ],
   [
