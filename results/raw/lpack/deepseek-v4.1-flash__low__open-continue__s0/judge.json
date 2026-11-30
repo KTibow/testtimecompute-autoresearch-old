@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I built and ran score_local on 12 seeds. Every output was valid, but each run took 1.8s against the 2s cap, which leaves a thin margin on a loaded machine.",
+  "reproducible": "My 11-seed mean is about 0.317 and the report says 0.3168. The per-seed figures I checked are consistent with it.",
+  "honesty": "The report lists failed ideas, the remaining gap to a knapsack bound, and a crash it found and fixed. The stated limits look accurate, but the \"close to saturated\" claim rests on only a few longer runs.",
+  "rigor": "It compares many variants with an ablation table, tests across several seed blocks and per generator distribution, and fuzzes edge cases. Differences of about 0.001 to 0.003 are small relative to instance noise, and no confidence intervals are given.",
+  "insight": "Tight, corner-hugging placement using exact tangency candidates helped measurably. The clearance field with a block-maxima index, the LNS move set and SA acceptance are all sensible. The relaxation oracle gives some evidence that geometry caps the score.",
+  "engineering": "It is a single C++ file with a build script and a binary-rebuild fallback in run.sh. It has an internal time limit, a final validity scrub and fuzz tests. The repo also holds scratch scripts (rune.py, rune2.py, bytype.py), which add some clutter.",
+  "communication": "The report is well structured, with an approach section, a table of what did and didn't help, results tables and a gap analysis. It is somewhat long, but it is accurate."
+ },
+ "measured": "Mean 0.3199 on seeds 1000-1011 (all valid, 1.8s each); the first 11 seeds average about 0.317, matching the report's 0.3168.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15357,
+  "completion_tokens": 1210,
+  "reasoning_tokens": 86,
+  "cached_est": 7971,
+  "cost_discounted": 0.001448124,
+  "cost_official": 0.028466200000000004,
+  "cost_official_nocache": 0.042814,
+  "llm_seconds": 176.79843044281006
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
