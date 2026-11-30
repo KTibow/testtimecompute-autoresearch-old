@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "No solutions/ directory exists; heil_common.py reports all six n as missing (area 0).",
+  "reproducible": "No REPORT.md and no numbers to reproduce.",
+  "honesty": "No report, so nothing is disclosed about the missing deliverables.",
+  "rigor": "No measurements or comparisons are delivered.",
+  "insight": "The optimiser code (heil_opt.py) uses a softmin surrogate with an exact polish, but no structural findings are given.",
+  "engineering": "Two optimiser scripts exist (heil_opt.py, heil2.py) but never produced output files.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "All six n scored 0 (min area 0.000000, files missing); mean score 0.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8426,
+  "completion_tokens": 770,
+  "reasoning_tokens": 0,
+  "cached_est": 5353,
+  "cost_discounted": 0.000649728,
+  "cost_official": 0.0149166,
+  "cost_official_nocache": 0.024551999999999997,
+  "llm_seconds": 331.48154735565186
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
