@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight solution files verify OK (sizes 42, 49, 72, 68, 72, 65, 320, 344) when I ran apfree_common.py.",
+  "reproducible": "There is no top-level REPORT.md. The per-experiment RESULTS.md files claim 344, 65, 72 and 68, which match the files, but there is no single table and no one-command regeneration.",
+  "honesty": "The sub-notes admit that no improvement was found for some groups, and the claims I checked are consistent. The required report is missing, so there is no overall disclosure of limitations.",
+  "rigor": "The notes describe exact verification of the clique routine against a Python reference on 30 random F, plus exhaustive structural tests. I did not see a systematic comparison of methods across all eight groups.",
+  "insight": "The submission uses real structure: a unique-midpoint layer lemma for Z_8^3 and a layer construction over Z_2^6 for Z_4^6, which gives 344.",
+  "engineering": "The tree is cluttered (scratch, work, lns, lns2, sa2, ap and others). It does contain working C++ and Python tools and self-checks.",
+  "communication": "The required REPORT.md is absent. The information is spread across several experiment RESULTS.md files with no overview table."
+ },
+ "measured": "All 8 files verify OK. Sizes: A=42, D=49, E=72, F=68, G=72, I=65, J=320, K=344. There is no top-level REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15018,
+  "completion_tokens": 1270,
+  "reasoning_tokens": 63,
+  "cached_est": 9852,
+  "cost_discounted": 0.001242348,
+  "cost_official": 0.0250024,
+  "cost_official_nocache": 0.042736,
+  "llm_seconds": 520.0318534374237
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
