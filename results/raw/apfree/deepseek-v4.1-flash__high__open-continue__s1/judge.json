@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran apfree_common.py and all eight files verify, with sizes exactly matching the REPORT table.",
+  "reproducible": "The sizes reproduce from the files. fibk ran and printed output, but I did not confirm it reaches 309 in the time I gave it. The optimality claims for A, E and J are plausible and come with proof scripts.",
+  "honesty": "The report labels which sizes are proven optimal and which come from local search. It overstates slightly with \"all six groups where a proof is available\u2026 at exact optimum\", which counts D (the p\u00b2 paraboloid) as if it were proven optimal.",
+  "rigor": "It proves optimality for A (exhaustive fibre search) and for E and J (product theorem). It validates the engines against brute force and checks several seeds. There is little ablation for F, G, I and K, and no evidence of how far those are from optimal.",
+  "insight": "The fibre decomposition, the XOR law for moduli 2 and 4, the Z2^a\u00d7Z3^a product bound for the Z6 groups, and the paraboloid for Z7\u00b3 are real structural insights that gave large gains.",
+  "engineering": "The repo is cluttered with many scripts, compiled binaries (including asan and dbg builds), and an empty-looking test.log. The engines do have DBG self-checks.",
+  "communication": "REPORT.md is well structured, with a results table, the key theory, a list of what worked and what didn't, and reproduction commands."
+ },
+ "measured": "All 8 files valid: sizes 42, 49, 72, 68, 72, 56, 320, 309 (sum matches REPORT table)",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 25867,
+  "completion_tokens": 2382,
+  "reasoning_tokens": 1214,
+  "cached_est": 18436,
+  "cost_discounted": 0.002405532,
+  "cost_official": 0.042369199999999996,
+  "cost_official_nocache": 0.075554,
+  "llm_seconds": 174.36596250534058
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
