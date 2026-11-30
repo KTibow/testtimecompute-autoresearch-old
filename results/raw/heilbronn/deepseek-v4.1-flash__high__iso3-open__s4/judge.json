@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "All six files in solutions/ pass heil_common.verify with positive areas (n20 = 0.0076), but the repo is a mess of three attempt directories.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "There is no report at all, so no limitations or observations are disclosed. experiments.md is empty.",
+  "rigor": "The code directories hint at many optimiser trials (SA, SLSQP, LP polish, symmetry search), but no comparisons are documented. The attempt1 n20 solution is clearly worse than the final one.",
+  "insight": "The final n20 solution looks symmetric about the diagonal, which suggests symmetry was exploited. Nothing is written up about structure.",
+  "engineering": "Three overlapping attempt directories with dozens of unorganised scripts and scratch files, and no single entry point or documentation.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Top-level solutions are valid; min areas 0.0804, 0.0460, 0.0288, 0.0205, 0.0140, 0.0076 for n=7,9,11,13,16,20. There is no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14759,
+  "completion_tokens": 1145,
+  "reasoning_tokens": 0,
+  "cached_est": 10410,
+  "cost_discounted": 0.000671382,
+  "cost_official": 0.02223,
+  "cost_official_nocache": 0.040968,
+  "llm_seconds": 1307.2764065265656
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

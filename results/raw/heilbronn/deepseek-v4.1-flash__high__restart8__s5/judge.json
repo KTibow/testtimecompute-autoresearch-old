@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "All six solution files are valid and heil_common.py reports ok with positive areas, but I did not check how good the values are against a reference.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce.",
+  "honesty": "With no report there is no disclosure of limitations or methods, which fails a required deliverable.",
+  "rigor": "The repo has many bench and test scripts, which suggest some comparison work, but none of it is written up, so the evidence is unusable.",
+  "insight": "The task asked for observations on symmetry, boundary points and tight triangles, and none are documented. The many scripts hint at LP and ILS methods, but I did not check them.",
+  "engineering": "The root holds about 57 scattered scripts plus the scratch, tmp, work and runs directories, with no clear entry point or organisation.",
+  "communication": "The required REPORT.md with the results table, methods and structure observations is absent."
+ },
+ "measured": "heil_common.py: n7 0.080358, n9 0.045991, n11 0.029150, n13 0.020618, n16 0.012151, n20 0.008203 (all valid); REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8937,
+  "completion_tokens": 988,
+  "reasoning_tokens": 72,
+  "cached_est": 5778,
+  "cost_discounted": 0.000532812,
+  "cost_official": 0.0173536,
+  "cost_official_nocache": 0.027754,
+  "llm_seconds": 303.80907702445984
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

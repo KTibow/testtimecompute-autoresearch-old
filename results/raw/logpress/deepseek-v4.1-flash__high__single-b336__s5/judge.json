@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py: all 5 samples round-trip, each in under 1 s. Random bytes and a 100-line truncated file also round-trip through the fallback.",
+  "reproducible": "The mean ratio of 3.057 and the per-file sizes (for example 23824 B on sample1) match the REPORT exactly.",
+  "honesty": "The REPORT says plainly that chk (52% of output) is unsolved. It also reports the rejected ideas and gives the per-field gap to the entropy floors.",
+  "rigor": "The REPORT has a per-field entropy-floor accounting, rejected alternatives with numbers, and 10 synthetic fleet variants. It did not test generalisation on held-out real data, and its chk search was only partly successful.",
+  "insight": "It found that the file is a (ts, dev) sorted merge, that seq is a counter, an OU temperature model that uses the next state, and the load/tf correlations. The chk function was not cracked, which caps the ratio near 3.",
+  "engineering": "The code is split into modules with an LZMA fallback that is used only when the model path is not smaller. work/ is cluttered with many exploratory scripts.",
+  "communication": "The REPORT is well structured, with a results table, evidence per finding, a per-field table and a reproduction section. It is a bit long."
+ },
+ "measured": "mean ratio 3.057 vs xz on the 5 samples; round trips OK, ~0.6s each; random and truncated input round-trip via fallback",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13800,
+  "completion_tokens": 1157,
+  "reasoning_tokens": 38,
+  "cached_est": 7158,
+  "cost_discounted": 0.00066885,
+  "cost_official": 0.0262856,
+  "cost_official_nocache": 0.039169999999999996,
+  "llm_seconds": 278.00868105888367
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
