@@ -36,6 +36,7 @@ ADAPTS = {
     "open":          ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10)),   # one continuous session, no stated budget, snapshot every 10 turns
     # uncapped multi-agent and planning methods; the shared repository is snapshotted on a clock (tsnap seconds)
     "open-push":     ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10, push=True)),  # control for relay: one memory, same advice, asked to continue after every `done`
+    "open-continue": ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10, push="continue")),  # plain open session; every `done` is answered with just "Continue."
     "swarm3-open":   ("swarm",     dict(n=3, turns=112, closer_turns=8, open=True, tsnap=150, wall=330 * 60)),
     "orch-open":     ("subagents", dict(level="orchestrator", turns=336, sub_turns=112, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
     "plan-open":     ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=336, open=True, snap=10, wall=330 * 60)),

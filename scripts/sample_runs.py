@@ -116,8 +116,8 @@ def one(d):
         done[key] = out; OUT.write_text(json.dumps(done))
     return key, out
 
-PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|open-push|relay|[a-z0-9-]+-open)__s\d+")
-NEW = re.compile(r".+__(open|open-push|relay|[a-z0-9-]+-open)__s\d+")
+PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|open-push|open-continue|relay|[a-z0-9-]+-open)__s\d+")
+NEW = re.compile(r".+__(open|open-push|open-continue|relay|[a-z0-9-]+-open)__s\d+")
 ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["elo"] for t in ARENA if (ROOT / "results" / f"arena_{t}.json").exists()}
 cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
          and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]

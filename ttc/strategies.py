@@ -42,13 +42,14 @@ def single(ctx, spec):
         sys = sys.replace(f"Budget: {turns} tool-using turns.", "There is no turn budget. Keep working for as long as you are still improving the result, and call `done` when you are not.")
         assert "no turn budget" in sys
     ctx.snap_every = spec.get("snap", 0)
-    a = Agent(ctx, "main", sys + ("\n\n" + RELAY_HINTS if spec.get("push") else ""), max_turns=turns)
+    bare = spec.get("push") == "continue"      # the minimal version: no extra advice, and a `done` is answered with the single word "Continue."
+    a = Agent(ctx, "main", sys + ("\n\n" + RELAY_HINTS if spec.get("push") and not bare else ""), max_turns=turns)
     a.loop(task_prompt(ctx))
     # push: the control for the relay. Same advice, same total turns, same "keep going" pressure - but one memory.
     # The relay starts a new session whatever the previous one did, so here a `done` is answered with a request to continue.
     while spec.get("push") and a.stop_reason in ("done", "no_tool_calls") and a.turns < turns and time.time() < ctx.deadline:
         ctx.event(kind="push", agent="main", turns=a.turns)
-        a.loop(PUSH)
+        a.loop("Continue." if bare else PUSH)
 
 def restart(ctx, spec):
     """One agent, budget split into sequential fresh sessions (the control from 'Swarms do not yet raise the roof').

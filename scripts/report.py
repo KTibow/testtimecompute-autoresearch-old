@@ -89,9 +89,9 @@ const D = __DATA__, F = D.F, $ = id => document.getElementById(id), NS = "http:/
 const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const COL = {single: "var(--s-single)", plan: "var(--s-plan)", subagents: "var(--s-sub)", swarm: "var(--s-swarm)"};
 const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one session, dotted = one session asked to keep going", plan: "idea tournament", subagents: "subagents", swarm: "swarm"};
-const CVN = {relay: "restarts", open: "one session", "open-push": "one session, kept going", "plan-open": "ideas, large", "plan-s-open": "ideas, small", "plan-tool-open": "ideas as tool", "plan2-s-open": "ideas v2, small", "plan2-l-open": "ideas v2, large",
+const CVN = {relay: "restarts", open: "one session", "open-push": "one session, coached to keep going", "open-continue": "one session, told \"continue\"", "plan-open": "ideas, large", "plan-s-open": "ideas, small", "plan-tool-open": "ideas as tool", "plan2-s-open": "ideas v2, small", "plan2-l-open": "ideas v2, large",
  "plan2-tool-open": "ideas v2 as tool", "orch-open": "orchestrator", "sub-avail-open": "subagents optional", "sub-enc-open": "subagents encouraged", "swarm3-open": "swarm 3", "swarm6-open": "swarm 6", "swarm3-notalk-open": "swarm 3, no talk"};
-const WALLK = /^(swarm|orch|sub-)/, cvS = a => ({f: famOf(a === "orch-open" ? "sub-orch" : a), dash: a === "open" ? "5 4" : a === "open-push" ? "1 5" : "", name: CVN[a] || a,
+const WALLK = /^(swarm|orch|sub-)/, cvS = a => ({f: famOf(a === "orch-open" ? "sub-orch" : a), dash: a === "open" ? "5 4" : a === "open-push" ? "1 5" : a === "open-continue" ? "8 3 1 3" : "", name: CVN[a] || a,
   step: q => a === "relay" ? q.s + " session" + (q.s > 1 ? "s" : "") : WALLK.test(a) ? Math.round(q.s * 2.5) + " min in" : "turn " + q.s});
 const baseOf = a => a === "single" ? "open" : a.startsWith("restart") ? "relay" : a === "plan-l" ? "plan-open" : a === "sub-orch" ? "orch-open" : a + "-open";
 const curvesOf = (g, t) => Object.keys((g && g.methods) || {}).map(a => ({a, pts: t ? (g.methods[a].per_task[t] || []) : g.methods[a].overall}));
