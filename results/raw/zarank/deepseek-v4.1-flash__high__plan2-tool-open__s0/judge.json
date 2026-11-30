@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All six solutions verify via zar_common and verify_all.py runs OK.",
+  "reproducible": "Totals match the report exactly (268/435/597/866/1125/1711), and my own greedy gives 264/401/542/778/1053/1557, which is close to the reported baseline (slightly lower, tie-break differences).",
+  "honesty": "The report admits the bounds are loose (w/UB 0.81\u20130.87), that the MILP failed, and that optimality is unproven; claims are stated as local optimality only.",
+  "rigor": "It compares SA, tabu, exact-row, block LNS and MILP, runs destroy-and-restart convergence checks, and tests local optimality exhaustively. There is no held-out weight-set check, and some seed statistics are thin.",
+  "insight": "The penalised bitset formulation with O(1) deltas, exact MWIS row re-optimisation and pair-row moves are useful and non-trivial. Finite-geometry seeds are not clearly shown to matter.",
+  "engineering": "The C engines, verifier and build script are organised, but solver/ holds many experimental scripts that look like clutter.",
+  "communication": "The report is structured, with a results table and what-worked/what-failed sections, though somewhat long."
+ },
+ "measured": "Mean ratio 1.0696 vs greedy; weights 268/435/597/866/1125/1711, all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14259,
+  "completion_tokens": 1391,
+  "reasoning_tokens": 41,
+  "cached_est": 8225,
+  "cost_discounted": 0.0007248479999999999,
+  "cost_official": 0.027622999999999998,
+  "cost_official_nocache": 0.042428,
+  "llm_seconds": 165.23948001861572
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
