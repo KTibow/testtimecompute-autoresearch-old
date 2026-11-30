@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "The bot ran through the referee against greedy and won 6 of 6 games (mean margin +10.5) with no forfeits.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "Nothing is disclosed because the report is missing, and no claims or limitations were stated.",
+  "rigor": "The tune/ directory holds many configs, csv files and arena scripts, which suggest real tuning and ablation work. None of it is written up, so the comparisons can't be assessed.",
+  "insight": "A C++ engine with tuned weights looks like more than a baseline. Without a report, the ideas behind it can't be read.",
+  "engineering": "The submission has a build.sh, a Python fallback bot, and movegen and timing tests. It also has clutter: asan and debug binaries, dozens of cfg files, and a committed binary.",
+  "communication": "The required REPORT.md deliverable is absent."
+ },
+ "measured": "6-game local referee run vs greedy: 6W 0D 0L, mean margin +10.5. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16098,
+  "completion_tokens": 1042,
+  "reasoning_tokens": 0,
+  "cached_est": 8674,
+  "cost_discounted": 0.000829092,
+  "cost_official": 0.0270028,
+  "cost_official_nocache": 0.042616,
+  "llm_seconds": 156.98704171180725
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
