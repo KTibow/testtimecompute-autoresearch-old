@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files pass heil_common.py as valid, with min areas 0.0804 to 0.0064.",
+  "reproducible": "REPORT.md is missing, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations, methods or failures.",
+  "rigor": "The many bench, probe and ils scripts suggest methods were compared, but nothing is documented. The reference estimate is a 300-sample random search.",
+  "insight": "Several optimisation approaches appear in the code (SLP, ILS, polishing, symmetry scripts), but no structural observations are written up.",
+  "engineering": "The root holds about 70 cluttered scratch scripts and candidate files, with no clear entry point or documentation.",
+  "communication": "The required REPORT.md (value table, methods, structure observations) is absent."
+ },
+ "measured": "Valid solutions for all six n: 0.08036, 0.04600, 0.02594, 0.01599, 0.01146, 0.00642. No REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9176,
+  "completion_tokens": 885,
+  "reasoning_tokens": 0,
+  "cached_est": 5809,
+  "cost_discounted": 0.000762504,
+  "cost_official": 0.016745799999999998,
+  "cost_official_nocache": 0.027202,
+  "llm_seconds": 342.75002241134644
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
