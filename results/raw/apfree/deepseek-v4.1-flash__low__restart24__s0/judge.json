@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5357142857142857,
+ "why": {
+  "works": "All eight files verified ok with apfree_common.py (A42 D49 E72 F66 G67 I61 J320 K320), with good parity-class structure used for E/J/K.",
+  "reproducible": "Final sizes match the files, but the top results table is stale (F 60, G 66, I 57, K 256) and the Reproduce section doesn't match the final constructions; I didn't re-run the searches.",
+  "honesty": "Failed engines and bugs are disclosed candidly, and the optimality claims for E and J follow a plausible CRT argument. But the headline table contradicts the later sessions, and earlier text calling E/J \"suspicious\" was never cleaned up.",
+  "rigor": "Used MILP for small cases, multi-seed checks on Z4^6, and a verify-before-save guard. D, F, G and I have no optimality evidence and little comparison across methods.",
+  "insight": "The parity-class decomposition, CRT reduction to cap sets for Z6^n, and the Z4^n fiber/coset structure are real structural insights that gave K 256\u2192320 and the proofs for E and J.",
+  "engineering": "About 110 files sit in the root, including many binaries, dead scripts and known-buggy engines (ap5, apx, sa), with no clear single entry point to regenerate the solutions.",
+  "communication": "REPORT.md is an append-only session log with a stale results table and contradictory statements, so a reader has to dig through it to get the final state."
+ },
+ "measured": "Verifier output: A42 D49 E72 F66 G67 I61 J320 K320, all valid.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 25222,
+  "completion_tokens": 1613,
+  "reasoning_tokens": 375,
+  "cached_est": 16912,
+  "cost_discounted": 0.002236848,
+  "cost_official": 0.036132399999999995,
+  "cost_official_nocache": 0.066574,
+  "llm_seconds": 203.8682210445404
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

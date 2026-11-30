@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solutions verify with zar_common (268/424/568/811/1069/1591).",
+  "reproducible": "Totals match the report exactly, and my own greedy reproduces the reference values 264/401/542/778/1053/1557.",
+  "honesty": "Report states that optimality is unproven, that bounds are loose (Z12 \u2264 312 against 268), and which approaches failed.",
+  "rigor": "It compares ILS, SA, B&B and LP, but gives no multi-seed statistics, and the weak bounds leave the gap to optimal unknown.",
+  "insight": "The exact row re-optimisation as a max-weight clique is a strong neighbourhood, and the report notes that finite-geometry constructions lose out under irregular weights.",
+  "engineering": "There are several overlapping scripts and stray a3_out and log files, though improve.py asserts verification before it writes.",
+  "communication": "The report is concise, with a results table and a clear methods list; it is slightly vague about which script produced which solution."
+ },
+ "measured": "Mean ratio vs greedy \u2248 1.033 (268/424/568/811/1069/1591 against 264/401/542/778/1053/1557), all valid",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10831,
+  "completion_tokens": 1247,
+  "reasoning_tokens": 46,
+  "cached_est": 6930,
+  "cost_discounted": 0.001084344,
+  "cost_official": 0.021658,
+  "cost_official_nocache": 0.034132,
+  "llm_seconds": 290.52130103111267
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
