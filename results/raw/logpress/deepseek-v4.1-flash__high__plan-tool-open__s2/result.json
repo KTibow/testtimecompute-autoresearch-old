@@ -1,0 +1,72 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan-tool-open",
+ "seed": 2,
+ "score": 2.4310614242356228,
+ "eval": {
+  "score": 2.4310614242356228,
+  "per_instance": [
+   2.412568486368737,
+   2.441892950836428,
+   2.441364395950064,
+   2.4284198637872616
+  ],
+  "msgs": [
+   "ok 30298 vs xz 73096",
+   "ok 29351 vs xz 71672",
+   "ok 30519 vs xz 74508",
+   "ok 29219 vs xz 70956"
+  ],
+  "build": "[no output]"
+ },
+ "usage": {
+  "calls": 346,
+  "prompt_tokens": 35146645,
+  "completion_tokens": 390075,
+  "reasoning_tokens": 248428,
+  "cached_est": 34613874,
+  "cost_discounted": 0.010479868919999996,
+  "cost_official": 0.8331687600000003,
+  "cost_official_nocache": 5.506041749999997,
+  "llm_seconds": 5330.56351852417
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 35131662,
+   "completion_tokens": 359761,
+   "reasoning_tokens": 222092,
+   "cached_est": 34613874,
+   "cost_discounted": 0.010280855419999997,
+   "cost_official": 0.8127329100000003,
+   "cost_official_nocache": 5.485605899999998,
+   "llm_seconds": 5062.474088430405
+  },
+  "brainstorm1": {
+   "calls": 10,
+   "prompt_tokens": 14983,
+   "completion_tokens": 30314,
+   "reasoning_tokens": 26336,
+   "cached_est": 0,
+   "cost_discounted": 0.00019901349999999998,
+   "cost_official": 0.020435849999999995,
+   "cost_official_nocache": 0.020435849999999995,
+   "llm_seconds": 268.08943009376526
+  }
+ },
+ "wall_s": 6209.352032423019,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "13",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 346
+ },
+ "finished": 1796027717.582753
+}
