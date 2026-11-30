@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no solutions/ directory, and apfree_common.py reports size 0 (missing) for all eight groups.",
+  "reproducible": "REPORT.md does not exist, so there are no numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed, and the missing deliverables are not acknowledged anywhere.",
+  "rigor": "No results or comparisons are documented. The only evidence of work is scratch scripts and .npy files.",
+  "insight": "The repo has many exploratory scripts (ILP, triples, z4 reductions), which suggest some structural work. None of it is delivered or explained.",
+  "engineering": "The tree is cluttered with t1-t5, look*, and bench* scratch files, and it has no final output generator or solutions.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "All 8 groups scored size 0 (missing); solutions/ and REPORT.md are absent, so the score is 0.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10167,
+  "completion_tokens": 894,
+  "reasoning_tokens": 0,
+  "cached_est": 6427,
+  "cost_discounted": 0.0010871639999999998,
+  "cost_official": 0.0177054,
+  "cost_official_nocache": 0.029274,
+  "llm_seconds": 245.03134489059448
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

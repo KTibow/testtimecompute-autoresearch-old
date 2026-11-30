@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "compress.sh and decompress.sh are missing, so check_local.py reports every round trip as FAILED with a mean ratio of 0.",
+  "reproducible": "There is no REPORT.md and so no claims to reproduce.",
+  "honesty": "Nothing documents the state of the work or its limitations, because no report exists.",
+  "rigor": "The scratch/ directory holds many analysis scripts, which suggests some exploration, but no results or ablations are documented.",
+  "insight": "tlm/ has codec, coder and rc modules, so some modelling was attempted, but I could not run it, so I can't confirm any benefit.",
+  "engineering": "The tlm/ modules exist but are not wired to the required entry points, and scratch/ is cluttered with many one-off scripts.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py: compress.sh and decompress.sh are missing, so all 5 round trips fail.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 12193,
+  "completion_tokens": 969,
+  "reasoning_tokens": 0,
+  "cached_est": 9104,
+  "cost_discounted": 0.00082146,
+  "cost_official": 0.0176888,
+  "cost_official_nocache": 0.034075999999999995,
+  "llm_seconds": 311.4854452610016
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
