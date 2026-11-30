@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All eight solution files exist and verify OK with apfree_common (sizes 42, 49, 72, 64, 72, 60, 320, 344).",
+  "reproducible": "There is no REPORT.md anywhere, so no claims can be checked, and the many scripts in src/ and tools/ have no documented way to regenerate the files.",
+  "honesty": "With no report there is no disclosure of limitations or of how close the sizes are to optimal; nothing is stated at all.",
+  "rigor": "The tree holds many search variants (ILP, MIS, Z4 ILS, quadric and decomposition tools), which suggests some comparison, but no measurements or ablations are written up.",
+  "insight": "The code includes constructions, quadric sets and Z4 lifts, but with no write-up I cannot confirm what structure helped; the 7^3 size of 49 looks modest.",
+  "engineering": "The tree is cluttered (exp/, scratch/, work/, out/, solutions_A3/, an empty scripts/ and duplicate tool variants) with no entry point or README.",
+  "communication": "The required REPORT.md is missing, so the table of sizes, methods and lessons were not delivered."
+ },
+ "measured": "All 8 sets are valid, with sizes 42/49/72/64/72/60/320/344 (A/D/E/F/G/I/J/K); REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11670,
+  "completion_tokens": 1157,
+  "reasoning_tokens": 148,
+  "cached_est": 6914,
+  "cost_discounted": 0.0013266572,
+  "cost_official": 0.0224648,
+  "cost_official_nocache": 0.03491,
+  "llm_seconds": 18.066179990768433
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
