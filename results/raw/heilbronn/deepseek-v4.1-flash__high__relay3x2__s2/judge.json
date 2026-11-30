@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All six files verify ok with heil_common, and values are 3.5\u20137x the ref_estimate.json baseline; heil_run.py runs and reproduces n=7 at 0.08033.",
+  "reproducible": "The report's n=7, 13 and 16 values match what I measured, but n=9 (0.04341 vs 0.04379), n=11 (0.02152 vs 0.02333) and n=20 (0.00338 vs 0.00373) are stale. The documented command is only shown to reproduce n=7.",
+  "honesty": "The report flags that results are not converged and that no ratio could be computed. It understates the final values and never mentions the many other scripts (a1, a3, slp, fast) that evidently produced the better solutions.",
+  "rigor": "The report gives no comparison of methods, no seeds and no ablations. The only comparison is the n=9 improvement anecdote, and the symmetry claim relies on a mismatch metric with no numbers behind it beyond the quoted range.",
+  "insight": "The soft-min annealing plus exact polish is a sound approach, and the observations about boundary points are plausible. They are generic, though, and the report has no analysis of which triangles are tight.",
+  "engineering": "heil_run.py is resumable and never regresses, but the repo is cluttered with about 15 overlapping scripts and state directories, and the report doesn't say which ones matter.",
+  "communication": "The report is clearly structured and readable, but its table is out of date and its method section describes only a subset of the code."
+ },
+ "measured": "Verified min areas: n7 0.080334, n9 0.043794, n11 0.023334, n13 0.013816, n16 0.008646, n20 0.003725; all ok. These are roughly 3.5\u20137x ref_estimate.json.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13738,
+  "completion_tokens": 1331,
+  "reasoning_tokens": 0,
+  "cached_est": 7711,
+  "cost_discounted": 0.00115928,
+  "cost_official": 0.0269062,
+  "cost_official_nocache": 0.040786,
+  "llm_seconds": 161.82902884483337
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

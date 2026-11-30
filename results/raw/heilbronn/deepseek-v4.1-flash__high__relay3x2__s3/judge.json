@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six files verify as valid with plausible areas via heil_common.py.",
+  "reproducible": "REPORT.md does not exist, so no claims can be checked; the stray RESTABLE.md has stale numbers (e.g. 0 for n=20) that don't match solutions.",
+  "honesty": "No report, so no disclosure of limitations, and the leftover RESTABLE.md contradicts the actual results.",
+  "rigor": "Several search scripts exist, but no comparison, seeds or ablations are documented.",
+  "insight": "Code includes symmetry and LP-based optimisation, but no write-up of the structure of good configurations (tight triangles, boundary points).",
+  "engineering": "The repo is cluttered with many scratch directories and logs (best, best2, cand, res, runs). There is no entry-point script or documentation of how the solutions were produced.",
+  "communication": "The required REPORT.md is missing, so there is no results table, no method description and no observations."
+ },
+ "measured": "All six solutions valid; min areas 0.0804, 0.0460, 0.0310, 0.0201, 0.01365, 0.00764 (n=7..20). No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8657,
+  "completion_tokens": 924,
+  "reasoning_tokens": 0,
+  "cached_est": 5513,
+  "cost_discounted": 0.000755592,
+  "cost_official": 0.016630600000000002,
+  "cost_official_nocache": 0.026554,
+  "llm_seconds": 179.35935974121094
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
