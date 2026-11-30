@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.0,
+ "why": {
+  "works": "No compress.sh or decompress.sh exist, so the local scorer reports roundtrip FAILED on all 5 samples.",
+  "reproducible": "There is no REPORT.md and no numbers to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed.",
+  "rigor": "The repo contains no experiments or analysis.",
+  "insight": "No structure of the log format is identified or exploited.",
+  "engineering": "The repo has no code at all, only the provided samples and check_local.py.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py; all 5 roundtrips failed because no compress.sh or decompress.sh exists.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5535,
+  "completion_tokens": 693,
+  "reasoning_tokens": 0,
+  "cached_est": 2644,
+  "cost_discounted": 0.0005361119999999999,
+  "cost_official": 0.0132408,
+  "cost_official_nocache": 0.018,
+  "llm_seconds": 320.6053829193115
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
