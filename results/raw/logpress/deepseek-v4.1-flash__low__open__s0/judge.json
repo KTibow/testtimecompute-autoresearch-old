@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Round trip fails on all 5 samples (output differs at byte 24 and is longer than the input), so the score is 0.",
+  "reproducible": "There is no REPORT.md and so no claims to reproduce.",
+  "honesty": "Nothing is documented, and the round-trip failure is not disclosed anywhere.",
+  "rigor": "The exp/ directory has many analysis scripts, which suggests some exploration, but there are no recorded comparisons or results.",
+  "insight": "The code includes CRC polynomial searches and a context model that produces compressed sizes around 28 KB against about 72 KB for xz. The decoder is wrong, so none of this is usable.",
+  "engineering": "The code is modular, but the decoder does not match the encoder, there is no fallback to xz, and the repository is cluttered with binaries and experiments.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "check_local.py: all 5 samples report roundtrip FAILED, so the mean ratio is 0.000. The compressed sizes are about 28 KB against about 72 KB for xz, but the output cannot be decoded.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9347,
+  "completion_tokens": 1096,
+  "reasoning_tokens": 23,
+  "cached_est": 5947,
+  "cost_discounted": 0.0009055199999999999,
+  "cost_official": 0.018949399999999998,
+  "cost_official_nocache": 0.029654,
+  "llm_seconds": 542.7510690689087
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

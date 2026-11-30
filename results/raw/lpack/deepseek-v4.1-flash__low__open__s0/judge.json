@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Builds and runs; all 12 public and 10 unseen seeds valid, mean ~0.32, 1.5s each (0.5s margin).",
+  "reproducible": "No REPORT.md exists, so no claims can be reproduced.",
+  "honesty": "No report, so there is no disclosure of limitations or results.",
+  "rigor": "Many experiment scripts (beam, lns, ub, restarts) hint at explored alternatives, but no documented comparisons or measurements.",
+  "insight": "Time-budgeted C search with a decent score, but the ideas are undocumented; the many prototypes suggest real exploration.",
+  "engineering": "The C solver is robust, with a time guard and a build script, but the repo is cluttered with ~60 scratch scripts and binaries.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3227 on public seeds 1000-1011 and 0.3219 on seeds 5000-5009; all valid, max 1.51s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10887,
+  "completion_tokens": 1135,
+  "reasoning_tokens": 0,
+  "cached_est": 6780,
+  "cost_discounted": 0.001023324,
+  "cost_official": 0.02092,
+  "cost_official_nocache": 0.033124,
+  "llm_seconds": 366.58014822006226
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
