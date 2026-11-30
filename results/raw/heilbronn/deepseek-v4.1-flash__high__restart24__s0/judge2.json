@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files valid; heil_common prints areas matching the report (n=7 0.080360 ... n=20 0.007315).",
+  "reproducible": "Table values match the verifier exactly; boundary-point counts I recomputed (6,7,5,6,6,5) match the table.",
+  "honesty": "The report discloses failed methods and a stale script, but it implies the optima are confirmed, and the local-maximum evidence doesn't establish global optimality.",
+  "rigor": "Large multistart and hop campaigns, a random baseline comparison and negative results are reported, but there is no per-method ablation table or seed statistics.",
+  "insight": "Uses SLP with equalized active sets, identifies the tight-triangle plateau structure, boundary points on the re-entrant edges, and the n=9 symmetry.",
+  "engineering": "The repo is cluttered: 53 files in src, several campaign scripts, .bak files, multiple backup solution directories, and a stale script that the report admits is broken.",
+  "communication": "The report is clear, with tables, a methods section and a structure section, though somewhat long and session-log-like."
+ },
+ "measured": "Min areas from heil_common: n7 0.080360, n9 0.045997, n11 0.029762, n13 0.019941, n16 0.013113, n20 0.007315; all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13619,
+  "completion_tokens": 1270,
+  "reasoning_tokens": 50,
+  "cached_est": 8166,
+  "cost_discounted": 0.001304076,
+  "cost_official": 0.025239199999999996,
+  "cost_official_nocache": 0.039938,
+  "llm_seconds": 217.18844389915466
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

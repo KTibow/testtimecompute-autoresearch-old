@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "I ran check_local.py: all five samples round-trip exactly in about 0.1 s. Empty input, garbage input and a modified-node file also round-trip.",
+  "reproducible": "The REPORT's mean of 2.288 and the per-sample ratios match my run exactly.",
+  "honesty": "The REPORT states that chk is not derivable and lists open questions. The fw 'constant across files' claim is unverified, and the REPORT does not say that the 'Markov handled implicitly by the coder' step is only an LZMA side effect.",
+  "rigor": "The REPORT tests many hash families for chk and gives a small table of per-step gains. It shows no per-field ablations, no held-out or generalisation test, and no comparison against a context-mixing coder.",
+  "insight": "It finds real structure: seq is +1 per node, the timestamp classes, and the F-from-C and load-from-temperature relations. It then stops at LZMA over field streams instead of a context-modelled arithmetic coder, which leaves an unfitted load predictor and a ~2.3x ratio on a task where several times better is possible.",
+  "engineering": "A verify-then-fallback raw mode makes it safe. The code is small, but build/ and tc/ hold clutter, and a binary build (src/tc.cpp, build/c.bin) sits beside the Python model with no clear role.",
+  "communication": "The REPORT is concise and structured, with a clear grammar and results table. Some details are thin, such as the per-step gain breakdown."
+ },
+ "measured": "Mean ratio 2.288 vs xz -9e on the 5 samples (2.259\u20132.328); all round trips exact, ~0.1 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12103,
+  "completion_tokens": 1317,
+  "reasoning_tokens": 98,
+  "cached_est": 7493,
+  "cost_discounted": 0.001208568,
+  "cost_official": 0.0238886,
+  "cost_official_nocache": 0.037376,
+  "llm_seconds": 175.03821730613708
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

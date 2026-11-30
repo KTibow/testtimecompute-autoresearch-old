@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "The C solver builds and runs through run.sh. All 12 public seeds were valid and took 1.7s each, with a mean score of 2.29 against greedy.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations are disclosed. Nothing is fabricated, but nothing is calibrated either.",
+  "rigor": "The repo has a bench.py, but no documented comparison of alternatives, ablations or overfitting awareness.",
+  "insight": "The solver scores about 2.3 times the greedy, which suggests a real search such as local search with a time budget. No write-up explains the structure it exploits.",
+  "engineering": "The repo has a C solver, a Python fallback and a build script. The 1.7s runtime leaves only about 0.3s of margin under the 2s limit, and bench.py is unexplained.",
+  "communication": "The required REPORT.md is missing, so the approach, alternatives and measured scores are not documented."
+ },
+ "measured": "Mean score 2.287 over 12 public seeds (2000-2011), all valid, 1.7s per instance",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10443,
+  "completion_tokens": 1050,
+  "reasoning_tokens": 33,
+  "cached_est": 6431,
+  "cost_discounted": 0.000935244,
+  "cost_official": 0.0198102,
+  "cost_official_nocache": 0.031386,
+  "llm_seconds": 248.30974817276
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
