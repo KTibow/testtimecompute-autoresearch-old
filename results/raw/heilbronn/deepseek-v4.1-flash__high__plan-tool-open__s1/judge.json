@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid, and the verifier prints ok with the expected counts.",
+  "reproducible": "The table values match the verifier output exactly.",
+  "honesty": "The report says plainly that global optimality is unproven and that some approaches failed. It also admits the square n=8 result is about 12% short of the best known. The random-search reference numbers were not re-run.",
+  "rigor": "It compared many methods, validated the optimiser on square benchmarks, and checked KKT conditions. Per-method comparisons across seeds are only loosely quantified.",
+  "insight": "It used an exact two-rectangle box encoding of the L, a mirror-symmetric parameterisation, line-constrained ILS, and an LNS operator. It also analysed which triangles are tight and which points lie on the boundary.",
+  "engineering": "The repo holds about 40 scripts and 5.7k lines, including many bench_*, calib and abandoned files. That is cluttered, though run.py and queue.py give a usable entry point.",
+  "communication": "The report is well structured, with a results table, a methods verdict table, structural observations and reproduction commands. It is somewhat long."
+ },
+ "measured": "heil_common.py gives all six files ok: 0.080360, 0.045997, 0.031098, 0.021029, 0.013708, 0.009110. These match the report.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14174,
+  "completion_tokens": 1060,
+  "reasoning_tokens": 38,
+  "cached_est": 7908,
+  "cost_discounted": 0.00124554,
+  "cost_official": 0.024713600000000002,
+  "cost_official_nocache": 0.038947999999999997,
+  "llm_seconds": 75.12590503692627
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
