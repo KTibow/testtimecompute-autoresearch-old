@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All six solution files exist and verify \"ok\" with heil_common (0.0804, 0.0460, 0.0311, 0.02246, 0.01406, 0.00810).",
+  "reproducible": "REPORT.md's results table (0.0727/0.0394/0.0274/0.0177/0.0099/0.0062) is stale and doesn't match the committed solutions, which are 10-30% better; I couldn't reproduce the table's numbers.",
+  "honesty": "The report claims \"only verified values are listed\" yet they are outdated, and it omits the C annealer and later campaigns. The TBD sections are at least flagged as unfinished, and structure.md reports the true values.",
+  "rigor": "The campaigns are extensive (multiple logs, campaign_a/b markdown files, a tight-triangle census, mirror-symmetry checks, near-tight counts), though these are not tied together in the main report.",
+  "insight": "The work uses smooth softmax max-min with beta continuation, symmetric subspaces, LP refinement and a C annealer. structure.md analyses boundary points and tight triangles. The main report doesn't present these findings.",
+  "engineering": "The solver, driver, contract checker and analysis scripts are organised, but scratch directories and many logs clutter results/.",
+  "communication": "The REPORT.md headline table is wrong and the structure section is left as TBD. The real findings are buried in results/structure.md and the campaign files."
+ },
+ "measured": "Verified min areas n7..n20 = 0.08036, 0.04600, 0.03110, 0.02246, 0.01406, 0.00810 (all ok); REPORT table shows older, lower values.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15167,
+  "completion_tokens": 1352,
+  "reasoning_tokens": 126,
+  "cached_est": 7889,
+  "cost_discounted": 0.001555668,
+  "cost_official": 0.0296538,
+  "cost_official_nocache": 0.043854000000000004,
+  "llm_seconds": 219.7018346786499
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
