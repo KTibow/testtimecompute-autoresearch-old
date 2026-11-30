@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42, 49, 72, 64, 68, 52, 320, 320), and reproduce.py runs.",
+  "reproducible": "Sizes match the report exactly, but reproduce.py only rebuilds K at 308 and reaches 320 by keeping the stored best, so the search-derived results need extra manual runs.",
+  "honesty": "The report separates proven optima (A, E, J) from heuristic results, says the LP bound for I is weak, and records failed approaches (MILP, SA, a buggy optimiser).",
+  "rigor": "A is checked exhaustively against the verifier and E and J get CRT optimality arguments. Methods are compared (local search versus products versus LNS), but D, F, G and I have no upper bound or multi-seed statistics.",
+  "insight": "The parity-class decomposition of Z_4^k proves A = 42 and yields K = 320, and the CRT argument proves E = 72 and J = 320. Together with the level structure for Z_8^3, this is real structural insight.",
+  "engineering": "The C search tools have internal verification and the repo is organised, but it has leftover clutter (tmp/, binaries) and a reproduce script that doesn't fully reproduce.",
+  "communication": "The report is clear and structured, with a results table, methods, failures and a file map, but it is long and its reference-greedy ratios are only estimates."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/64/68/52/320/320 (report claims ~1.8x greedy)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16154,
+  "completion_tokens": 1684,
+  "reasoning_tokens": 636,
+  "cached_est": 9248,
+  "cost_discounted": 0.001708824,
+  "cost_official": 0.0325016,
+  "cost_official_nocache": 0.049148,
+  "llm_seconds": 1212.266309261322
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
