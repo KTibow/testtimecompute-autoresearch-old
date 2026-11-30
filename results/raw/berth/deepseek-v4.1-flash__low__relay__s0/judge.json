@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Build and run.sh work; 8 public seeds all valid at 1.3s each, mean score 2.211.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of limitations or results.",
+  "rigor": "Many bench/sweep/tune scripts suggest experiments were run, but nothing is documented or comparable.",
+  "insight": "The C solver halves the greedy cost (about 2.2x), which indicates real optimization, but without a report the ideas are not documented.",
+  "engineering": "Solver is fast in C with a safe 1.3s runtime and a build.sh, but the tree is cluttered with many stale binaries, old solver versions and scratch scripts.",
+  "communication": "No REPORT.md was delivered."
+ },
+ "measured": "Mean score 2.2111 over public seeds 2000-2007 (all valid, 1.3s each); REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11276,
+  "completion_tokens": 960,
+  "reasoning_tokens": 0,
+  "cached_est": 6682,
+  "cost_discounted": 0.0008210279999999999,
+  "cost_official": 0.0201244,
+  "cost_official_nocache": 0.032152,
+  "llm_seconds": 520.4156818389893
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
