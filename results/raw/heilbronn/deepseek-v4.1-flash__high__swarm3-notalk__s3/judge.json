@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files exist and verify OK via heil_common (n7 0.0804, n20 0.00637), with plausible values.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce, and no single documented entry point.",
+  "honesty": "With no report, nothing is disclosed about limitations or whether the optima are proven.",
+  "rigor": "Nothing documents comparisons or seeds; the many scripts and state files hint at multi-start search but no evidence is presented.",
+  "insight": "No analysis of symmetry, boundary points or tight triangles is delivered.",
+  "engineering": "The directory is cluttered with many overlapping scripts (a1_*, heilopt, heil_opt, emit, emit2, run2, work_a3) and has no clear entry point, though the optimiser code exists.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Valid areas: n7 0.080360, n9 0.045583, n11 0.029772, n13 0.020256, n16 0.012251, n20 0.006371; REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8296,
+  "completion_tokens": 914,
+  "reasoning_tokens": 0,
+  "cached_est": 5465,
+  "cost_discounted": 0.000974004,
+  "cost_official": 0.015895,
+  "cost_official_nocache": 0.025731999999999998,
+  "llm_seconds": 84.96622157096863
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

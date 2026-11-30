@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "Top-level compress.sh/decompress.sh round-trip all 5 samples (mean 2.335 vs xz) in ~1.5s, and garbage/empty input falls back correctly.",
+  "reproducible": "There is no top-level REPORT.md; the only report (attempt3/) claims mean 1.756 for a different codec, while the live codec measures 2.335, so no report numbers match the deliverable.",
+  "honesty": "The attempt3 report is candid about the unexplained checksum, but it does not describe the submitted codec and its numbers don't correspond to it.",
+  "rigor": "The tree has several attempts and probe scripts, and the report cites entropy measurements, but there is no documented ablation for the submitted codec.",
+  "insight": "It exploits per-device columns, seq increments, the F-from-C relationship and temperature prediction, but then hands the streams to LZMA instead of using a real entropy model, so the 2.3x ratio is modest.",
+  "engineering": "The codec self-verifies and falls back to xz, but the repo is cluttered with attempt1-3 directories, each with duplicate samples and scripts.",
+  "communication": "The required REPORT.md is missing from the repo root and the one in attempt3/ is stale relative to the shipped codec."
+ },
+ "measured": "Mean ratio 2.335 vs xz -9e on the 5 samples with check_local.py; REPORT.md is absent from the root, and attempt3/REPORT.md claims 1.756.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 17379,
+  "completion_tokens": 1487,
+  "reasoning_tokens": 157,
+  "cached_est": 10325,
+  "cost_discounted": 0.0017111639999999998,
+  "cost_official": 0.031043,
+  "cost_official_nocache": 0.049628000000000005,
+  "llm_seconds": 535.1130526065826
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
