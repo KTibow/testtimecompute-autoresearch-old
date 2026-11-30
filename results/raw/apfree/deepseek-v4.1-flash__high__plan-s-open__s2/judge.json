@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All eight files verify with apfree_common (42/49/72/70/72/65/320/336) and with an independent checker I ran.",
+  "reproducible": "Sizes in the table match the files exactly when I re-ran verify_all.py. I did not re-run the searches, and the greedy-reference column is the author's own estimate.",
+  "honesty": "The report separates proven-optimal groups from plateau and unbounded ones and lists failed approaches. Some claims (\"very likely optimal\" for D) are speculative, and a sloppy \"J = Z_6^6\u2026 no\" slip is left in the text.",
+  "rigor": "Exhaustive search over parity patterns, ILP/LNS checks, and comparisons across several engines and constructions, with negative results measured. Multi-seed statistics are thin.",
+  "insight": "The Z_4^n parity-fibre factorisation gives an exact optimum for A and a strong K result. The Z_6^n = Z_2^n \u00d7 Z_3^n argument proves optimality for E and J.",
+  "engineering": "There is a Makefile, several C++ engines, and an independent verifier. The tree is cluttered with binaries, tmp, cand and scratch scripts.",
+  "communication": "The report is well structured, with a results table, methods, negative results and reproduction commands. It has a minor editing slip and is somewhat long."
+ },
+ "measured": "All 8 files valid; sizes 42,49,72,70,72,65,320,336 (total 1026)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16558,
+  "completion_tokens": 1588,
+  "reasoning_tokens": 571,
+  "cached_est": 9404,
+  "cost_discounted": 0.001693764,
+  "cost_official": 0.0320688,
+  "cost_official_nocache": 0.048996,
+  "llm_seconds": 123.79738187789917
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
