@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All eight files verify OK with the official verifier (sizes 42,49,72,70,68,64,320,288).",
+  "reproducible": "The code outputs the saved solutions, but the REPORT table is stale: F says 68 (actual 70) and K says 271 (actual 288).",
+  "honesty": "The report gives outdated sizes and claims the exact ILP 'confirms near-optimality' for 7^3 without any shown evidence. It lists a nonexistent solve.py. The 5\u00b764 construction for J is described vaguely, and the final J size is 320.",
+  "rigor": "It includes exact ILP bounds on small cases and a search method, but there are no ablations or seed statistics, and the comparisons it asserts are not backed by logged data.",
+  "insight": "It observes that the forbidden midpoint sets are cosets of G[2], derives a compact coset MILP, and notes that pairs whose sum is not in 2G are unconstrained.",
+  "engineering": "It has a C local search plus drivers, but the repo is cluttered with keep, keep_snapshot, t, tmp_sol and many overlapping ilp scripts, and the report references a missing file.",
+  "communication": "The structure is clear, but the table contradicts the actual files and some claims are muddled, such as the 7^3 discussion."
+ },
+ "measured": "Verified sizes: A42 D49 E72 F70 G68 I64 J320 K288, all valid. REPORT claims F=68 and K=271.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14891,
+  "completion_tokens": 1381,
+  "reasoning_tokens": 258,
+  "cached_est": 8832,
+  "cost_discounted": 0.0011857299999999999,
+  "cost_official": 0.0276944,
+  "cost_official_nocache": 0.043592,
+  "llm_seconds": 87.9339246749878
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

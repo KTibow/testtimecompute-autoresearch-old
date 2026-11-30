@@ -1,0 +1,86 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "restart3",
+ "seed": 3,
+ "score": 2.2491348092376917,
+ "eval": {
+  "score": 2.2491348092376917,
+  "areas": {
+   "7": 0.06999575410749026,
+   "9": 0.025028487215139464,
+   "11": 0.010101079261975931,
+   "13": 0.004800138799245707,
+   "16": 0.0022108060096767256,
+   "20": 0.001091602416379095
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 45,
+  "prompt_tokens": 556190,
+  "completion_tokens": 67943,
+  "reasoning_tokens": 40399,
+  "cached_est": 532462,
+  "cost_discounted": 0.0008729040400000004,
+  "cost_official": 0.052311930000000006,
+  "cost_official_nocache": 0.12419429999999997,
+  "llm_seconds": 274.21665811538696
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 15,
+   "prompt_tokens": 109411,
+   "completion_tokens": 21220,
+   "reasoning_tokens": 12236,
+   "cached_est": 106758,
+   "cost_discounted": 0.00025427312,
+   "cost_official": 0.01473132,
+   "cost_official_nocache": 0.02914365,
+   "llm_seconds": 93.08128070831299
+  },
+  "s2": {
+   "calls": 15,
+   "prompt_tokens": 217179,
+   "completion_tokens": 23829,
+   "reasoning_tokens": 13316,
+   "cached_est": 208174,
+   "cost_discounted": 0.00031141094,
+   "cost_official": 0.01877076,
+   "cost_official_nocache": 0.04687425,
+   "llm_seconds": 92.24982523918152
+  },
+  "s3": {
+   "calls": 15,
+   "prompt_tokens": 229600,
+   "completion_tokens": 22894,
+   "reasoning_tokens": 14847,
+   "cached_est": 217530,
+   "cost_discounted": 0.00030721998000000006,
+   "cost_official": 0.01880985,
+   "cost_official_nocache": 0.048176399999999994,
+   "llm_seconds": 88.88555216789246
+  }
+ },
+ "wall_s": 713.3080132007599,
+ "agents": 3,
+ "agent_turns": 45,
+ "stops": {
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "27",
+ "agent_commits": "2",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 45
+ },
+ "finished": 1796002399.7404613
+}

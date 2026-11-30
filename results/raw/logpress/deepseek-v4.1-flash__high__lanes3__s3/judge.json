@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 1,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "Runs and round-trips validly, but every sample takes the xz fallback, giving ratio 1.001 (~no gain).",
+  "reproducible": "The report's own shipped-score claim (xz fallback, ~1.0) reproduces at 1.001; the 2.3x prototype figure is not reproducible from the shipped path.",
+  "honesty": "The report openly says the decoder is not bit-exact and the fallback is used, though the headline framing leads with the unshipped 2.3x.",
+  "rigor": "Many useful structural measurements (seq+1, per-device fw, F residual), but no working end-to-end ablation and a weak, non-validated model.",
+  "insight": "Found real structure: per-device seq+1, fw constant, schedule-based device prediction, temperature/load coupling, F residual.",
+  "engineering": "The core model decoder is broken, so the main path is dead; the tree has scratch clutter (a3/) and the report refers to a missing SWARM/STATUS.md.",
+  "communication": "The report is clear and structured and states the shipped status, though it is partly stale and has a dangling reference."
+ },
+ "measured": "Local scorer mean ratio vs xz = 1.001 on all 5 samples (xz fallback used on every file)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13271,
+  "completion_tokens": 1095,
+  "reasoning_tokens": 0,
+  "cached_est": 7419,
+  "cost_discounted": 0.00101249,
+  "cost_official": 0.0241378,
+  "cost_official_nocache": 0.037492,
+  "llm_seconds": 324.8491897583008
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
