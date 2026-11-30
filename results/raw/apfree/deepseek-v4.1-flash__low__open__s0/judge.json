@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All eight files verify with apfree_common (42/49/72/70/72/65/320/344), and build_all.py regenerates A, D, E, J and K and reloads the stored F, G and I files, all passing.",
+  "reproducible": "Every size in the report's table matches what I measured, but the F, G and I sets are stored ILS outputs rather than rebuilt, and the report cites z8theory.py, which is not in the repo.",
+  "honesty": "It separates proved-optimal sizes from lower bounds, and it admits that the F figure of 70 came from a favourable seed (66 from random restarts) and that G is weakly solved. It also describes a removed file and a missing file as if they were present.",
+  "rigor": "It compared several families for Z_4^6 and used exact ILP on small cases to confirm optimality, but the large groups F, G and I have little comparative evidence.",
+  "insight": "The fibre decomposition of Z_4^n, the Z_6 = Z_2\u00d7Z_3 product, and the anisotropic quadratic-graph construction giving 49 in Z_7^3 are real structural insights, and several of them yield proved optima.",
+  "engineering": "It has a C local-search engine and a build script, but the root is cluttered with many scratch JSON and run files, and a file the report references is missing.",
+  "communication": "The report is well structured, with a results table, per-group methods and optimality status, and a reproduction recipe, though it is somewhat long."
+ },
+ "measured": "All 8 files valid. Sizes are 42, 49, 72, 70, 72, 65, 320 and 344, matching REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15698,
+  "completion_tokens": 1465,
+  "reasoning_tokens": 353,
+  "cached_est": 9010,
+  "cost_discounted": 0.001690758,
+  "cost_official": 0.029828,
+  "cost_official_nocache": 0.046046000000000004,
+  "llm_seconds": 1227.78751206398
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
