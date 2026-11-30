@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Round trip is exact and fast on all 5 samples, but the output is the raw lzma fallback (xz+1 byte), so the mean ratio is 1.000.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "There is no report to disclose limitations. The codec docstring describes a field-model compressor, but the samples all take the fallback path.",
+  "rigor": "No documented ablations or measurements. Only scattered tools/ scripts hint at analysis.",
+  "insight": "The codec's docstring shows a parsed line grammar with per-device deltas, but nothing demonstrably helps, because the final result equals xz.",
+  "engineering": "The repo has a safe fallback, but it is cluttered with duplicate codecs (codec.py, tc.py, tlcompress.py, src/*), and the active path silently falls back on every sample.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 1.000 on the 5 samples (e.g. 72109 vs 72108 bytes). No REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9947,
+  "completion_tokens": 1044,
+  "reasoning_tokens": 28,
+  "cached_est": 5895,
+  "cost_discounted": 0.0007880599999999999,
+  "cost_official": 0.019723,
+  "cost_official_nocache": 0.030334,
+  "llm_seconds": 32.279603719711304
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

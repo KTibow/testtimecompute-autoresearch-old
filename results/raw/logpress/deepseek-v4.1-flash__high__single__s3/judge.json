@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "compress.sh and decompress.sh round-trip correctly, but compress.sh is only an xz passthrough, so the ratio is 1.000 and tlc.py is never used.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "The tlc.py docstring refers to a REPORT.md that doesn't exist and describes a model that the delivered scripts don't use.",
+  "rigor": "The scratch/ folder has analysis scripts, but no comparisons or ablations are documented or reflected in the delivered result.",
+  "insight": "tlc.py's docstring lists real-looking structure (seq+1, F from C, ts schedule), but none of it reaches the delivered output.",
+  "engineering": "The wiring is unfinished: the scripts are the baseline xz fallback, and scratch/ is left as clutter.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio versus xz is 1.000 on all five samples, from check_local.py. All five round-trips were OK.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9114,
+  "completion_tokens": 903,
+  "reasoning_tokens": 0,
+  "cached_est": 5723,
+  "cost_discounted": 0.0007509600000000001,
+  "cost_official": 0.016956600000000002,
+  "cost_official_nocache": 0.027257999999999998,
+  "llm_seconds": 167.79981231689453
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

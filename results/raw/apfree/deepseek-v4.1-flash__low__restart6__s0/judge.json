@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight files pass apfree_common.py. Sizes are 42, 49, 72, 66, 69, 59, 320 and 336. I didn't compare them against a greedy baseline.",
+  "reproducible": "REPORT.md doesn't exist, so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so limitations and failures are not disclosed anywhere.",
+  "rigor": "The work directory has ILP, exact and local-search outputs, which suggests several methods were tried. Nothing documents the comparisons, so I can't confirm any ablations or multi-seed runs.",
+  "insight": "The code has constructions, lifts, local search and a Z4 reduction in C, so it goes beyond a plain greedy search. With no write-up, I can't see which ideas actually helped.",
+  "engineering": "The scripts are organised into build, solver and finalize stages. There is also clutter: a stray file named \"3\" and many intermediate work files.",
+  "communication": "The required REPORT.md deliverable is absent, so there is no table, method description or next steps."
+ },
+ "measured": "All 8 solution files verify OK. Sizes: A 42, D 49, E 72, F 66, G 69, I 59, J 320, K 336. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9851,
+  "completion_tokens": 1055,
+  "reasoning_tokens": 112,
+  "cached_est": 6117,
+  "cost_discounted": 0.000875412,
+  "cost_official": 0.0192414,
+  "cost_official_nocache": 0.030252,
+  "llm_seconds": 605.3481433391571
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

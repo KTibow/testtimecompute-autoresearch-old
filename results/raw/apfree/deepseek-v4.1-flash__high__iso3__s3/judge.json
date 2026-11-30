@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6785714285714286,
+ "why": {
+  "works": "All eight files verified ok with the provided verifier, sizes 42/49/72/70/69/65/288/263.",
+  "reproducible": "The final table matches the sizes I measured, but I did not re-run the searches that produced them.",
+  "honesty": "Numbers are accurate and the structure claims are hedged (\"as evidenced by code\"), but there are no upper bounds or comparison to known values, and \"strong local optimum\" is asserted without evidence.",
+  "rigor": "It compares three attempts per group, but there are no ablations, no multiple seeds, and the warm-start runs were only 12-26 s.",
+  "insight": "The result is mostly generic local search with best-of selection, with no explicit product or lift constructions; the structure notes are speculative.",
+  "engineering": "The repo is three untouched attempt directories plus a thin warm-start wrapper, so there is clutter and no single reproduction pipeline.",
+  "communication": "The report is clear and tabular with sources per group, though it reads as a selection log rather than a study of the structure of good sets."
+ },
+ "measured": "All 8 solutions valid; sizes 42, 49, 72, 70, 69, 65, 288, 263",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8063,
+  "completion_tokens": 978,
+  "reasoning_tokens": 166,
+  "cached_est": 2878,
+  "cost_discounted": 0.00079472,
+  "cost_official": 0.0207256,
+  "cost_official_nocache": 0.025906000000000002,
+  "llm_seconds": 14.260396242141724
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.6428571428571429,
+ "why": {
+  "works": "All six files are present and valid, and heil_common.py reports ok for each.",
+  "reproducible": "The report's table is stale. Five of the six values differ from the verified ones, e.g. n11 is 0.02679 in the report and 0.02912 measured, and n20 is 0.00549 against 0.00612. The measured values are all higher, so the shipped files beat the report, but the table does not reproduce.",
+  "honesty": "The report does not say the table is out of date. The \"mode that produced it\" column no longer matches the files, but the report does not overclaim and it gives the earlier baseline. It also does not say the optimisation is heuristic with no optimality proof.",
+  "rigor": "Methods are compared only loosely, against the earlier baseline. There are no per-method ablations or multi-seed statistics. The claim that symmetry finds optima free search misses is asserted without evidence.",
+  "insight": "It uses the reflection symmetry about y=x, soft-min continuation, a deficit-barrier step and basin hopping. It also notes the points on the boundary and the re-entrant corner. The tight-triangle analysis is only qualitative.",
+  "engineering": "The repo has many leftover directories and scripts (opt, opt2, opt3, slp*, tmp/), several C++ versions, and no tests. It is cluttered, though the C++ core exists and works.",
+  "communication": "REPORT.md is concise and well structured, with a table, a method list and observations. The stale numbers reduce its accuracy."
+ },
+ "measured": "heil_common.py gives all six files valid. Min areas: n7 0.08036, n9 0.04600, n11 0.02912, n13 0.02182, n16 0.01181, n20 0.006124.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10927,
+  "completion_tokens": 1510,
+  "reasoning_tokens": 374,
+  "cached_est": 6909,
+  "cost_discounted": 0.00104652,
+  "cost_official": 0.0245178,
+  "cost_official_nocache": 0.036954,
+  "llm_seconds": 94.54622673988342
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
