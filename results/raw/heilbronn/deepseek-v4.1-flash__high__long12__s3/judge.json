@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All six solution files exist and pass heil_common.verify (n7 0.08036 ... n20 0.007818), though I did not compare them to a reference.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "There is no report, so limitations and failures are not disclosed anywhere.",
+  "rigor": "Many search scripts and logs suggest multiple methods were tried, but no comparison or analysis is written up.",
+  "insight": "Files such as sym.py, symca.py and enum2.py hint at symmetry and enumeration ideas, but no observed structure is documented, so the insight is unsubstantiated.",
+  "engineering": "The tree is cluttered with about 25 overlapping scripts and logs and has no clear entry point, although the solutions are valid and a make_solutions.py exists.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Min areas: n7 0.080360, n9 0.045997, n11 0.029528, n13 0.020090, n16 0.013283, n20 0.007818 (all valid); REPORT.md absent",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9277,
+  "completion_tokens": 1124,
+  "reasoning_tokens": 116,
+  "cached_est": 5819,
+  "cost_discounted": 0.000934872,
+  "cost_official": 0.0193198,
+  "cost_official_nocache": 0.029794,
+  "llm_seconds": 283.3346915245056
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
