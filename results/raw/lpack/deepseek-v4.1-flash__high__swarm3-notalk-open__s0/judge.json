@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "run.sh builds and produced valid output on all 32 instances I ran, mean 0.324 on public seeds 1000-1011 and 0.315 on seeds 5000-5019, at ~1.6s each, which is a thin margin under the 2s limit.",
+  "reproducible": "REPORT.md does not exist (no .md file anywhere), so there are no reported numbers to reproduce.",
+  "honesty": "There is no report, so limitations and results are not disclosed at all.",
+  "rigor": "Benchmark scripts (bench_many.py, a2_bench.py) and several solver variants suggest some comparisons were made, but none are documented, so I can't assess them.",
+  "insight": "The C++ solver is a compiled search that scores about 0.32, but without a write-up I can't tell what structure it exploits.",
+  "engineering": "It has a build script, a fallback in run.sh and a fixed time budget, but the repository is cluttered with scratch directories (a1scratch, a2tmp, a3scratch, proto*.py), unused sources and several binaries.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.324 on public seeds 1000-1011 and 0.315 on seeds 5000-5019; all outputs valid, max runtime 1.57s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10342,
+  "completion_tokens": 1279,
+  "reasoning_tokens": 42,
+  "cached_est": 6548,
+  "cost_discounted": 0.0010698119999999998,
+  "cost_official": 0.0216876,
+  "cost_official_nocache": 0.033474000000000004,
+  "llm_seconds": 294.8255527019501
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
