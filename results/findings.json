@@ -4,10 +4,8 @@
 "lede": "Twenty-two ways to spend more compute on one cheap research agent, compared at list-price cost. Restarting one agent with fresh memory did as well as the best multi-agent setup for about two-thirds of the cost. Past six sessions, more bought almost nothing.",
 "hA": "Three tasks in their own units: the restart line is hard to beat",
 "nA": "DeepSeek V4.1 Flash, high effort. Means of 3–4 runs per task; bars are 95% intervals; unlabelled dots are the other swarm and restart designs (hover). Only the orchestrator and three isolated attempts with selection reach the line; swarms finish 2–4× sooner.",
-"hB": "All eight tasks, one run each",
-"nB": "Score here is a composite: half outcome as a percentile within each task, half a blind judge. Percentiles exaggerate small differences between bunched results. Restart ×24 and the restart runs on the two game tasks are still being scored.",
-"hC": "GLM-5.3, a pricier model",
-"nC": "Same methods and axes. No restart points beyond ×3: the model was too slow to run them.",
+"hB": "All eight tasks, in their own units",
+"nB": "One run per dot; the line joins one agent restarted ×3, ×6, ×12, ×24 where those have been scored. Dots off the bottom of a panel are failed runs, drawn at the edge. Restart runs on the two games are waiting for a tournament. GLM-5.3 was too slow for more than ×3.",
 "hD": "Also learned",
 "find": [
 [
@@ -16,25 +14,25 @@
 ],
 [
 "<b>Talking did not matter.</b> Swarm of 3 with a message board against the same swarm without.",
-"+0.03 outcome percentile<br>95% interval −0.11 to +0.17"
+"0.00 normalised outcome<br>95% interval −0.12 to +0.13"
 ],
 [
 "<b>Better ideas did not give better results.</b> A redesigned idea tournament made ideas far more distinct.",
-"overlap 0.24 → 0.06<br>outcome −0.06, −0.09, +0.08"
+"overlap 0.24 → 0.06<br>outcome −0.02, −0.09, +0.06"
 ],
 [
 "<b>High effort is free for DeepSeek; max is wasted.</b>",
 "outcome 0.27 → 0.50 → 0.53<br>$0.059 → $0.053 → $0.090"
 ],
 [
-"<b>A better model beats all of it.</b> One Claude Haiku 5.5 agent at low effort.",
-"score 0.77 at $0.016<br>DeepSeek's best: 0.75 at $0.31"
+"<b>A better model beats all of it.</b> One Claude Haiku 5.5 agent at low effort matches DeepSeek's best method at a twentieth of the cost.",
+"$0.016 against $0.31 per task"
 ]
 ],
 "methods": [
 "Eight open-ended tasks seeded from random Wikipedia titles: two optimisations, two new board games, three mathematical constructions, one compressor for an undocumented format. No known best answers.",
 "Each run works in a jailed directory with no network, 60 seconds per command and a fixed turn budget, and must leave a finished git repository. Graders sit outside the jail; no run tried to reach them.",
-"Score is half hidden-evaluator outcome (percentile within the task; game bots ranked by a tournament between all submissions) and half a blind judge (Claude Sonnet 5.5) that re-runs the submission.",
+"Results are shown in each task's own units. Where one number is needed, a normal distribution is fitted to each task's results and the run's CDF value is used. The judge is Claude Sonnet 5.5, blind to model and method, re-running each submission.",
 "Cost is recorded tokens at official list prices with a prefix cache at 10% of input price. About 3× higher without caching. Everything here cost about $2 through a discount marketplace.",
 "Limits: one run per cell outside the three-task chart; 3–6 agents and 25 turns each, so nothing here speaks to large build tasks; one of the eight tasks (lpack) carried no signal."
 ],

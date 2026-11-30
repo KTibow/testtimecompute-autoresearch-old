@@ -89,14 +89,17 @@ for task in sorted({r["task"] for r in rows}):
         b = max((r["raw"] for r in R), default=1) or 1
         for r in R:
             r["rel"] = r["raw"] / b; r["outcome_key"] = r["raw"]
-    ks = sorted(r["outcome_key"] for r in R)
-    for r in R:   # percentile rank with ties averaged
-        below = sum(k < r["outcome_key"] for k in ks); eq = sum(k == r["outcome_key"] for k in ks)
-        r["pct"] = (below + 0.5 * (eq - 1)) / max(1, len(ks) - 1) if len(ks) > 1 else 0.5
+    # one number per run where one is unavoidable: fit a normal distribution to the task's results and take the CDF
+    # (no ranks: a rank turns a 1% difference between bunched results into a large one)
+    late = lambda r: task in ARENA and r.get("arena_elo") is None and r["adapt"] in ("restart6", "restart12", "restart24")   # not yet in a tournament
+    xs = [r["outcome_key"] for r in R if not late(r)]; mu = sum(xs) / len(xs); sd = (sum((x - mu) ** 2 for x in xs) / max(1, len(xs) - 1)) ** 0.5 or 1.0
+    for r in R:
+        r["pct"] = 0.5 * (1 + math.erf((r["outcome_key"] - mu) / (sd * math.sqrt(2))))
 # arena runs that finished after the last tournament are not ranked yet: leave them out instead of counting them as last
 pending = [r for r in rows if r["task"] in ARENA and r.get("arena_elo") is None and r["adapt"] in ("restart6", "restart12", "restart24") and (ROOT / "results" / f"arena_{r['task']}.json").exists()]
 rows = [r for r in rows if r not in pending]
 for r in rows:
+    r["unit"] = r.get("arena_elo") if r["task"] in ARENA else r["raw"]     # the task's own unit: Elo for the games, the evaluator's score otherwise
     r["rubric"] = 0.5 * r["pct"] + 0.5 * r["judge"] if r["judge"] is not None else None
     r.pop("eval")
 

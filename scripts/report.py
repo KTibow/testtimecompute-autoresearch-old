@@ -17,7 +17,10 @@ if tj.exists():
     for r in json.loads(tj.read_text()):
         traj.setdefault(r["task"], []).append([None if x is None else round(x["score"], 3) for x in r["traj"]])
 ptask = {t: [dict(a=p["a"], n=p["n"], y=r3(p["y"]), lo=r3(p["lo"]), hi=r3(p["hi"]), x=r3(p["x"]), min=p["min"]) for p in v] for t, v in X.get("proto_task", {}).items()}
-DATA = dict(traj=traj, ptask=ptask, cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
+cells = [dict(m=c["model"], e=c["effort"], a=c["adapt"], t=c["task"], u=r3(c.get("unit")), x=r3(c["cost"]), j=r3(c["judge"]))
+         for c in S["cells"] if c.get("seed", 0) == 0 and c["model"] in ("deepseek-v4.1-flash", "glm-5.3") and c["effort"] in ("low", "high") and not c["adapt"].startswith("mix")
+         and c["adapt"] not in ("iso3", "iso3-relay", "iso3-lanes", "lanes3", "relay3x2", "pull3", "long6", "long12") and c.get("unit") is not None]
+DATA = dict(cells=cells, traj=traj, ptask=ptask, cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
 
 BODY = r"""<title>Test-Time Compute Frontier</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -71,8 +74,7 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 <header><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="lede" id="lede"></p></header>
 <section><h2 id="hA"></h2><div class="legend" id="lg"></div><div class="tri" id="pA"></div><p class="note" id="nA"></p></section>
 <section><h2 id="hT"></h2><div class="tri" id="pT"></div><p class="note" id="nT"></p></section>
-<section><div class="row"><h2 id="hB"></h2><div class="seg" id="eff" role="group" aria-label="Reasoning effort"></div></div><div class="fig"><svg id="cB" role="img" aria-label="Cost per task against score for each method, all eight tasks"></svg></div><p class="note" id="nB"></p></section>
-<section><h2 id="hC"></h2><div class="pair"><div class="fig"><h3>low effort</h3><svg id="cC1" role="img" aria-label="GLM-5.3 low effort"></svg></div><div class="fig"><h3>high effort</h3><svg id="cC2" role="img" aria-label="GLM-5.3 high effort"></svg></div></div><p class="note" id="nC"></p></section>
+<section><div class="row"><h2 id="hB"></h2><div class="seg" id="setting" role="group" aria-label="Model and effort"></div></div><div class="tri" id="pB"></div><p class="note" id="nB"></p></section>
 <section><h2 id="hD"></h2><ol class="find" id="find"></ol></section>
 <section style="gap:14px">
  <details><summary>Method and limits</summary><ul id="methods"></ul></details>
@@ -95,7 +97,7 @@ const nm = a => NAME[a] || a, fmt$ = v => v == null ? "–" : v >= 1 ? "$" + v.t
 const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 function hover(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", () => { tip.hidden = true; }); n.addEventListener("click", e => showTip(e, html)); }
-for (const k of ["kicker","title","lede","hA","nA","hT","nT","hB","nB","hC","nC","hD","links"]) $(k).innerHTML = F[k] || "";
+for (const k of ["kicker","title","lede","hA","nA","hT","nT","hB","nB","hD","links"]) $(k).innerHTML = F[k] || "";
 for (const [a, b] of F.find || []) { const li = document.createElement("li"); li.innerHTML = `<div>${a}</div><span>${b}</span>`; $("find").appendChild(li); }
 for (const b of F.methods || []) { const li = document.createElement("li"); li.innerHTML = b; $("methods").appendChild(li); }
 $("lg").innerHTML = Object.keys(FAM).map(f => `<span><i class="sw" style="background:${COL[f]}"></i>${FAM[f]}</span>`).join("");
@@ -124,7 +126,7 @@ function scatter(id, pts, o = {}) {
       const ok = cand.find(b => b[0] > L - 2 && b[2] < W - 2 && b[1] > T - 6 && !boxes.some(q => hit(b, q))) || cand[0];
       boxes.push(ok.slice(0, 4)); svg.appendChild(el("text", {x: ok[5], y: ok[1] + 11, "text-anchor": ok[4], class: key || p.a === "sub-orch" ? "b" : "lab"}, t)); }
     const h = el("circle", {cx: x, cy: y, r: 13, fill: "transparent"}); svg.appendChild(h);
-    hover(h, `<b>${nm(p.a)}</b><br>score ${p.y.toFixed(2)}${p.lo != null ? ` (${p.lo.toFixed(2)}–${p.hi.toFixed(2)})` : ""} · ${fmt$(p.x)} per task<br>outcome ${p.pct?.toFixed(2) ?? "–"}${p.judge != null ? " · judge " + p.judge.toFixed(2) : ""} · ${p.n} runs · ${p.min} min`); }
+    hover(h, `<b>${nm(p.a)}</b><br>${p.y.toFixed(o.dec ?? 2)}${p.lo != null ? ` (${p.lo.toFixed(2)}–${p.hi.toFixed(2)})` : ""} · ${fmt$(p.x)} per task<br>${p.n} run${p.n > 1 ? "s" : ""}${p.min !== "–" ? " · " + p.min + " min" : ""}`); }
 }
 const UNIT = {heilbronn: ["heilbronn", "smallest triangle, × random-search reference", .5, 1], logpress: ["logpress", "compression, × better than xz", .5, 1], apfree: ["apfree", "set size, × greedy reference", .1, 1]};
 const KEY = ["single", "restart3", "restart6", "restart12", "sub-orch", "iso3"];
@@ -141,18 +143,27 @@ for (const t of Object.keys(UNIT)) { const R = D.traj[t] || []; if (!R.length) c
   svg.appendChild(el("text", {x: (L + W - Rr) / 2, y: H - 2, "text-anchor": "middle"}, "session"));
   R.forEach((r, k) => { const pts = r.map((v, i) => v == null ? null : [X(i + 1), Y(v), v, i + 1]).filter(Boolean); svg.appendChild(el("polyline", {points: pts.map(p => p[0] + "," + p[1]).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-opacity": .85}));
     pts.forEach(p => { const c = el("circle", {cx: p[0], cy: p[1], r: 3, fill: "var(--s-single)", stroke: "var(--low)", "stroke-width": 1.5}); svg.appendChild(c); hover(c, `run ${k + 1}, after session ${p[3]}<br>hidden score ${p[2].toFixed(2)}`); }); }); }
-let effort = "high";
-const pick = (m, e) => D.cfg.filter(c => c.m === m && c.e === e && !c.a.startsWith("mix"));
-function drawB() { scatter("cB", pick("deepseek-v4.1-flash", effort)); }
-for (const e of ["high", "low"]) { const b = document.createElement("button"); b.textContent = e + " effort"; b.id = "e-" + e; b.setAttribute("aria-pressed", e === effort); b.onclick = () => { effort = e; document.querySelectorAll("#eff button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawB(); }; $("eff").appendChild(b); }
+/* all eight tasks in their own units + the judge, one run per dot; setting switch */
+const TU = {lpack: "packed value / area", berth: "× better than greedy", polyharvest: "tournament Elo", alqblitz: "tournament Elo", apfree: "× greedy reference", heilbronn: "× random-search reference", zarank: "× greedy reference", logpress: "× better than xz"};
+const SETTINGS = [["deepseek-v4.1-flash", "high", "DeepSeek high"], ["deepseek-v4.1-flash", "low", "DeepSeek low"], ["glm-5.3", "high", "GLM-5.3 high"], ["glm-5.3", "low", "GLM-5.3 low"]];
+let setting = 0;
+function nice(lo, hi) { const span = (hi - lo) || 1, raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw); return [st, Math.floor((lo - span * .08) / st) * st, Math.ceil((hi + span * .08) / st) * st, st >= 1 ? 0 : st >= .1 ? 1 : st >= .01 ? 2 : 3]; }
+function drawB() {
+  const host = $("pB"); host.innerHTML = ""; const [m, e] = SETTINGS[setting], C = D.cells.filter(c => c.m === m && c.e === e);
+  const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t).map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"}))]);
+  const by = {}; for (const c of C) if (c.j != null) (by[c.a] ||= []).push(c);
+  panels.push(["judge", "blind judge, mean of 8 tasks (0–1)", Object.entries(by).filter(([a, v]) => v.length >= 6).map(([a, v]) => ({a, x: v.reduce((s, c) => s + c.x, 0) / v.length, y: v.reduce((s, c) => s + c.j, 0) / v.length, n: v.length, min: "–"}))]);
+  for (const [t, unit, P] of panels) { if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${t} <span class="note" style="font-weight:400">· ${unit}</span></h3><svg id="pB-${t}" role="img" aria-label="${t}: cost against result"></svg>`; host.appendChild(d);
+    const ys = P.map(p => p.y).sort((a, b) => a - b), q = ys[Math.floor(ys.length * .1)], [st, lo, hi, dec] = nice(Math.min(q, ys[Math.floor(ys.length / 2)]), ys[ys.length - 1]);
+    scatter("pB-" + t, P.map(p => ({...p, y: Math.max(lo, p.y)})), {small: true, short: true, W: 320, H: 250, label: ["single", "restart6", "restart12", "sub-orch"], step: st, dec, y0: lo, y1: hi}); }
+}
+SETTINGS.forEach((x, i) => { const b = document.createElement("button"); b.textContent = x[2]; b.id = "set-" + i; b.setAttribute("aria-pressed", i === setting); b.onclick = () => { setting = i; document.querySelectorAll("#setting button").forEach(y => y.setAttribute("aria-pressed", y === b)); drawB(); }; $("setting").appendChild(b); });
 drawB();
-const g = [pick("glm-5.3", "low"), pick("glm-5.3", "high")], gy = g.flat().map(p => p.y), gy0 = Math.floor((Math.min(...gy) - .02) * 10) / 10, gy1 = Math.ceil((Math.max(...gy) + .02) * 10) / 10;
-scatter("cC1", g[0], {small: true, W: 420, H: 300, y0: gy0, y1: gy1, label: ["single", "sub-orch", "swarm6", "restart3"]}); scatter("cC2", g[1], {small: true, W: 420, H: 300, y0: gy0, y1: gy1, label: ["single", "sub-orch", "swarm6", "restart3"]});
 const order = ["restart3","plan-s","plan-l","plan-tool","sub-avail","sub-enc","sub-orch","swarm3-notalk","swarm3","swarm6"].filter(a => D.effects[a]);
 $("heat").innerHTML = `<tr><th class="l">method</th>` + D.tasks.map(x => `<th>${x}</th>`).join("") + `<th>all</th></tr>` + order.map(a => { const e = D.effects[a]; return `<tr><td class="l">${nm(a)}</td>` + D.tasks.map(x => { const v = e.by_task[x]; if (v == null) return "<td>–</td>";
   return `<td style="background:color-mix(in srgb, var(${v >= 0 ? "--pos" : "--neg"}) ${Math.round(Math.min(.6, Math.abs(v) * 1.3) * 100)}%, transparent)">${sg(v)}</td>`; }).join("") + `<td><b>${sg(e.pct)}</b></td></tr>`; }).join("");
-$("all").innerHTML = `<tr><th class="l">model</th><th class="l">effort</th><th class="l">method</th><th>score</th><th>outcome</th><th>judge</th><th>Elo</th><th>cost</th><th>no cache</th><th>paid</th><th>turns</th><th>min</th><th>runs</th></tr>` +
-  [...D.cfg].sort((a, b) => b.y - a.y).map(c => `<tr><td class="l">${c.m}</td><td class="l">${c.e}</td><td class="l">${nm(c.a)}</td><td>${c.y.toFixed(2)}</td><td>${c.pct.toFixed(2)}</td><td>${c.judge?.toFixed(2) ?? "–"}</td><td>${c.elo}</td><td>${fmt$(c.x)}</td><td>${fmt$(c.nocache)}</td><td>${fmt$(c.disc)}</td><td>${c.turns ?? "–"}</td><td>${c.min ?? "–"}</td><td>${c.n}</td></tr>`).join("");
+$("all").innerHTML = `<tr><th class="l">model</th><th class="l">effort</th><th class="l">method</th><th>outcome (normal fit)</th><th>judge</th><th>Elo</th><th>cost</th><th>no cache</th><th>paid</th><th>turns</th><th>min</th><th>runs</th></tr>` +
+  [...D.cfg].sort((a, b) => b.pct - a.pct).map(c => `<tr><td class="l">${c.m}</td><td class="l">${c.e}</td><td class="l">${nm(c.a)}</td><td>${c.pct.toFixed(2)}</td><td>${c.judge?.toFixed(2) ?? "–"}</td><td>${c.elo}</td><td>${fmt$(c.x)}</td><td>${fmt$(c.nocache)}</td><td>${fmt$(c.disc)}</td><td>${c.turns ?? "–"}</td><td>${c.min ?? "–"}</td><td>${c.n}</td></tr>`).join("");
 </script>
 """
 body = BODY.replace("__DATA__", json.dumps(DATA))

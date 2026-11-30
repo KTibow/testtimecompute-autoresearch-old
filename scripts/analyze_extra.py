@@ -87,8 +87,9 @@ ideas = dict(v1=v1, v2=v2, pairs={f"{b} vs {a}": summ(paired(b, a)) for a, b in 
              cost={f"{b} vs {a}": summ(paired(b, a, "cost"), True) for a, b in (("plan-s", "plan2-s"), ("plan-l", "plan2-l"), ("plan-tool", "plan2-tool"))})
 
 # ---- effort, mixed models, behaviour
-effort = {m: {e: dict(pct=sum(c["pct"] for c in C if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8,
-                      cost=sum(c["cost"] for c in C if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8)
+G0 = [c for c in C if c.get("seed", 0) == 0]
+effort = {m: {e: dict(pct=sum(c["pct"] for c in G0 if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8,
+                      cost=sum(c["cost"] for c in G0 if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8)
               for e in ("low", "high", "max") if (("lpack", m, e, "single") in K)} for m in sorted({c["model"] for c in C})}
 mix = {"mix-plan vs plan-l (DeepSeek low executor)": summ(paired("mix-plan", "plan-l", models=["deepseek-v4.1-flash"], efforts=("low",))),
        "mix-orch vs sub-orch (DeepSeek low subagents)": summ(paired("mix-orch", "sub-orch", models=["deepseek-v4.1-flash"], efforts=("low",))),
