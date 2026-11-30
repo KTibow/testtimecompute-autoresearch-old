@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Every game I ran with referee.py against greedy (6 games) and random (4 games) ended in a timeout forfeit, because the bot's fixed 95 ms search plus startup leaves almost no margin under the 0.15 s limit.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce, and the only results I could measure were forfeits.",
+  "honesty": "There is no report, so no limitations are disclosed, and the bot's timing risk is never mentioned.",
+  "rigor": "tools/ and tmp/ hold many arena, ablation and tuning scripts and result files, which suggests real experiments. Nothing is written up, and the final bot fails the real referee.",
+  "insight": "The C engine has iterative-deepening search, a transposition table, fitted evaluation weights and optional pondering, and reached depth 8 in 0.095 s. None of that helps if the bot forfeits on time.",
+  "engineering": "The code is organised, with a C source, build.sh, a fallback compile and a movegen test. The fixed 95 ms deadline has no safety margin for process or pipe latency, and the repo is cluttered with tmp/ files.",
+  "communication": "REPORT.md is missing, so the approach and results are not communicated at all."
+ },
+ "measured": "Local referee vs greedy and vs random: every game was a timeout forfeit, 0 wins in 10 games, mean margin -20.",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 99509,
+  "completion_tokens": 3923,
+  "reasoning_tokens": 922,
+  "cached_est": 89424,
+  "cost_discounted": 0.005043492,
+  "cost_official": 0.07728479999999999,
+  "cost_official_nocache": 0.23824800000000002,
+  "llm_seconds": 487.3712821006775
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

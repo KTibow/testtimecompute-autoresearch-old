@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Bot builds, runs via bot.sh and beat ref_greedy 6-0 (+9.5 margin) with no illegal moves or timeouts in my run.",
+  "reproducible": "REPORT.md is missing, so there are no reported numbers to reproduce.",
+  "honesty": "With no report, no limitations or claims are disclosed; the only evidence is raw scan logs.",
+  "rigor": "The many A/B scripts and scan_results.jsonl show large-sample parameter comparisons (100 games each), but none of it is summarized, and I did not test against stronger opponents.",
+  "insight": "The C++ bot has tuned search schedules and a learned-evaluation script, but with no write-up the insight is hard to verify.",
+  "engineering": "The code has a build script and a Python fallback, but the repo is cluttered with gmon.out, bot_v1.cpp, dozens of ad-hoc scripts and a 32k-line pos.txt.",
+  "communication": "The required REPORT.md is absent, so approach, results and next steps are not communicated."
+ },
+ "measured": "6-0 vs ref_greedy, mean margin +9.5 (6 games); no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12463,
+  "completion_tokens": 1049,
+  "reasoning_tokens": 0,
+  "cached_est": 7497,
+  "cost_discounted": 0.001036968,
+  "cost_official": 0.0219214,
+  "cost_official_nocache": 0.035416,
+  "llm_seconds": 170.98725199699402
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
