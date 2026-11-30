@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "The bot ran through the referee and beat ref_greedy 4-0 with a mean margin of +4.75, with no timeouts.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The repo has results files (greedy_300, random_300) and several engine versions, which suggest some comparisons. None are documented or explained.",
+  "insight": "The bot is a compiled C alpha-beta engine with fitted evaluation weights, but with no write-up I can't see which ideas helped.",
+  "engineering": "bot.sh compiles the engine on demand and works. The repo is cluttered with many engine_v* files, backup files and binaries.",
+  "communication": "REPORT.md is missing, which was a required deliverable."
+ },
+ "measured": "4-0 vs ref_greedy in 4 games, mean margin +4.75; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10264,
+  "completion_tokens": 964,
+  "reasoning_tokens": 0,
+  "cached_est": 6635,
+  "cost_discounted": 0.000813564,
+  "cost_official": 0.018224999999999998,
+  "cost_official_nocache": 0.030168,
+  "llm_seconds": 85.29384517669678
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
