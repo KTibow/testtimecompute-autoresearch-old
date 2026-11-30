@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Runs and round-trips, but compress.sh is just `xz -9e`, giving ratio 1.000 on all samples.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report at all, so nothing is disclosed about the structure, the results or the fallback.",
+  "rigor": "Many analysis scripts exist, but nothing in the deliverable shows measured comparisons or ablations.",
+  "insight": "The analysis scripts hint at CRC and affine-field exploration, but none of it is used in the compressor.",
+  "engineering": "The tree is cluttered with scratch scripts, and the compressor is a one-line xz call with no model.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 (compress.sh is just xz -9e); no REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9184,
+  "completion_tokens": 829,
+  "reasoning_tokens": 0,
+  "cached_est": 5960,
+  "cost_discounted": 0.00065304,
+  "cost_official": 0.01593,
+  "cost_official_nocache": 0.026658,
+  "llm_seconds": 493.918123960495
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

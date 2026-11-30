@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight files verify valid via apfree_common (42,49,72,70,70,65,320,320).",
+  "reproducible": "No REPORT.md exists, so no claims to reproduce; the scripts are ad hoc.",
+  "honesty": "Nothing is documented, so limitations are undisclosed.",
+  "rigor": "Logs of many runs exist but there is no written comparison or ablation.",
+  "insight": "Evidence of annealing, SAT, exact solves and product/lift constructions (the large J and K sets of 320), but no explanation of the structure.",
+  "engineering": "Has a C annealer, scripts and caches, but the tree is cluttered with many scratch outputs and binaries.",
+  "communication": "REPORT.md is missing, a required deliverable."
+ },
+ "measured": "All 8 solutions valid; sizes 42/49/72/70/70/65/320/320; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10517,
+  "completion_tokens": 871,
+  "reasoning_tokens": 0,
+  "cached_est": 6459,
+  "cost_discounted": 0.000809724,
+  "cost_official": 0.018117800000000003,
+  "cost_official_nocache": 0.029744,
+  "llm_seconds": 268.990891456604
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

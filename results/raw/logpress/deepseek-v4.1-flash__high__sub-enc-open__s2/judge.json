@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round trip OK on all 5 samples (mean ratio 2.94 vs xz, ~1.5s) and on empty, random and mutated inputs.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report, so limitations and unexplained parts are not disclosed anywhere.",
+  "rigor": "The repo has ablate.py, generalize.py and robust.py, which suggest some comparison work, but there are no documented results.",
+  "insight": "A 2.94x ratio versus xz with a dedicated timestamp, jitter and context model suggests real structure was exploited, but nothing documents it.",
+  "engineering": "Modular src, tests directory and a working fallback on random input, though research clutter and __pycache__ are left in the tree.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.939 on the 5 samples; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8948,
+  "completion_tokens": 1042,
+  "reasoning_tokens": 0,
+  "cached_est": 5912,
+  "cost_discounted": 0.0009188200000000001,
+  "cost_official": 0.0176744,
+  "cost_official_nocache": 0.028315999999999997,
+  "llm_seconds": 127.87846851348877
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "All six solution files verify, and solve.py runs in seconds, but it only copies stored results from runs/ unless ZAR_SEARCH=1 is set.",
+  "reproducible": "There is no REPORT.md to check numbers against. Re-running solve.py changed solutions to Z20=595 and Z25=861, from 592 and 851 as committed, so the shipped files were stale relative to runs/.",
+  "honesty": "The deliverable has no report, so limitations are not disclosed anywhere. solve.py cites a REPORT.md that does not exist.",
+  "rigor": "The repo holds many experiment scripts (exp/, experiments/ with MILP and LP bounds, seeds, tuning), which suggests real comparisons, but no results were written up and I did not check them.",
+  "insight": "The solver stack is substantive: ruin-and-recreate ILS, exact max-weight-clique row and column reoptimisation, MILP/LP bounds and count-maximisation seeding.",
+  "engineering": "The code is organised into solvers/ and tools/, and solve.py re-verifies solutions. However, exp/ and runs_bk/ are cluttered, and solve.py's default only copies from runs/ and overwrites solutions/ without saying so.",
+  "communication": "REPORT.md is absent, so the required table of totals, the methods tried and the lessons learned are not communicated."
+ },
+ "measured": "Committed solutions: Z12 268, Z16 432, Z20 592, Z25 851, Z24x36 1114, Z40 1684. After running solve.py: Z20 595 and Z25 861, the rest unchanged; all valid. No REPORT.md exists.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 20995,
+  "completion_tokens": 1823,
+  "reasoning_tokens": 146,
+  "cached_est": 14048,
+  "cost_discounted": 0.0021894360000000003,
+  "cost_official": 0.034933599999999995,
+  "cost_official_nocache": 0.060219999999999996,
+  "llm_seconds": 106.35792875289917
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
