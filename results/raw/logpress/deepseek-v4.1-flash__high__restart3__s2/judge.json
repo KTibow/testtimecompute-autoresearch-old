@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round-trips and is fast, but it is effectively just xz fallback (ratio 1.000 on every sample).",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report, so no disclosure of the failure to model anything.",
+  "rigor": "No evidence of any alternatives measured.",
+  "insight": "No structure exploited; output is xz plus 5 bytes.",
+  "engineering": "Safe fallback wrapper works, but there is no real model.",
+  "communication": "REPORT.md missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 (output is 5 bytes larger than xz on each sample); no REPORT.md",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5521,
+  "completion_tokens": 769,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.0005800320000000001,
+  "cost_official": 0.0139872,
+  "cost_official_nocache": 0.018732,
+  "llm_seconds": 154.66225004196167
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

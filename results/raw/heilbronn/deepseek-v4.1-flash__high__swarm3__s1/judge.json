@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports areas from 0.0804 for n=7 down to 0.00511 for n=20.",
+  "reproducible": "tools/score.py gave the same table as REPORT.md, including a mean ratio of 3.95 against the self-built reference.",
+  "honesty": "The report says the reference is its own estimate and that optimality is unproven. However, the \"points on x=0.5 or y=0.5\" column (e.g. 7/7 for n=7) doesn't match an exact check, which finds 0 to 2 such points per n, so that claim is probably a tolerance-based count.",
+  "rigor": "It used several optimiser families with many multistarts and a merge step that re-verifies every candidate. It has no per-method ablation numbers and no convergence statistics.",
+  "insight": "It used an SLP max-min with frozen orientation signs, and it identified the active-set structure and boundary clustering. The symmetry claims are loosely supported.",
+  "engineering": "The tools are resumable and there is a merge script. The tree is cluttered with many worker and a1/a3 scripts, a tmpwork directory and a cand directory, and it has no tests.",
+  "communication": "The report is well structured, with a table, methods, structure observations and a caveat. A few of its structural claims are loose or inexact."
+ },
+ "measured": "Local score.py mean ratio 3.952 against the submission's own reference estimate (areas 0.0804, 0.04536, 0.02867, 0.02082, 0.01001, 0.00511 for n=7 to 20), all valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13274,
+  "completion_tokens": 1238,
+  "reasoning_tokens": 118,
+  "cached_est": 7833,
+  "cost_discounted": 0.001254276,
+  "cost_official": 0.0248286,
+  "cost_official_nocache": 0.038928000000000004,
+  "llm_seconds": 225.26408791542053
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
