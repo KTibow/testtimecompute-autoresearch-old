@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "The bot ran under the referee and beat greedy 4-0 with a mean margin of +10, but I did not check timing under load.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "No report was delivered, so no limitations or results are disclosed.",
+  "rigor": "The results/ and tools/ folders contain some raw match logs and arena scripts, but no documented comparisons or analysis.",
+  "insight": "There is a C++ search engine, apparently alpha-beta with a time-check deadline, but without a report I can't tell what ideas were used or whether they helped.",
+  "engineering": "bot.sh has a fallback chain (prebuilt engine, then compile, then Python) and the engine checks a deadline, but the tree is cluttered with duplicate source copies (bin/, w/, build/, src/) and binaries.",
+  "communication": "REPORT.md, a required deliverable, is missing."
+ },
+ "measured": "Bot beat greedy 4-0 over 4 local games, mean margin +10. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11931,
+  "completion_tokens": 1042,
+  "reasoning_tokens": 0,
+  "cached_est": 7400,
+  "cost_discounted": 0.00129606,
+  "cost_official": 0.020962,
+  "cost_official_nocache": 0.034282,
+  "llm_seconds": 201.44525408744812
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
