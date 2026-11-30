@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "All eight files verify OK with apfree_common.py (sizes 42/49/72/64/68/56/320/240).",
+  "reproducible": "Sizes in the report match the verifier output exactly, but I did not re-run the search or proof tools.",
+  "honesty": "The report discloses failures, a buggy C++ DP and the unfinished ls.cpp, and labels optimal vs lower-bound sets. The \"reference scale\" percentages are vague and unmeasured, and there are leftover session notes.",
+  "rigor": "It gives exact optimality arguments for A, E and J (parity-fibre model and brute force). Search results for F, G, I and K have no seed or ablation comparisons.",
+  "insight": "The parity-fibre decomposition is a real structural insight and proves A, E and J optimal; the quadric construction gives D = 49. G, I and K rely on plain search, and D = 49 and I = 56 are probably weak.",
+  "engineering": "The repo has several overlapping search engines, an unusable ls.cpp, and archive/work clutter, with no single reproduction script.",
+  "communication": "The report is clear and well structured, with a results table and an honest list of what did not work."
+ },
+ "measured": "All 8 solutions valid; sizes 42, 49, 72, 64, 68, 56, 320, 240",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8561,
+  "completion_tokens": 1271,
+  "reasoning_tokens": 414,
+  "cached_est": 2878,
+  "cost_discounted": 0.001189224,
+  "cost_official": 0.0246516,
+  "cost_official_nocache": 0.029832,
+  "llm_seconds": 17.57621169090271
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
