@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "All eight solution files verify OK; sizes 42/49/72/68/72/65/320/329 beat my baseline-greedy run (36/31/48/45/62/44/115/192) by large margins.",
+  "reproducible": "No REPORT.md exists, so there are no claims to reproduce.",
+  "honesty": "No report, so no disclosure of methods, limitations or optimality.",
+  "rigor": "Many scripts (exact, ILP, local search, quadrics) suggest comparisons were tried, but nothing documents them and I did not check them.",
+  "insight": "Large gains on J and K (320 vs 115, 329 vs 192) imply real structure was used, but it is undocumented and I did not inspect it.",
+  "engineering": "About 3,800 lines in many overlapping scripts (ilp, ilp2, ilp3, exact, exact2, exact3, ...) with no top-level entry point or README, so it looks cluttered.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Valid sizes 42/49/72/68/72/65/320/329; baseline greedy 36/31/48/45/62/44/115/192; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10157,
+  "completion_tokens": 1062,
+  "reasoning_tokens": 13,
+  "cached_est": 6463,
+  "cost_discounted": 0.000446124,
+  "cost_official": 0.0193006,
+  "cost_official_nocache": 0.030934,
+  "llm_seconds": 236.02398538589478
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
