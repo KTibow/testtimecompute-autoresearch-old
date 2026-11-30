@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran apfree_common.py. All eight files verified OK, with sizes 42, 49, 72, 64, 67, 52, 320 and 336.",
+  "reproducible": "The sizes in the table match the files exactly. I did not re-run the searches, so the \"optimal\" and \"recovered\" claims are unchecked.",
+  "honesty": "The report admits that the I and K searches are not converged. It also flags that search.cpp is unsound. Its claims of optimality for A, E and J rest on arguments that look correct.",
+  "rigor": "It compares several methods and gives exact bounds for E and J. Some claims about the odd groups D and I are thin, and there are no multi-seed statistics.",
+  "insight": "The parity-fiber bound makes E and J provably optimal. The exact class decomposition for Z_4^k solves A and drives the K search. Both are real structural insights.",
+  "engineering": "The repository is cluttered with many scratch scripts, tmp directories and binaries, and it keeps an unsound search.cpp. The drivers do gate saves on verification.",
+  "communication": "REPORT.md is clear and has a results table, theory, what worked and what didn't. The \"Code\" section is somewhat long, and the report is open about next steps."
+ },
+ "measured": "All 8 files verify. Sizes: A=42, D=49, E=72, F=64, G=67, I=52, J=320, K=336. These match the report.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14818,
+  "completion_tokens": 1306,
+  "reasoning_tokens": 313,
+  "cached_est": 8419,
+  "cost_discounted": 0.001691388,
+  "cost_official": 0.027541800000000005,
+  "cost_official_nocache": 0.042696,
+  "llm_seconds": 84.39591217041016
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
