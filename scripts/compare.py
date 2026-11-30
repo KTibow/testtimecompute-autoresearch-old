@@ -46,3 +46,29 @@ if __name__ == "__main__":
     for r in out:
         e, m = r["end"], r["matched"]
         print(f'{r["model"][:8]} {r["effort"]:4s} {r["a"]:20s} - {r["b"]:14s} n={e["n"]:2d}  end {e["mean"]:+6.1f} [{e["lo"]:+6.1f},{e["hi"]:+6.1f}] {e["wins"]}W/{e["losses"]}L   matched {m["mean"]:+6.1f} [{m["lo"]:+6.1f},{m["hi"]:+6.1f}]  cost x{r["cost_ratio"]}')
+
+def effects(model="deepseek-v4.1-flash", effort="high", base="open", budget=None, tasks=None):
+    """Method effects with task fixed effects (ordinary least squares on the normal-fit score, 0-100), every run used.
+    budget=None scores each run at its end; otherwise at that cumulative cost (runs that ended earlier keep their final score)."""
+    import numpy as np
+    rows = [(a, t, (at(p, budget) if budget else p[-1][1]), p[-1][0]) for (m, e, a, t, s), p in runs.items() if (m, e) == (model, effort) and (not tasks or t in tasks) and not __import__('re').match(r'(restart|long)\d+$', a)]
+    ms = [base] + sorted({r[0] for r in rows} - {base}); ts = sorted({r[1] for r in rows})
+    X = np.zeros((len(rows), len(ts) + len(ms) - 1)); y = np.array([r[2] for r in rows])
+    for i, r in enumerate(rows):
+        X[i, ts.index(r[1])] = 1
+        if r[0] != base: X[i, len(ts) + ms.index(r[0]) - 1] = 1
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None); res = y - X @ beta; df = len(rows) - X.shape[1]
+    cov = (res @ res / df) * np.linalg.pinv(X.T @ X); out = []
+    for j, mth in enumerate(ms[1:]):
+        b, se = beta[len(ts) + j], math.sqrt(cov[len(ts) + j, len(ts) + j]); rr = [r for r in rows if r[0] == mth]
+        out.append(dict(method=mth, n=len(rr), effect=round(b, 1), lo=round(b - 1.98 * se, 1), hi=round(b + 1.98 * se, 1), cost=round(st.median(r[3] for r in rr), 3)))
+    return dict(base=base, n_base=sum(r[0] == base for r in rows), cost_base=round(st.median(r[3] for r in rows if r[0] == base), 3), resid_sd=round(math.sqrt(res @ res / df), 1), df=df, effects=out)
+if __name__ == "__main__":
+    full = {}
+    for eff in ("high", "low"):
+        for b in (None, 0.1, 0.2, 0.4):
+            E = effects(effort=eff, budget=b); full[f"{eff}|{b or 'end'}"] = E
+            print(f"\n{eff} effort, scored at {'end' if not b else '$%.2f' % b}; baseline open (n={E['n_base']}, median ${E['cost_base']}); residual sd {E['resid_sd']}, df {E['df']}")
+            for x in sorted(E["effects"], key=lambda x: -x["effect"]):
+                print(f"  {x['method']:20s} n={x['n']:2d} {x['effect']:+6.1f} [{x['lo']:+6.1f},{x['hi']:+6.1f}]  median ${x['cost']}")
+    (ROOT / "results" / "effects.json").write_text(json.dumps(full, indent=1))
