@@ -167,39 +167,73 @@ if RC.exists():
     NORM = S["task_norm"]
     ns = lambda t, u: 0.5 * (1 + math.erf((u - NORM[t][0]) / (NORM[t][1] * math.sqrt(2))))
     kind_of = lambda r: r.get("kind") or "restart"
+    T95 = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36}
     def curve(model, effort, tasks, seeds=None, kind="restart"):
-        R = [r for r in runs if kind_of(r) == kind and r["model"] == model and r["effort"] == effort and r["task"] in tasks and (seeds is None or r["seed"] in seeds)]
+        """One method sampled along its length. Prefers the homogeneous exactly-snapshotted runs (relay / open) and falls back to the
+        older run types. A run that stopped by itself keeps its final state for later steps; a run cut off by the wall clock drops out."""
+        R = [r for r in runs if kind_of(r) == kind and r["model"] == model and r["effort"] == effort and r["task"] in tasks and (seeds is None or r["seed"] in seeds) and r["points"]]
+        pref = "relay" if kind == "restart" else "open"
+        if any(r.get("adapt") == pref for r in R):
+            R = [r for r in R if r.get("adapt") == pref]
+        STEPS = list(range(1, 25)) if kind == "restart" else list(range(10, 341, 10))
+        def at(r, i):
+            P = r["points"]
+            if kind != "restart":                                       # final point of a session sits at its own turn count
+                P = [dict(p, session=(p["session"] if p["session"] % 10 == 0 else (p["session"] // 10 + 1) * 10)) for p in P]
+            hit = [p for p in P if p["session"] == i]
+            if hit:
+                return hit[-1]
+            last = P[-1]
+            if i > last["session"] and r.get("stop") in ("done", "no_tool_calls") and kind != "restart":
+                return last                                             # the agent had finished: its result and cost stand
+            return None
         per_task, overall = {}, []
-        STEPS = range(1, 25) if kind == "restart" else range(10, 341, 10)     # sessions, or turns of one continuous session
         for t in tasks:
             pts = []
             for i in STEPS:
-                P = [p for r in R if r["task"] == t for p in r["points"] if p["session"] == i]
+                P = [x for x in (at(r, i) for r in R if r["task"] == t) if x]
                 if P:
-                    pts.append(dict(s=i, n=len(P), x=sum(p["cost"] for p in P) / len(P), y=sum(p["unit"] for p in P) / len(P), ny=sum(ns(t, p["unit"]) for p in P) / len(P), min=sum(p["minutes"] for p in P) / len(P)))
+                    ys = [p["unit"] for p in P]
+                    pts.append(dict(s=i, n=len(P), x=sum(p["cost"] for p in P) / len(P), y=sum(ys) / len(ys), lo=min(ys), hi=max(ys), ny=sum(ns(t, p["unit"]) for p in P) / len(P),
+                                    min=sum(p["minutes"] for p in P) / len(P), turns=sum(p.get("turns", 0) for p in P) / len(P)))
             per_task[t] = pts
+        seedset = sorted({r["seed"] for r in R})
         for i in STEPS:
             P = [next((p for p in per_task[t] if p["s"] == i), None) for t in tasks]
-            if all(P):
-                overall.append(dict(s=i, n=sum(p["n"] for p in P), x=sum(p["x"] for p in P) / len(P), y=sum(p["ny"] for p in P) / len(P), min=sum(p["min"] for p in P) / len(P)))
-        return dict(per_task=per_task, overall=overall)
+            if not all(P):
+                continue
+            o = dict(s=i, n=sum(p["n"] for p in P), x=sum(p["x"] for p in P) / len(P), y=sum(p["ny"] for p in P) / len(P), min=sum(p["min"] for p in P) / len(P), turns=sum(p["turns"] for p in P) / len(P))
+            reps = []                                                   # one replicate per seed: mean over tasks of that seed's normal-fit score
+            for sd in seedset:
+                v = [ns(r["task"], x["unit"]) for r in R if r["seed"] == sd for x in [at(r, i)] if x]
+                if len(v) == len(tasks):
+                    reps.append(sum(v) / len(v))
+            if len(reps) >= 3:
+                m = sum(reps) / len(reps); se = st.stdev(reps) / math.sqrt(len(reps)); tt = T95.get(len(reps), 2.3)
+                o.update(lo=m - tt * se, hi=m + tt * se, reps=len(reps))
+            overall.append(o)
+        return dict(per_task=per_task, overall=overall, runs=len(R), source=sorted({r.get("adapt") or "restartN" for r in R}))
+    rated = [t for t in ("polyharvest", "alqblitz") if any(r["task"] == t for r in runs)]
     NONGAME = ["lpack", "berth", "apfree", "heilbronn", "zarank", "logpress"]
+    ALLT = NONGAME + rated if len(rated) == 2 else NONGAME
     for m in MAIN:
         for e in ("low", "high"):
-            curves[f"{m}|{e}"] = curve(m, e, NONGAME, seeds={0})
-            curves[f"{m}|{e}|session"] = curve(m, e, NONGAME, seeds={0}, kind="session")
+            for kind, suffix in (("restart", ""), ("session", "|session")):
+                c8 = curve(m, e, ALLT, seeds={0}, kind=kind)
+                curves[f"{m}|{e}{suffix}"] = c8 if c8["overall"] else curve(m, e, NONGAME, seeds={0}, kind=kind)
     curves["proto"] = curve(DS[0], "high", H)
     curves["proto|session"] = curve(DS[0], "high", H, kind="session")
+    curves["tasks"] = ALLT
     # method dots on the same task set and the same score (outcome only), for the unified chart
     dots = {}
     for m in MAIN:
         for e in ("low", "high"):
             lst = []
             for ad in sorted({c["adapt"] for c in C}):
-                if ad.startswith(("restart", "long", "mix", "iso", "lanes", "relay", "pull")):
+                if ad.startswith(("restart", "long", "mix", "iso", "lanes", "relay", "pull", "open", "single")):
                     continue
-                R = [K[(t, m, e, ad)] for t in NONGAME if (t, m, e, ad) in K]
-                if len(R) == len(NONGAME):
+                R = [K[(t, m, e, ad)] for t in ALLT if (t, m, e, ad) in K]
+                if len(R) == len(ALLT):
                     lst.append(dict(a=ad, n=len(R), x=sum(c["cost"] for c in R) / len(R), y=sum(c["pct"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
             dots[f"{m}|{e}"] = lst
     curves["dots"] = dots

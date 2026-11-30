@@ -115,6 +115,8 @@ function scatter(id, pts, o = {}) {
   for (let t = Math.ceil(y0 / st - 1e-9) * st; t <= y1 + 1e-9; t += st) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(o.dec ?? 1))); }
   if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, o.ylabel || "cost per task at list price"));
   const cv = (o.curve || []).filter(c => Math.log10(c.x) >= x0 - 1e-9), MARK = [1, 3, 6, 12, 24];
+  for (const [C, op] of [[cv, .13], [(o.curve2 || []).filter(c => Math.log10(c.x) >= x0 - 1e-9), .09]]) { const Bd = C.filter(c => c.lo != null && c.hi != null && c.n > 1);
+    if (Bd.length > 1) svg.appendChild(el("polygon", {points: Bd.map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.hi)))}`).concat(Bd.slice().reverse().map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.lo)))}`)).join(" "), fill: "var(--s-single)", "fill-opacity": op, stroke: "none"})); }
   if (cv.length > 1) { svg.appendChild(el("polyline", {points: cv.map(c => `${X(c.x)},${Y(Math.max(y0, Math.min(y1, c.y)))}`).join(" "), fill: "none", stroke: "var(--s-single)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
     for (const c of cv) { const big = MARK.includes(c.s), d = el("circle", {cx: X(c.x), cy: Y(Math.max(y0, Math.min(y1, c.y))), r: big ? 5 : 2.6, fill: big ? "var(--low)" : "var(--s-single)", stroke: "var(--s-single)", "stroke-width": big ? 2.5 : 0}); svg.appendChild(d);
       if (big && (!o.small || [3, 6, 12].includes(c.s))) svg.appendChild(el("text", {x: X(c.x) + 8, y: Y(Math.max(y0, Math.min(y1, c.y))) + 15, class: "b"}, c.s === 1 ? "1 session" : "×" + c.s));
