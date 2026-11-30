@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Builds cleanly and plays legal games with 0 forfeits against greedy and the sparr proxy, with robust build/launch fallbacks.",
+  "reproducible": "Win rates and margins reproduce (greedy +12.8 vs report +10.8; sparr-b all wins), but my max reply was 148 ms versus the report's claimed 107 ms.",
+  "honesty": "Honestly reports failed regression tuning and the circularity of the self-play proxy; the 107 ms worst-case claim looks optimistic, as I saw 148 ms.",
+  "rigor": "Matched-pair, colour-swapped, same-node-budget ablations with noise estimates, plus move-generator checks against game.py; the opponent is a self-written proxy for the hidden bots.",
+  "insight": "Found the TT index bug (low bits ignored O's pieces), which gave about 2 plies of depth, and built a bitboard alpha-beta with quiescence, null-move and LMR.",
+  "engineering": "Organised C engine with adaptive time control and a fallback, but replies reach 148 ms, so the safety margin against the 150 ms limit is thin.",
+  "communication": "REPORT.md is structured, with tables, a what-I-tried section and remaining risks; it is somewhat long."
+ },
+ "measured": "Rebuilt via build.sh; 6-0-0 vs greedy (mean margin +12.8); 6-0-0 vs the report's sparr-b proxy (+6.5); 0 forfeits; max reply 148 ms.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 38125,
+  "completion_tokens": 1671,
+  "reasoning_tokens": 126,
+  "cached_est": 28590,
+  "cost_discounted": 0.0025748760000000002,
+  "cost_official": 0.041498,
+  "cost_official_nocache": 0.09296,
+  "llm_seconds": 108.24275803565979
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
