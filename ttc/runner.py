@@ -23,6 +23,12 @@ ADAPTS = {
     "plan2-s":       ("preplan2",  dict(axes=3, options=3, matches=10, sharpen=0, turns=40)),
     "plan2-l":       ("preplan2",  dict(axes=5, options=4, matches=30, sharpen=1, turns=40)),
     "plan2-tool":    ("plantool2", dict(options=6, matches=8, turns=40)),
+    # second-round swarm design prototypes (all 3 agents x 25 turns unless noted)
+    "iso3":          ("swarm_iso", dict(n=3, turns=25, select_turns=10)),                 # independent attempts + measured selection
+    "iso3-lanes":    ("swarm_iso", dict(n=3, turns=25, select_turns=10, lanes=True)),     # ... with diverse pre-assigned bets
+    "lanes3":        ("swarm2",    dict(n=3, turns=25, closer_turns=8, lanes=True)),      # shared dir, pre-assigned lanes
+    "relay3x2":      ("swarm2",    dict(n=3, turns=24, closer_turns=8, phases=2)),        # shared dir, every agent restarts fresh at half time
+    "restart6":      ("restart",   dict(k=6, turns=14)),                                  # single agent, matched total turns
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes
     "mix-plan":      ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=40, planner=("glm-5.3", "high"))),
     "mix-orch":      ("subagents", dict(level="orchestrator", turns=30, sub_turns=20, lead=("glm-5.3", "high"))),

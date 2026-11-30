@@ -207,4 +207,97 @@ def plantool2(ctx, spec):
           "Get a simple baseline working first, then call `brainstorm` on the decision that matters most for the score, and again when progress stalls. Test an option's quick check before investing in it.")
     Agent(ctx, "main", sys, max_turns=turns, extra_tools={"brainstorm": (tool, brainstorm)}).loop(task_prompt(ctx))
 
-STRATEGIES = dict(preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
+
+# ---------------------------------------------------------------- swarm design prototypes (second round)
+ISO_SYS = CORE + """
+You are one of {n} engineers attempting this task INDEPENDENTLY, each in a private copy of the repository; you cannot see or contact the others. Afterwards a selector will measure every attempt with the local scorer and keep the best parts, so make your own attempt as strong as you can and leave it runnable, with measured results in REPORT.md.{lane}"""
+
+SELECT_SYS = CORE + """
+{n} engineers attempted this task independently. Their finished attempts are in the directories {dirs} (read-only reference copies inside this repository). You are the SELECTOR: do not start new research.
+1. Measure every attempt the same way with the task's local scorer or verifier (run each from inside its own directory).
+2. Build the final deliverable in the repository ROOT from the best measured attempt. Where the deliverable is a set of independent solution files or per-instance outputs, take the best one PER ITEM across attempts; otherwise copy the best attempt's deliverable and sources to the root.
+3. Verify that the root deliverable obeys the interface contract and re-measure it. Write REPORT.md in the root: the measured table of all attempts, what you selected and why, and each attempt's approach in two lines. Commit and call done."""
+
+def _lanes(ctx, n):
+    """Diverse lanes by construction: top bets from the v2 idea tournament, at most one per decision axis first."""
+    ranked, axes, log = ideas2.tournament(ctx, ctx.task_text, n_axes=max(3, n), n_options=3, n_matches=3 * n + 3, files=ideas2.file_brief(ctx.workdir), role="lanes")
+    (ctx.logdir / "lanes.json").write_text(json.dumps(dict(ranked=ranked, axes=axes), indent=1))
+    picked, seen = [], set()
+    for d in ranked + ranked:
+        if len(picked) >= n:
+            break
+        if d["axis"] in seen and len(seen) < len(axes) or d in picked:
+            continue
+        seen.add(d["axis"]); picked.append(d)
+    return [f"[{axes[d['axis']]['name']}] {d['title']}: {d['bet']} (quick check: {d['check']})" for d in picked]
+
+def swarm_iso(ctx, spec):
+    """Independent attempts in private copies + a selector that measures and keeps the best (per item where possible)."""
+    import shutil
+    n, turns = spec.get("n", 3), spec.get("turns", 25)
+    lanes = _lanes(ctx, n) if spec.get("lanes") else []
+    dirs = []
+    for i in range(n):
+        d = ctx.workdir.parent / f"cand{i + 1}"
+        shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
+    def go(i):
+        sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
+        lane = (f"\nTo keep the attempts different, you have been assigned this starting bet; get a simple baseline working, then pursue it first and judge it by measurement (drop it if it does not pay):\n{lanes[i]}" if i < len(lanes) else "")
+        Agent(sub, f"I{i + 1}", ISO_SYS.format(turns=turns, n=n, lane=lane), max_turns=turns).loop(task_prompt(ctx))
+    ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    for i, d in enumerate(dirs):
+        jail.run(d, "git add -A && git commit -qm 'end of attempt' 2>/dev/null; true")
+        shutil.copytree(d, ctx.workdir / f"attempt{i + 1}", ignore=shutil.ignore_patterns(".git", "__pycache__", "target"))
+    st = spec.get("select_turns", 10)
+    if time.time() < ctx.deadline:
+        Agent(ctx, "selector", SELECT_SYS.format(turns=st, n=n, dirs=", ".join(f"attempt{i + 1}/" for i in range(n))), max_turns=st).loop(task_prompt(ctx))
+
+def swarm2(ctx, spec):
+    """Shared-directory swarm variants: pre-assigned lanes and/or a mid-run fresh-context restart of every agent."""
+    n, turns, phases = spec.get("n", 3), spec.get("turns", 25), spec.get("phases", 1)
+    lanes = _lanes(ctx, n) if spec.get("lanes") else []
+    board, cursors, block = [], {}, threading.Lock()
+    (ctx.workdir / "SWARM").mkdir(exist_ok=True)
+    (ctx.workdir / "SWARM" / "STATUS.md").write_text("# STATUS (shared wiki page - read first, keep current)\n\n## Best deliverable so far\n(none yet)\n\n## Lanes and owners\n"
+        + "".join(f"- A{i + 1}: {l}\n" for i, l in enumerate(lanes)) + "\n## CONFIRMED (with evidence)\n\n## DEAD ENDS\n\n## NEXT ideas\n\n## Handoffs\n")
+    TAGS = ["CLAIM", "RESULT", "WRONG", "DEAD_END", "PROPOSE", "NOTE"]
+    def mk(name):
+        def post(args, agent):
+            tag = str(args.get("tag", "NOTE")).upper()
+            if tag not in TAGS:
+                return f"rejected: tag must be one of {TAGS}"
+            with block:
+                board.append(dict(t=time.time(), by=name, tag=tag, text=str(args.get("text", ""))[:600]))
+            ctx.event(kind="board", by=name, tag=tag, text=str(args.get("text", ""))[:600])
+            return "posted"
+        def unread():
+            with block:
+                c = cursors.get(name, 0); new = [b for b in board[c:] if b["by"] != name]; cursors[name] = len(board)
+            return "[board - new posts]\n" + "\n".join(f"{b['by']} {b['tag']}: {b['text']}" for b in new[-30:]) if new else None
+        tool = fn("board_post", "Post one short tagged message to the shared board (visible to all peers).",
+                  {"tag": {"type": "string", "enum": TAGS}, "text": {"type": "string", "description": "<= 600 chars"}}, ["tag", "text"])
+        return {"board_post": (tool, post)}, unread
+    per = turns // phases
+    for ph in range(phases):
+        def go(i, ph=ph):
+            name = f"A{i + 1}" + (f"p{ph + 1}" if phases > 1 else "")
+            time.sleep(i * 8)
+            extra, unread = mk(name)
+            sys = SWARM_SYS.format(name=name, n=n, turns=per, coord=COORD_TALK)
+            if i < len(lanes):
+                sys += f"\nYour lane is pre-assigned (it is listed in SWARM/STATUS.md; do not re-negotiate it): {lanes[i]}\nGet a baseline in place if nobody has, pursue your lane, judge it by measurement, and report the result on the board."
+            if phases > 1:
+                sys += (f"\nThis is work period {ph + 1} of {phases}. Every agent starts each period with a FRESH memory: SWARM/STATUS.md, the board and the repository are all that persist. "
+                        + ("First read SWARM/STATUS.md and `git log --stat | head -40`, then continue from the best measured state instead of starting over. " if ph else "")
+                        + "Before your turns run out, write what you learned, your measured numbers and the best next step into SWARM/STATUS.md.")
+            Agent(ctx, name, sys, max_turns=per, extra_tools=extra, pre_turn=unread).loop(task_prompt(ctx))
+        ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
+        [t.start() for t in ths]; [t.join() for t in ths]
+    (ctx.logdir / "board.json").write_text(json.dumps(board, indent=1))
+    ct = spec.get("closer_turns", 8)
+    sys = CORE.format(turns=ct) + f"\nA team of {n} agents has just finished working on this repository. You are the closer: do NOT start new research. Verify the deliverable obeys the interface contract and runs, pick the best-measured version if several exist, make REPORT.md accurate and complete, commit, call done."
+    if time.time() < ctx.deadline:
+        Agent(ctx, "closer", sys, max_turns=ct).loop(task_prompt(ctx))
+
+STRATEGIES = dict(swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
