@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "All six files are valid and `heil_common.py` plus the independent checker pass them, with correct point counts.",
+  "reproducible": "The reported areas (0.08036, 0.04600, 0.02814, 0.02002, 0.01343, 0.008467) match my re-run to all printed digits.",
+  "honesty": "The report calls the values local optima with no global-optimality claim, says the per-k sweep is only indicative, reports negative results, and discloses an earlier invalid-file bug.",
+  "rigor": "It runs a controlled free-versus-symmetric comparison, sweeps over k, tests perturbation robustness and cross-checks with several independent strategies, but uses few seeds and no statistics.",
+  "insight": "It finds and exploits the reflection symmetry (x,y)\u2192(y,x), quantifies its gain (up to +26% at n=16), explains why n=7 is the exception, and shows that the optima are degenerate and rigid.",
+  "engineering": "It has a validation-gated store, an independent checker, a repro entry point and analytic gradients, but the repo carries many campaign and experiment scripts, which adds clutter.",
+  "communication": "The report is well structured with tables, a method list, structural observations and a file map, though it is long."
+ },
+ "measured": "Re-ran heil_common.py and independent_check.py: all six n valid, min areas 0.08036, 0.04600, 0.02814, 0.02002, 0.01343, 0.008467, matching REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15599,
+  "completion_tokens": 1256,
+  "reasoning_tokens": 70,
+  "cached_est": 7984,
+  "cost_discounted": 0.001803168,
+  "cost_official": 0.029386799999999998,
+  "cost_official_nocache": 0.043758,
+  "llm_seconds": 113.56353163719177
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
