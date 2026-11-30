@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Solver builds and run.sh gives valid schedules on all 8 public seeds in about 1.3s each, with a mean score of 2.205.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "The tree has bench, cmp and tune scripts, which suggest some tuning, but no documented comparisons or results.",
+  "insight": "The 875-line C++ solver scores about 2.2x the greedy, which is strong, but the ideas behind it are undocumented.",
+  "engineering": "Time budget is 1.3s with a clock check and a 10% margin, and build.sh and a fallback exist. However, run.sh falls back to a fallback.py that is missing, and the tree holds clutter (lazy.cpp, prof.cpp, a prof binary, bench and tune scripts).",
+  "communication": "The required REPORT.md is missing, and README.howto does not explain the approach."
+ },
+ "measured": "Local score_local.py on 8 seeds (2000-2007): mean 2.2050, all valid, about 1.3s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11299,
+  "completion_tokens": 1051,
+  "reasoning_tokens": 0,
+  "cached_est": 6707,
+  "cost_discounted": 0.001298412,
+  "cost_official": 0.021035399999999996,
+  "cost_official_nocache": 0.033108,
+  "llm_seconds": 211.6248414516449
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

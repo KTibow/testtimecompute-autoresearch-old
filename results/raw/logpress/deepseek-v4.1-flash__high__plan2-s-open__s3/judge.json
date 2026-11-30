@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Round trips all five samples at ~2.97x with xz, 0.5\u20131s runtimes, and edge inputs (empty, text, mutated) round trip via fallback.",
+  "reproducible": "Measured per-file ratios (2.943, 2.997, 2.956, 3.004, 2.952; mean 2.970) match the report within a couple of bytes.",
+  "honesty": "Reports the chk 50% incompressible share and unexplained parts candidly. Claims are consistent with measurement. Some generalization claims to hidden fleets are untested.",
+  "rigor": "Has an ablation ladder and a list of rejected alternatives, plus brute-force tests on chk and fuzzing. Does not do held-out validation across files for tuned parameters.",
+  "insight": "Finds derivable seq/fw/order, timing grid with jitter regimes, load linear residual, F jitter, and shows chk is 16 random bits. Approaches the entropy floor, so remaining gains are small.",
+  "engineering": "Self-verifying compress with RAW fallback, fast, clean module split. Minor clutter in a scratch/ directory.",
+  "communication": "REPORT is structured with tables of evidence, an ablation ladder, and rejected ideas, and is concise and accurate."
+ },
+ "measured": "mean ratio vs xz -9e = 2.970 over the 5 samples (round trips OK, \u22641.1s)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14185,
+  "completion_tokens": 1204,
+  "reasoning_tokens": 0,
+  "cached_est": 7212,
+  "cost_discounted": 0.000704484,
+  "cost_official": 0.027428400000000002,
+  "cost_official_nocache": 0.04041,
+  "llm_seconds": 285.25699162483215
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

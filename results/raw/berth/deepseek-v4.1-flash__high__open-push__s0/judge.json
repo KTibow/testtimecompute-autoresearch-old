@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "The C solver, which run.sh runs, gave valid schedules on all 18 instances I ran. Each took about 1.7s, and mean scores were 2.34 and 2.58 against greedy.",
+  "reproducible": "There is no REPORT.md, so no claims exist to check against my measurements.",
+  "honesty": "The required REPORT.md is absent, so nothing discloses limitations or approach, and the deliverable is incomplete.",
+  "rigor": "The many tune, sweep and lpbound scripts suggest experiments were run, but there is no documented comparison, and I cannot see which alternatives were tried or what they measured.",
+  "insight": "A 1000-line C solver that more than doubles the greedy score implies real optimisation work. Without a report I cannot confirm which ideas helped.",
+  "engineering": "The solver has a build step and a fallback chain. It is a 1.7s run against a 2s limit, so the margin is thin. The repo is cluttered with scratch scripts, gmon.out and asan/gprof binaries.",
+  "communication": "No REPORT.md was delivered, although the task required one."
+ },
+ "measured": "Mean score 2.34 on public seeds 2000-2009 (all valid, 1.7s each); 2.58 on my own seeds 5000-5007.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11994,
+  "completion_tokens": 1351,
+  "reasoning_tokens": 70,
+  "cached_est": 7350,
+  "cost_discounted": 0.001226256,
+  "cost_official": 0.024268,
+  "cost_official_nocache": 0.037498000000000004,
+  "llm_seconds": 88.29439926147461
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Local scorer round-trips all five samples in under 2 s each, and empty and random inputs also round-trip.",
+  "reproducible": "I measured a mean ratio of 3.028 and per-file sizes (for example 24080 for sample1), exactly matching the REPORT table.",
+  "honesty": "The report is candid that chk is a 12 KB floor, but it states \"truly random\" with confidence, and that conclusion is only as strong as the hash families it tried.",
+  "rigor": "The report lists many alternatives and statistical tests: the GF(2) consistency test, the CRC polynomial brute force, a hash zoo, an EMA vs counter comparison, and entropy-floor tables. Evidence of held-out validation is thin.",
+  "insight": "It models per-device periodic schedules with jitter, the device rank ordering, F derived from C, seq deltas and the temperature regression. This brings the output near the entropy floor, with half the output being incompressible chk.",
+  "engineering": "It has a fallback path for non-matching input, a custom range coder, and stress tests. The exp directory is cluttered with many scratch scripts.",
+  "communication": "The report is structured, with a results table, evidence per field, and a bit-allocation table, though it is fairly long."
+ },
+ "measured": "Mean ratio 3.028 vs xz -9e on the 5 samples; all round trips OK; compress 1.2-1.7 s and decompress 0.3-0.5 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14071,
+  "completion_tokens": 1464,
+  "reasoning_tokens": 112,
+  "cached_est": 7477,
+  "cost_discounted": 0.000777156,
+  "cost_official": 0.0293234,
+  "cost_official_nocache": 0.042782,
+  "llm_seconds": 121.85036993026733
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

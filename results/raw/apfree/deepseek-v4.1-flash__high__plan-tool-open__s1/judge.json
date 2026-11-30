@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All eight solution files verify OK with apfree_common (sizes 42/49/72/64/68/60/320/336), though sizes are unverified against a baseline.",
+  "reproducible": "REPORT.md does not exist, so there are no reported numbers to reproduce, and the many scripts have no documented entry point.",
+  "honesty": "There is no report, so no limitations, failures or optimality status are disclosed.",
+  "rigor": "The repo has ILP/exact-check scripts and many search variants, which suggests comparisons, but none are written up.",
+  "insight": "The code has slot/parity-block structure searches, product constructions, and seeded local search, and J (320) and K (336) look strong; none of it is explained in prose.",
+  "engineering": "There is a build_solutions.py with verification, but the root is cluttered with dozens of debug binaries and scripts (dbg*, t2, t3, ...).",
+  "communication": "The required REPORT.md is missing, so there is no table, method description or lessons learned."
+ },
+ "measured": "All 8 files valid: A=42, D=49, E=72, F=64, G=68, I=60, J=320, K=336; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10955,
+  "completion_tokens": 1015,
+  "reasoning_tokens": 101,
+  "cached_est": 6792,
+  "cost_discounted": 0.000606858,
+  "cost_official": 0.0198344,
+  "cost_official_nocache": 0.032060000000000005,
+  "llm_seconds": 182.5194535255432
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

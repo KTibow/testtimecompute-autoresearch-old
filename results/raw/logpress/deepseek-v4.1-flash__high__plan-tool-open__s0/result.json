@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "plan-tool-open",
+ "seed": 0,
+ "score": 2.6791723343373777,
+ "eval": {
+  "score": 2.6791723343373777,
+  "per_instance": [
+   2.6423742905686294,
+   2.6859541298156198,
+   2.6983920034767492,
+   2.689968913488513
+  ],
+  "msgs": [
+   "ok 27663 vs xz 73096",
+   "ok 26684 vs xz 71672",
+   "ok 27612 vs xz 74508",
+   "ok 26378 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 356,
+  "prompt_tokens": 40243343,
+  "completion_tokens": 518789,
+  "reasoning_tokens": 336916,
+  "cached_est": 39551687,
+  "cost_discounted": 0.018763587600000006,
+  "cost_official": 1.0082971049999996,
+  "cost_official_nocache": 6.347774849999999,
+  "llm_seconds": 8729.437107563019
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 336,
+   "prompt_tokens": 40215511,
+   "completion_tokens": 467017,
+   "reasoning_tokens": 293391,
+   "cached_est": 39551687,
+   "cost_discounted": 0.018141745200000003,
+   "cost_official": 0.9730591049999996,
+   "cost_official_nocache": 6.312536849999999,
+   "llm_seconds": 7655.280441761017
+  },
+  "brainstorm1": {
+   "calls": 10,
+   "prompt_tokens": 12548,
+   "completion_tokens": 18404,
+   "reasoning_tokens": 14497,
+   "cached_est": 0,
+   "cost_discounted": 0.00022548888,
+   "cost_official": 0.0129246,
+   "cost_official_nocache": 0.0129246,
+   "llm_seconds": 744.2235205173492
+  },
+  "brainstorm2": {
+   "calls": 10,
+   "prompt_tokens": 15284,
+   "completion_tokens": 33368,
+   "reasoning_tokens": 29028,
+   "cached_est": 0,
+   "cost_discounted": 0.00039635352,
+   "cost_official": 0.022313399999999997,
+   "cost_official_nocache": 0.022313399999999997,
+   "llm_seconds": 329.9331452846527
+  }
+ },
+ "wall_s": 9551.382051706314,
+ "agents": 1,
+ "agent_turns": 336,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "4",
+ "agent_commits": "7",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 356
+ },
+ "finished": 1796040167.4178352
+}

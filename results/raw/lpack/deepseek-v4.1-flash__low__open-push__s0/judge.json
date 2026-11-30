@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Ran the local scorer: all 10 seeds valid, 1.7 s each; on unseen seeds 5000-5007 the mean was 0.330 with max wall 1.74 s.",
+  "reproducible": "Measured seeds 1000-1009 mean 0.3166, matching the report's table exactly, with per-instance values matching to within about 0.001.",
+  "honesty": "Negative results and saturation are candidly reported; a minor flaw is that the 1.7-1.8 s run time leaves little margin, and the layout section lists NOTES.md and top-level scripts that are actually in experiments/.",
+  "rigor": "Many alternatives were measured, with budget sensitivity and a brute-force criterion sweep, but mostly on the public seeds, with little variance analysis.",
+  "insight": "Exact tangency corner placement plus restarts and annealing over insertion order is a strong step beyond a grid greedy, and the knapsack-bound analysis is informative; it stays within the random-sequential-packing family.",
+  "engineering": "Single C++ solver with a feasible-by-construction output, a build script, and a recompile fallback in run.sh; the 1.8 s budget is a tight margin on a 2 s limit, and the experiments folder is cluttered.",
+  "communication": "The report is well structured with a results table, a list of failures, and an analysis section; it is slightly long and has a layout section that is partly inaccurate."
+ },
+ "measured": "0.3166 mean on seeds 1000-1009 (matches the report); 0.330 on unseen seeds 5000-5007; max wall time 1.74 s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15373,
+  "completion_tokens": 1321,
+  "reasoning_tokens": 0,
+  "cached_est": 8507,
+  "cost_discounted": 0.001768824,
+  "cost_official": 0.0286434,
+  "cost_official_nocache": 0.043956,
+  "llm_seconds": 20.188952922821045
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

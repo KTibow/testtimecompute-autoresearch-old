@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Samples round-trip at 2.84x vs xz, but any input deviating from the model (random bytes, one edited line) crashes with PARSE FAIL and outputs nothing.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "No report, so nothing is disclosed; the missing fallback is also not mentioned anywhere.",
+  "rigor": "Many analysis scripts (ana/a1..a13, chk*) suggest iterative exploration, but there is no documented ablation.",
+  "insight": "A 2.84x ratio over xz indicates a real structural model, but it is undocumented and modest.",
+  "engineering": "The required safe fallback is missing, and the tree is cluttered with scratch scripts.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Ratio 2.84 vs xz on the 5 samples, all round-trips OK; random input and a modified-line file both fail with PARSE FAIL; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9236,
+  "completion_tokens": 1158,
+  "reasoning_tokens": 39,
+  "cached_est": 5919,
+  "cost_discounted": 0.000470478,
+  "cost_official": 0.0193978,
+  "cost_official_nocache": 0.030052000000000002,
+  "llm_seconds": 145.55904698371887
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

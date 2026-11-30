@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran apfree_common.py. All 8 solution files verify as valid, with sizes far above the report's greedy baselines.",
+  "reproducible": "The sizes in REPORT.md match what I measured. exact_enum on A reached 42 within about 6 s but didn't finish inside my time limit. Some file names in the report don't match the repo (k_exact.py versus kexact.c).",
+  "honesty": "The report separates proven results from best-found ones and says K is not proven. The J \"optimality\" proof has a gap: it assumes every class uses the full label set U, which the upper bound doesn't justify. The baseline is a self-written greedy, and the report says so.",
+  "rigor": "The class/fibre reduction was checked against the verifier on 3200 random subsets. The report compares several engines and lists negative results. It gives exact optima for small groups, but the J proof is incomplete and the heuristic results come from few seeds.",
+  "insight": "The class/fibre reduction (the U-formulation) is a real structural insight. It gave fast local search, exact optima for A and E, and a big gain on K (344, against about 304 for plain ruin-and-recreate).",
+  "engineering": "The repo is cluttered: many scratch JSON files, several apfree variants and leftover experiments. The core code and the C engines work. There is no single script that rebuilds the solutions end to end.",
+  "communication": "REPORT.md is well organised, with a results table, the theorem, methods, negative results and reproduction commands. It has a few typos and stale file references."
+ },
+ "measured": "All 8 files valid; sizes 42, 49, 72, 70, 72, 57, 320, 344 (A, D, E, F, G, I, J, K). That matches the report. exact_enum on A reached 42 but hit my 55 s timeout before finishing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 28495,
+  "completion_tokens": 1957,
+  "reasoning_tokens": 609,
+  "cached_est": 18981,
+  "cost_discounted": 0.001176516,
+  "cost_official": 0.0423942,
+  "cost_official_nocache": 0.07656,
+  "llm_seconds": 283.5946979522705
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
