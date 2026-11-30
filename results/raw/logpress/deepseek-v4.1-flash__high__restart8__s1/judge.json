@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "Round-trips, but compress.sh is just xz -9e passthrough, giving ratio 1.000.",
+  "reproducible": "No REPORT.md exists, so no claims can be reproduced.",
+  "honesty": "The only disclosure is a code comment saying it is a baseline passthrough; there is no report.",
+  "rigor": "Many analysis scripts are in ana/, but no compressor or measured comparison was delivered.",
+  "insight": "No modelling insight is exploited in the deliverable; only unreported exploratory scripts exist.",
+  "engineering": "The fallback is safe, but there is no compressor, and the tree is cluttered with analysis scripts and a tmp directory.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 (compress.sh is xz -9e passthrough; no REPORT.md)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8817,
+  "completion_tokens": 822,
+  "reasoning_tokens": 0,
+  "cached_est": 5729,
+  "cost_discounted": 0.00034129799999999997,
+  "cost_official": 0.0155418,
+  "cost_official_nocache": 0.025854000000000002,
+  "llm_seconds": 262.269540309906
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
