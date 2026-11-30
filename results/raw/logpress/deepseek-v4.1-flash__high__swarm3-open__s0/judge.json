@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "There is no compress.sh or decompress.sh, and check_local.py reports roundtrip FAILED with ratio 0.000 on all five samples.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing discloses the limitations or the fact that the deliverable is missing.",
+  "rigor": "The a2/ directory has many exploratory scripts, including holdout and robustness checks, but no final comparison is documented.",
+  "insight": "Script names such as lcg, gf2 and crc suggest some structure exploration, but none of it is written up or delivered as a working compressor.",
+  "engineering": "There is no working entry point, and the tree is cluttered with scratch directories (a2, lab, tmp).",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "Mean ratio 0.000: no compress.sh, decompress.sh or REPORT.md exists, and the roundtrip failed on all five samples.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10497,
+  "completion_tokens": 941,
+  "reasoning_tokens": 0,
+  "cached_est": 5810,
+  "cost_discounted": 0.0011835944,
+  "cost_official": 0.019946,
+  "cost_official_nocache": 0.030404,
+  "llm_seconds": 154.37815856933594
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
