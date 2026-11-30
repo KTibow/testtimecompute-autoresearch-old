@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "bot.sh builds and won 4/4 vs greedy (mean margin +7.5) in my run with legal moves; worst move time ~105 ms against the 150 ms limit.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "There is no report, so no limitations or results are disclosed.",
+  "rigor": "Scripts such as ab.py, rr.py and selfplay.py suggest some comparisons were run, but none are documented or measured in a report.",
+  "insight": "A C++ search engine of 435 lines with time-limited iterative deepening is a reasonable approach, but no write-up shows which ideas helped.",
+  "engineering": "The C++ engine compiles through build.sh and has a movegen test and a selfcheck, but the repo is cluttered with scratch scripts (dbg, probe, perf, perf2, trace), and timing.py gives spurious ILLEGAL output.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "4/4 wins vs greedy, mean margin +7.5; worst move time ~105 ms; no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15796,
+  "completion_tokens": 1246,
+  "reasoning_tokens": 100,
+  "cached_est": 11477,
+  "cost_discounted": 0.001451232,
+  "cost_official": 0.0233934,
+  "cost_official_nocache": 0.044052,
+  "llm_seconds": 147.87699031829834
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

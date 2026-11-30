@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "bot.sh ran through referee.py against ref_greedy with valid moves, no forfeits, and the build is reproducible (the engine binary md5 matches a fresh compile).",
+  "reproducible": "My 4-game run gave 4W with a +8.25 margin, consistent with the reported +8.5 as X and +7.25 over 8 games; I did not re-run the tuning or self-play numbers.",
+  "honesty": "The report separates numbers re-measured this session from numbers carried over from earlier runs, and it admits the reference ladder is weak and the hidden bots are untested; the samples are small.",
+  "rigor": "Tuning used paired seat-swapped games on fixed boards at fixed depth, with one-at-a-time sweeps and ablations, but sample sizes are only 12\u201324 games per point.",
+  "insight": "The report finds that the threat weight should be 1.0 rather than 2.2, that ignoring the opponent's single-cell placements loses points, and that first-move advantage is about +1.4; the engine uses bitboards, alpha-beta, a transposition table and an endgame solver.",
+  "engineering": "The C engine has a portable build, a Python fallback, a preflight check and time-budget margins (max 108 ms against the 150 ms limit); the tree is cluttered with old engine binaries and several overlapping notes files.",
+  "communication": "REPORT.md is structured, with per-seat tables and a measured-versus-earlier labelling, but at about 20k characters it is long and partly redundant with the other notes files."
+ },
+ "measured": "Bot won 4/4 vs ref_greedy via referee.py (both seats, seeds 100-101), mean margin +8.25; the binary md5 matches a fresh build.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 27578,
+  "completion_tokens": 1443,
+  "reasoning_tokens": 50,
+  "cached_est": 18137,
+  "cost_discounted": 0.00227004,
+  "cost_official": 0.036939400000000004,
+  "cost_official_nocache": 0.06958600000000001,
+  "llm_seconds": 261.8220362663269
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
