@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All eight files pass the exact verifier, with sizes 42, 49, 72, 70, 69, 65, 320 and 336.",
+  "reproducible": "The deterministic E and J constructions reproduced when I re-ran them. The randomized results for F, G, I and K were not re-run, and the report itself admits they may land below the committed sizes.",
+  "honesty": "The report is mostly candid about which groups are unproven. But it calls D=49 \"matching the classical cap bound q^2\", which conflates caps with 3-AP-free sets and is not a valid optimality proof. It also uses \"provably optimal\" for some groups on the strength of sketched arguments, and the greedy baselines are the author's own estimates.</honesty_why>\n<parameter name=\"rigor_why\">It compared exact ILP, reduced ILP, tabu search, annealing over parity supports and fibre ascent. It ran an exhaustive search for A and checked 1-insertion and fibre local optimality. It did not run multiple-seed statistics.",
+  "rigor": null,
+  "insight": "The midpoint-coset structure of 2-torsion, the Z_4^d parity-fibre reduction and the CRT split of Z_6^k are real structural insights. They produced exact optima for A, E and J, and made the search over Z_4^6 tractable.",
+  "engineering": "The repo has Rust and Python tools, a reproduce.sh script and a run/ directory of logs. It also holds a fair amount of scratch clutter, such as .tmp files and many log files.",
+  "communication": "The report is structured, with a results table, facts, proofs and methods. It is somewhat long, and the D claim is misleading."
+ },
+ "measured": "All 8 files verify. Sizes are A=42, D=49, E=72, F=70, G=69, I=65, J=320, K=336. I re-ran constructions.py and it reproduced E=72 and J=320.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 17823,
+  "completion_tokens": 1841,
+  "reasoning_tokens": 612,
+  "cached_est": 9486,
+  "cost_discounted": 0.002001576,
+  "cost_official": 0.0369812,
+  "cost_official_nocache": 0.054056,
+  "llm_seconds": 95.93652820587158
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
