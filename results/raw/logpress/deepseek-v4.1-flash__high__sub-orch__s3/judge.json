@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "check_local round-trips all 5 samples in about 1\u20132 s each, with mean ratio 2.485 vs xz. Empty and non-log input also round-trip. The .sh files lack the executable bit.",
+  "reproducible": "REPORT.md does not exist, so there are no report claims to reproduce.",
+  "honesty": "There is no REPORT.md. NOTES_CHK.md honestly says the chk field was not cracked, but nothing documents the design or gains. A stale BUGFOR_MODEL.md lists bugs in model.py.",
+  "rigor": "The analysis directory has many chk experiments (GF(2) linearity, LCG, duplicate-line tests). No ablation of the compressor's modelling ideas is documented.",
+  "insight": "The compressor models fields with a range coder and reaches 2.5x vs xz, but the roughly 16-bit chk per line stays incompressible and caps the gain. The structural findings are not written up.",
+  "engineering": "The code is split into modules with a fallback that round-trips non-log input. There is clutter: dozens of analysis scripts, a stale bug file and __pycache__. Timing is well inside the limit.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio vs xz -9e of 2.485 on the 5 samples (per-file 2.43\u20132.55), all round-trips OK. REPORT.md is absent.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 16209,
+  "completion_tokens": 1460,
+  "reasoning_tokens": 46,
+  "cached_est": 10875,
+  "cost_discounted": 0.001441272,
+  "cost_official": 0.027443000000000002,
+  "cost_official_nocache": 0.047018,
+  "llm_seconds": 361.1505808830261
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
