@@ -88,8 +88,8 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 const D = __DATA__, F = D.F, $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const COL = {single: "var(--s-single)", plan: "var(--s-plan)", subagents: "var(--s-sub)", swarm: "var(--s-swarm)"};
-const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one continuous session", plan: "idea tournament first", subagents: "subagents", swarm: "swarm"};
-const CV = {relay: {f: "single", name: "restarts", step: q => q.s + " session" + (q.s > 1 ? "s" : "")}, open: {f: "single", dash: "5 4", name: "one session", step: q => "turn " + q.s},
+const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one continuous session, dotted = one session asked to keep going", plan: "idea tournament first", subagents: "subagents", swarm: "swarm"};
+const CV = {relay: {f: "single", name: "restarts", step: q => q.s + " session" + (q.s > 1 ? "s" : "")}, open: {f: "single", dash: "5 4", name: "one session", step: q => "turn " + q.s}, "open-push": {f: "single", dash: "1 5", name: "one session, kept going", step: q => "turn " + q.s},
  "plan-open": {f: "plan", name: "ideas first", step: q => "turn " + q.s}, "orch-open": {f: "subagents", name: "orchestrator", step: q => Math.round(q.s * 2.5) + " min in"}, "swarm3-open": {f: "swarm", name: "swarm of 3", step: q => Math.round(q.s * 2.5) + " min in"}};
 const curvesOf = (g, t) => Object.keys(CV).filter(a => g && g.methods && g.methods[a]).map(a => ({a, pts: t ? (g.methods[a].per_task[t] || []) : g.methods[a].overall}));
 const famOf = a => a.startsWith("plan") || a === "mix-plan" ? "plan" : a.startsWith("sub") || a === "mix-orch" ? "subagents" : (a.startsWith("swarm") || a.startsWith("iso") || ["lanes3","relay3x2","pull3"].includes(a)) ? "swarm" : "single";
@@ -125,7 +125,7 @@ function scatter(id, pts, o = {}) {
     svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: "var(--low)", "stroke-width": o.small ? 4 : 5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
     svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: col, "stroke-width": o.small ? 2 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", ...(S.dash ? {"stroke-dasharray": S.dash} : {})}));
     for (const q of c.pts) { const d = el("circle", {cx: X(q.x), cy: cl(q.y), r: o.small ? 1.8 : 2.4, fill: col}); svg.appendChild(d); const h = el("circle", {cx: X(q.x), cy: cl(q.y), r: 7, fill: "transparent"}); svg.appendChild(h); boxes.push([X(q.x) - 4, cl(q.y) - 4, X(q.x) + 4, cl(q.y) + 4]);
-      hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""} · ${Math.round(q.min)} min`); }
+      hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""}${q.live != null && q.live < q.n ? ` (${q.live} still going)` : ""} · ${Math.round(q.min)} min`); }
     const e = c.pts[c.pts.length - 1]; svg.appendChild(el("circle", {cx: X(e.x), cy: cl(e.y), r: o.small ? 3.2 : 4.5, fill: "var(--low)", stroke: col, "stroke-width": 2})); ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
   if (!o.small) { ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
     for (const [x, y, t] of ends) { svg.appendChild(el("text", {x, y, class: "b"}, t)); boxes.push([x, y - 11, x + t.length * 6.6, y + 3]); } }

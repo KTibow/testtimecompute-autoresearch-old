@@ -5,6 +5,7 @@ paired with the cumulative cost up to that point):
 Output: results/restart_curve.json  {cell_key: {task, model, effort, k, seed, points: [{session, cost, wtok, minutes, unit, commit}]}}
 Resumable: finished cells are kept. The two game tasks are handled separately (their unit is a tournament rating)."""
 import json, pathlib, subprocess, sys, tarfile, tempfile, shutil, re, concurrent.futures as cf, threading
+import sys; sys.path.insert(0, __import__('pathlib').Path(__file__).resolve().parent.as_posix()); import costfix
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from ttc.runner import evaluate
 ARENA = {"polyharvest", "alqblitz"}
@@ -30,7 +31,7 @@ def one(d):
     try:
         extract(d / "repo.tar.gz", tmp); extract(d / "logs.tar.gz", tmp)
         repo = tmp / "repo"
-        calls = sorted((json.loads(l) for l in (tmp / "logs" / "llm_calls.jsonl").read_text().splitlines() if l.strip()), key=lambda c: c["ts"])
+        calls = sorted((json.loads(l) for l in (tmp / "logs" / "llm_calls.jsonl").read_text().splitlines() if l.strip()), key=lambda c: c["ts"]); costfix.fix(calls)
         t0 = min(c["ts"] - c["llm_seconds"] for c in calls)
         acc = lambda cs: dict(cost=sum(c["cost_official"] for c in cs), wtok=sum(c["completion_tokens"] + 0.23 * (c["prompt_tokens"] - c["cached_est"]) + 0.02 * c["prompt_tokens"] for c in cs),
                               minutes=(max(c["ts"] for c in cs) - t0) / 60, turns=len(cs))
@@ -115,8 +116,8 @@ def one(d):
         done[key] = out; OUT.write_text(json.dumps(done))
     return key, out
 
-PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|relay|plan-open|swarm3-open|orch-open)__s\d+")
-NEW = re.compile(r".+__(open|relay|plan-open|swarm3-open|orch-open)__s\d+")
+PAT = re.compile(r".+__(restart\d+|single|long6|long12|open|open-push|relay|plan-open|swarm3-open|orch-open)__s\d+")
+NEW = re.compile(r".+__(open|open-push|relay|plan-open|swarm3-open|orch-open)__s\d+")
 ARENA_ELO = {t: json.loads((ROOT / "results" / f"arena_{t}.json").read_text())["elo"] for t in ARENA if (ROOT / "results" / f"arena_{t}.json").exists()}
 cells = [d for d in sorted((ROOT / "results" / "raw").glob("*/*__s*")) if PAT.fullmatch(d.name) and (d.name.startswith("deepseek") or NEW.fullmatch(d.name)) and (d.parent.name not in ARENA or NEW.fullmatch(d.name)) and (d / "repo.tar.gz").exists() and (d / "logs.tar.gz").exists()
          and (f"{d.parent.name}/{d.name}" not in done or "error" in done[f"{d.parent.name}/{d.name}"] or (d.parent.name in ARENA) or "--redo" in sys.argv)]

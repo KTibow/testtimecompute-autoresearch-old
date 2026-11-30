@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Round trip is exact and fast, but every sample falls back to plain lzma (LT0 magic), so the ratio is 1.000.",
+  "reproducible": "There is no REPORT.md, so there are no numbers to reproduce.",
+  "honesty": "There is no report to disclose anything. The model path fails silently on all samples, and the fallback hides that.",
+  "rigor": "No ablations or measurements are delivered; the code suggests a structured model was attempted, but it does not work.",
+  "insight": "The code contains format knowledge (regex, per-device state, checksum, temperature prediction), but none of it yields any gain.",
+  "engineering": "The safe fallback with a verify-before-emit check is sound. The model code is dead in practice because it never succeeds on the samples.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz = 1.000 on all 5 samples (output is xz size + 3 bytes); no REPORT.md",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14459,
+  "completion_tokens": 1157,
+  "reasoning_tokens": 51,
+  "cached_est": 9733,
+  "cost_discounted": 0.0011570399999999998,
+  "cost_official": 0.0229686,
+  "cost_official_nocache": 0.040487999999999996,
+  "llm_seconds": 145.3048496246338
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

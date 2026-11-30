@@ -3,6 +3,7 @@ Outcome normalisation per task (no ceilings): arena tasks use the post-hoc tourn
 per-instance value / best value found by any run; optimisation tasks use score / best score. `pct` = percentile rank
 within the task. Rubric performance = 0.5 * pct (objective outcome) + 0.5 * blind judge mean (7 criteria)."""
 import json, pathlib, tarfile, io, math, csv, collections, statistics as st
+import sys; sys.path.insert(0, __import__('pathlib').Path(__file__).resolve().parent.as_posix()); import costfix
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "raw"
 ARENA = {"polyharvest", "alqblitz"}
@@ -30,6 +31,9 @@ def timeline(d):
                 ev = []
     except Exception:
         return out
+    n_fix = sum(1 for c in costfix.fix(calls) if c.get("refixed"))      # calls after transcript compaction were over-billed: see scripts/costfix.py
+    if n_fix:
+        out["cost_fixed"] = sum(c["cost_official"] for c in calls); out["calls_refixed"] = n_fix
     out["weighted_tokens"] = weighted_tokens(calls)
     by = collections.defaultdict(list)
     for c in calls:
@@ -62,14 +66,20 @@ for d in sorted(RAW.glob("*/*__s*")):
                agents=r["agents"], turns=r["agent_turns"], stops=r["stops"], commits=r["agent_commits"], dirty=r["uncommitted_files_at_end"],
                judge=(j or {}).get("mean"), judge_items=(j or {}).get("scores"), error=bool(r.get("error")))
     row.update(timeline(d))
+    if row.get("cost_fixed") is not None:
+        row["cost_recorded"] = row["cost"]; row["cost"] = row.pop("cost_fixed")
     rows.append(row)
 
 NORM = {}
+GRID_ADAPTS = {'single', 'restart3', 'plan-s', 'plan-l', 'plan-tool', 'sub-avail', 'sub-enc', 'sub-orch', 'swarm3', 'swarm6', 'swarm3-notalk'}
 # ---- outcome normalisation per task
 for task in sorted({r["task"] for r in rows}):
     R = [r for r in rows if r["task"] == task]
     if task in ARENA and (ROOT / "results" / f"arena_{task}.json").exists():
-        elo = json.loads((ROOT / "results" / f"arena_{task}.json").read_text())["elo"]
+        AJ = json.loads((ROOT / "results" / f"arena_{task}.json").read_text()); elo = AJ["elo"]
+        seen = set(AJ.get("considered") or [r["cell"] for r in R if r["adapt"] not in ("restart6", "restart12", "restart24")])   # runs the tournament looked at (a run with no working bot is last, a run it never saw is pending)
+        for r in R:
+            r["in_tournament"] = r["cell"] in seen
         lo = min(v["elo"] for v in elo.values()); hi = max(v["elo"] for v in elo.values())
         for r in R:
             e = elo.get(r["cell"]); r["arena_elo"] = e["elo"] if e else None
@@ -92,13 +102,19 @@ for task in sorted({r["task"] for r in rows}):
             r["rel"] = r["raw"] / b; r["outcome_key"] = r["raw"]
     # one number per run where one is unavoidable: fit a normal distribution to the task's results and take the CDF
     # (no ranks: a rank turns a 1% difference between bunched results into a large one)
-    late = lambda r: task in ARENA and r.get("arena_elo") is None and r["adapt"] in ("restart6", "restart12", "restart24")   # not yet in a tournament
-    xs = [r["outcome_key"] for r in R if not late(r)]; mu = sum(xs) / len(xs); sd = (sum((x - mu) ** 2 for x in xs) / max(1, len(xs) - 1)) ** 0.5 or 1.0
+    late = lambda r: task in ARENA and r.get("arena_elo") is None and not r.get("in_tournament")   # not yet in a tournament
+    # reference population is frozen: the first grid (seed 0, fixed-budget methods), so later runs do not move the scale.
+    # robust location and scale (median, IQR/1.349): failed runs at zero and multi-modal tasks do not stretch the fit.
+    ref = [r["outcome_key"] for r in R if not late(r) and r["seed"] == 0 and r["adapt"] in GRID_ADAPTS] or [r["outcome_key"] for r in R if not late(r)]
+    ref.sort(); qt = lambda q: ref[min(len(ref) - 1, int(q * (len(ref) - 1) + 0.5))]
+    mu = qt(0.5); sd = (qt(0.75) - qt(0.25)) / 1.349
+    if sd <= 0:
+        m_ = sum(ref) / len(ref); sd = (sum((x - m_) ** 2 for x in ref) / max(1, len(ref) - 1)) ** 0.5 or 1.0
     for r in R:
         r["pct"] = 0.5 * (1 + math.erf((r["outcome_key"] - mu) / (sd * math.sqrt(2))))
     NORM[task] = [mu, sd]
 # arena runs that finished after the last tournament are not ranked yet: leave them out instead of counting them as last
-pending = [r for r in rows if r["task"] in ARENA and r.get("arena_elo") is None and r["adapt"] in ("restart6", "restart12", "restart24") and (ROOT / "results" / f"arena_{r['task']}.json").exists()]
+pending = [r for r in rows if r["task"] in ARENA and r.get("arena_elo") is None and not r.get("in_tournament") and (ROOT / "results" / f"arena_{r['task']}.json").exists()]
 rows = [r for r in rows if r not in pending]
 for r in rows:
     r["unit"] = r.get("arena_elo") if r["task"] in ARENA else r["raw"]     # the task's own unit: Elo for the games, the evaluator's score otherwise
@@ -151,12 +167,14 @@ for r in grid:
                                        d_rubric=(r["rubric"] - b["rubric"]) if r["rubric"] is not None and b["rubric"] is not None else None,
                                        cost_x=r["cost"] / b["cost"] if b["cost"] else None, wtok_x=(r["weighted_tokens"] / b["weighted_tokens"]) if r.get("weighted_tokens") and b.get("weighted_tokens") else None,
                                        time_x=(r["crit_path_s"] / b["crit_path_s"]) if r.get("crit_path_s") and b.get("crit_path_s") else None))
+T95 = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36, 9: 2.31, 10: 2.26, 11: 2.23, 12: 2.20, 13: 2.18, 14: 2.16, 15: 2.14, 16: 2.13}
 def ci(xs):
     xs = [x for x in xs if x is not None]
     if len(xs) < 3:
         return None
     m = sum(xs) / len(xs); se = st.stdev(xs) / math.sqrt(len(xs))
-    return [m - 1.96 * se, m + 1.96 * se]
+    tt = T95.get(len(xs), 1.96 + 2.4 / len(xs))
+    return [m - tt * se, m + tt * se]
 effects = {a: dict(n=len(v), d_rubric=mean(x["d_rubric"] for x in v), d_rubric_ci=ci([x["d_rubric"] for x in v]), d_pct=mean(x["d_pct"] for x in v), d_pct_ci=ci([x["d_pct"] for x in v]),
                    d_judge=mean(x["d_judge"] for x in v), wins=sum(x["d_pct"] > 0 for x in v), losses=sum(x["d_pct"] < 0 for x in v),
                    cost_x=gmean(x["cost_x"] for x in v), wtok_x=gmean(x["wtok_x"] for x in v), time_x=gmean(x["time_x"] for x in v),

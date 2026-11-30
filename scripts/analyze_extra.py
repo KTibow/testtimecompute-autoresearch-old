@@ -14,6 +14,8 @@ def paired(a, b, key="pct", models=MAIN, efforts=("low", "high")):
             if x is not None and y is not None:
                 out.append((x, y))
     return out
+_T = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36, 9: 2.31, 10: 2.26, 11: 2.23, 12: 2.20, 13: 2.18, 14: 2.16, 15: 2.14, 16: 2.13}
+TQ = lambda n: _T.get(n, 1.96 + 2.4 / max(n, 2))      # two-sided 95% Student t multiplier for n values
 def summ(pairs, ratio=False):
     if not pairs:
         return None
@@ -22,7 +24,8 @@ def summ(pairs, ratio=False):
         return math.exp(sum(v) / len(v)) if v else None
     d = [x - y for x, y in pairs]; m = sum(d) / len(d)
     se = st.stdev(d) / math.sqrt(len(d)) if len(d) > 2 else float("nan")
-    return dict(mean=m, lo=m - 1.96 * se, hi=m + 1.96 * se, n=len(d), wins=sum(x > 0 for x in d), losses=sum(x < 0 for x in d))
+    tq = TQ(len(d))
+    return dict(mean=m, lo=m - tq * se, hi=m + tq * se, n=len(d), wins=sum(x > 0 for x in d), losses=sum(x < 0 for x in d))
 def fd(s):
     return "–" if not s else f"{s['mean']:+.2f} [{s['lo']:+.2f}, {s['hi']:+.2f}]"
 def fx(v):
@@ -88,8 +91,8 @@ ideas = dict(v1=v1, v2=v2, pairs={f"{b} vs {a}": summ(paired(b, a)) for a, b in 
 
 # ---- effort, mixed models, behaviour
 G0 = [c for c in C if c.get("seed", 0) == 0]
-effort = {m: {e: dict(pct=sum(c["pct"] for c in G0 if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8,
-                      cost=sum(c["cost"] for c in G0 if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8)
+_eff = lambda m, e, k: (lambda v: sum(v) / len(v) if v else None)([c[k] for c in G0 if c["model"] == m and c["adapt"] == "single" and c["effort"] == e])
+effort = {m: {e: dict(pct=_eff(m, e, "pct"), cost=_eff(m, e, "cost"))
               for e in ("low", "high", "max") if (("lpack", m, e, "single") in K)} for m in sorted({c["model"] for c in C})}
 mix = {"mix-plan vs plan-l (DeepSeek low executor)": summ(paired("mix-plan", "plan-l", models=["deepseek-v4.1-flash"], efforts=("low",))),
        "mix-orch vs sub-orch (DeepSeek low subagents)": summ(paired("mix-orch", "sub-orch", models=["deepseek-v4.1-flash"], efforts=("low",))),
@@ -132,7 +135,7 @@ for ad in sorted({c["adapt"] for c in C}):
         v = [c["pct"] for c in R]; m = sum(v) / len(v); se = st.stdev(v) / math.sqrt(len(v))
         tm = {t: [c["pct"] for c in R if c["task"] == t] for t in H}
         rv = [c["rubric"] for c in R if c["rubric"] is not None]; rm = sum(rv) / len(rv); rse = st.stdev(rv) / math.sqrt(len(rv))
-        proto.append(dict(adapt=ad, n=len(R), pct=m, lo=m - 1.96 * se, hi=m + 1.96 * se, rubric=rm, rlo=rm - 1.96 * rse, rhi=rm + 1.96 * rse, rel=sum(c["rel"] for c in R) / len(R),
+        proto.append(dict(adapt=ad, n=len(R), pct=m, lo=m - TQ(len(v)) * se, hi=m + TQ(len(v)) * se, rubric=rm, rlo=rm - TQ(len(rv)) * rse, rhi=rm + TQ(len(rv)) * rse, rel=sum(c["rel"] for c in R) / len(R),
                           wtok=math.exp(sum(math.log(c["weighted_tokens"]) for c in R if c.get("weighted_tokens")) / max(1, sum(1 for c in R if c.get("weighted_tokens")))),
                           cost=sum(c["cost"] for c in R) / len(R), minutes=sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60,
                           by_task={t: (sum(x) / len(x) if x else None) for t, x in tm.items()}))
@@ -144,7 +147,7 @@ for t in H:
         R = [c for c in C if c["task"] == t and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
         if len(R) >= 2:
             v = [c["raw"] for c in R]; m = sum(v) / len(v); se = (st.stdev(v) / math.sqrt(len(v))) if len(v) > 1 else 0.0
-            lst.append(dict(a=ad, n=len(R), y=m, lo=m - 1.96 * se, hi=m + 1.96 * se, x=sum(c["cost"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
+            lst.append(dict(a=ad, n=len(R), y=m, lo=m - TQ(len(v)) * se, hi=m + TQ(len(v)) * se, x=sum(c["cost"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
     proto_task[t] = lst
 # ---- restart as ONE method sampled continuously: mean over runs at each session, per task and across tasks
 RC = ROOT / "results" / "restart_curve.json"
@@ -169,7 +172,7 @@ if RC.exists():
     T95 = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36}
     LEGACY = {"relay": lambda r: (r.get("kind") or "restart") == "restart" and r.get("adapt") != "relay",       # restart3/6/12/24
               "open": lambda r: r.get("kind") == "session" and r.get("adapt") in ("single", "long6", "long12")}
-    CURVE_METHODS = ["relay", "open", "plan-open", "swarm3-open", "orch-open"]
+    CURVE_METHODS = ["relay", "open", "open-push", "plan-open", "swarm3-open", "orch-open"]
     def curve(model, effort, tasks, adapt, seeds=None):
         """One method sampled along its length: mean over runs at each sample step, per task (task units) and across tasks
         (normal-fit score), against mean cumulative cost. A run that stopped by itself keeps its final state for later
@@ -180,7 +183,6 @@ if RC.exists():
             R = [r for r in base if LEGACY[adapt](r)]
         if not R:
             return dict(per_task={}, overall=[], runs=0, source=[])
-        grid10 = adapt in ("open", "plan-open") or (adapt == "open" and True)
         def norm(r):
             P = r["points"]
             if (r.get("kind") == "session"):                             # the final point of a session sits at its own turn count: round up to the 10-turn grid
@@ -188,36 +190,41 @@ if RC.exists():
             return P
         PTS = {id(r): norm(r) for r in R}
         STEPS = sorted({p["session"] for r in R for p in PTS[id(r)]})
-        natural = lambda r: r.get("stop") in ("done", "no_tool_calls") and (r.get("kind") or "restart") != "restart"
         def at(r, i):
-            P = PTS[id(r)]; hit = [p for p in P if p["session"] == i]
-            if hit:
-                return hit[-1]
-            earlier = [p for p in P if p["session"] < i]
-            if earlier and i > P[-1]["session"] and natural(r):
-                return P[-1]                                             # the method had finished: its result and cost stand
-            return None
+            """(point, live). After a run's last sample its result and its cost stand, whatever ended it (it finished,
+            hit the wall clock or the turn ceiling): every run stays in every later mean, so the set of runs never changes."""
+            P = PTS[id(r)]; hit = [p for p in P if p["session"] <= i]
+            return (hit[-1], i <= P[-1]["session"]) if hit else (None, False)
+        def agg(RR, i, t=None):
+            A = [at(r, i) for r in RR]; P = [x for x, _ in A if x]
+            if len(P) < len(RR):
+                return None                                              # before some run's first sample
+            return P, sum(l for _, l in A)
         per_task, overall = {}, []
         for t in tasks:
-            pts = []
+            pts = []; RT = [r for r in R if r["task"] == t]
             for i in STEPS:
-                P = [x for x in (at(r, i) for r in R if r["task"] == t) if x]
-                if P:
-                    ys = [p["unit"] for p in P]
-                    pts.append(dict(s=i, n=len(P), x=sum(p["cost"] for p in P) / len(P), y=sum(ys) / len(ys), lo=min(ys), hi=max(ys), ny=sum(ns(t, p["unit"]) for p in P) / len(P),
+                g = agg(RT, i) if RT else None
+                if g and g[1] * 2 >= len(RT):                            # the curve stops once fewer than half of the runs are still going
+                    P = g[0]; ys = [p["unit"] for p in P]
+                    pts.append(dict(s=i, n=len(P), live=g[1], x=sum(p["cost"] for p in P) / len(P), y=sum(ys) / len(ys), lo=min(ys), hi=max(ys), ny=sum(ns(t, p["unit"]) for p in P) / len(P),
                                     min=sum(p["minutes"] for p in P) / len(P), turns=sum(p.get("turns", 0) for p in P) / len(P)))
             per_task[t] = pts
         seedset = sorted({r["seed"] for r in R})
+        full = all(any(r["task"] == t for r in R) for t in tasks)
         for i in STEPS:
-            P = [next((p for p in per_task[t] if p["s"] == i), None) for t in tasks]
-            if not all(P):
+            g = agg(R, i) if full else None
+            if not g or g[1] * 2 < len(R):
                 continue
-            o = dict(s=i, n=sum(p["n"] for p in P), x=sum(p["x"] for p in P) / len(P), y=sum(p["ny"] for p in P) / len(P), min=sum(p["min"] for p in P) / len(P), turns=sum(p["turns"] for p in P) / len(P))
-            reps = []                                                   # one replicate per seed: mean over tasks of that seed's normal-fit score
+            bt = {t: [ns(t, at(r, i)[0]["unit"]) for r in R if r["task"] == t] for t in tasks}          # tasks weigh equally, however many runs each has
+            ct = {t: [at(r, i)[0] for r in R if r["task"] == t] for t in tasks}
+            mt = lambda k: sum(sum(p.get(k, 0) for p in ct[t]) / len(ct[t]) for t in tasks) / len(tasks)
+            o = dict(s=i, n=len(R), live=g[1], x=mt("cost"), y=sum(sum(v) / len(v) for v in bt.values()) / len(tasks), min=mt("minutes"), turns=mt("turns"))
+            reps = []                                                   # one replicate per seed: mean over tasks of that seed's normal-fit score (needs every task)
             for sd in seedset:
-                v = [ns(r["task"], x["unit"]) for r in R if r["seed"] == sd for x in [at(r, i)] if x]
-                if len(v) == len(tasks):
-                    reps.append(sum(v) / len(v))
+                v = {t: [ns(t, at(r, i)[0]["unit"]) for r in R if r["seed"] == sd and r["task"] == t] for t in tasks}
+                if all(v.values()):
+                    reps.append(sum(sum(x) / len(x) for x in v.values()) / len(tasks))
             if len(reps) >= 3:
                 m = sum(reps) / len(reps); se = st.stdev(reps) / math.sqrt(len(reps)); tt = T95.get(len(reps), 2.3)
                 o.update(lo=m - tt * se, hi=m + tt * se, reps=len(reps))
@@ -254,12 +261,12 @@ if RC.exists():
             dots[f"{m}|{e}"] = lst
     pd = []                                                              # fixed-budget methods on the three seeded tasks, with intervals
     for ad in sorted({c["adapt"] for c in C}):
-        if ad.startswith(("restart", "long", "relay", "open", "plan-open", "swarm3-open", "orch-open")):
+        if ad.startswith(("restart", "long", "relay", "open", "plan-open", "swarm3-open", "orch-open")):  # "open" also covers open-push
             continue
         R = [c for c in C if c["task"] in H and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
         if len(R) >= 9 and all(sum(c["task"] == t for c in R) >= 3 for t in H):
             bt = [sum(c["pct"] for c in R if c["task"] == t) / sum(c["task"] == t for c in R) for t in H]
-            sds = sorted({c["seed"] for c in R}); reps = [sum(v) / len(v) for v in ([c["pct"] for c in R if c["seed"] == sd] for sd in sds) if len(v) == len(H)]
+            sds = sorted({c["seed"] for c in R}); reps = [sum(sum(x) / len(x) for x in v.values()) / len(H) for v in ({t: [c["pct"] for c in R if c["seed"] == sd and c["task"] == t] for t in H} for sd in sds) if all(v.values())]
             m_ = sum(bt) / len(bt); d = dict(a=ad, n=len(R), x=sum(c["cost"] for c in R) / len(R), y=m_, min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60))
             if len(reps) >= 3:
                 se = st.stdev(reps) / math.sqrt(len(reps)); tt = T95.get(len(reps), 2.3); d.update(lo=m_ - tt * se, hi=m_ + tt * se)
