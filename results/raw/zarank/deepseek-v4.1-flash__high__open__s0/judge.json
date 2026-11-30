@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six solution files verify OK with zar_common (268/435/594/864/1118/1702), mean ratio vs greedy \u22481.067.",
+  "reproducible": "Reference greedy values and five totals reproduce exactly; Z24x36 is 1118 in the files vs 1115 in the report, a small stale number.",
+  "honesty": "Failures and limits (weak ILP, LP bound gap, no optimality proof) are disclosed, but the 'solutions are exactly what the table says' claim is slightly off for Z24x36.",
+  "rigor": "Many variants were compared with measurements, including an LP bound on Z12 and exact k-row ILP neighbourhood checks, but there were few seeds and no systematic ablation tables.",
+  "insight": "The per-blocking-row decomposition gives an exact O(n) ejection cost, which powers a cell-level tabu search; this is a real structural insight and was the largest measured gain.",
+  "engineering": "The C solver, build script and publish step that re-verifies output are sound, but the tree has about 60 entries with many leftover prototypes (zar2..zar11 directories, csrc variants) that clutter it.",
+  "communication": "REPORT.md is well structured, with a table, the key observation, negative results, bounds and a file map; it is slightly long and has the one stale number."
+ },
+ "measured": "Mean ratio vs greedy \u22481.0665 (totals 268/435/594/864/1118/1702, all valid)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14479,
+  "completion_tokens": 1182,
+  "reasoning_tokens": 0,
+  "cached_est": 8093,
+  "cost_discounted": 0.000804516,
+  "cost_official": 0.0262106,
+  "cost_official_nocache": 0.040777999999999995,
+  "llm_seconds": 93.40290784835815
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
