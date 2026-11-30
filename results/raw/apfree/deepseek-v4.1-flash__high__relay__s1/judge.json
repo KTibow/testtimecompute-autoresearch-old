@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "All eight solution files exist and verify OK with apfree_common (sizes 42,49,72,68,68,61,320,256).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "With no report, no limitations or results are disclosed at all.",
+  "rigor": "The many scripts suggest ILP, SAT and lift experiments, but no documented comparisons or measurements are presented.",
+  "insight": "The repo contains lift, product, ILP and local-search tooling, but no insight is explained and sizes like K=256 look modest.",
+  "engineering": "The root directory is cluttered with about 45 ad hoc files (t1-t4.py, logs, work dirs), with no README or entry point.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "All 8 solutions valid; sizes 42/49/72/68/68/61/320/256; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10004,
+  "completion_tokens": 1013,
+  "reasoning_tokens": 18,
+  "cached_est": 6426,
+  "cost_discounted": 0.00042510599999999996,
+  "cost_official": 0.0185712,
+  "cost_official_nocache": 0.030138,
+  "llm_seconds": 418.2144629955292
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
