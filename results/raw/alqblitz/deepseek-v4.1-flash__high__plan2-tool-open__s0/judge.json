@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "bot.sh runs and played 4 legal games vs greedy (3 wins, 1 loss), but it only uses the Python fallback because the referenced src/bot.cpp and eng/ binary do not exist.",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "Nothing is disclosed because there is no report, and bot.sh refers to a compiled engine that was never delivered.",
+  "rigor": "No measurements, ablations or comparisons of versions are included.",
+  "insight": "Basic iterative-deepening alpha-beta on a raw point-margin evaluation, with no game-specific ideas.",
+  "engineering": "The code is small and works, but dead launcher logic points to missing sources. It uses a Python search with a fixed 0.09 s budget and no tests.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4 games vs greedy: 3 wins, 1 loss, mean margin +3.75",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12068,
+  "completion_tokens": 977,
+  "reasoning_tokens": 52,
+  "cached_est": 7105,
+  "cost_discounted": 0.00097218,
+  "cost_official": 0.021117,
+  "cost_official_nocache": 0.033906,
+  "llm_seconds": 345.7283458709717
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

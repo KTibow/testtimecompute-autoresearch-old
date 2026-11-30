@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 1,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "Round-trips OK within time, but ratio is 1.000 on all samples (7 bytes worse than xz), i.e. effectively xz fallback.",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced.",
+  "honesty": "No report exists to disclose anything; the model apparently fails to engage silently.",
+  "rigor": "No evidence of ablations or measurements is delivered.",
+  "insight": "The code has a line regex and a state table suggesting some format parsing, but there is no demonstrated gain over xz.",
+  "engineering": "Fallback works, but the repo has a duplicate codec_debug.py clutter file and the model path yields no gain.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz = 1.000 (about 7 bytes larger than xz on every sample); no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9004,
+  "completion_tokens": 856,
+  "reasoning_tokens": 0,
+  "cached_est": 5745,
+  "cost_discounted": 0.000725112,
+  "cost_official": 0.016227000000000002,
+  "cost_official_nocache": 0.026568,
+  "llm_seconds": 72.39835214614868
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

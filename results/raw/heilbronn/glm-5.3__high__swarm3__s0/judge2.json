@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "All six files are valid, and heil_common.py reports the min areas 0.08036, 0.04422, 0.02649, 0.01450, 0.00890 and 0.00410.",
+  "reproducible": "The table values match the verifier output exactly.",
+  "honesty": "Limitations are partly disclosed (the symmetry is only statistical, and n=9 is described as a fixed point). But the report cites a nonexistent SWARM/STATUS.md and an unverifiable \"team baseline commit\". The structure claims are loose, and no comparison against the reference or against known optima is given.",
+  "rigor": "It compares annealing, soft-min and LP methods and gives before/after numbers per n. There is no multi-seed statistics and no ablation table, and the n=7 and n=9 claims rest on about 200 attempts that are not documented.",
+  "insight": "Freezing the orientation signs makes the problem a block LP in x and in y, which gives a monotone ascent. This produced gains of 16\u201319% at n=16 and n=20.",
+  "engineering": "The code is split into lpopt.py and campaign.py with a verify step before saving. However, it has hardcoded /work paths, a cluttered work/ directory and an opt/ directory of older scripts, and there are no tests.",
+  "communication": "The report is clear and structured, with a table, methods and a files list. The dangling references to SWARM/STATUS.md and the team baseline detract from it."
+ },
+ "measured": "The verifier gives min areas of n7 0.080360, n9 0.044219, n11 0.026488, n13 0.014498, n16 0.008904 and n20 0.004096, all valid and matching REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13355,
+  "completion_tokens": 1304,
+  "reasoning_tokens": 105,
+  "cached_est": 7818,
+  "cost_discounted": 0.0015869880000000001,
+  "cost_official": 0.025677600000000002,
+  "cost_official_nocache": 0.03975,
+  "llm_seconds": 238.72904515266418
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

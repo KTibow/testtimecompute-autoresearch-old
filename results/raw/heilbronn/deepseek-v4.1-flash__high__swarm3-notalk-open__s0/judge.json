@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "solutions/ is empty and heil_common.py reports 0 area and \"missing\" for all six n.",
+  "reproducible": "There is no REPORT.md and no reported numbers to reproduce.",
+  "honesty": "No report exists, so there is nothing that discloses the missing solutions.",
+  "rigor": "results/log.jsonl holds some annealing runs over several seeds, but nothing was compared or analysed and no solutions were written.",
+  "insight": "There is a C annealer and a log, but no analysis of structure and no finished results.",
+  "engineering": "The code (heil.c, run.py) exists, but the pipeline never wrote any output, and the results directory has stray tmp files.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "All six n score 0.0 (solution files missing); no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9240,
+  "completion_tokens": 818,
+  "reasoning_tokens": 19,
+  "cached_est": 5430,
+  "cost_discounted": 0.000771672,
+  "cost_official": 0.016885999999999998,
+  "cost_official_nocache": 0.02666,
+  "llm_seconds": 143.4003140926361
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

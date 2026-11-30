@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Builds and produces valid output on 12 seeds in about 1.1s each, with mean 0.309.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "No report was delivered, so nothing is disclosed about limitations.",
+  "rigor": "No documented comparison of alternatives or ablations; the code comment only mentions several placement policies.",
+  "insight": "Multi-restart with several randomized placement policies is better than plain greedy, but no deeper structure is documented, such as local optimisation or subset selection.",
+  "engineering": "A single C++ file with a build script and a time budget that leaves a safe margin (about 1.1s of 2s); no tests were found.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean score 0.3092 over seeds 1000-1011, all valid, about 1.1s per instance.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9663,
+  "completion_tokens": 844,
+  "reasoning_tokens": 0,
+  "cached_est": 6109,
+  "cost_discounted": 0.00074688,
+  "cost_official": 0.0167698,
+  "cost_official_nocache": 0.027766,
+  "llm_seconds": 15.527402877807617
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
