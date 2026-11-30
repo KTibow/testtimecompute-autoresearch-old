@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "Round trip is exact and within time limits, but every sample output is just xz plus one byte, so the ratio is 1.000 and the model never wins.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "With no report, nothing is disclosed about the model failing to beat xz, although the 1,247-line codec.py implies a large unreported effort.",
+  "rigor": "The exp/ directory holds many experiment scripts, but no ablations or results are documented, and the final codec shows no gain over xz.",
+  "insight": "The code attempts a context-model arithmetic coder, but it yields no measurable gain on the samples, so no structure is shown to be exploited.",
+  "engineering": "The xz fallback mode is safe, and the repo has a fuzz script, a build script and an arithmetic coder. It also carries an exp/ folder of clutter and has no report.",
+  "communication": "REPORT.md is missing, which is a required deliverable."
+ },
+ "measured": "check_local.py mean ratio 1.000 (all 5 files are xz fallback plus 1 byte; round trips OK, compress 2.7-6.2s)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9529,
+  "completion_tokens": 1102,
+  "reasoning_tokens": 77,
+  "cached_est": 5928,
+  "cost_discounted": 0.000929556,
+  "cost_official": 0.019407599999999997,
+  "cost_official_nocache": 0.030078,
+  "llm_seconds": 29.806408643722534
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
