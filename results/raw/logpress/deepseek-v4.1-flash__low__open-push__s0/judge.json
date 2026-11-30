@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round trip is exact on all 5 samples (mean 3.06x vs xz) and on empty, random and mutated inputs.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "There is no report, so nothing discloses limitations or unexplained structure.",
+  "rigor": "The many ana/ scripts suggest real exploration and cost comparisons, but none of it is documented or summarised.",
+  "insight": "A 3.06x ratio and a large analysis folder (affine, jitter and collision models) suggest real structure was found, but there is no write-up to confirm it.",
+  "engineering": "The fallback works, but the tree is cluttered with many scratch scripts (ana/, var/, var_m.py, ana_cost.py).",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.064 on the 5 samples; all round trips OK; no REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8955,
+  "completion_tokens": 1081,
+  "reasoning_tokens": 0,
+  "cached_est": 5896,
+  "cost_discounted": 0.000613638,
+  "cost_official": 0.0181072,
+  "cost_official_nocache": 0.02872,
+  "llm_seconds": 207.57294178009033
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
