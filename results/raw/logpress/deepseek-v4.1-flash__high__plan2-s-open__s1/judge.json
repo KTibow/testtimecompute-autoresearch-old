@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.42857142857142855,
+ "why": {
+  "works": "Local scorer gives mean ratio 2.817 with all round trips OK, and the empty, random and mutated inputs also round-trip.",
+  "reproducible": "REPORT.md does not exist, so there are no claims to reproduce.",
+  "honesty": "Nothing is disclosed because there is no report, so limitations and unexplained parts are not documented.",
+  "rigor": "The tmp directory holds many experiment files (bc_test*, cc_test), which suggests alternatives were tried, but no ablations are documented.",
+  "insight": "A 2.8x gain over xz with a specialised C++ model and a CRC search tool points to real structure being exploited, but I can't confirm what without a report.",
+  "engineering": "The fallback is robust and the binary is fast (0.0s per file), but tmp/ is cluttered with scratch binaries and test files.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz -9e is 2.817 on the 5 samples, with all round trips OK; REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9078,
+  "completion_tokens": 1121,
+  "reasoning_tokens": 27,
+  "cached_est": 5951,
+  "cost_discounted": 0.001164072,
+  "cost_official": 0.0186542,
+  "cost_official_nocache": 0.029365999999999996,
+  "llm_seconds": 186.6171736717224
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
