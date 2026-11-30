@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "All six solution files exist and verify as valid via heil_common.py (n7 0.0804 ... n20 0.00511).",
+  "reproducible": "REPORT.md is missing, so no claims can be reproduced and there's no documented entry point.",
+  "honesty": "No report, so no limitations are disclosed; nothing to check for overstatement.",
+  "rigor": "Many search scripts and logs exist, but no documented comparison of methods or seeds.",
+  "insight": "The symmetry-search scripts hint at structure, but no structural observations are written up.",
+  "engineering": "Root is cluttered with ~70 ad-hoc scripts (t1..t5, prof1..4) and logs, with no clear driver.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "Valid min areas: n7 0.08036, n9 0.0451, n11 0.02629, n13 0.018683, n16 0.010097, n20 0.005113; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8765,
+  "completion_tokens": 877,
+  "reasoning_tokens": 0,
+  "cached_est": 5648,
+  "cost_discounted": 0.000495078,
+  "cost_official": 0.0161336,
+  "cost_official_nocache": 0.026299999999999997,
+  "llm_seconds": 236.99527955055237
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
