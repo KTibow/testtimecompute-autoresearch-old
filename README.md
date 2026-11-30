@@ -122,6 +122,8 @@ pilot single sessions at 336 turns show headroom: run-to-run sd of the raw score
 best-known reference clearly above the pilot maximum. Admission never looks at a swarm result. The winning and
 losing arms are then repeated on the admitted tasks.
 
+**Pilots for the second task set** are `open` (hidden 336) single sessions, seeds 0-3, on `qsched`, `cutline`, `oshop`.
+
 **Machines.** Arms are interleaved within every worker's cell list, so machine load is not confounded with arm.
 `single-1344` runs in the coordinating container because of its length.
 
@@ -129,7 +131,7 @@ losing arms are then repeated on the admitted tasks.
 
 | Path | What it is |
 |---|---|
-| `tasks/tasks.jsonl` | The eight tasks: Wikipedia seed, deliverable contract, scoring rule, unit |
+| `tasks/tasks.jsonl` | The eight tasks: Wikipedia seed, deliverable contract, scoring rule, unit; plus the second task set (`qsched`, `cutline`, `oshop`), drawn from the unused titles of the same Wikipedia sample in a seeded random order (seed 20261130: first usable titles) |
 | `tasks/<id>/task.md`, `public/`, `hidden/evaluate.py` | Task statement, files the agent sees (with a local scorer), sealed evaluator |
 | `tasks/seeds/` | The random Wikipedia title sample the tasks were built from (seed 20261129) |
 | `ttc/llm.py` | InferHub client: pinned routes, strict reasoning tiers, streaming, per-call token ledger |
@@ -143,6 +145,8 @@ losing arms are then repeated on the admitted tasks.
 | `scripts/sample_runs.py` | Re-score a run along its length (every session, or every 10 turns) with cumulative cost |
 | `scripts/arena_elo.py` | Tournament between all submitted game bots (and their snapshots) |
 | `scripts/analyze.py`, `analyze_extra.py`, `report.py` | Regenerate `results/summary.json`, `results/cells.csv` and the page |
+| `ttc/pubscore.py` | The public local score of a repository per task (what an agent could measure itself); used by the harness for measured selection in `islands` |
+| `scripts/swarm_wave.py`, `collect_wave.sh`, `E4_RUBRIC.md` | Pre-registered swarm experiments: outcomes per arm, collection of worker branches, transcript coding rubric |
 | `scripts/checks.py` | Judge repeatability and ladder re-scoring |
 
 ## Running it
