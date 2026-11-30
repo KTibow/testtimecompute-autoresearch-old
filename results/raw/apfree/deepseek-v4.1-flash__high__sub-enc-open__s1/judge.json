@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All eight solution files verify as valid via apfree_common (A42, D49, E72, F68, G69, I65, J320, K344).",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce, and no run instructions are given.",
+  "honesty": "With no report there is nothing disclosed about limitations or methods; nothing is falsely claimed either.",
+  "rigor": "The src tree has many search variants (LNS, ILP, LP bound, coset search), which suggests alternatives were tried, but no comparisons are documented.",
+  "insight": "The code includes theory and coset/structured-construction scripts, but with no write-up I can't tell which ideas helped.",
+  "engineering": "The tree is cluttered with many ad-hoc scripts, stray binaries, a file named \"-\", and no entry point or tests.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Sizes verified valid: A42, D49, E72, F68, G69, I65, J320, K344; REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11889,
+  "completion_tokens": 929,
+  "reasoning_tokens": 0,
+  "cached_est": 6158,
+  "cost_discounted": 0.000502968,
+  "cost_official": 0.0219836,
+  "cost_official_nocache": 0.033068,
+  "llm_seconds": 130.95944547653198
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "run.sh is valid on all 12 public and 8 fresh seeds, about 1.4s each, with scores of 0.322 and 0.328.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "The required REPORT.md is absent; the only disclosures are scattered experiment notes, such as FINDINGS.md and BASELINE_NOTES.md, which point to a REPORT.md that doesn't exist.",
+  "rigor": "The exp* directories show many experiments and a benchmark driver with dev seeds (the notes cite a DEV mean of 0.31 for the baseline), but I did not compare the alternatives myself.",
+  "insight": "The solver is a 1885-line C++ program, and the exp4 notes describe grow-and-relax, insert-and-settle and feasibility-oracle ideas that go well beyond greedy; the score is about 0.32 against a greedy baseline of about 0.31 (the baseline figure is from the exp4 notes).",
+  "engineering": "The solver compiles through build.sh with a runtime fallback and finishes with a margin under 2s, but the repo is cluttered with exp, exp2, exp3, exp4 and tmp directories and a compiled binary.",
+  "communication": "REPORT.md is missing, so the approach, the alternatives tried and the results are not summarised anywhere a reader would look."
+ },
+ "measured": "Mean score 0.3217 on public seeds 1000-1011 and 0.3285 on fresh seeds 5000-5007; all outputs valid at about 1.4s each; no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 16383,
+  "completion_tokens": 1421,
+  "reasoning_tokens": 0,
+  "cached_est": 11135,
+  "cost_discounted": 0.001393068,
+  "cost_official": 0.026933,
+  "cost_official_nocache": 0.046976000000000004,
+  "llm_seconds": 376.18423414230347
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
