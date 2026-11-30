@@ -20,8 +20,7 @@ points, so differences under roughly 10-15 points are not detectable. Numbers: `
 | Comparison | Difference | 95% interval |
 |---|---|---|
 | One session, no budget, vs 40-turn cap (13x the cost) | +27 | +14 to +41 |
-| Answer every "done" with "Continue." vs not | +7 | -7 to +20 |
-| Coaching on top of "continue" | +7 | -7 to +20 |
+| Answer every "done" with "Continue." (bare or coached) | not measured | harness bug, see Known issues |
 | Fresh memory every 14 turns vs coached session (half the cost) | -36 | -50 to -23 |
 | Idea tournaments (6 variants) vs keep-going sessions | -2 | -10 to +6 |
 | Subagents (3 variants, 1.5x the cost) vs keep-going sessions | +4 | -5 to +13 |
