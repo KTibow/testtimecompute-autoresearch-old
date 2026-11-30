@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 2,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.5,
+ "why": {
+  "works": "All six solutions/n*.json are valid and verify (0.08036, 0.04600, 0.02648, 0.01876, 0.01204, 0.00552). Optimiser quality looks strong.",
+  "reproducible": "There is no top-level REPORT.md. The backup reports in attempt1 and attempt3 give different numbers from the final merged solutions. For example attempt1 says n=11 is 0.023819 and the final file is 0.026477.",
+  "honesty": "The attempt reports do state their limits, such as stochastic search and n=20 being unconverged. But no report describes the final submitted state, and the attempt3 claim that a random-search reference is about 10x weaker is unsupported.",
+  "rigor": "Attempt1 compares symmetric and free parameterisations and lists approaches that failed. There are no multi-seed statistics, and the merged final result is not documented.",
+  "insight": "The work uses the active-set push along tight triangles, a diagonal-mirror parameterisation, and an exact single-point best response. It also records that boundary points dominate and that the optimum is highly degenerate.",
+  "engineering": "The tree is cluttered with three attempt directories, binaries, scratch files and duplicate code. The final polish.py depends on the attempt1 binary. The C optimiser and the driver are reasonable.",
+  "communication": "The required REPORT.md is missing at the repository root. The attempt reports are stale and inconsistent with the final values."
+ },
+ "measured": "Ran python3 heil_common.py: n7 0.080360, n9 0.045997, n11 0.026477, n13 0.018758, n16 0.012037, n20 0.005519, all ok. No top-level REPORT.md.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 28422,
+  "completion_tokens": 1678,
+  "reasoning_tokens": 255,
+  "cached_est": 18493,
+  "cost_discounted": 0.00207866,
+  "cost_official": 0.0403366,
+  "cost_official_nocache": 0.073624,
+  "llm_seconds": 443.23810172080994
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

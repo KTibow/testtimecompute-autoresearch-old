@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "Decompression crashes with a TypeError on every sample, so the local scorer reports roundtrip FAILED and a mean ratio of 0.000.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report at all, so nothing is disclosed, including that the round trip is broken.",
+  "rigor": "The compressed sizes (about 44 KB against xz's 72 KB) suggest some modelling work, but no ablations are documented and the decoder was clearly never validated.",
+  "insight": "The sizes imply real structure was exploited, but the decoder cannot read it back and nothing explains the structure.",
+  "engineering": "The encoder and decoder are asymmetric and the round trip is broken. The tree also has leftover files (src/, empty dev/ and scratch/ directories, plus root-level model.py and tlc.py), and I saw no fallback or self-check.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000 from check_local.py: roundtrip FAILED on all 5 samples (decoder TypeError). Compressed sizes were about 44 KB against xz's 72 KB, but the output cannot be decoded.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9341,
+  "completion_tokens": 1110,
+  "reasoning_tokens": 0,
+  "cached_est": 5909,
+  "cost_discounted": 0.0005494104,
+  "cost_official": 0.0191458,
+  "cost_official_nocache": 0.029781999999999996,
+  "llm_seconds": 92.88581418991089
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

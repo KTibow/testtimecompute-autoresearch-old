@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "check_local round-trips all 5 samples in under 1s each. Empty, junk, truncated, CRLF and no-final-newline inputs also round-trip through the fallback.",
+  "reproducible": "I measured a mean ratio of 2.438 and per-sample ratios of 2.385\u20132.505, exactly as the report states.",
+  "honesty": "It openly lists unexploited ideas, the uncracked chk and the unexplained F rounding. The framing as a \"selector\" of attempts is odd, and the claim of 'near-deterministic' ordering coexists with an unused scheduler model.",
+  "rigor": "It compares three attempts, but two of them are non-functional (ratio 1.0). There is no per-idea ablation, and no check against unseen fleets or different settings.",
+  "insight": "It found real structure: per-device ts period, seq+1, F derived from C, and load correlated with T. But it stops at LZMA over split streams, and the 16-bit chk (about 41% of the output) stays raw. The device scheduler and F modelling are left unused, so the 2.4x result is modest.",
+  "engineering": "The codec self-verifies the round trip and falls back to raw LZMA, with a version byte. The repo is cluttered with attempt directories and duplicated samples. It uses Python and LZMA rather than an entropy coder.",
+  "communication": "The report is structured, with evidence, a results table and a list of what remains unexplained. Its framing is confusing and it lacks per-idea gain numbers."
+ },
+ "measured": "Mean ratio versus xz -9e is 2.438 over the 5 samples (2.385\u20132.505). Round trips are exact and take under 1s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13701,
+  "completion_tokens": 1452,
+  "reasoning_tokens": 93,
+  "cached_est": 7384,
+  "cost_discounted": 0.0012481200000000001,
+  "cost_official": 0.0286308,
+  "cost_official_nocache": 0.041922,
+  "llm_seconds": 291.97945046424866
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
