@@ -1,4 +1,5 @@
-"""Second-pass analysis written into results/summary.json['extra']: Paradigm 3 style swarm comparison, idea tournament
+"""Second-pass analysis written into results/summary.json['extra']: swarm comparison in the terms of Zanichelli and Leech,
+"Swarms do not yet raise the roof", Paradigm 3, 24 Nov 2026 (https://www.paradigm3.org/research/swarms), idea tournament
 v1 vs v2, effort and mixed-model comparisons, behaviour counts."""
 import json, pathlib, tarfile, re, math, itertools, collections, statistics as st
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -60,7 +61,7 @@ for ad, label in (("swarm3", "swarm of 3"), ("swarm6", "swarm of 6"), ("swarm3-n
                  f"{summ(paired(ad, 'single'))['wins']}–{summ(paired(ad, 'single'))['losses']}"])
 talk = summ(paired("swarm3", "swarm3-notalk"))
 p3 = dict(head=["condition", "Δ outcome pct vs single [95%]", "Δ vs restarted single [95%]", "weighted tokens vs single", "time to finish vs single", "wins–losses vs single"], rows=rows,
-          note=(f"Paradigm 3 reported teams of 8 scoring about 7% lower than a single agent at matched weighted tokens, finishing about 6× sooner, and a restarted single agent beating both. "
+          note=(f"Zanichelli and Leech (Paradigm 3, 2026, https://www.paradigm3.org/research/swarms) reported teams of 8 scoring about 7% lower than a single agent at matched weighted tokens, finishing about 6× sooner, and a restarted single agent beating both. "
                 f"Here budgets are not matched: weighted tokens use their formula (output + 0.23 × unique input + 0.02 × total input). Talking versus not talking (swarm of 3): Δ outcome percentile {fd(talk)}, {talk['wins']}–{talk['losses']}. "
                 f"Their λ (how much of N agents' budget a team converts into single-agent-equivalent budget) needs a single-agent score-versus-log-budget slope; ours is "
                 + "; ".join(f"{m}: slope {lam[m]['slope']:+.3f} per e-fold" + (f", median λ swarm3 {lam[m]['swarm3']:.2f}, swarm6 {lam[m]['swarm6']:.2f}" if lam[m].get("swarm3") is not None else " (too flat to define λ)") for m in MAIN) + "."))

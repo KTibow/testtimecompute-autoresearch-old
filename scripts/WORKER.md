@@ -2,6 +2,7 @@
 
 You are a compute worker for a benchmark. Your prompt gives you a shard number N, an API key, the number of parallel runs P (default 6) and optionally extra environment settings to put in front of the command. Do exactly the
 following and nothing else. Do not modify source files. Never print, echo or commit the key.
+If the prompt gives the key as `proxy-injected`, use that literal word: the environment's network proxy adds the real key to requests.
 
 1. Start the worker detached from the repository root (it runs for a few hours and commits results under results/raw):
 

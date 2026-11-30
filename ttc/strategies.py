@@ -477,10 +477,13 @@ def islands(ctx, spec):
         for i in range(n):
             if rec["reseeded"] == i + 1:
                 continue
-            copy_tree(lead, dirs[i] / "peers" / "leader")
             others = "; ".join(fmt(scores[j]) for j in range(n) if j != i)
-            msgs[i] = (f"[harness] Checkpoint. Measured with the task's local scorer, your attempt stands at: {fmt(scores[i])}. The other attempts: {others}. "
-                       "A read-only copy of the leading attempt (best per item where the deliverable is one file per item) is now in peers/leader/. Continue.")
+            msgs[i] = f"[harness] Checkpoint. Measured with the task's local scorer, your attempt stands at: {fmt(scores[i])}. The other attempts: {others}. "
+            if rk[best] > 0:
+                copy_tree(lead, dirs[i] / "peers" / "leader")
+                msgs[i] += "A read-only copy of the leading attempt (best per item where the deliverable is one file per item) is now in peers/leader/. Continue."
+            else:
+                msgs[i] += "Continue."
         hist.append(rec); ctx.event(kind="island_round", **rec)
     (ctx.logdir / "islands.json").write_text(json.dumps(hist, indent=1))
     # final deliverable: the best measured attempt (per-item best where items are files), installed in the root by the harness

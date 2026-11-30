@@ -68,6 +68,8 @@ at 10, 4 and 1 turns left.
 | `swarm3-b112` | `swarm3-open` (3 peers, board, wiki, 8-turn closer) with the budget stated | 3 x 112 + 8 | stated | 12 logpress |
 | `orch-336` | lead that can only inspect and delegate; lead and subagents draw from one pool of 336 turns; a subagent is cut at 56 turns; when the pool is empty everything stops | 336 | hidden | 12 logpress, 8 heilbronn |
 | `orch-b336` | `orch-336` with the budget stated: the lead is told the pool is shared and how much is left after each delegation; subagents are told their 56 turns. Added before any data, because a hidden pool can be emptied by the first round of delegation. Compared with `single-b336` and `swarm3-b112`; same E2 rule (at least 4 of 12 cracked = replicated, at most 1 = not), reported separately from `orch-336` | 336 | stated | 12 logpress |
+| `restart8` | one agent, the single agent's 336 turns split into 8 consecutive sessions of 42 turns, fresh context each, files kept (the restarted single agent of Zanichelli and Leech); sessions end without warning | 336 | hidden | 12 logpress, 12 heilbronn |
+| `restart8-b` | the same with the budget stated ("session i of 8", 42 turns, countdown); closest to their set-up, where agents can query their remaining budget | 336 | stated | 12 logpress |
 | `iso3-open` | 3 isolated attempts in private copies, then a selector that measures them and assembles the best (per item where items are files) | 3 x 112 + 12 | hidden (selector: stated 12) | 12 logpress, 8 heilbronn |
 | `islands3` | 3 isolated attempts in 4 rounds of 28 turns. After each round the harness scores every attempt with the task's public local scorer, shows each agent the standings, puts a copy of the leading attempt (per-item best) in `peers/leader/`, and restarts the worst attempt from the leader with a fresh context and an instruction to re-examine what the leader's notes call impossible. The harness installs the best measured deliverable at the end; a closer writes the report and cannot lower the measured score | 3 x 112 + 12 | hidden (closer: stated 12) | 12 logpress, 12 heilbronn |
 
@@ -86,6 +88,34 @@ Reference arms already in the data: the 40 single-session 336-turn runs on logpr
 | E4 error containment | Share of runs in which a false "chk is random / not a checksum" conclusion is never corrected: board swarms at least 75%, orchestrator at most 25%. Coded from transcripts with `scripts/E4_RUBRIC.md` | orchestrator lower than board at p < 0.05 | reverse or equal | inconclusive |
 | E5 islands | `islands3` cracks at least 40% and beats single sessions on heilbronn by at least 0.3 | at least 4 of 12 cracked and heilbronn difference at least +0.3 with the interval excluding 0 | both miss | one of two: partial |
 | E6 (conditional) | Only if E2 or E5 is replicated: 672-turn versions (`single-672`, `islands6`, `orch-672`) | | | |
+
+**Replication target: "Swarms do not yet raise the roof"** (Niccolò Zanichelli and Gavin Leech, Paradigm 3, 24 Nov
+2026, https://www.paradigm3.org/research/swarms ; code https://github.com/paradigm-3-institute/raising-the-roof).
+Their set-up: four long tasks with continuous scores; budget in weighted tokens (output 100% + unique input 23% +
+total input 2%, the formula in `scripts/analyze.py`), 8M or 32M, split evenly over team members; agents can query
+their remaining budget; a team is scored on its best member's submission. Their claims: teams of 8 finish about 6
+times sooner and score about 7% lower than a single agent; a restarted single agent (eight fresh-context sessions,
+files kept) beats every team; independent no-talk members with 1/N of the budget each, best of N, do far worse than
+talking teams on the deep task; coordination efficiency lambda = ln(X/b)/ln N is 0.6 to 0.9 (X = budget at which a
+single agent matches the team, b = a member's budget).
+
+Differences here, fixed in advance: budgets are matched on turns as run, and every arm is ALSO reported at matched
+weighted tokens (the single-session snapshot curve read at the team's weighted-token total). Teams are 3 agents, not
+8. `iso3-open` is their no-talk team except that the final deliverable is assembled by a 12-turn selector using the
+public scorer; the hidden score of the best single member (their rule) is reported next to it. Our earlier `relay`
+(24 sessions of 14 turns) lost 33 points to one session, which contradicts their restart result; `restart8` uses
+their eight sessions.
+
+| # | Their claim, as tested here | Replicated | Not replicated |
+|---|---|---|---|
+| P1 | At matched budget no team of 3 beats the single agent (heilbronn mean; logpress cracked rate), under either budget rule | no team arm above its single reference with a 95% interval excluding 0 (heilbronn) or p < 0.05 (logpress) | some team arm is above on both rules |
+| P2 | The restarted single agent is at least as good as the single session: `restart8` against the hidden single sessions on heilbronn, and shipped / cracked on logpress; `restart8-b` against `single-b336` | heilbronn difference >= 0 or interval includes 0, and logpress shipped not lower at p < 0.05 | heilbronn interval below 0, or logpress shipped lower at p < 0.05 (our `relay` result generalises) |
+| P2' | The restarted single agent is at least as good as every team arm of the same convention | no team arm significantly above it | some team arm significantly above it |
+| P3 | No-talk best-of-3 is below the talking team on the deep task (logpress), comparing `iso3-open` best member with `swarm3-open` (hidden) | lower shipped or cracked rate at p < 0.05, or lower median score | higher at p < 0.05 |
+| P4 | lambda between 0.6 and 0.9 for teams of 3 on heilbronn, from the single-session curve | point estimate inside the range | outside; undefined if the team mean is outside the curve's range |
+
+Our own prediction where it differs from theirs: fresh contexts are what found the planted checksum, so `restart8`
+should crack logpress more often than one session (at least 3 of 12 against 1 of 40) while shipping less often.
 
 **Second task set.** Three new tasks are being built with the recipe of the first eight. A task is admitted if four
 pilot single sessions at 336 turns show headroom: run-to-run sd of the raw score at least 10% of the mean, or a
@@ -170,6 +200,7 @@ with `scripts/worker.sh`; each machine pushes its results to its own branch and 
 - **Command limit.** The first grid attempt allowed 300 s per command; agents on the construction tasks spent
   nearly all of it on every turn. Restarted with a 60 s limit for every run.
 - **Rate limit.** The first attempt at the long runs exceeded the account's 1000 requests/min; agents died with `llm_error`. All of those runs were deleted and rerun with per-process pacing (`TTC_RPM`) and patient retries. Seven kept cells still contain an agent that stopped on `llm_error` (three DeepSeek `long12` runs, three GLM-5.3-flash runs, one Muse run); `scripts/analyze.py` now excludes any such cell and lists it in `results/excluded.json`. The tables above were computed before this exclusion; none of the seven is in a method they compare.
+- **"Continue" never ran.** In `open-continue` and `open-push` the follow-up message after a `done` crashed the harness (the agent's log file was already closed), so the 9 runs in which the agent said `done` (4 at high effort, 5 at low) simply ended there; all other runs of these two methods never said `done`. The two "continue" rows in the table above therefore compare identical treatments (apart from the notes advice in `open-push`), and their +7 is noise. Fixed in `ttc/agent.py`; the runs are kept as ordinary open sessions.
 - **Compaction billing.** After context compaction the ledger assumed no cached prefix, over-billing long sessions. `scripts/costfix.py` re-estimates the cached share; `cost_recorded` keeps the original.
 - **Lost snapshots.** `scripts/pack.py` dropped repositories over 3 MB; 78 long runs therefore have final scores and costs but no mid-run snapshots, and the curves rest on the other 200. Fixed for later runs: large repositories are packed with `git gc` and kept.
 - **Tournament workers.** A split tournament on remote machines forfeited every game (bots could not start in the sandbox there); those ratings were discarded.

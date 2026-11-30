@@ -1,4 +1,4 @@
-"""Hidden generator and reference scheduler for the qsched task. python3 gen.py <seed> <n> > full log."""
+"""Hidden generator and reference scheduler for the qsched task. python3 qsched_gen.py <seed> <n> > full log."""
 import random, sys, heapq
 
 W = [3, 1, 4, 2, 6]            # planted: weight of flow <letter><id> is W[id % 5]

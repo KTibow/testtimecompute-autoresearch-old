@@ -59,12 +59,16 @@ ADAPTS = {
     "swarm3-b112":   ("swarm",     dict(n=3, turns=112, closer_turns=8, tsnap=150, wall=330 * 60)),                         # STATED 112 each with countdown
     "orch-336":      ("subagents", dict(level="orchestrator", turns=336, sub_turns=56, max_subs=40, open=True, tsnap=150, wall=330 * 60, pool=336)),  # hidden: lead and subagents share one pool of 336 turns, subagents cut at 56
     "orch-b336":     ("subagents", dict(level="orchestrator", turns=336, sub_turns=56, max_subs=40, tsnap=150, wall=330 * 60, pool=336, pool_stated=True)),  # STATED: same pool, lead told it is shared and how much is left, subagents told 56
+    "restart8":      ("restart",   dict(k=8, turns=42, wall=330 * 60, open_ended=True, snap=42)),                           # hidden: 8 fresh-context sessions of 42 turns, files kept, sessions end without warning
+    "restart8-b":    ("restart",   dict(k=8, turns=42, wall=330 * 60, snap=42)),                                            # STATED: "session i of 8", 42 turns each with countdown
     "iso3-open":     ("swarm_iso", dict(n=3, turns=112, select_turns=12, open=True, wall=330 * 60)),                        # hidden 112 each; selector told 12
     "islands3":      ("islands",   dict(n=3, rounds=4, per=28, select_turns=12, open=True, wall=330 * 60)),                 # hidden 4 x 28 each; closer told 12
     # 20-turn smoke tests of the above (not analysed)
     "smoke-islands": ("islands",   dict(n=3, rounds=2, per=10, select_turns=4, open=True, wall=40 * 60)),
     "smoke-orch":    ("subagents", dict(level="orchestrator", turns=30, sub_turns=8, max_subs=40, open=True, tsnap=150, wall=40 * 60, pool=30)),
     "smoke-iso":     ("swarm_iso", dict(n=3, turns=8, select_turns=4, open=True, wall=40 * 60)),
+    "smoke-orchb":   ("subagents", dict(level="orchestrator", turns=40, sub_turns=8, max_subs=40, tsnap=150, wall=40 * 60, pool=40, pool_stated=True)),
+    "smoke-r8":      ("restart",   dict(k=3, turns=5, wall=40 * 60, open_ended=True, snap=5)),
     "smoke-b":       ("single",    dict(turns=20, wall=40 * 60, snap=10, countdown=True)),
     "smoke-swarm":   ("swarm",     dict(n=3, turns=8, closer_turns=3, tsnap=150, wall=40 * 60)),
     # mixed-model freestyle: a stronger/pricier model plans or leads, the cell's (cheap) model executes

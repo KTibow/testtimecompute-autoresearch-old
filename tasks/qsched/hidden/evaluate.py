@@ -3,7 +3,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2])); sys.path.insert(0, str(HERE))
 from ttc.evalkit import Submission
 from ttc import jail
-import gen as _gen
+import qsched_gen as _gen
 
 SEEDS = [(880011, 4000), (880023, 4000), (880037, 4200), (880041, 3800), (880059, 4000), (880063, 4000)]
 
