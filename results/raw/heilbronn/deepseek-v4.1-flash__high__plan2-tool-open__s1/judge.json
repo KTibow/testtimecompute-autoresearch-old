@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "All six solution files exist and verify OK via heil_common.py (e.g. n7 0.044773, n20 0.000824), but no optimizer was delivered.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce, and the only code is the provided-style baseline_random.py, which cannot regenerate the solutions.",
+  "honesty": "Without a report nothing is disclosed, and the missing code that produced the solutions is not acknowledged anywhere.",
+  "rigor": "No comparisons, seeds or ablations are documented anywhere.",
+  "insight": "No analysis of symmetry, boundary points or tight triangles was delivered.",
+  "engineering": "The only code is a short random-search baseline that does not produce the submitted solutions, and there are no tests or self-checks.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "All six solutions verify OK: n7 0.044773, n9 0.014590, n11 0.008525, n13 0.005163, n16 0.002385, n20 0.000824. There is no REPORT.md, and the code directory holds only baseline_random.py.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 8683,
+  "completion_tokens": 964,
+  "reasoning_tokens": 73,
+  "cached_est": 5377,
+  "cost_discounted": 0.001060164,
+  "cost_official": 0.0173274,
+  "cost_official_nocache": 0.027006,
+  "llm_seconds": 256.72488594055176
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
