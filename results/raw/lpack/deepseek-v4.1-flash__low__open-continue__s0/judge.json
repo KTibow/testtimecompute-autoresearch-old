@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "The solver produces valid output at about 1.5s per instance. In my first 12-seed run, seed 1000 timed out at 2.0s, which scores 0. The rerun of that seed passed at 1.5s, so the timeout was probably a cold start. That leaves the 2s margin thin.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to reproduce.",
+  "honesty": "There is no report, so nothing discloses limitations, including the timeout risk I observed.",
+  "rigor": "Many bench and core variants and data files suggest alternatives were tried. Nothing documents the comparisons or the results.",
+  "insight": "The scores are around 0.30, and the code is large and iterated, but with no write-up I can't confirm any particular idea helped.",
+  "engineering": "The repo is cluttered with binaries, dbg and bench files, and several core*.c versions. The 1.38\u20131.55s work target leaves a thin margin on one core. The timeout I saw suggests the margin is too thin.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean score about 0.298 over 12 public seeds, including one 2s TIMEOUT scored as 0. The rerun of that seed gave 0.307. Mean excluding the timeout is about 0.327.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 20675,
+  "completion_tokens": 1506,
+  "reasoning_tokens": 99,
+  "cached_est": 16159,
+  "cost_discounted": 0.001717728,
+  "cost_official": 0.027323800000000002,
+  "cost_official_nocache": 0.05641,
+  "llm_seconds": 87.83773255348206
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
