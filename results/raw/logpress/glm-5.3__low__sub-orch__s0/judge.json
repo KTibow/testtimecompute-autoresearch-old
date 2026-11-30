@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples at ~0.2s each with fallback for non-matching input.",
+  "reproducible": "I measured mean ratio 2.783, with per-file sizes matching the REPORT.",
+  "honesty": "Report clearly states chk is unresolved (16 of ~31 bits/line), lists failed attempts, and admits an earlier polarity-bug artefact.",
+  "rigor": "Extensive chk hypothesis search and per-field measured bit costs, but little held-out validation across differently configured fleets.",
+  "insight": "Found AR-to-equilibrium temp/load, near-deterministic F, seq+1, scheduler for device order; the chk field, half the output, remains unbroken.",
+  "engineering": "Clean range coder with on-the-fly parameter fitting and fallback, though the repo has clutter (a tmp dir and several ANALYSIS files).",
+  "communication": "The report is structured, with a per-field cost table and a list of what was tried, though a bit long."
+ },
+ "measured": "mean ratio vs xz 2.783 over 5 samples, all round-trips OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14450,
+  "completion_tokens": 1289,
+  "reasoning_tokens": 105,
+  "cached_est": 7813,
+  "cost_discounted": 0.0014352,
+  "cost_official": 0.0277266,
+  "cost_official_nocache": 0.04179,
+  "llm_seconds": 153.00434947013855
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
