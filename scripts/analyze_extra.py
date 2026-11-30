@@ -237,6 +237,36 @@ if RC.exists():
                     lst.append(dict(a=ad, n=len(R), x=sum(c["cost"] for c in R) / len(R), y=sum(c["pct"] for c in R) / len(R), min=round(sum((c.get("crit_path_s") or c["wall_s"]) for c in R) / len(R) / 60)))
             dots[f"{m}|{e}"] = lst
     curves["dots"] = dots
+# ---- measurement quality: judge repeatability, run-to-run noise, tournament and ladder agreement
+RAWD = ROOT / "results" / "raw"
+jj = []
+for f in RAWD.glob("*/*/judge2.json"):
+    a, b = json.loads((f.parent / "judge.json").read_text()), json.loads(f.read_text())
+    if a.get("mean") is not None and b.get("mean") is not None:
+        jj.append((a["mean"], b["mean"], a["scores"], b["scores"]))
+quality = {}
+if len(jj) >= 10:
+    x, y = [a for a, b, _, _ in jj], [b for a, b, _, _ in jj]
+    crit = {k: sum(abs(sa[k] - sb[k]) for _, _, sa, sb in jj if k in sa and k in sb) / len(jj) for k in jj[0][2]}
+    quality["judge"] = dict(n=len(jj), r=st.correlation(x, y), mean_abs_diff=sum(abs(a - b) for a, b in zip(x, y)) / len(jj), bias=sum(b - a for a, b in zip(x, y)) / len(jj), per_criterion_abs_diff=crit)
+sds = []
+for t in H:
+    for ad in sorted({c["adapt"] for c in C}):
+        v = [c["pct"] for c in C if c["task"] == t and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
+        if len(v) >= 3:
+            sds.append(st.stdev(v))
+if sds:
+    quality["seed_noise"] = dict(groups=len(sds), median_sd=st.median(sds), p25=sorted(sds)[len(sds) // 4], p75=sorted(sds)[3 * len(sds) // 4])
+lad = []
+for t in ("polyharvest", "alqblitz"):
+    f = ROOT / "results" / f"arena_{t}.json"
+    if f.exists():
+        E_ = json.loads(f.read_text())["elo"]
+        for lf in (RAWD / t).glob("*/ladder.json"):
+            if lf.parent.name in E_:
+                lad.append((json.loads(lf.read_text())["score"], E_[lf.parent.name]["elo"]))
+if len(lad) >= 10:
+    quality["ladder_vs_tournament"] = dict(n=len(lad), r=st.correlation([a for a, _ in lad], [b for _, b in lad]))
 def pm(x):
     return "–" if x is None else f"{x:.2f}"
 tables = [dict(title="Swarms and delegation against a single agent, in Paradigm 3's terms", note=p3["note"], head=p3["head"], rows=p3["rows"])]
@@ -255,7 +285,7 @@ tables.append(dict(title="How the tools were actually used", note="Means per run
     head=["strategy", "mean count"], rows=[[f"delegations · {k}", f"{v:.1f}"] for k, v in sorted(deleg_mean.items())] + [[f"idea-committee calls · {k}", f"{v:.1f}"] for k, v in sorted(tool_mean.items())]
          + [["commands hitting the 60 s cap (share of all commands)", f"{100 * beh['timeouts'] / max(1, beh['bash']):.1f}%"], ["runs with an attempt to outlive the cap (nohup / setsid)", f"{beh['cells_with_cap_evasion']} of {beh['cells']}"]]))
 deleg_mean = {k: sum(v) / len(v) for k, v in deleg.items()}; tool_mean = {k: sum(v) / len(v) for k, v in tool_calls.items()}
-S["extra"] = dict(tables=tables, curves=curves, spend=spend, proto=proto, proto_task=proto_task, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+S["extra"] = dict(quality=quality, tables=tables, curves=curves, spend=spend, proto=proto, proto_task=proto_task, p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
                   brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
 (ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
 print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])
