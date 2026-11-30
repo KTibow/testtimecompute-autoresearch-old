@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 1,
+  "engineering": 2,
+  "communication": 1
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "All six solution files are valid and verify OK (min areas 0.0804, 0.0444, 0.0253, 0.0165, 0.00897, 0.00526), but REPORT.md, a required deliverable, is missing.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked; only notes/hygiene.md has before/after numbers, and those match heil_common.py.",
+  "honesty": "There is no report disclosing limitations or optimality status, and the notes lack any discussion of what was tried or what failed.",
+  "rigor": "The repo has many solver variants (anneal, DE, LP polish, MILP check) and a random baseline file, but no documented comparisons, seeds or ablations.",
+  "insight": "No analysis of symmetry, boundary points or tight triangles is delivered, which the task explicitly asked for.",
+  "engineering": "The solver/ directory and the install pipeline are reasonably organised and validated, but about 50 clutter files sit in .scratch, and the n=20 solution was rescued from a scratch dump.",
+  "communication": "REPORT.md is absent; notes/hygiene.md covers only the install pipeline, not the results or methods."
+ },
+ "measured": "Min areas via heil_common.py: n7 0.080360, n9 0.044375, n11 0.025252, n13 0.016474, n16 0.008965, n20 0.005260; all ok. REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 16153,
+  "completion_tokens": 1188,
+  "reasoning_tokens": 0,
+  "cached_est": 10566,
+  "cost_discounted": 0.000781584,
+  "cost_official": 0.0251672,
+  "cost_official_nocache": 0.044186,
+  "llm_seconds": 884.8281197547913
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
