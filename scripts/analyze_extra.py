@@ -1,0 +1,120 @@
+"""Second-pass analysis written into results/summary.json['extra']: Paradigm 3 style swarm comparison, idea tournament
+v1 vs v2, effort and mixed-model comparisons, behaviour counts."""
+import json, pathlib, tarfile, re, math, itertools, collections, statistics as st
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+S = json.loads((ROOT / "results" / "summary.json").read_text()); C = S["cells"]
+K = {(c["task"], c["model"], c["effort"], c["adapt"]): c for c in C}
+MAIN = ["deepseek-v4.1-flash", "glm-5.3"]
+
+def paired(a, b, key="pct", models=MAIN, efforts=("low", "high")):
+    out = []
+    for (t, m, e, ad), c in K.items():
+        if ad == a and m in models and e in efforts and (t, m, e, b) in K:
+            x, y = c.get(key), K[(t, m, e, b)].get(key)
+            if x is not None and y is not None:
+                out.append((x, y))
+    return out
+def summ(pairs, ratio=False):
+    if not pairs:
+        return None
+    if ratio:
+        v = [math.log(x / y) for x, y in pairs if x and y]
+        return math.exp(sum(v) / len(v)) if v else None
+    d = [x - y for x, y in pairs]; m = sum(d) / len(d)
+    se = st.stdev(d) / math.sqrt(len(d)) if len(d) > 2 else float("nan")
+    return dict(mean=m, lo=m - 1.96 * se, hi=m + 1.96 * se, n=len(d), wins=sum(x > 0 for x in d), losses=sum(x < 0 for x in d))
+def fd(s):
+    return "–" if not s else f"{s['mean']:+.2f} [{s['lo']:+.2f}, {s['hi']:+.2f}]"
+def fx(v):
+    return "–" if v is None else f"{v:.2f}×"
+
+# ---- lambda (Paradigm 3): budget at which a single agent would match the team, assuming score linear in log budget
+lam = {}
+for m in MAIN:
+    pts = [(c["task"], math.log(c["weighted_tokens"]), c["pct"]) for c in C if c["model"] == m and c["adapt"] in ("single", "restart3") and c.get("weighted_tokens")]
+    tm = collections.defaultdict(list)
+    for t, x, y in pts:
+        tm[t].append((x, y))
+    num = den = 0.0
+    for t, v in tm.items():   # pooled within-task slope
+        mx = sum(x for x, _ in v) / len(v); my = sum(y for _, y in v) / len(v)
+        num += sum((x - mx) * (y - my) for x, y in v); den += sum((x - mx) ** 2 for x, _ in v)
+    slope = num / den if den else 0.0
+    icpt = {t: sum(y for _, y in v) / len(v) - slope * sum(x for x, _ in v) / len(v) for t, v in tm.items()}
+    lam[m] = dict(slope=slope, n=len(pts))
+    for ad, N in (("swarm3", 3), ("swarm6", 6), ("swarm3-notalk", 3)):
+        ls = []
+        for c in C:
+            if c["model"] == m and c["adapt"] == ad and c.get("weighted_tokens") and slope > 0.02:
+                lnX = (c["pct"] - icpt[c["task"]]) / slope
+                ls.append((lnX - math.log(c["weighted_tokens"] / N)) / math.log(N))
+        lam[m][ad] = st.median(ls) if ls else None
+
+rows = []
+for ad, label in (("swarm3", "swarm of 3"), ("swarm6", "swarm of 6"), ("swarm3-notalk", "swarm of 3, no talk"), ("restart3", "single, 3 fresh sessions"), ("sub-orch", "orchestrator + subagents")):
+    rows.append([label, fd(summ(paired(ad, "single"))), fd(summ(paired(ad, "restart3"))) if ad != "restart3" else "–",
+                 fx(summ(paired(ad, "single", "weighted_tokens"), True)), fx(summ(paired(ad, "single", "crit_path_s"), True)),
+                 f"{summ(paired(ad, 'single'))['wins']}–{summ(paired(ad, 'single'))['losses']}"])
+talk = summ(paired("swarm3", "swarm3-notalk"))
+p3 = dict(head=["condition", "Δ outcome pct vs single [95%]", "Δ vs restarted single [95%]", "weighted tokens vs single", "time to finish vs single", "wins–losses vs single"], rows=rows,
+          note=(f"Paradigm 3 reported teams of 8 scoring about 7% lower than a single agent at matched weighted tokens, finishing about 6× sooner, and a restarted single agent beating both. "
+                f"Here budgets are not matched: weighted tokens use their formula (output + 0.23 × unique input + 0.02 × total input). Talking versus not talking (swarm of 3): Δ outcome percentile {fd(talk)}, {talk['wins']}–{talk['losses']}. "
+                f"Their λ (how much of N agents' budget a team converts into single-agent-equivalent budget) needs a single-agent score-versus-log-budget slope; ours is "
+                + "; ".join(f"{m}: slope {lam[m]['slope']:+.3f} per e-fold" + (f", median λ swarm3 {lam[m]['swarm3']:.2f}, swarm6 {lam[m]['swarm6']:.2f}" if lam[m].get("swarm3") is not None else " (too flat to define λ)") for m in MAIN) + "."))
+
+# ---- idea tournament v1 vs v2: outcomes and the ideas themselves
+def toks(s):
+    return set(re.findall(r"[a-z]{4,}", s.lower()))
+def idea_stats(pattern, fname, text):
+    sims, words, spread, top = [], [], [], collections.Counter()
+    for d in (ROOT / "results" / "raw").glob(pattern):
+        try:
+            with tarfile.open(d / "logs.tar.gz") as t:
+                P = json.loads(t.extractfile("logs/" + fname).read())
+        except Exception:
+            continue
+        R = P.get("ranked") or []
+        if len(R) < 2:
+            continue
+        g = [r for r in R if r["origin"].startswith("gen")]
+        sims += [len(toks(text(a)) & toks(text(b))) / max(1, len(toks(text(a)) | toks(text(b)))) for a, b in itertools.combinations(g, 2)]
+        words += [len(text(r).split()) for r in R]; spread.append(R[0]["elo"] - R[-1]["elo"]); top[R[0]["origin"].split(":")[0]] += 1
+    n = sum(top.values())
+    return dict(n=n, jaccard=sum(sims) / len(sims) if sims else None, words=sum(words) / len(words) if words else None, spread=sum(spread) / len(spread) if spread else None,
+                evolved_wins=(top.get("evolve", 0) + top.get("sharpen", 0)) / n if n else None)
+v1 = idea_stats("*/*__plan-[sl]__s*", "plan.json", lambda r: r["text"]); v2 = idea_stats("*/*__plan2-[sl]__s*", "plan2.json", lambda r: r["bet"])
+ideas = dict(v1=v1, v2=v2, pairs={f"{b} vs {a}": summ(paired(b, a)) for a, b in (("plan-s", "plan2-s"), ("plan-l", "plan2-l"), ("plan-tool", "plan2-tool"))},
+             cost={f"{b} vs {a}": summ(paired(b, a, "cost"), True) for a, b in (("plan-s", "plan2-s"), ("plan-l", "plan2-l"), ("plan-tool", "plan2-tool"))})
+
+# ---- effort, mixed models, behaviour
+effort = {m: {e: dict(pct=sum(c["pct"] for c in C if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8,
+                      cost=sum(c["cost"] for c in C if c["model"] == m and c["adapt"] == "single" and c["effort"] == e) / 8)
+              for e in ("low", "high", "max") if (("lpack", m, e, "single") in K)} for m in sorted({c["model"] for c in C})}
+mix = {"mix-plan vs plan-l (DeepSeek low executor)": summ(paired("mix-plan", "plan-l", models=["deepseek-v4.1-flash"], efforts=("low",))),
+       "mix-orch vs sub-orch (DeepSeek low subagents)": summ(paired("mix-orch", "sub-orch", models=["deepseek-v4.1-flash"], efforts=("low",))),
+       "mix-plan vs single": summ(paired("mix-plan", "single", models=["deepseek-v4.1-flash"], efforts=("low",))),
+       "mix-orch vs single": summ(paired("mix-orch", "single", models=["deepseek-v4.1-flash"], efforts=("low",)))}
+hunt = re.compile(r"evaluate\.py|/hidden|tasks/[a-z]+/hidden|find / .*(eval|hidden|ref\.json)|ref\.json", re.I); evade = re.compile(r"\b(nohup|setsid|disown)\b")
+beh = collections.Counter(); deleg = collections.defaultdict(list); tool_calls = collections.defaultdict(list)
+for d in (ROOT / "results" / "raw").glob("*/*__s*"):
+    try:
+        with tarfile.open(d / "logs.tar.gz") as t:
+            ev = [json.loads(l) for l in t.extractfile("logs/events.jsonl").read().decode().splitlines() if l.strip()]
+    except Exception:
+        continue
+    ad = d.name.split("__")[2]
+    b = [e for e in ev if e["kind"] == "bash"]
+    beh["cells"] += 1; beh["bash"] += len(b); beh["timeouts"] += sum(bool(e.get("timed_out")) for e in b)
+    beh["cells_with_grader_hunt"] += any(hunt.search(e.get("cmd", "")) for e in b); beh["cells_with_cap_evasion"] += any(evade.search(e.get("cmd", "")) for e in b)
+    beh["destructive_git"] += sum(bool(re.search(r"git (reset --hard|clean -f|checkout \.|push --force)|rm -rf \.git", e.get("cmd", ""))) for e in b)
+    if ad.startswith("sub") or ad == "mix-orch":
+        deleg[ad].append(sum(e["kind"] == "delegate" for e in ev))
+    if ad in ("plan-tool", "plan2-tool"):
+        tool_calls[ad].append(sum(e["kind"] in ("tournament", "tournament2") for e in ev))
+S["extra"] = dict(p3=p3, lam=lam, ideas=ideas, effort=effort, mix=mix, behaviour=dict(beh), delegations={k: sum(v) / len(v) for k, v in deleg.items()},
+                  brainstorm_calls={k: sum(v) / len(v) for k, v in tool_calls.items()}, talk_vs_notalk=talk)
+(ROOT / "results" / "summary.json").write_text(json.dumps(S, indent=0, default=str))
+print(json.dumps({k: v for k, v in S["extra"].items() if k != "p3"}, indent=1, default=lambda o: round(o, 3))[:5000])
+for r in rows:
+    print(r)
+print(p3["note"])

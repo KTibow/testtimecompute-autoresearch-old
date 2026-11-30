@@ -16,13 +16,17 @@ for d in sorted((ROOT / "results" / "raw" / task).glob("*__s*")):
         continue
     w = tmp / d.name
     with tarfile.open(d / "repo.tar.gz") as t:
-        t.extractall(w, filter="data")
+        for m in t:                                # skip special files (pipes, devices) and unsafe paths instead of aborting
+            try:
+                t.extract(m, w, filter="data")
+            except Exception:
+                pass
     repo = w / "repo"
     shutil.rmtree(repo / ".git", ignore_errors=True)
     if not (repo / "bot.sh").exists():
         continue
     if (repo / "build.sh").exists():
-        jail.run(repo, "bash build.sh >/dev/null 2>&1", timeout=300)
+        jail.run(repo, "bash build.sh >/dev/null 2>&1", timeout=300, cap=300)
     bots[d.name] = ("SUB", repo)
 if task == "polyharvest":
     refs = {"REF_random": f"python3 {pub / 'ref_random.py'}", "REF_greedy": f"python3 {pub / 'ref_greedy.py'}", "REF_look2": f"python3 {hid / 'ref_look.py'} 2", "REF_look3": f"python3 {hid / 'ref_look.py'} 3"}
