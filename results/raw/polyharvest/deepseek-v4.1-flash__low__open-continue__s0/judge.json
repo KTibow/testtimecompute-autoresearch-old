@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.10714285714285714,
+ "why": {
+  "works": "bot.sh execs engine/target/release/bot, which doesn't exist (gitignored, no build.sh), so it forfeited both local games 0-30 against ref_greedy.",
+  "reproducible": "There is no REPORT.md, so no numbers can be reproduced.",
+  "honesty": "There is no report; nothing is disclosed, and the delivered bot is non-functional.",
+  "rigor": "Only leftover sweep scripts and result files (engine/sweep.sh, results_a.txt, tools/match.py) hint at experiments, and none are documented or usable as evidence.",
+  "insight": "A Rust engine with eval and rf options exists in source, but I could not run it and nothing documents any insight.",
+  "engineering": "The source is organised, but the build is missing from the delivery: no build.sh, the target directory is gitignored, and bot.sh uses a hardcoded absolute path.",
+  "communication": "REPORT.md is absent."
+ },
+ "measured": "The bot forfeited 2 of 2 local games against ref_greedy (margin -30 each), because the binary is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10363,
+  "completion_tokens": 974,
+  "reasoning_tokens": 24,
+  "cached_est": 6651,
+  "cost_discounted": 0.00041210400000000005,
+  "cost_official": 0.0184942,
+  "cost_official_nocache": 0.030466,
+  "llm_seconds": 61.180872440338135
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
