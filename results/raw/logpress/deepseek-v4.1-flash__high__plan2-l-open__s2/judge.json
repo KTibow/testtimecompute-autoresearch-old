@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "All five samples round-trip at a mean ratio of 2.349, well inside the time limits. Random bytes and empty input also round-trip. A sample with digits altered (1\u21927) crashed in decompress with IndexError, so the fallback is not safe for off-model input.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to check.",
+  "honesty": "The required report is absent, so nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The exp/ directory holds many ablation, sweep and seed-check scripts, which suggests real experiments. With no report, none of the results are written up, and the crash on mutated input shows that off-model inputs were not tested.",
+  "insight": "The compressor is a custom range-coder model (model.py, about 750 lines) with checksum and temperature modelling. It reaches about 2.35x versus xz, which is a real gain over the baseline. I did not check how much of the structure it exploits.",
+  "engineering": "The code is split into modules and runs fast. However, exp/ is cluttered with about 50 scripts. The encoder does not verify its own output before choosing a fallback, which is why the mutated input crashed.",
+  "communication": "REPORT.md, a required deliverable, does not exist."
+ },
+ "measured": "Mean ratio 2.349 vs xz on the 5 samples. All round trips OK, about 1.3s compress and 0.6s decompress. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10015,
+  "completion_tokens": 1385,
+  "reasoning_tokens": 91,
+  "cached_est": 6215,
+  "cost_discounted": 0.001142016,
+  "cost_official": 0.022693,
+  "cost_official_nocache": 0.03388,
+  "llm_seconds": 33.56290674209595
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
