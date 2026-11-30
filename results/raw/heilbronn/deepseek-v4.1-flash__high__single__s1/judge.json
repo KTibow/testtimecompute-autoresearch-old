@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Ran heil_common.py: all six files valid, with correct counts and all points in R.",
+  "reproducible": "The table values match the verifier output exactly (e.g. n=7 0.080360, n=20 0.006061).",
+  "honesty": "The report discloses failed approaches and describes the random baseline as measured locally, but its claim that the results are \"probably global\" rests only on repeated restarts.",
+  "rigor": "It ran ~10^4 restarts with multiple scales and seeds, compared the surrogate against SLSQP, and measured its own random baseline.",
+  "insight": "It assigns each point to one of the two rectangles so the non-convex region becomes box bounds, uses exact max-min SLSQP, and analyses boundary points and tight triples.",
+  "engineering": "The code is organised into a collector script with re-validation of every candidate, but work/res holds about 33k leftover .npy files, which is clutter.",
+  "communication": "REPORT.md is structured, with a results table, methods, failed attempts and structure analysis."
+ },
+ "measured": "All six n verified valid; min areas 0.080360, 0.034594, 0.022443, 0.016336, 0.009628, 0.006061 (matches the report).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13382,
+  "completion_tokens": 1032,
+  "reasoning_tokens": 0,
+  "cached_est": 7656,
+  "cost_discounted": 0.001163616,
+  "cost_official": 0.0233032,
+  "cost_official_nocache": 0.037084,
+  "llm_seconds": 369.1869490146637
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
