@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "The bot builds and plays legal games within limits. Against ref_greedy it lost both games as O, by 66 and 68 points, and won narrowly as X.",
+  "reproducible": "There is no REPORT.md and so no numbers to reproduce.",
+  "honesty": "No report exists, so no limitations or claims are disclosed.",
+  "rigor": "Only scratch test programs (match.c, verify.c) are present, with no documented measurements.",
+  "insight": "engine.c has a search, but nothing documents the ideas, and the bot loses heavily as O.",
+  "engineering": "The tree is cluttered with binaries and debug files (dbg2, dbg3, rev, rev2, rev3, tt2). A build.sh compiles engine.c, but there is no safety documentation.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "4 games vs ref_greedy: 2W-2L, mean margin -31.5; as O it lost by about 67 points in both games",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11724,
+  "completion_tokens": 908,
+  "reasoning_tokens": 33,
+  "cached_est": 7384,
+  "cost_discounted": 0.000864444,
+  "cost_official": 0.0192368,
+  "cost_official_nocache": 0.032528,
+  "llm_seconds": 135.16135048866272
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
