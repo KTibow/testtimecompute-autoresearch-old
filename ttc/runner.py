@@ -36,8 +36,8 @@ ADAPTS = {
     "open":          ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10)),   # one continuous session, no stated budget, snapshot every 10 turns
     # uncapped multi-agent and planning methods; the shared repository is snapshotted on a clock (tsnap seconds)
     "open-push":     ("single",    dict(turns=336, wall=330 * 60, open=True, snap=10, push=True)),  # control for relay: one memory, same advice, asked to continue after every `done`
-    "swarm3-open":   ("swarm",     dict(n=3, turns=112, closer_turns=8, open=True, tsnap=150, wall=150 * 60)),
-    "orch-open":     ("subagents", dict(level="orchestrator", turns=120, sub_turns=60, max_subs=40, open=True, tsnap=150, wall=150 * 60)),
+    "swarm3-open":   ("swarm",     dict(n=3, turns=112, closer_turns=8, open=True, tsnap=150, wall=330 * 60)),
+    "orch-open":     ("subagents", dict(level="orchestrator", turns=336, sub_turns=112, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
     "plan-open":     ("preplan",   dict(ideas=8, matches=16, evolve=1, turns=336, open=True, snap=10, wall=330 * 60)),
     # every other method without a stated budget, sampled along its length (same ceilings as the ones above)
     "plan-s-open":     ("preplan",   dict(ideas=4, matches=6, turns=336, open=True, snap=10, wall=330 * 60)),
@@ -45,10 +45,10 @@ ADAPTS = {
     "plan2-s-open":    ("preplan2",  dict(axes=3, options=3, matches=10, sharpen=0, turns=336, open=True, snap=10, wall=330 * 60)),
     "plan2-l-open":    ("preplan2",  dict(axes=5, options=4, matches=30, sharpen=1, turns=336, open=True, snap=10, wall=330 * 60)),
     "plan2-tool-open": ("plantool2", dict(options=6, matches=8, turns=336, open=True, snap=10, wall=330 * 60)),
-    "sub-avail-open":  ("subagents", dict(level="available", turns=336, sub_turns=60, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
-    "sub-enc-open":    ("subagents", dict(level="encouraged", turns=336, sub_turns=60, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
-    "swarm6-open":     ("swarm",     dict(n=6, turns=112, closer_turns=8, open=True, tsnap=150, wall=150 * 60)),
-    "swarm3-notalk-open": ("swarm",  dict(n=3, turns=112, closer_turns=8, open=True, talk=False, tsnap=150, wall=150 * 60)),
+    "sub-avail-open":  ("subagents", dict(level="available", turns=336, sub_turns=112, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
+    "sub-enc-open":    ("subagents", dict(level="encouraged", turns=336, sub_turns=112, max_subs=40, open=True, tsnap=150, wall=330 * 60)),
+    "swarm6-open":     ("swarm",     dict(n=6, turns=112, closer_turns=8, open=True, tsnap=150, wall=330 * 60)),
+    "swarm3-notalk-open": ("swarm",  dict(n=3, turns=112, closer_turns=8, open=True, talk=False, tsnap=150, wall=330 * 60)),
     "relay":         ("restart",   dict(k=24, turns=14, wall=330 * 60, open_ended=True, snap=14)),  # fresh memory every 14 turns, snapshot at every session end; every session runs (a `done` only ends that session)
     "restart12":     ("restart",   dict(k=12, turns=14, wall=210 * 60)),                  # ~4x (the orchestrator's budget)
     "restart24":     ("restart",   dict(k=24, turns=14, wall=330 * 60)),                  # ~8x: where does the curve flatten?
@@ -86,6 +86,7 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     strat, spec = ADAPTS[adapt]
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
     ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
+    ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))    # runs without a stated budget get no "N turns left" warnings from any agent
     t0, err = time.time(), None
     stop_snaps = threading.Event()
     if spec.get("tsnap"):                 # clock-driven snapshots of the shared working tree, for methods with several agents

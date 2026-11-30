@@ -158,7 +158,7 @@ class Agent:
                 self.stop_reason = "done"; self._log(self.msgs[-1]); break
             note = []
             left = self.max_turns - self.turns
-            if left in (10, 4, 1) and self.max_turns < 300 and not getattr(self, "quiet", False):
+            if left in (10, 4, 1) and self.max_turns < 300 and not getattr(self, "quiet", False) and not getattr(self.ctx, "no_countdown", False):
                 note.append(f"[harness] You have {left} turn(s) left. Make sure the deliverable works, commit, then call done.")
             if self.ctx.deadline - time.time() < 150:
                 note.append("[harness] Time is almost up: commit now and call done.")
