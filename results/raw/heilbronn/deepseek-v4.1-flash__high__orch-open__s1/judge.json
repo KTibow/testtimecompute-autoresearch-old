@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 2,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.6071428571428571,
+ "why": {
+  "works": "All six files are valid and verify with heil_common.py. However, solutions/ is stale: make_solutions.py --dry-run shows candidates that beat it by 6% at n=11, 31% at n=13, 41% at n=16 and 45% at n=20, and they were never copied in.",
+  "reproducible": "The n=7 and n=9 values match the report. The report's n=11 (0.02553), n=13 (0.01422), n=16 (0.00922) and n=20 (0.00582) values don't match solutions/, which holds 0.02936, 0.01716, 0.01027 and 0.00636. My 300-trial random_reference run runs but gives values that can't be compared with the report's 3000-trial table.",
+  "honesty": "The report is labelled preliminary and discloses that the optima are only local and that some points are not exactly on the boundary. It is inconsistent with the shipped files, though. It also says the task description quotes reference numbers, which the task does not.",
+  "rigor": "It runs multistart searches with several seeds, measures the random reference over 20 seeds, and gives LP certificates of first-order local optimality. It has no ablation of which methods helped.",
+  "insight": "It uses a box decomposition of the L, a mirror-symmetric subspace, SLP polishing, greedy insertion and an LP local-optimality certificate. It also analyses which triangles are tight and finds that only n=9 is symmetric.",
+  "engineering": "The drivers are separated and make_solutions.py verifies every candidate. But the final step was never run, so solutions/ is stale. The tree also has scratch, scratch2, camp (8.6 MB) and many overlapping scripts.",
+  "communication": "The report is structured and detailed, but it is long. Its headline table is out of date against the actual solutions/ files, and the document's own status note says the work is unfinished."
+ },
+ "measured": "heil_common.py on solutions/: 0.08036, 0.04600, 0.02936, 0.01716, 0.01027, 0.00636 for n=7,9,11,13,16,20. Better candidates in candidates/ (0.0311, 0.0225, 0.0144, 0.0092 for n=11, 13, 16, 20) were never copied into solutions/.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15921,
+  "completion_tokens": 1577,
+  "reasoning_tokens": 188,
+  "cached_est": 8100,
+  "cost_discounted": 0.001761384,
+  "cost_official": 0.033032,
+  "cost_official_nocache": 0.047612,
+  "llm_seconds": 115.08306360244751
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
