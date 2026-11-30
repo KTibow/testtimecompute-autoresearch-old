@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Builds and wins 6/6 vs ref_greedy and 4/4 vs ref_random in the real referee; worst reply 0.100s, init 0.038s.",
+  "reproducible": "Greedy margin +10.67 on 6 games (report +11.75 on 12) and random +30 (report +35) are close; the internal round-robin and the other tool experiments were not re-run.",
+  "honesty": "Reports negative results and noise openly, admits depth and time give no measurable gain, and says the bot is only level with its own strong one-ply proxy.",
+  "rigor": "Paired games, standard errors, many ablations and brute-force verification of the solver and incremental eval; the stronger-opponent proxies are self-built and sample sizes are small.",
+  "insight": "The per-placement count evaluation and the threat quiescence extension (+13 vs +4 margin) are real, measured wins; the finding that depth does not help is interesting but suggests the evaluation is the ceiling.",
+  "engineering": "C++ engine with a Python fallback, a build script and tight timing margins; the tools/ directory holds many dbg binaries and sources, which is clutter, and the compiled bot_bin is committed.",
+  "communication": "The report is well structured, with tables, a negative-results list and a layout section; it is somewhat long."
+ },
+ "measured": "6/6 wins vs ref_greedy (mean margin +10.67), 4/4 vs ref_random (+30.25); worst reply 0.100s",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 25901,
+  "completion_tokens": 1362,
+  "reasoning_tokens": 106,
+  "cached_est": 17677,
+  "cost_discounted": 0.001036452,
+  "cost_official": 0.0336034,
+  "cost_official_nocache": 0.06542200000000001,
+  "llm_seconds": 446.5814392566681
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
