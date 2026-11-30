@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 0,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 0,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.07142857142857142,
+ "why": {
+  "works": "compress.sh execs a nonexistent ./logcomp. build.sh fails to compile src/logcomp.c with many errors. The stale bin/logcomp is not called and outputs 450086 bytes for a 450080-byte input. check_local.py reports a failed round trip on all 5 samples.",
+  "reproducible": "There is no REPORT.md, so no claims can be checked. The measured mean ratio is 0.000.",
+  "honesty": "There is no report disclosing anything, and a broken deliverable is left undisclosed.",
+  "rigor": "The roughly 100 analysis scripts in tools/ show extensive exploration, but no measured comparisons are documented and the final artifact does not work.",
+  "insight": "The tools hint at CRC, affine and linear-model analysis, but there is no documented finding and no working result that demonstrates it.",
+  "engineering": "The build is broken (undeclared types and conflicting declarations) and the script paths are wrong. There is no fallback, and tools/ is cluttered with binaries and scratch scripts.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "Mean ratio 0.000: all 5 samples fail the round trip. build.sh does not compile, and compress.sh points to a nonexistent ./logcomp. There is no REPORT.md.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15677,
+  "completion_tokens": 1331,
+  "reasoning_tokens": 43,
+  "cached_est": 10805,
+  "cost_discounted": 0.001476804,
+  "cost_official": 0.025215,
+  "cost_official_nocache": 0.044663999999999995,
+  "llm_seconds": 242.99899172782898
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

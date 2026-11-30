@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "After build.sh, all five samples round-trip at mean ratio 2.41 vs xz in ~0s, and random, empty, truncated and mutated inputs also round-trip; the gain over xz is modest.",
+  "reproducible": "REPORT.md does not exist, so no claims can be checked.",
+  "honesty": "There is no report, so nothing is disclosed about limitations or the unexplained 16-bit chk; only the scratch analysis/plan.md contains partial notes.",
+  "rigor": "The analysis folder shows many exploratory scripts (CRC scans, brute-force searches), but there are no documented ablations or hidden-file generalisation checks.",
+  "insight": "The notes identify real structure: per-device seq, the F = 0.18C + 320 relation, OU-style temperature, periodic timestamps with jitter, and exhaustive checks on chk; the 2.4x ratio still suggests that residual noise limits the gain.",
+  "engineering": "The Rust build works and the fallback handles odd input, but the analysis directory is cluttered with binaries and scratch scripts, tools/ is empty, and there are no tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "Mean ratio 2.410 vs xz over the 5 samples (after build.sh), all round-trips OK; REPORT.md missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 14586,
+  "completion_tokens": 1390,
+  "reasoning_tokens": 91,
+  "cached_est": 10102,
+  "cost_discounted": 0.0012816239999999999,
+  "cost_official": 0.024888399999999998,
+  "cost_official_nocache": 0.043072,
+  "llm_seconds": 172.24207496643066
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

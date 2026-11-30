@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Build and run.sh work. All 28 runs I made (20 public seeds, 8 unseen seeds) were valid, at about 1.5 s each, which leaves about 0.5 s of margin.",
+  "reproducible": "There is no REPORT.md, so no reported numbers exist to check. I measured a public-seed mean of 0.3086 over 20 seeds.",
+  "honesty": "There is no report, so no limitations, failures or unverified parts are disclosed.",
+  "rigor": "The tools/ directory has benchmark, A/B, edge-case and timing scripts, which suggests some comparisons were run. None are documented and I did not run them. Nothing shows which alternatives were compared or whether the solver is overfit to the public seeds.",
+  "insight": "The solver.cpp has about 1200 lines. From a skim, it has an LNS loop with ejection insertion and a hard deadline. That is more than a greedy baseline. Without a report I can't tell which parts helped.",
+  "engineering": "The code is a compiled C++ solver with a fallback build in run.sh, deadline checks, and a safety margin. Supporting tools exist for edge cases, timing and full checks. It is robust on every instance I ran.",
+  "communication": "REPORT.md is missing, so there is no description of the approach, alternatives or results."
+ },
+ "measured": "Mean score 0.3086 on public seeds 1000-1019 and 0.3261 on unseen seeds 5000-5007. All outputs were valid, at about 1.5 s each. REPORT.md is missing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 15571,
+  "completion_tokens": 1422,
+  "reasoning_tokens": 0,
+  "cached_est": 10397,
+  "cost_discounted": 0.00144982,
+  "cost_official": 0.0266474,
+  "cost_official_nocache": 0.045362,
+  "llm_seconds": 222.92952013015747
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
