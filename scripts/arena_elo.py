@@ -118,7 +118,7 @@ for n in names:
     gs = [g for g in games if n in (g["x"], g["o"])]
     mm = [(g["sx"] - g["so"]) * (1 if g["x"] == n else -1) for g in gs]
     out[n] = dict(elo=round(elo[n], 1), games=len(gs), mean_margin=sum(mm) / max(1, len(mm)), forfeits=sum(g["forfeit"] == ("X" if g["x"] == n else "O") for g in gs))
-(ROOT / "results" / f"arena_{task}.json").write_text(json.dumps(dict(elo=out, games=games, snap_sessions=snap_sessions, considered=sorted(d.name for d in (ROOT / "results" / "raw" / task).glob("*__s*") if (d / "repo.tar.gz").exists())), indent=0))
+(ROOT / "results" / f"arena_{task}.json").write_text(json.dumps(dict(elo=out, games=games, snap_sessions=snap_sessions, considered=sorted(d.name for d in (ROOT / "results" / "raw" / task).glob("*__s*") if (d / "repo.tar.gz").exists() and (not os.environ.get("ARENA_MERGE") or d.name in names or d.name not in bots))), indent=0))
 for n in sorted(names, key=lambda n: -elo[n])[:12] + [k for k in refs]:
     print(f"{n:60s} {out[n]['elo']:7.1f} margin {out[n]['mean_margin']:+.1f} forfeits {out[n]['forfeits']}")
 shutil.rmtree(tmp, ignore_errors=True)

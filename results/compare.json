@@ -5,22 +5,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 5.3,
-   "lo": -186.7,
-   "hi": 197.3,
+   "n": 4,
+   "mean": -15.4,
+   "lo": -135.5,
+   "hi": 104.7,
    "wins": 2,
-   "losses": 1
+   "losses": 2
   },
   "matched": {
-   "n": 3,
-   "mean": 5.5,
-   "lo": -181.6,
-   "hi": 192.5,
+   "n": 4,
+   "mean": -17.4,
+   "lo": -139.2,
+   "hi": 104.5,
    "wins": 2,
-   "losses": 1
+   "losses": 2
   },
-  "cost_ratio": 0.91
+  "cost_ratio": 1.01
  },
  {
   "a": "open",
@@ -28,22 +28,68 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": -1.8,
-   "lo": -92.7,
-   "hi": 89.1,
+   "n": 6,
+   "mean": -13.6,
+   "lo": -69.0,
+   "hi": 41.9,
    "wins": 1,
-   "losses": 3
+   "losses": 5
   },
   "matched": {
-   "n": 4,
-   "mean": -16.7,
-   "lo": -74.6,
-   "hi": 41.2,
+   "n": 6,
+   "mean": -23.7,
+   "lo": -62.9,
+   "hi": 15.4,
    "wins": 1,
-   "losses": 3
+   "losses": 5
   },
-  "cost_ratio": 0.92
+  "cost_ratio": 0.97
+ },
+ {
+  "a": "open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": -1.0,
+   "lo": -65.5,
+   "hi": 63.5,
+   "wins": 1,
+   "losses": 2
+  },
+  "matched": {
+   "n": 3,
+   "mean": -1.1,
+   "lo": -65.3,
+   "hi": 63.2,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 0.87
+ },
+ {
+  "a": "open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 23.9,
+   "lo": -14.0,
+   "hi": 61.9,
+   "wins": 4,
+   "losses": 0
+  },
+  "matched": {
+   "n": 5,
+   "mean": 6.4,
+   "lo": -8.2,
+   "hi": 20.9,
+   "wins": 3,
+   "losses": 0
+  },
+  "cost_ratio": 2.6
  },
  {
   "a": "open",
@@ -51,22 +97,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 5,
-   "mean": 31.0,
-   "lo": -9.6,
-   "hi": 71.5,
+   "n": 6,
+   "mean": 17.8,
+   "lo": -27.7,
+   "hi": 63.4,
    "wins": 4,
-   "losses": 0
+   "losses": 1
   },
   "matched": {
-   "n": 5,
-   "mean": 30.4,
-   "lo": -10.3,
-   "hi": 71.2,
+   "n": 6,
+   "mean": 16.0,
+   "lo": -32.2,
+   "hi": 64.2,
    "wins": 4,
-   "losses": 0
+   "losses": 1
   },
-  "cost_ratio": 1.07
+  "cost_ratio": 1.12
  },
  {
   "a": "open-continue",
@@ -74,18 +120,41 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
+   "n": 8,
+   "mean": -3.5,
+   "lo": -39.0,
+   "hi": 32.1,
+   "wins": 3,
+   "losses": 5
+  },
+  "matched": {
+   "n": 8,
+   "mean": -3.1,
+   "lo": -39.0,
+   "hi": 32.9,
+   "wins": 3,
+   "losses": 5
+  },
+  "cost_ratio": 0.99
+ },
+ {
+  "a": "open-continue",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
    "n": 6,
-   "mean": -4.7,
-   "lo": -57.4,
-   "hi": 48.0,
-   "wins": 2,
-   "losses": 4
+   "mean": 10.5,
+   "lo": -33.5,
+   "hi": 54.6,
+   "wins": 3,
+   "losses": 3
   },
   "matched": {
    "n": 6,
-   "mean": -4.9,
-   "lo": -58.1,
-   "hi": 48.2,
+   "mean": 2.1,
+   "lo": -39.4,
+   "hi": 43.6,
    "wins": 2,
    "losses": 4
   },
@@ -97,22 +166,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": -15.9,
-   "lo": -94.9,
-   "hi": 63.1,
-   "wins": 1,
+   "n": 10,
+   "mean": 34.8,
+   "lo": -3.8,
+   "hi": 73.4,
+   "wins": 7,
    "losses": 3
   },
   "matched": {
-   "n": 4,
-   "mean": 4.0,
-   "lo": -26.5,
-   "hi": 34.6,
-   "wins": 2,
-   "losses": 2
+   "n": 10,
+   "mean": 26.1,
+   "lo": 2.2,
+   "hi": 50.1,
+   "wins": 7,
+   "losses": 3
   },
-  "cost_ratio": 1.77
+  "cost_ratio": 1.96
  },
  {
   "a": "open-continue",
@@ -120,22 +189,45 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 7,
-   "mean": 17.5,
-   "lo": -29.5,
-   "hi": 64.4,
-   "wins": 4,
-   "losses": 3
+   "n": 10,
+   "mean": 15.3,
+   "lo": -14.9,
+   "hi": 45.6,
+   "wins": 6,
+   "losses": 4
   },
   "matched": {
-   "n": 7,
-   "mean": 19.4,
-   "lo": -9.8,
-   "hi": 48.6,
-   "wins": 4,
-   "losses": 2
+   "n": 10,
+   "mean": 16.3,
+   "lo": -3.4,
+   "hi": 36.0,
+   "wins": 6,
+   "losses": 3
   },
-  "cost_ratio": 1.14
+  "cost_ratio": 1.16
+ },
+ {
+  "a": "open-push",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 4,
+   "mean": 11.5,
+   "lo": -75.7,
+   "hi": 98.7,
+   "wins": 3,
+   "losses": 1
+  },
+  "matched": {
+   "n": 4,
+   "mean": 0.6,
+   "lo": -79.7,
+   "hi": 80.9,
+   "wins": 3,
+   "losses": 1
+  },
+  "cost_ratio": 0.93
  },
  {
   "a": "open-push",
@@ -143,22 +235,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": -2.9,
-   "lo": -21.9,
-   "hi": 16.1,
-   "wins": 1,
+   "n": 9,
+   "mean": 33.0,
+   "lo": 5.3,
+   "hi": 60.6,
+   "wins": 6,
    "losses": 2
   },
   "matched": {
-   "n": 3,
-   "mean": -3.1,
-   "lo": -23.5,
-   "hi": 17.2,
-   "wins": 1,
+   "n": 9,
+   "mean": 22.1,
+   "lo": 0.2,
+   "hi": 44.0,
+   "wins": 6,
    "losses": 2
   },
-  "cost_ratio": 1.63
+  "cost_ratio": 2.34
  },
  {
   "a": "open-push",
@@ -166,22 +258,114 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 7,
-   "mean": 32.0,
-   "lo": -2.7,
-   "hi": 66.7,
-   "wins": 5,
+   "n": 10,
+   "mean": 25.7,
+   "lo": 2.4,
+   "hi": 49.1,
+   "wins": 8,
    "losses": 2
   },
   "matched": {
-   "n": 7,
-   "mean": 36.0,
-   "lo": 0.1,
-   "hi": 71.9,
-   "wins": 5,
+   "n": 10,
+   "mean": 28.2,
+   "lo": 3.6,
+   "hi": 52.7,
+   "wins": 8,
    "losses": 2
   },
-  "cost_ratio": 1.08
+  "cost_ratio": 1.1
+ },
+ {
+  "a": "orch-open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": 0.6,
+   "lo": -13.6,
+   "hi": 14.8,
+   "wins": 2,
+   "losses": 1
+  },
+  "matched": {
+   "n": 3,
+   "mean": -6.1,
+   "lo": -25.8,
+   "hi": 13.6,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 2.23
+ },
+ {
+  "a": "orch-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": 0.2,
+   "lo": -7.0,
+   "hi": 7.5,
+   "wins": 1,
+   "losses": 2
+  },
+  "matched": {
+   "n": 3,
+   "mean": -6.5,
+   "lo": -31.7,
+   "hi": 18.7,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 2.35
+ },
+ {
+  "a": "orch-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": 39.2,
+   "lo": -61.0,
+   "hi": 139.3,
+   "wins": 2,
+   "losses": 1
+  },
+  "matched": {
+   "n": 3,
+   "mean": -9.9,
+   "lo": -38.7,
+   "hi": 18.9,
+   "wins": 0,
+   "losses": 3
+  },
+  "cost_ratio": 4.25
+ },
+ {
+  "a": "orch-open",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 4,
+   "mean": 9.5,
+   "lo": -7.3,
+   "hi": 26.2,
+   "wins": 3,
+   "losses": 1
+  },
+  "matched": {
+   "n": 4,
+   "mean": -6.3,
+   "lo": -45.4,
+   "hi": 32.7,
+   "wins": 2,
+   "losses": 2
+  },
+  "cost_ratio": 2.58
  },
  {
   "a": "plan-open",
@@ -189,22 +373,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": -14.6,
-   "lo": -74.6,
-   "hi": 45.3,
-   "wins": 1,
-   "losses": 2
+   "n": 6,
+   "mean": -1.7,
+   "lo": -39.9,
+   "hi": 36.5,
+   "wins": 3,
+   "losses": 3
   },
   "matched": {
-   "n": 3,
-   "mean": -1.2,
-   "lo": -6.9,
-   "hi": 4.6,
-   "wins": 1,
-   "losses": 1
+   "n": 6,
+   "mean": -8.4,
+   "lo": -50.6,
+   "hi": 33.8,
+   "wins": 3,
+   "losses": 2
   },
-  "cost_ratio": 1.28
+  "cost_ratio": 1.15
  },
  {
   "a": "plan-open",
@@ -212,22 +396,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 6,
-   "mean": -12.9,
-   "lo": -47.9,
-   "hi": 22.0,
-   "wins": 4,
-   "losses": 2
+   "n": 10,
+   "mean": -3.3,
+   "lo": -26.8,
+   "hi": 20.2,
+   "wins": 6,
+   "losses": 4
   },
   "matched": {
-   "n": 6,
-   "mean": -6.7,
-   "lo": -38.1,
-   "hi": 24.8,
-   "wins": 5,
-   "losses": 1
+   "n": 10,
+   "mean": -3.7,
+   "lo": -20.1,
+   "hi": 12.6,
+   "wins": 6,
+   "losses": 3
   },
-  "cost_ratio": 1.09
+  "cost_ratio": 1.12
  },
  {
   "a": "plan-open",
@@ -235,22 +419,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 6,
-   "mean": -4.9,
-   "lo": -39.6,
-   "hi": 29.9,
-   "wins": 3,
-   "losses": 3
+   "n": 10,
+   "mean": -8.3,
+   "lo": -27.3,
+   "hi": 10.6,
+   "wins": 4,
+   "losses": 6
   },
   "matched": {
-   "n": 6,
-   "mean": -12.1,
-   "lo": -50.9,
-   "hi": 26.8,
-   "wins": 3,
-   "losses": 3
+   "n": 10,
+   "mean": -17.8,
+   "lo": -44.6,
+   "hi": 9.0,
+   "wins": 4,
+   "losses": 6
   },
-  "cost_ratio": 1.21
+  "cost_ratio": 1.16
  },
  {
   "a": "plan-open",
@@ -258,22 +442,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 51.1,
-   "lo": -58.9,
-   "hi": 161.1,
-   "wins": 3,
-   "losses": 0
+   "n": 7,
+   "mean": 17.5,
+   "lo": -27.2,
+   "hi": 62.2,
+   "wins": 4,
+   "losses": 3
   },
   "matched": {
-   "n": 3,
-   "mean": 19.6,
-   "lo": -78.3,
-   "hi": 117.5,
-   "wins": 1,
-   "losses": 1
+   "n": 7,
+   "mean": -2.2,
+   "lo": -44.3,
+   "hi": 40.0,
+   "wins": 2,
+   "losses": 4
   },
-  "cost_ratio": 2.67
+  "cost_ratio": 1.58
  },
  {
   "a": "plan-open",
@@ -281,22 +465,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 15.4,
-   "lo": -42.8,
-   "hi": 73.7,
-   "wins": 3,
-   "losses": 0
-  },
-  "matched": {
-   "n": 3,
-   "mean": 13.5,
-   "lo": -45.4,
-   "hi": 72.3,
-   "wins": 2,
+   "n": 10,
+   "mean": 25.6,
+   "lo": 2.8,
+   "hi": 48.4,
+   "wins": 9,
    "losses": 1
   },
-  "cost_ratio": 1.8
+  "matched": {
+   "n": 10,
+   "mean": 9.9,
+   "lo": -17.2,
+   "hi": 37.1,
+   "wins": 6,
+   "losses": 3
+  },
+  "cost_ratio": 2.58
  },
  {
   "a": "plan-open",
@@ -304,22 +488,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 9,
-   "mean": 21.6,
-   "lo": 1.0,
-   "hi": 42.2,
-   "wins": 9,
-   "losses": 0
+   "n": 13,
+   "mean": 15.1,
+   "lo": 0.0,
+   "hi": 30.1,
+   "wins": 11,
+   "losses": 2
   },
   "matched": {
-   "n": 9,
-   "mean": 21.1,
-   "lo": 0.1,
-   "hi": 42.1,
-   "wins": 8,
-   "losses": 0
+   "n": 13,
+   "mean": 11.5,
+   "lo": -8.8,
+   "hi": 31.8,
+   "wins": 10,
+   "losses": 2
   },
-  "cost_ratio": 1.3
+  "cost_ratio": 1.29
  },
  {
   "a": "plan-s-open",
@@ -327,22 +511,45 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 24.8,
-   "lo": -73.2,
-   "hi": 122.7,
-   "wins": 3,
-   "losses": 0
+   "n": 5,
+   "mean": 8.1,
+   "lo": -39.5,
+   "hi": 55.6,
+   "wins": 4,
+   "losses": 1
   },
   "matched": {
-   "n": 3,
-   "mean": 25.0,
-   "lo": -71.3,
-   "hi": 121.4,
+   "n": 5,
+   "mean": 6.5,
+   "lo": -43.5,
+   "hi": 56.5,
    "wins": 3,
-   "losses": 0
+   "losses": 2
   },
-  "cost_ratio": 1.09
+  "cost_ratio": 1.1
+ },
+ {
+  "a": "plan-s-open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 9.7,
+   "lo": -32.6,
+   "hi": 52.1,
+   "wins": 4,
+   "losses": 2
+  },
+  "matched": {
+   "n": 6,
+   "mean": -1.5,
+   "lo": -49.7,
+   "hi": 46.7,
+   "wins": 2,
+   "losses": 4
+  },
+  "cost_ratio": 0.91
  },
  {
   "a": "plan-s-open",
@@ -350,22 +557,68 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": -2.9,
-   "lo": -16.3,
-   "hi": 10.4,
-   "wins": 1,
+   "n": 7,
+   "mean": 3.1,
+   "lo": -10.1,
+   "hi": 16.3,
+   "wins": 2,
+   "losses": 5
+  },
+  "matched": {
+   "n": 7,
+   "mean": 4.1,
+   "lo": -8.4,
+   "hi": 16.6,
+   "wins": 3,
+   "losses": 4
+  },
+  "cost_ratio": 0.96
+ },
+ {
+  "a": "plan-s-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 12.0,
+   "lo": -20.5,
+   "hi": 44.5,
+   "wins": 4,
    "losses": 2
   },
   "matched": {
-   "n": 3,
-   "mean": -0.0,
-   "lo": -1.6,
-   "hi": 1.5,
-   "wins": 2,
+   "n": 6,
+   "mean": 3.8,
+   "lo": -27.0,
+   "hi": 34.5,
+   "wins": 4,
+   "losses": 2
+  },
+  "cost_ratio": 1.05
+ },
+ {
+  "a": "plan-s-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 34.4,
+   "lo": -1.9,
+   "hi": 70.8,
+   "wins": 5,
    "losses": 1
   },
-  "cost_ratio": 0.91
+  "matched": {
+   "n": 6,
+   "mean": 19.8,
+   "lo": -0.2,
+   "hi": 39.8,
+   "wins": 5,
+   "losses": 1
+  },
+  "cost_ratio": 2.43
  },
  {
   "a": "plan-s-open",
@@ -373,22 +626,137 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 6,
-   "mean": 27.5,
-   "lo": -7.9,
-   "hi": 62.8,
-   "wins": 5,
+   "n": 9,
+   "mean": 31.4,
+   "lo": 7.9,
+   "hi": 54.8,
+   "wins": 8,
    "losses": 1
   },
   "matched": {
-   "n": 6,
-   "mean": 29.2,
-   "lo": -4.2,
-   "hi": 62.5,
-   "wins": 6,
+   "n": 9,
+   "mean": 30.4,
+   "lo": 7.3,
+   "hi": 53.5,
+   "wins": 9,
    "losses": 0
   },
-  "cost_ratio": 0.99
+  "cost_ratio": 1.01
+ },
+ {
+  "a": "plan-tool-open",
+  "b": "open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 4,
+   "mean": 12.4,
+   "lo": -49.8,
+   "hi": 74.6,
+   "wins": 2,
+   "losses": 2
+  },
+  "matched": {
+   "n": 4,
+   "mean": 3.1,
+   "lo": -78.8,
+   "hi": 84.9,
+   "wins": 1,
+   "losses": 3
+  },
+  "cost_ratio": 0.95
+ },
+ {
+  "a": "plan-tool-open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": -4.2,
+   "lo": -10.9,
+   "hi": 2.5,
+   "wins": 2,
+   "losses": 3
+  },
+  "matched": {
+   "n": 5,
+   "mean": -6.6,
+   "lo": -14.4,
+   "hi": 1.3,
+   "wins": 1,
+   "losses": 4
+  },
+  "cost_ratio": 1.0
+ },
+ {
+  "a": "plan-tool-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 6.9,
+   "lo": -38.3,
+   "hi": 52.1,
+   "wins": 2,
+   "losses": 3
+  },
+  "matched": {
+   "n": 5,
+   "mean": -5.4,
+   "lo": -23.0,
+   "hi": 12.1,
+   "wins": 2,
+   "losses": 3
+  },
+  "cost_ratio": 1.0
+ },
+ {
+  "a": "plan-tool-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": 26.4,
+   "lo": -97.5,
+   "hi": 150.3,
+   "wins": 1,
+   "losses": 2
+  },
+  "matched": {
+   "n": 3,
+   "mean": -9.4,
+   "lo": -47.1,
+   "hi": 28.4,
+   "wins": 0,
+   "losses": 2
+  },
+  "cost_ratio": 2.53
+ },
+ {
+  "a": "plan-tool-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 51.8,
+   "lo": 4.1,
+   "hi": 99.4,
+   "wins": 4,
+   "losses": 1
+  },
+  "matched": {
+   "n": 5,
+   "mean": 15.8,
+   "lo": -27.0,
+   "hi": 58.7,
+   "wins": 2,
+   "losses": 3
+  },
+  "cost_ratio": 1.7
  },
  {
   "a": "plan-tool-open",
@@ -396,22 +764,45 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": -4.5,
-   "lo": -37.2,
-   "hi": 28.2,
-   "wins": 1,
-   "losses": 2
-  },
-  "matched": {
-   "n": 3,
-   "mean": -14.0,
-   "lo": -29.9,
-   "hi": 2.0,
-   "wins": 0,
+   "n": 7,
+   "mean": 20.1,
+   "lo": -12.6,
+   "hi": 52.8,
+   "wins": 4,
    "losses": 3
   },
-  "cost_ratio": 1.12
+  "matched": {
+   "n": 7,
+   "mean": 9.7,
+   "lo": -21.6,
+   "hi": 40.9,
+   "wins": 3,
+   "losses": 4
+  },
+  "cost_ratio": 1.13
+ },
+ {
+  "a": "plan2-l-open",
+  "b": "open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 18.4,
+   "lo": -29.8,
+   "hi": 66.6,
+   "wins": 2,
+   "losses": 3
+  },
+  "matched": {
+   "n": 6,
+   "mean": 14.5,
+   "lo": -39.9,
+   "hi": 69.0,
+   "wins": 3,
+   "losses": 3
+  },
+  "cost_ratio": 1.08
  },
  {
   "a": "plan2-l-open",
@@ -419,22 +810,68 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 19.0,
-   "lo": -45.6,
-   "hi": 83.6,
-   "wins": 2,
-   "losses": 1
+   "n": 9,
+   "mean": 7.0,
+   "lo": -5.5,
+   "hi": 19.5,
+   "wins": 5,
+   "losses": 4
   },
   "matched": {
-   "n": 3,
-   "mean": 11.4,
-   "lo": -19.7,
-   "hi": 42.4,
-   "wins": 2,
-   "losses": 1
+   "n": 9,
+   "mean": -9.8,
+   "lo": -35.7,
+   "hi": 16.1,
+   "wins": 4,
+   "losses": 5
+  },
+  "cost_ratio": 1.07
+ },
+ {
+  "a": "plan2-l-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 9,
+   "mean": 3.7,
+   "lo": -18.0,
+   "hi": 25.5,
+   "wins": 5,
+   "losses": 4
+  },
+  "matched": {
+   "n": 9,
+   "mean": 0.9,
+   "lo": -24.9,
+   "hi": 26.8,
+   "wins": 4,
+   "losses": 5
   },
   "cost_ratio": 1.05
+ },
+ {
+  "a": "plan2-l-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 33.9,
+   "lo": -5.0,
+   "hi": 72.7,
+   "wins": 4,
+   "losses": 2
+  },
+  "matched": {
+   "n": 6,
+   "mean": 10.9,
+   "lo": -20.7,
+   "hi": 42.5,
+   "wins": 2,
+   "losses": 3
+  },
+  "cost_ratio": 1.47
  },
  {
   "a": "plan2-l-open",
@@ -442,22 +879,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": 21.4,
-   "lo": -60.9,
-   "hi": 103.7,
-   "wins": 3,
+   "n": 10,
+   "mean": 45.7,
+   "lo": 18.1,
+   "hi": 73.4,
+   "wins": 9,
    "losses": 1
   },
   "matched": {
-   "n": 4,
-   "mean": 23.6,
-   "lo": -41.6,
-   "hi": 88.7,
-   "wins": 2,
-   "losses": 2
+   "n": 10,
+   "mean": 10.9,
+   "lo": -11.7,
+   "hi": 33.6,
+   "wins": 5,
+   "losses": 4
   },
-  "cost_ratio": 1.4
+  "cost_ratio": 2.17
  },
  {
   "a": "plan2-l-open",
@@ -465,22 +902,45 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 5,
-   "mean": -3.2,
-   "lo": -14.5,
-   "hi": 8.1,
-   "wins": 2,
+   "n": 11,
+   "mean": 25.6,
+   "lo": 3.1,
+   "hi": 48.2,
+   "wins": 8,
    "losses": 3
   },
   "matched": {
-   "n": 5,
-   "mean": -7.3,
-   "lo": -29.9,
-   "hi": 15.2,
-   "wins": 2,
-   "losses": 3
+   "n": 11,
+   "mean": 15.4,
+   "lo": -14.0,
+   "hi": 44.8,
+   "wins": 7,
+   "losses": 4
   },
-  "cost_ratio": 1.22
+  "cost_ratio": 1.18
+ },
+ {
+  "a": "plan2-s-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 17.0,
+   "lo": -30.2,
+   "hi": 64.2,
+   "wins": 3,
+   "losses": 2
+  },
+  "matched": {
+   "n": 5,
+   "mean": 17.5,
+   "lo": -46.7,
+   "hi": 81.7,
+   "wins": 3,
+   "losses": 2
+  },
+  "cost_ratio": 2.83
  },
  {
   "a": "plan2-s-open",
@@ -488,22 +948,45 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": -29.7,
-   "lo": -108.4,
-   "hi": 49.0,
-   "wins": 2,
-   "losses": 2
+   "n": 8,
+   "mean": -0.9,
+   "lo": -41.4,
+   "hi": 39.6,
+   "wins": 5,
+   "losses": 3
   },
   "matched": {
-   "n": 4,
-   "mean": -11.7,
-   "lo": -74.6,
-   "hi": 51.2,
-   "wins": 2,
-   "losses": 1
+   "n": 8,
+   "mean": 13.6,
+   "lo": -23.3,
+   "hi": 50.4,
+   "wins": 5,
+   "losses": 2
   },
-  "cost_ratio": 0.61
+  "cost_ratio": 0.81
+ },
+ {
+  "a": "plan2-tool-open",
+  "b": "open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 28.4,
+   "lo": -24.5,
+   "hi": 81.4,
+   "wins": 2,
+   "losses": 3
+  },
+  "matched": {
+   "n": 5,
+   "mean": 30.8,
+   "lo": -24.4,
+   "hi": 86.0,
+   "wins": 2,
+   "losses": 3
+  },
+  "cost_ratio": 0.94
  },
  {
   "a": "plan2-tool-open",
@@ -511,22 +994,68 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 31.4,
-   "lo": -73.6,
-   "hi": 136.5,
-   "wins": 3,
-   "losses": 0
-  },
-  "matched": {
-   "n": 3,
-   "mean": 0.3,
-   "lo": -28.8,
-   "hi": 29.3,
-   "wins": 2,
+   "n": 8,
+   "mean": 13.7,
+   "lo": -9.0,
+   "hi": 36.3,
+   "wins": 7,
    "losses": 1
   },
-  "cost_ratio": 0.95
+  "matched": {
+   "n": 8,
+   "mean": 10.5,
+   "lo": -9.5,
+   "hi": 30.5,
+   "wins": 7,
+   "losses": 1
+  },
+  "cost_ratio": 0.97
+ },
+ {
+  "a": "plan2-tool-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 8,
+   "mean": 8.9,
+   "lo": -11.3,
+   "hi": 29.1,
+   "wins": 4,
+   "losses": 4
+  },
+  "matched": {
+   "n": 8,
+   "mean": -4.5,
+   "lo": -18.5,
+   "hi": 9.5,
+   "wins": 4,
+   "losses": 4
+  },
+  "cost_ratio": 0.99
+ },
+ {
+  "a": "plan2-tool-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 24.8,
+   "lo": -4.5,
+   "hi": 54.2,
+   "wins": 4,
+   "losses": 2
+  },
+  "matched": {
+   "n": 6,
+   "mean": 18.9,
+   "lo": -12.2,
+   "hi": 50.0,
+   "wins": 3,
+   "losses": 3
+  },
+  "cost_ratio": 0.89
  },
  {
   "a": "plan2-tool-open",
@@ -534,22 +1063,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 3,
-   "mean": 13.3,
-   "lo": -49.3,
-   "hi": 75.9,
-   "wins": 2,
+   "n": 9,
+   "mean": 46.7,
+   "lo": 22.6,
+   "hi": 70.8,
+   "wins": 8,
    "losses": 1
   },
   "matched": {
-   "n": 3,
-   "mean": 4.3,
-   "lo": -62.5,
-   "hi": 71.0,
-   "wins": 1,
-   "losses": 2
+   "n": 9,
+   "mean": 18.8,
+   "lo": -8.0,
+   "hi": 45.7,
+   "wins": 5,
+   "losses": 3
   },
-  "cost_ratio": 1.82
+  "cost_ratio": 2.33
  },
  {
   "a": "plan2-tool-open",
@@ -557,22 +1086,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": 7.5,
-   "lo": -3.0,
-   "hi": 17.9,
-   "wins": 4,
+   "n": 10,
+   "mean": 33.6,
+   "lo": 12.1,
+   "hi": 55.2,
+   "wins": 10,
    "losses": 0
   },
   "matched": {
-   "n": 4,
-   "mean": -13.5,
-   "lo": -70.2,
-   "hi": 43.3,
-   "wins": 3,
+   "n": 10,
+   "mean": 25.0,
+   "lo": -6.1,
+   "hi": 56.2,
+   "wins": 9,
    "losses": 1
   },
-  "cost_ratio": 1.14
+  "cost_ratio": 1.08
  },
  {
   "a": "relay",
@@ -580,206 +1109,275 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": -2.8,
-   "lo": -43.0,
-   "hi": 37.3,
-   "wins": 2,
-   "losses": 2
-  },
-  "matched": {
-   "n": 4,
-   "mean": 10.1,
-   "lo": -51.7,
-   "hi": 71.8,
+   "n": 10,
+   "mean": -8.5,
+   "lo": -27.9,
+   "hi": 10.9,
    "wins": 3,
-   "losses": 1
-  },
-  "cost_ratio": 0.74
- },
- {
-  "a": "sub-avail-open",
-  "b": "open-continue",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 3,
-   "mean": 27.2,
-   "lo": -71.5,
-   "hi": 125.9,
-   "wins": 3,
-   "losses": 0
+   "losses": 5
   },
   "matched": {
-   "n": 3,
-   "mean": 28.7,
-   "lo": -76.6,
-   "hi": 134.0,
-   "wins": 3,
-   "losses": 0
-  },
-  "cost_ratio": 0.99
- },
- {
-  "a": "sub-avail-open",
-  "b": "plan2-s-open",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 4,
-   "mean": 23.6,
-   "lo": -54.6,
-   "hi": 101.9,
-   "wins": 3,
-   "losses": 1
-  },
-  "matched": {
-   "n": 4,
-   "mean": 6.7,
-   "lo": -56.7,
-   "hi": 70.1,
-   "wins": 2,
-   "losses": 1
-  },
-  "cost_ratio": 1.85
- },
- {
-  "a": "sub-avail-open",
-  "b": "relay",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 3,
-   "mean": 37.3,
-   "lo": -77.8,
-   "hi": 152.4,
-   "wins": 2,
-   "losses": 1
-  },
-  "matched": {
-   "n": 3,
-   "mean": 35.0,
-   "lo": -61.0,
-   "hi": 131.0,
-   "wins": 2,
-   "losses": 1
-  },
-  "cost_ratio": 1.3
- },
- {
-  "a": "sub-avail-open",
-  "b": "swarm3-open",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 7,
-   "mean": 7.3,
-   "lo": -20.2,
-   "hi": 34.8,
-   "wins": 5,
-   "losses": 2
-  },
-  "matched": {
-   "n": 7,
-   "mean": 9.5,
-   "lo": -17.3,
-   "hi": 36.2,
-   "wins": 5,
-   "losses": 2
-  },
-  "cost_ratio": 1.02
- },
- {
-  "a": "sub-enc-open",
-  "b": "open-continue",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 3,
-   "mean": 37.3,
-   "lo": -82.0,
-   "hi": 156.6,
-   "wins": 3,
-   "losses": 0
-  },
-  "matched": {
-   "n": 3,
-   "mean": 10.9,
-   "lo": -41.0,
-   "hi": 62.7,
-   "wins": 1,
-   "losses": 2
-  },
-  "cost_ratio": 2.02
- },
- {
-  "a": "sub-enc-open",
-  "b": "plan2-s-open",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 3,
-   "mean": 47.8,
-   "lo": -73.1,
-   "hi": 168.7,
-   "wins": 2,
-   "losses": 1
-  },
-  "matched": {
-   "n": 3,
-   "mean": 4.7,
-   "lo": -25.2,
-   "hi": 34.7,
-   "wins": 1,
-   "losses": 1
-  },
-  "cost_ratio": 3.07
- },
- {
-  "a": "sub-enc-open",
-  "b": "relay",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 3,
-   "mean": 18.1,
-   "lo": -33.3,
-   "hi": 69.5,
-   "wins": 3,
-   "losses": 0
-  },
-  "matched": {
-   "n": 3,
-   "mean": -27.7,
-   "lo": -165.0,
-   "hi": 109.5,
-   "wins": 2,
-   "losses": 1
-  },
-  "cost_ratio": 3.64
- },
- {
-  "a": "sub-enc-open",
-  "b": "swarm3-open",
-  "model": "deepseek-v4.1-flash",
-  "effort": "high",
-  "end": {
-   "n": 5,
-   "mean": 8.6,
-   "lo": -3.8,
-   "hi": 20.9,
-   "wins": 5,
-   "losses": 0
-  },
-  "matched": {
-   "n": 5,
-   "mean": -21.8,
-   "lo": -77.4,
-   "hi": 33.8,
-   "wins": 2,
+   "n": 10,
+   "mean": -1.3,
+   "lo": -23.8,
+   "hi": 21.2,
+   "wins": 4,
    "losses": 3
   },
-  "cost_ratio": 2.07
+  "cost_ratio": 0.51
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 23.8,
+   "lo": -22.0,
+   "hi": 69.6,
+   "wins": 3,
+   "losses": 2
+  },
+  "matched": {
+   "n": 5,
+   "mean": 19.9,
+   "lo": -19.3,
+   "hi": 59.2,
+   "wins": 3,
+   "losses": 2
+  },
+  "cost_ratio": 0.97
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 8,
+   "mean": 6.7,
+   "lo": -17.2,
+   "hi": 30.6,
+   "wins": 5,
+   "losses": 3
+  },
+  "matched": {
+   "n": 8,
+   "mean": 6.9,
+   "lo": -18.8,
+   "hi": 32.6,
+   "wins": 5,
+   "losses": 3
+  },
+  "cost_ratio": 0.98
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 7,
+   "mean": -7.3,
+   "lo": -15.8,
+   "hi": 1.1,
+   "wins": 1,
+   "losses": 6
+  },
+  "matched": {
+   "n": 7,
+   "mean": -5.6,
+   "lo": -12.8,
+   "hi": 1.6,
+   "wins": 1,
+   "losses": 6
+  },
+  "cost_ratio": 0.96
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 7,
+   "mean": 27.2,
+   "lo": -6.5,
+   "hi": 60.9,
+   "wins": 6,
+   "losses": 1
+  },
+  "matched": {
+   "n": 7,
+   "mean": 11.8,
+   "lo": -17.1,
+   "hi": 40.7,
+   "wins": 5,
+   "losses": 1
+  },
+  "cost_ratio": 1.38
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 8,
+   "mean": 48.5,
+   "lo": 23.4,
+   "hi": 73.5,
+   "wins": 7,
+   "losses": 1
+  },
+  "matched": {
+   "n": 8,
+   "mean": 17.1,
+   "lo": -16.1,
+   "hi": 50.3,
+   "wins": 4,
+   "losses": 2
+  },
+  "cost_ratio": 1.96
+ },
+ {
+  "a": "sub-avail-open",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 11,
+   "mean": 17.4,
+   "lo": -7.2,
+   "hi": 42.0,
+   "wins": 8,
+   "losses": 3
+  },
+  "matched": {
+   "n": 11,
+   "mean": 18.4,
+   "lo": -5.9,
+   "hi": 42.6,
+   "wins": 8,
+   "losses": 3
+  },
+  "cost_ratio": 1.07
+ },
+ {
+  "a": "sub-enc-open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 4,
+   "mean": 28.6,
+   "lo": -39.6,
+   "hi": 96.8,
+   "wins": 4,
+   "losses": 0
+  },
+  "matched": {
+   "n": 4,
+   "mean": -14.8,
+   "lo": -100.8,
+   "hi": 71.2,
+   "wins": 1,
+   "losses": 3
+  },
+  "cost_ratio": 2.04
+ },
+ {
+  "a": "sub-enc-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 3,
+   "mean": 29.4,
+   "lo": -61.9,
+   "hi": 120.8,
+   "wins": 3,
+   "losses": 0
+  },
+  "matched": {
+   "n": 3,
+   "mean": -25.8,
+   "lo": -93.3,
+   "hi": 41.8,
+   "wins": 0,
+   "losses": 3
+  },
+  "cost_ratio": 2.12
+ },
+ {
+  "a": "sub-enc-open",
+  "b": "plan2-s-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 5,
+   "mean": 35.5,
+   "lo": -14.1,
+   "hi": 85.1,
+   "wins": 4,
+   "losses": 1
+  },
+  "matched": {
+   "n": 5,
+   "mean": -8.9,
+   "lo": -70.4,
+   "hi": 52.6,
+   "wins": 2,
+   "losses": 2
+  },
+  "cost_ratio": 2.68
+ },
+ {
+  "a": "sub-enc-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 4,
+   "mean": 31.5,
+   "lo": -18.8,
+   "hi": 81.7,
+   "wins": 4,
+   "losses": 0
+  },
+  "matched": {
+   "n": 4,
+   "mean": -26.5,
+   "lo": -98.4,
+   "hi": 45.4,
+   "wins": 2,
+   "losses": 2
+  },
+  "cost_ratio": 4.32
+ },
+ {
+  "a": "sub-enc-open",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "end": {
+   "n": 6,
+   "mean": 18.1,
+   "lo": -8.0,
+   "hi": 44.2,
+   "wins": 6,
+   "losses": 0
+  },
+  "matched": {
+   "n": 6,
+   "mean": -23.0,
+   "lo": -65.1,
+   "hi": 19.1,
+   "wins": 2,
+   "losses": 4
+  },
+  "cost_ratio": 2.12
  },
  {
   "a": "swarm3-notalk-open",
@@ -810,22 +1408,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 6,
-   "mean": -39.6,
-   "lo": -73.1,
-   "hi": -6.1,
-   "wins": 1,
-   "losses": 5
+   "n": 9,
+   "mean": -25.2,
+   "lo": -50.9,
+   "hi": 0.6,
+   "wins": 3,
+   "losses": 6
   },
   "matched": {
-   "n": 6,
-   "mean": -35.7,
-   "lo": -67.1,
-   "hi": -4.3,
-   "wins": 1,
-   "losses": 5
+   "n": 9,
+   "mean": -23.5,
+   "lo": -46.9,
+   "hi": -0.1,
+   "wins": 3,
+   "losses": 6
   },
-  "cost_ratio": 0.82
+  "cost_ratio": 0.86
  },
  {
   "a": "swarm3-notalk-open",
@@ -833,22 +1431,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 6,
-   "mean": -37.1,
-   "lo": -75.7,
-   "hi": 1.5,
-   "wins": 1,
+   "n": 7,
+   "mean": -31.6,
+   "lo": -65.5,
+   "hi": 2.3,
+   "wins": 2,
    "losses": 4
   },
   "matched": {
-   "n": 6,
-   "mean": -47.0,
-   "lo": -81.1,
-   "hi": -13.0,
-   "wins": 0,
+   "n": 7,
+   "mean": -40.1,
+   "lo": -72.4,
+   "hi": -7.9,
+   "wins": 1,
    "losses": 6
   },
-  "cost_ratio": 0.92
+  "cost_ratio": 0.9
  },
  {
   "a": "swarm3-notalk-open",
@@ -856,22 +1454,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": 26.7,
-   "lo": -42.8,
-   "hi": 96.2,
+   "n": 7,
+   "mean": -2.5,
+   "lo": -48.7,
+   "hi": 43.7,
    "wins": 3,
-   "losses": 1
+   "losses": 4
   },
   "matched": {
-   "n": 4,
-   "mean": 10.2,
-   "lo": -40.7,
-   "hi": 61.1,
+   "n": 7,
+   "mean": -18.0,
+   "lo": -58.8,
+   "hi": 22.9,
    "wins": 1,
-   "losses": 2
+   "losses": 5
   },
-  "cost_ratio": 1.66
+  "cost_ratio": 1.28
  },
  {
   "a": "swarm3-notalk-open",
@@ -879,22 +1477,22 @@
   "model": "deepseek-v4.1-flash",
   "effort": "high",
   "end": {
-   "n": 4,
-   "mean": 17.4,
-   "lo": -56.1,
-   "hi": 90.9,
-   "wins": 2,
-   "losses": 2
+   "n": 9,
+   "mean": 9.4,
+   "lo": -16.9,
+   "hi": 35.7,
+   "wins": 3,
+   "losses": 3
   },
   "matched": {
-   "n": 4,
-   "mean": 14.4,
-   "lo": -52.6,
-   "hi": 81.4,
-   "wins": 2,
-   "losses": 2
+   "n": 9,
+   "mean": 7.9,
+   "lo": -16.4,
+   "hi": 32.1,
+   "wins": 3,
+   "losses": 3
   },
-  "cost_ratio": 1.06
+  "cost_ratio": 1.8
  },
  {
   "a": "swarm3-notalk-open",
@@ -941,5 +1539,258 @@
    "losses": 2
   },
   "cost_ratio": 2.05
+ },
+ {
+  "a": "open",
+  "b": "open-continue",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": 2.0,
+   "lo": -9.8,
+   "hi": 13.9,
+   "wins": 2,
+   "losses": 1
+  },
+  "matched": {
+   "n": 3,
+   "mean": 2.1,
+   "lo": -9.5,
+   "hi": 13.8,
+   "wins": 2,
+   "losses": 1
+  },
+  "cost_ratio": 0.73
+ },
+ {
+  "a": "open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 4,
+   "mean": -4.7,
+   "lo": -22.8,
+   "hi": 13.4,
+   "wins": 2,
+   "losses": 2
+  },
+  "matched": {
+   "n": 4,
+   "mean": -4.7,
+   "lo": -20.7,
+   "hi": 11.3,
+   "wins": 2,
+   "losses": 2
+  },
+  "cost_ratio": 1.11
+ },
+ {
+  "a": "open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 6,
+   "mean": 62.7,
+   "lo": 49.6,
+   "hi": 75.9,
+   "wins": 6,
+   "losses": 0
+  },
+  "matched": {
+   "n": 6,
+   "mean": 37.4,
+   "lo": 15.2,
+   "hi": 59.7,
+   "wins": 5,
+   "losses": 1
+  },
+  "cost_ratio": 1.95
+ },
+ {
+  "a": "open",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": 0.2,
+   "lo": -2.6,
+   "hi": 3.0,
+   "wins": 2,
+   "losses": 1
+  },
+  "matched": {
+   "n": 3,
+   "mean": -14.4,
+   "lo": -76.6,
+   "hi": 47.8,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 1.13
+ },
+ {
+  "a": "open-continue",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": 64.2,
+   "lo": 24.6,
+   "hi": 103.8,
+   "wins": 3,
+   "losses": 0
+  },
+  "matched": {
+   "n": 3,
+   "mean": 28.5,
+   "lo": -33.2,
+   "hi": 90.3,
+   "wins": 2,
+   "losses": 0
+  },
+  "cost_ratio": 1.66
+ },
+ {
+  "a": "open-push",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 4,
+   "mean": 66.9,
+   "lo": 41.5,
+   "hi": 92.3,
+   "wins": 4,
+   "losses": 0
+  },
+  "matched": {
+   "n": 4,
+   "mean": 26.1,
+   "lo": -37.6,
+   "hi": 89.8,
+   "wins": 3,
+   "losses": 1
+  },
+  "cost_ratio": 2.99
+ },
+ {
+  "a": "plan-open",
+  "b": "open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 4,
+   "mean": -11.5,
+   "lo": -50.2,
+   "hi": 27.2,
+   "wins": 2,
+   "losses": 2
+  },
+  "matched": {
+   "n": 4,
+   "mean": -1.1,
+   "lo": -19.3,
+   "hi": 17.1,
+   "wins": 2,
+   "losses": 2
+  },
+  "cost_ratio": 1.07
+ },
+ {
+  "a": "plan-open",
+  "b": "open-push",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": -16.4,
+   "lo": -76.1,
+   "hi": 43.2,
+   "wins": 1,
+   "losses": 2
+  },
+  "matched": {
+   "n": 3,
+   "mean": -16.7,
+   "lo": -75.5,
+   "hi": 42.1,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 0.98
+ },
+ {
+  "a": "plan-open",
+  "b": "relay",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 4,
+   "mean": 50.6,
+   "lo": 8.4,
+   "hi": 92.9,
+   "wins": 4,
+   "losses": 0
+  },
+  "matched": {
+   "n": 4,
+   "mean": 44.4,
+   "lo": -7.9,
+   "hi": 96.8,
+   "wins": 4,
+   "losses": 0
+  },
+  "cost_ratio": 2.59
+ },
+ {
+  "a": "plan-open",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": -18.0,
+   "lo": -77.7,
+   "hi": 41.8,
+   "wins": 1,
+   "losses": 2
+  },
+  "matched": {
+   "n": 3,
+   "mean": -3.7,
+   "lo": -29.2,
+   "hi": 21.9,
+   "wins": 1,
+   "losses": 2
+  },
+  "cost_ratio": 1.37
+ },
+ {
+  "a": "relay",
+  "b": "swarm3-open",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "end": {
+   "n": 3,
+   "mean": -57.2,
+   "lo": -86.6,
+   "hi": -27.8,
+   "wins": 0,
+   "losses": 3
+  },
+  "matched": {
+   "n": 3,
+   "mean": -29.0,
+   "lo": -94.7,
+   "hi": 36.7,
+   "wins": 0,
+   "losses": 2
+  },
+  "cost_ratio": 0.46
  }
 ]

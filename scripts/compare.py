@@ -7,6 +7,8 @@ S = json.loads((ROOT / "results" / "summary.json").read_text()); NORM = S["task_
 D = json.loads((ROOT / "results" / "restart_curve.json").read_text())
 T95 = {1: 12.71, 2: 4.30, 3: 3.18, 4: 2.78, 5: 2.57, 6: 2.45, 7: 2.36, 8: 2.31, 9: 2.26, 10: 2.23, 11: 2.20, 12: 2.18, 13: 2.16, 14: 2.14, 15: 2.13, 16: 2.12, 17: 2.11, 18: 2.10, 19: 2.09, 20: 2.09, 25: 2.06, 30: 2.04}
 tq = lambda df: T95.get(df) or (T95[max(k for k in T95 if k <= df)] if df > 1 else 12.71)
+ARENA = ("polyharvest", "alqblitz")
+COST = {f"{c['task']}/{c['model']}__{c['effort']}__{c['adapt']}__s{c.get('seed', 0)}": c["cost"] for c in S["cells"]} if isinstance(S.get("cells"), list) else {}
 cdf = lambda t, u: 100 * 0.5 * (1 + math.erf(((u - NORM[t][0]) / (NORM[t][1] or 1)) / math.sqrt(2)))
 runs = {}
 for v in D.values():
@@ -47,11 +49,16 @@ if __name__ == "__main__":
         e, m = r["end"], r["matched"]
         print(f'{r["model"][:8]} {r["effort"]:4s} {r["a"]:20s} - {r["b"]:14s} n={e["n"]:2d}  end {e["mean"]:+6.1f} [{e["lo"]:+6.1f},{e["hi"]:+6.1f}] {e["wins"]}W/{e["losses"]}L   matched {m["mean"]:+6.1f} [{m["lo"]:+6.1f},{m["hi"]:+6.1f}]  cost x{r["cost_ratio"]}')
 
-def effects(model="deepseek-v4.1-flash", effort="high", base="open", budget=None, tasks=None):
+def effects(model="deepseek-v4.1-flash", effort="high", base="open", budget=None, tasks=None, group=None):
     """Method effects with task fixed effects (ordinary least squares on the normal-fit score, 0-100), every run used.
     budget=None scores each run at its end; otherwise at that cumulative cost (runs that ended earlier keep their final score)."""
     import numpy as np
-    rows = [(a, t, (at(p, budget) if budget else p[-1][1]), p[-1][0]) for (m, e, a, t, s), p in runs.items() if (m, e) == (model, effort) and (not tasks or t in tasks) and not __import__('re').match(r'(restart|long)\d+$', a)]
+    if budget is None:      # final scores come from the stored evaluation of every run (also those whose repository was too large to keep)
+        rows = [(c["adapt"], c["task"], 100 * c["pct"], c["cost"]) for c in S["cells"] if (c["model"], c["effort"]) == (model, effort) and c.get("pct") is not None
+                and (c["adapt"] in ("single", "relay") or "open" in c["adapt"]) and (not tasks or c["task"] in tasks) and not (c["task"] in ARENA and c.get("arena_elo") is None)]
+    else:
+      rows = [(a, t, at(p, budget), p[-1][0]) for (m, e, a, t, s), p in runs.items() if (m, e) == (model, effort) and (not tasks or t in tasks) and not __import__('re').match(r'(restart|long)\d+$', a)]
+    if group: rows = [(group.get(r[0], r[0]),) + tuple(r[1:]) for r in rows]
     ms = [base] + sorted({r[0] for r in rows} - {base}); ts = sorted({r[1] for r in rows})
     X = np.zeros((len(rows), len(ts) + len(ms) - 1)); y = np.array([r[2] for r in rows])
     for i, r in enumerate(rows):
@@ -62,7 +69,7 @@ def effects(model="deepseek-v4.1-flash", effort="high", base="open", budget=None
     for j, mth in enumerate(ms[1:]):
         b, se = beta[len(ts) + j], math.sqrt(cov[len(ts) + j, len(ts) + j]); rr = [r for r in rows if r[0] == mth]
         out.append(dict(method=mth, n=len(rr), effect=round(b, 1), lo=round(b - 1.98 * se, 1), hi=round(b + 1.98 * se, 1), cost=round(st.median(r[3] for r in rr), 3)))
-    return dict(base=base, n_base=sum(r[0] == base for r in rows), cost_base=round(st.median(r[3] for r in rows if r[0] == base), 3), resid_sd=round(math.sqrt(res @ res / df), 1), df=df, effects=out)
+    return dict(base=base, n_base=sum(r[0] == base for r in rows), cost_base=round(st.median([r[3] for r in rows if r[0] == base] or [0]), 3), resid_sd=round(math.sqrt(res @ res / df), 1), df=df, effects=out)
 if __name__ == "__main__":
     full = {}
     for eff in ("high", "low"):
@@ -72,3 +79,29 @@ if __name__ == "__main__":
             for x in sorted(E["effects"], key=lambda x: -x["effect"]):
                 print(f"  {x['method']:20s} n={x['n']:2d} {x['effect']:+6.1f} [{x['lo']:+6.1f},{x['hi']:+6.1f}]  median ${x['cost']}")
     (ROOT / "results" / "effects.json").write_text(json.dumps(full, indent=1))
+
+    GROUP = {**{a: "idea tournament" for a in ("plan-open", "plan-s-open", "plan-tool-open", "plan2-s-open", "plan2-l-open", "plan2-tool-open")},
+             **{a: "delegation" for a in ("sub-avail-open", "sub-enc-open", "orch-open")}, "swarm3-open": "swarm of 3", "swarm3-notalk-open": "swarm of 3", "open-push": "keep going", "open-continue": "keep going"}
+    con = {}
+    def C(name, a, b, **kw):
+        for eff in ("high", "low"):
+            E = effects(effort=eff, base=b, **kw); x = next((x for x in E["effects"] if x["method"] == a), None)
+            if x and E["n_base"]:
+                con[f"{name}|{eff}"] = dict(a=a, b=b, n_a=x["n"], n_b=E["n_base"], effect=x["effect"], lo=x["lo"], hi=x["hi"], cost_a=x["cost"], cost_b=E["cost_base"])
+                print(f"{eff:4s} {name:34s} {a} (n={x['n']}, ${x['cost']}) - {b} (n={E['n_base']}, ${E['cost_base']}): {x['effect']:+.1f} [{x['lo']:+.1f},{x['hi']:+.1f}]")
+    print()
+    C("more turns (stops by itself)", "open", "single"); C("say continue", "open-continue", "open"); C("coaching on top of continue", "open-push", "open-continue")
+    C("fresh memory instead", "relay", "open-push"); C("message board", "swarm3-open", "swarm3-notalk-open"); C("six agents instead of three", "swarm6-open", "swarm3-open")
+    C("keep going vs stopping", "keep going", "open", group=GROUP); C("idea tournament vs keep going", "idea tournament", "keep going", group=GROUP)
+    C("delegation vs keep going", "delegation", "keep going", group=GROUP); C("swarm of 3 vs keep going", "swarm of 3", "keep going", group=GROUP); C("swarm of 6 vs keep going", "swarm6-open", "keep going", group=GROUP)
+    C("relay vs keep going", "relay", "keep going", group=GROUP)
+    con_all = dict(con); con.clear(); NOLP = [t for t in NORM if t != "logpress"]; print("\nwithout logpress")
+    _C = C
+    def C(name, a, b, **kw): _C(name, a, b, tasks=NOLP, **kw)
+    C("more turns (stops by itself)", "open", "single"); C("say continue", "open-continue", "open"); C("coaching on top of continue", "open-push", "open-continue")
+    C("fresh memory instead", "relay", "open-push"); C("message board", "swarm3-open", "swarm3-notalk-open"); C("six agents instead of three", "swarm6-open", "swarm3-open")
+    C("keep going vs stopping", "keep going", "open", group=GROUP); C("idea tournament vs keep going", "idea tournament", "keep going", group=GROUP)
+    C("delegation vs keep going", "delegation", "keep going", group=GROUP); C("swarm of 3 vs keep going", "swarm of 3", "keep going", group=GROUP); C("swarm of 6 vs keep going", "swarm6-open", "keep going", group=GROUP)
+    C("relay vs keep going", "relay", "keep going", group=GROUP)
+    full["contrasts_without_logpress"] = dict(con); con = con_all
+    full["contrasts"] = con; (ROOT / "results" / "effects.json").write_text(json.dumps(full, indent=1))
