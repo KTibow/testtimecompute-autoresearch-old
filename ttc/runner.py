@@ -26,6 +26,8 @@ ADAPTS = {
     # second-round swarm design prototypes (all 3 agents x 25 turns unless noted)
     "iso3":          ("swarm_iso", dict(n=3, turns=25, select_turns=10)),                 # independent attempts + measured selection
     "iso3-lanes":    ("swarm_iso", dict(n=3, turns=25, select_turns=10, lanes=True)),     # ... with diverse pre-assigned bets
+    "iso3-relay":    ("swarm_iso", dict(n=3, turns=24, select_turns=10, relay=2)),        # ... each lane restarts fresh once (Paradigm 3 relay)
+    "pull3":         ("swarm2",    dict(n=3, turns=25, closer_turns=8, pull=True)),       # shared dir, pull-only board (Wang / Park)
     "lanes3":        ("swarm2",    dict(n=3, turns=25, closer_turns=8, lanes=True)),      # shared dir, pre-assigned lanes
     "relay3x2":      ("swarm2",    dict(n=3, turns=24, closer_turns=8, phases=2)),        # shared dir, every agent restarts fresh at half time
     "restart6":      ("restart",   dict(k=6, turns=14, wall=150 * 60)),                   # single agent, ~2x a single agent's turns

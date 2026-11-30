@@ -243,7 +243,15 @@ def swarm_iso(ctx, spec):
     def go(i):
         sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
         lane = (f"\nTo keep the attempts different, you have been assigned this starting bet; get a simple baseline working, then pursue it first and judge it by measurement (drop it if it does not pay):\n{lanes[i]}" if i < len(lanes) else "")
-        Agent(sub, f"I{i + 1}", ISO_SYS.format(turns=turns, n=n, lane=lane), max_turns=turns).loop(task_prompt(ctx))
+        legs = spec.get("relay", 1); per = turns // legs
+        for leg in range(legs):
+            note = ""
+            if legs > 1:
+                note = (f"\nYour session ends after {per} turns and a fresh engineer with no memory continues from your files, so keep NOTES.md current: what you tried, the measured score of each, what failed, what to try next. Keep your best version committed."
+                        if leg == 0 else
+                        "\nYou are building on top of a previous engineer's work: another engineer worked on this task before you, in this same private copy, and what it left is still here. Continue the task. "
+                        "Read NOTES.md and `git log --stat | head -30` first. Its best version is saved; your job now is to BEAT it. If its last few measured scores did not improve, switch to a structurally different approach instead of tuning.")
+            Agent(sub, f"I{i + 1}" + (f"r{leg + 1}" if legs > 1 else ""), ISO_SYS.format(turns=per, n=n, lane=lane) + note, max_turns=per).loop(task_prompt(ctx))
     ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
     [t.start() for t in ths]; [t.join() for t in ths]
     for i, d in enumerate(dirs):
@@ -277,6 +285,11 @@ def swarm2(ctx, spec):
             return "[board - new posts]\n" + "\n".join(f"{b['by']} {b['tag']}: {b['text']}" for b in new[-30:]) if new else None
         tool = fn("board_post", "Post one short tagged message to the shared board (visible to all peers).",
                   {"tag": {"type": "string", "enum": TAGS}, "text": {"type": "string", "description": "<= 600 chars"}}, ["tag", "text"])
+        if spec.get("pull"):   # pull-only: nothing is pushed into anyone's context; agents read the board when they choose
+            def read(args, agent):
+                return unread() or "no new posts"
+            rtool = fn("board_read", "Read the board posts you have not seen yet (titles and text). Nothing is pushed to you: read when it is worth a turn, e.g. before starting a new experiment.", {}, [])
+            return {"board_post": (tool, post), "board_read": (rtool, read)}, None
         return {"board_post": (tool, post)}, unread
     per = turns // phases
     for ph in range(phases):
@@ -285,6 +298,9 @@ def swarm2(ctx, spec):
             time.sleep(i * 8)
             extra, unread = mk(name)
             sys = SWARM_SYS.format(name=name, n=n, turns=per, coord=COORD_TALK)
+            if spec.get("pull"):
+                sys = sys.replace("new posts from peers are shown to you automatically after each of your turns", "posts are NOT pushed to you: call `board_read` when it is worth it, for example before starting each new experiment, since a peer may already have tried your idea")
+                sys += "\nPost only a clear WIN or a clear FAILURE, with the exact change and the measured number: a post a peer can act on beats a claim of progress, and a falsified idea saves the others turns. Posting and reading are your choice."
             if i < len(lanes):
                 sys += f"\nYour lane is pre-assigned (it is listed in SWARM/STATUS.md; do not re-negotiate it): {lanes[i]}\nGet a baseline in place if nobody has, pursue your lane, judge it by measurement, and report the result on the board."
             if phases > 1:

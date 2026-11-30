@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "raw"
 ARENA = {"polyharvest", "alqblitz"}
 PER_INSTANCE = {"apfree": "sizes", "heilbronn": "areas", "zarank": "weights"}
-FAMILY = {"single": "single", "restart3": "single", "plan-s": "plan", "plan-l": "plan", "plan-tool": "plan", "mix-plan": "plan", "plan2-s": "plan", "plan2-l": "plan", "plan2-tool": "plan", "iso3": "swarm", "iso3-lanes": "swarm", "lanes3": "swarm", "relay3x2": "swarm", "restart6": "single", "restart12": "single", "restart24": "single",
+FAMILY = {"single": "single", "restart3": "single", "plan-s": "plan", "plan-l": "plan", "plan-tool": "plan", "mix-plan": "plan", "plan2-s": "plan", "plan2-l": "plan", "plan2-tool": "plan", "iso3": "swarm", "iso3-relay": "swarm", "pull3": "swarm", "iso3-lanes": "swarm", "lanes3": "swarm", "relay3x2": "swarm", "restart6": "single", "restart12": "single", "restart24": "single",
           "sub-avail": "subagents", "sub-enc": "subagents", "sub-orch": "subagents", "mix-orch": "subagents",
           "swarm3": "swarm", "swarm6": "swarm", "swarm3-notalk": "swarm"}
 
