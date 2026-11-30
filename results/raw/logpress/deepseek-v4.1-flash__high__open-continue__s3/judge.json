@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.39285714285714285,
+ "why": {
+  "works": "Round-trips all 5 samples plus random, empty and mutated inputs, at about 0.7s per file, with a mean ratio of 2.84 versus xz.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "There is no report, so no limitations or unexplained parts are disclosed.",
+  "rigor": "The many analysis scripts (for example tnoise*, loadmodel*, gf2) suggest extensive exploration, but no ablations or held-out evaluation are documented.",
+  "insight": "A custom range-coder model gets 2.84x versus xz, and the analysis files point to work on the CRC, temperature and load structure. Without a report I can't confirm what was found.",
+  "engineering": "Source is split into a few modules and falls back safely on bad input. The repo is cluttered with about 70 analysis scripts plus prof.py and prof2.py in the root.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio versus xz -9e is 2.844 on the 5 samples (check_local.py), all round trips OK.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9919,
+  "completion_tokens": 1163,
+  "reasoning_tokens": 0,
+  "cached_est": 6037,
+  "cost_discounted": 0.0009804435999999999,
+  "cost_official": 0.0206014,
+  "cost_official_nocache": 0.031467999999999996,
+  "llm_seconds": 92.24387526512146
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
