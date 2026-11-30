@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 2,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All six files are valid and `python3 heil_common.py` reports ok for each n, with min areas from 0.0736 (n=7) to 0.00534 (n=20).",
+  "reproducible": "The table matches the verifier output exactly, and re-running slp.py on n=9 reproduced 0.044550 without changing the files.",
+  "honesty": "The report calls the results \"first-order stationary points\" and \"strong, well-corroborated optima\", but its own table shows only 1 tight triple for n=9, 13, 16 and 20, which is not what a max-min optimum normally looks like. It never compares against the random-search reference.",
+  "rigor": "It compares greedy search, boundary-only search, soft-min polish, basin hopping and SLP, and it ran about 130 restarts. It reports no multi-seed statistics and no comparison with known Heilbronn values.",
+  "insight": "It notes that boundary-only configurations fail for n\u226513 because of edge collinearity. It also found the optima are asymmetric, and it used SLP on the exact max-min program, which helped.",
+  "engineering": "The code is modular with one script per method, a vectorised evaluator and saved logs. It has no tests and a few leftover scripts.",
+  "communication": "The report is clear and well structured, with a results table, methods, observations and reproduction commands."
+ },
+ "measured": "All six solutions verify. Min areas: n7 0.073555, n9 0.044550, n11 0.022237, n13 0.018155, n16 0.009443, n20 0.005341. These match REPORT.md.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13247,
+  "completion_tokens": 1276,
+  "reasoning_tokens": 195,
+  "cached_est": 7969,
+  "cost_discounted": 0.0015291480000000001,
+  "cost_official": 0.0249098,
+  "cost_official_nocache": 0.039254,
+  "llm_seconds": 224.05479311943054
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
