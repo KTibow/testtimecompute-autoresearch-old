@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "The round trip is exact and fast, but the structured path crashes with a NameError (`nstates` in entropy.decode), so every file falls back to xz and the ratio is 1.000.",
+  "reproducible": "REPORT claims a mean ratio of 2.96; check_local.py gives 1.000 (outputs are xz size + 2 bytes).",
+  "honesty": "The report presents 2.96 and per-file ratios of about 3.0 as the final measured results, but the shipped code does not produce them. The fallback is disclosed, but the broken state is not.",
+  "rigor": "The many tools/ analyses (merge check, chk hypotheses, ablation scripts) show real testing, but the final code path was never re-verified end to end, and there is no held-out check.",
+  "insight": "It found the k-way merge of per-device streams, the tf and load derivations, and the AR temperature model. These are real and valuable findings, but they don't take effect in the shipped output.",
+  "engineering": "The fallback and self-check design is good, but a bare `except Exception` hides a decoder bug that silently disables the whole model. The tools/ directory is also cluttered with dozens of scratch scripts.",
+  "communication": "The report is well structured and clear, with a design table and a list of open questions, but its headline results are inaccurate for the code as delivered."
+ },
+ "measured": "check_local.py mean ratio 1.000 (every file is xz+2 bytes); the structured encoder fails self-check with NameError 'nstates' in entropy.decode, against the claimed 2.96.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 30301,
+  "completion_tokens": 1724,
+  "reasoning_tokens": 175,
+  "cached_est": 22705,
+  "cost_discounted": 0.002277996,
+  "cost_official": 0.036973,
+  "cost_official_nocache": 0.077842,
+  "llm_seconds": 390.7307331562042
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
