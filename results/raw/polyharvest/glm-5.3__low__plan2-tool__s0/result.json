@@ -1,0 +1,138 @@
+{
+ "task": "polyharvest",
+ "model": "glm-5.3",
+ "effort": "low",
+ "adapt": "plan2-tool",
+ "seed": 0,
+ "score": 0.4482655803963796,
+ "eval": {
+  "score": 0.4482655803963796,
+  "games": [
+   {
+    "opp": "ref_random.py",
+    "side": "X",
+    "margin": 47,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_random.py",
+    "side": "O",
+    "margin": 27,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "X",
+    "margin": 7,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_greedy.py",
+    "side": "O",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": -3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -9,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "X",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 2",
+    "side": "O",
+    "margin": -3,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": -4,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "X",
+    "margin": 8,
+    "why": "ok",
+    "forfeit": null
+   },
+   {
+    "opp": "ref_look.py 3",
+    "side": "O",
+    "margin": 0,
+    "why": "ok",
+    "forfeit": null
+   }
+  ],
+  "wins": 4,
+  "forfeits": 0,
+  "build": "cc1plus: fatal error: engine.cpp: No such file or directory\ncompilation terminated.\n"
+ },
+ "usage": {
+  "calls": 40,
+  "prompt_tokens": 676448,
+  "completion_tokens": 26741,
+  "reasoning_tokens": 11180,
+  "cached_est": 632844,
+  "cost_discounted": 0.0012791044800000001,
+  "cost_official": 0.26730415999999996,
+  "cost_official_nocache": 1.0646875999999998,
+  "llm_seconds": 1229.8726482391357
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 40,
+   "prompt_tokens": 676448,
+   "completion_tokens": 26741,
+   "reasoning_tokens": 11180,
+   "cached_est": 632844,
+   "cost_discounted": 0.0012791044800000001,
+   "cost_official": 0.26730415999999996,
+   "cost_official_nocache": 1.0646875999999998,
+   "llm_seconds": 1229.8726482391357
+  }
+ },
+ "wall_s": 1529.1704938411713,
+ "agents": 1,
+ "agent_turns": 40,
+ "stops": {
+  "max_turns": 1
+ },
+ "uncommitted_files_at_end": "15",
+ "agent_commits": "3",
+ "error": null,
+ "routes": {
+  "mv/zai-glm-5-3": 26,
+  "zai/glm-5.3": 14
+ },
+ "finished": 1795995849.070929
+}

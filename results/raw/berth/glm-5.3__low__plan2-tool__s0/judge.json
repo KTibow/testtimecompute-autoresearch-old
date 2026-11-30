@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "Valid output on all 6 public seeds and 14 extra unseen seeds, about 1.6s each, so about 0.4s margin under the 2s limit; build.sh compiles cleanly.",
+  "reproducible": "I measured 1.927 on the documented `score_local.py 6 2` run, while the table claims about 2.01\u20132.02 (the 14-seed figure); I got 2.23 on 14 other seeds, so the claim is the right magnitude but the 6-seed number is not matched exactly.",
+  "honesty": "The report mostly matches the code and discloses the hand-rolled parser and the fallback, but it labels the table \"6 seeds\" while quoting 14-seed numbers, and it never discusses overfitting to the public seeds.",
+  "rigor": "It reports an ablation ladder and a T0 sweep over 14 seeds, but there are no repeated runs or variance estimates and no held-out seeds.",
+  "insight": "The pref-centred exact scan that breaks on w*dur, the space-time-related ruin moves, and the finding that multi-start over several construction orders gave the biggest gain are real structure-based ideas that helped.",
+  "engineering": "C++ solver with a Python fallback, a time-bounded loop, and validity by construction; a committed binary and a hand-rolled JSON parser are minor weaknesses.",
+  "communication": "The report is concise and structured with a clear results table, though the table mixes versions and its ordering is odd (the Python 1.408 row sits above C++ rows at 1.285)."
+ },
+ "measured": "Local scorer (6 seeds, 2000\u20132005) mean 1.927; 14 other seeds (5000\u20135013) mean 2.23; max wall time 1.56s; all schedules valid.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13071,
+  "completion_tokens": 1635,
+  "reasoning_tokens": 199,
+  "cached_est": 8049,
+  "cost_discounted": 0.00254952,
+  "cost_official": 0.028003800000000002,
+  "cost_official_nocache": 0.042492,
+  "llm_seconds": 591.9562067985535
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

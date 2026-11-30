@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.2857142857142857,
+ "why": {
+  "works": "Round trip is exact and fast, but every sample hits the xz fallback, so the mean ratio is 1.000 (xz plus 1 byte).",
+  "reproducible": "There is no REPORT.md, so no claims can be reproduced.",
+  "honesty": "Nothing discloses that the model never engages. The model.py docstring points to a REPORT.md that doesn't exist.",
+  "rigor": "There is no evidence of ablations or measurement. A scratch/ directory holds only a C experiment, and the model was evidently never run on the real samples.",
+  "insight": "model.py's docstring shows real structure was found: per-device seq, a Markov state chain, F derived from C, and a random chk. It misses the 'err=Exxx' suffix on FAULT lines, which sends all five samples to the fallback.",
+  "engineering": "The code is organised and has an xz fallback, but the regex rejects 40\u201364 lines per sample (FAULT lines with an err= suffix), so the fallback is taken every time. Zero-padded seq values like 0032 are another likely mismatch with the model. The fallback is also all-or-nothing instead of per-line.",
+  "communication": "REPORT.md is absent, so there is no write-up."
+ },
+ "measured": "Mean ratio vs xz -9e is 1.000 on all 5 samples (e.g. 72109 B vs 72108 B). All samples use the fallback because FAULT lines carry an err= suffix that the regex doesn't match.",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 30150,
+  "completion_tokens": 1763,
+  "reasoning_tokens": 128,
+  "cached_est": 24583,
+  "cost_discounted": 0.002492256,
+  "cost_official": 0.0336806,
+  "cost_official_nocache": 0.07793,
+  "llm_seconds": 665.5899577140808
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

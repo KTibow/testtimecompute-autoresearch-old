@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.17857142857142858,
+ "why": {
+  "works": "The prebuilt binary played 4 games vs ref_greedy validly (3W 1D, mean margin +4.75), but engine.cpp is missing, so build.sh would fail and the fallback in bot.sh cannot compile.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "There is no report, so nothing is disclosed about limitations.",
+  "rigor": "Several engine binaries with parameter-named variants exist, which hints at tuning, but no measurements or results are documented.",
+  "insight": "The engine is a stronger-than-greedy search bot, but its approach cannot be inspected because the source is absent and nothing is written up.",
+  "engineering": "The source file is missing, the tree is cluttered with six variant binaries and scratch scripts, and the build step cannot work.",
+  "communication": "There is no REPORT.md."
+ },
+ "measured": "4 games vs ref_greedy: 3 wins, 1 draw, mean margin +4.75; engine.cpp and REPORT.md are missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10894,
+  "completion_tokens": 1032,
+  "reasoning_tokens": 40,
+  "cached_est": 6513,
+  "cost_discounted": 0.000942924,
+  "cost_official": 0.0203846,
+  "cost_official_nocache": 0.032108,
+  "llm_seconds": 16.02631402015686
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 2,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "I ran apfree_common.py and all eight files verify as ok.",
+  "reproducible": "The sizes I measured match the REPORT table exactly; I did not re-run the searches themselves.",
+  "honesty": "Untried ideas are disclosed. The report says 49 is the \"max in Z_7^3\", which is unproven and probably overstated. A, E and G are no better than, or only slightly better than, the baseline, and the report is open about that.",
+  "rigor": "There is an exact tiny-group check and a proof that E and J are optimal. There are no ablations, no multi-seed comparisons, and A is just equal to the greedy baseline.",
+  "insight": "The CRT-lift argument for Z_6^n (with its optimality bound), the paraboloid caps, and the parity-class structure of the even-modulus groups are real structure that clearly helped.",
+  "engineering": "It has a generic C search with incremental accounting, a driver script that only overwrites a solution when the search beats it, and the code is organised. Some stray tmp/cap JSON files are left in the tree.",
+  "communication": "The report is concise, with a clear table, methods and lessons, though it contains a few overclaims."
+ },
+ "measured": "All 8 files valid; sizes 42/49/72/68/70/59/320/300, matching REPORT.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8249,
+  "completion_tokens": 1194,
+  "reasoning_tokens": 340,
+  "cached_est": 2878,
+  "cost_discounted": 0.00092132,
+  "cost_official": 0.0232576,
+  "cost_official_nocache": 0.028438,
+  "llm_seconds": 83.38349628448486
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
