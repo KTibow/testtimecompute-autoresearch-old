@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 2,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.35714285714285715,
+ "why": {
+  "works": "Round trip OK on all 5 samples (mean ratio 2.696, <1.1s each), and empty input, random bytes and a mutated log all round-trip via a fallback.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report, so no limitations or unexplained parts are disclosed.",
+  "rigor": "The an/ directory has many analysis scripts (crc scan, GF2, period, entropy), so some investigation was done, but no ablations or measured gains are documented.",
+  "insight": "2.7x over xz suggests a real field model with a range coder, but the structure found is undocumented and the gain is moderate.",
+  "engineering": "The src is modular and falls back to xz on non-matching input, but about 28 ad-hoc scratch scripts sit in an/ and there are no tests.",
+  "communication": "The required REPORT.md is missing entirely."
+ },
+ "measured": "mean ratio vs xz 2.696 on the 5 samples; no REPORT.md",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9169,
+  "completion_tokens": 1136,
+  "reasoning_tokens": 37,
+  "cached_est": 5951,
+  "cost_discounted": 0.000456942,
+  "cost_official": 0.018986199999999998,
+  "cost_official_nocache": 0.029698,
+  "llm_seconds": 86.09119629859924
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
