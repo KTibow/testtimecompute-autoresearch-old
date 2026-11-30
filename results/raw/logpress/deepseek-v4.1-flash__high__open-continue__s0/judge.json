@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples at mean ratio 2.933 vs xz in under 1s each; empty, random and modified inputs also round-trip.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "With no report, nothing is disclosed about limitations or unexplained structure.",
+  "rigor": "The dev/ directory holds many analysis scripts, but no documented ablations or held-out checks are provided.",
+  "insight": "The compressor reaches about 2.9x over xz, which suggests a real model with an arithmetic coder, but the discovered structure is not documented.",
+  "engineering": "It is fast and has a working fallback, but the tree is cluttered with dev/, proto/ and work/ scratch scripts.",
+  "communication": "The required REPORT.md is missing."
+ },
+ "measured": "Mean ratio 2.933 vs xz -9e on the 5 samples (check_local.py); no REPORT.md exists.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9183,
+  "completion_tokens": 1146,
+  "reasoning_tokens": 0,
+  "cached_est": 6038,
+  "cost_discounted": 0.000459216,
+  "cost_official": 0.018957599999999998,
+  "cost_official_nocache": 0.029826,
+  "llm_seconds": 118.26337575912476
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
