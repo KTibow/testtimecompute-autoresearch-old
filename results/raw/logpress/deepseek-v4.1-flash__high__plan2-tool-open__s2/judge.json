@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 1,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.4642857142857143,
+ "why": {
+  "works": "Check_local round-trips all 5 samples in under 1s each. Empty, tiny, random and mutated inputs also round-trip through the fallback.",
+  "reproducible": "REPORT.md gives only one number (2.275), and I measured 2.917, so it is stale. Nothing else in it can be checked.",
+  "honesty": "REPORT.md is a \"work in progress\" stub with a stale number. It discloses no limitations or unexplained parts, though it does not make false claims either.",
+  "rigor": "REPORT.md has no ablations or alternatives, and nothing shows held-out or generalization checks. The only evidence of rigor is the verify-on-compress step in the code.",
+  "insight": "A ratio near 2.9 from a structured parse plus range-coder model shows real structure was exploited. The report documents none of it.",
+  "engineering": "compress.py decodes its own output, and falls back to raw LZMA if the check fails. The code is modular (codec, rc, bits_seq). Some clutter remains, such as bits_seq.py and the stale report.",
+  "communication": "REPORT.md is 164 bytes and has none of the three required sections: structure findings, design with gains, and what remains unexplained."
+ },
+ "measured": "Mean ratio 2.917 vs xz -9e on the 5 samples (all round trips OK, ~0.9s compress). REPORT.md says 2.275.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10227,
+  "completion_tokens": 1195,
+  "reasoning_tokens": 37,
+  "cached_est": 6367,
+  "cost_discounted": 0.001029156,
+  "cost_official": 0.0209434,
+  "cost_official_nocache": 0.032404,
+  "llm_seconds": 165.80475902557373
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
