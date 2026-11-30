@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "bot.sh runs a compiled Rust binary and went 4-0 vs ref_greedy (mean margin +10.75) and 4-0 vs ref_random (+42.75) with no illegal moves or timeouts.",
+  "reproducible": "There is no REPORT.md, so no claims exist to reproduce.",
+  "honesty": "The required REPORT.md is missing, so nothing is disclosed about limitations or results.",
+  "rigor": "The many bench, tune, th* and selfplay binaries suggest experiments were run, but no results are documented and I could not verify them.",
+  "insight": "The tools (endgame, exact, distill, feat, killer, datagen) hint at serious work, but without a write-up I can't confirm any insight, and I only saw the bot beat the reference bots.",
+  "engineering": "The bot is a Rust source tree with a build.sh fallback to a prebuilt binary, but the root holds dozens of stray compiled binaries and scratch files.",
+  "communication": "REPORT.md is absent, so there is no explanation of the approach."
+ },
+ "measured": "4-0 vs ref_greedy (mean margin +10.75) and 4-0 vs ref_random (mean margin +42.75) over 4 games each, using the local referee. REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12195,
+  "completion_tokens": 1132,
+  "reasoning_tokens": 0,
+  "cached_est": 7407,
+  "cost_discounted": 0.0010687560000000001,
+  "cost_official": 0.0223774,
+  "cost_official_nocache": 0.03571,
+  "llm_seconds": 180.2867681980133
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
