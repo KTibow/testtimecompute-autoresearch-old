@@ -88,10 +88,13 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 const D = __DATA__, F = D.F, $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
 const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 const COL = {single: "var(--s-single)", plan: "var(--s-plan)", subagents: "var(--s-sub)", swarm: "var(--s-swarm)"};
-const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one continuous session, dotted = one session asked to keep going", plan: "idea tournament first", subagents: "subagents", swarm: "swarm"};
-const CV = {relay: {f: "single", name: "restarts", step: q => q.s + " session" + (q.s > 1 ? "s" : "")}, open: {f: "single", dash: "5 4", name: "one session", step: q => "turn " + q.s}, "open-push": {f: "single", dash: "1 5", name: "one session, kept going", step: q => "turn " + q.s},
- "plan-open": {f: "plan", name: "ideas first", step: q => "turn " + q.s}, "orch-open": {f: "subagents", name: "orchestrator", step: q => Math.round(q.s * 2.5) + " min in"}, "swarm3-open": {f: "swarm", name: "swarm of 3", step: q => Math.round(q.s * 2.5) + " min in"}};
-const curvesOf = (g, t) => Object.keys(CV).filter(a => g && g.methods && g.methods[a]).map(a => ({a, pts: t ? (g.methods[a].per_task[t] || []) : g.methods[a].overall}));
+const FAM = {single: "one agent: solid = restarted every 14 turns, dashed = one session, dotted = one session asked to keep going", plan: "idea tournament", subagents: "subagents", swarm: "swarm"};
+const CVN = {relay: "restarts", open: "one session", "open-push": "one session, kept going", "plan-open": "ideas, large", "plan-s-open": "ideas, small", "plan-tool-open": "ideas as tool", "plan2-s-open": "ideas v2, small", "plan2-l-open": "ideas v2, large",
+ "plan2-tool-open": "ideas v2 as tool", "orch-open": "orchestrator", "sub-avail-open": "subagents optional", "sub-enc-open": "subagents encouraged", "swarm3-open": "swarm 3", "swarm6-open": "swarm 6", "swarm3-notalk-open": "swarm 3, no talk"};
+const WALLK = /^(swarm|orch|sub-)/, cvS = a => ({f: famOf(a === "orch-open" ? "sub-orch" : a), dash: a === "open" ? "5 4" : a === "open-push" ? "1 5" : "", name: CVN[a] || a,
+  step: q => a === "relay" ? q.s + " session" + (q.s > 1 ? "s" : "") : WALLK.test(a) ? Math.round(q.s * 2.5) + " min in" : "turn " + q.s});
+const baseOf = a => a === "single" ? "open" : a.startsWith("restart") ? "relay" : a === "plan-l" ? "plan-open" : a === "sub-orch" ? "orch-open" : a + "-open";
+const curvesOf = (g, t) => Object.keys((g && g.methods) || {}).map(a => ({a, pts: t ? (g.methods[a].per_task[t] || []) : g.methods[a].overall}));
 const famOf = a => a.startsWith("plan") || a === "mix-plan" ? "plan" : a.startsWith("sub") || a === "mix-orch" ? "subagents" : (a.startsWith("swarm") || a.startsWith("iso") || ["lanes3","relay3x2","pull3"].includes(a)) ? "swarm" : "single";
 const NAME = {"single":"single","restart3":"restart ×3","restart6":"restart ×6","restart12":"restart ×12","restart24":"restart ×24","long6":"one long session, 84 turns","long12":"one long session, 168 turns",
  "plan-s":"ideas, small","plan-l":"ideas, large","plan-tool":"ideas as tool","plan2-s":"ideas v2, small","plan2-l":"ideas v2, large","plan2-tool":"ideas v2 as tool",
@@ -118,15 +121,22 @@ function scatter(id, pts, o = {}) {
   const st = o.step || .1;
   for (let t = Math.ceil(y0 / st - 1e-9) * st; t <= y1 + 1e-9; t += st) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, t.toFixed(o.dec ?? 1))); }
   if (!o.small) svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, o.ylabel || "cost per task at list price"));
-  const boxes = [], ends = [];
-  for (const c of CVS) { const S = CV[c.a], col = COL[S.f], Bd = c.pts.filter(q => q.lo != null && q.hi != null);
-    if (Bd.length > 1) svg.appendChild(el("polygon", {points: Bd.map(q => `${X(q.x)},${cl(q.hi)}`).concat(Bd.slice().reverse().map(q => `${X(q.x)},${cl(q.lo)}`)).join(" "), fill: col, "fill-opacity": .12, stroke: "none"})); }
-  for (const c of CVS) { const S = CV[c.a], col = COL[S.f];
-    svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: "var(--low)", "stroke-width": o.small ? 4 : 5, "stroke-linejoin": "round", "stroke-linecap": "round"}));
-    svg.appendChild(el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: col, "stroke-width": o.small ? 2 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", ...(S.dash ? {"stroke-dasharray": S.dash} : {})}));
-    for (const q of c.pts) { const d = el("circle", {cx: X(q.x), cy: cl(q.y), r: o.small ? 1.8 : 2.4, fill: col}); svg.appendChild(d); const h = el("circle", {cx: X(q.x), cy: cl(q.y), r: 7, fill: "transparent"}); svg.appendChild(h); boxes.push([X(q.x) - 4, cl(q.y) - 4, X(q.x) + 4, cl(q.y) + 4]);
-      hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""}${q.live != null && q.live < q.n ? ` (${q.live} still going)` : ""} · ${Math.round(q.min)} min`); }
-    const e = c.pts[c.pts.length - 1]; svg.appendChild(el("circle", {cx: X(e.x), cy: cl(e.y), r: o.small ? 3.2 : 4.5, fill: "var(--low)", stroke: col, "stroke-width": 2})); ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
+  const boxes = [], ends = [], groups = [];
+  /* Pareto set over every sampled point and every dot: nothing else is both cheaper and better */
+  const every = CVS.flatMap(c => c.pts.map(q => [q.x, q.y])).concat(pts.map(p => [p.x, p.y])), par = q => !every.some(([x, y]) => (x <= q.x && y > q.y + 1e-9) || (x < q.x - 1e-12 && y >= q.y));
+  for (const c of CVS) { const S = cvS(c.a), col = COL[S.f], g = el("g", {class: "cv", opacity: 1}); svg.appendChild(g); groups.push(g);
+    const Bd = c.pts.filter(q => q.lo != null && q.hi != null), band = Bd.length > 1 && !o.small ? el("polygon", {points: Bd.map(q => `${X(q.x)},${cl(q.hi)}`).concat(Bd.slice().reverse().map(q => `${X(q.x)},${cl(q.lo)}`)).join(" "), fill: col, "fill-opacity": 0, stroke: "none"}) : null;
+    if (band) g.appendChild(band);
+    const line = el("polyline", {points: c.pts.map(q => `${X(q.x)},${cl(q.y)}`).join(" "), fill: "none", stroke: col, "stroke-opacity": .4, "stroke-width": o.small ? 1.5 : 2, "stroke-linejoin": "round", "stroke-linecap": "round", ...(S.dash ? {"stroke-dasharray": S.dash} : {})}); g.appendChild(line);
+    const on = v => { line.setAttribute("stroke-opacity", v ? 1 : .4); line.setAttribute("stroke-width", v ? 3 : (o.small ? 1.5 : 2)); if (band) band.setAttribute("fill-opacity", v ? .14 : 0); for (const h of groups) if (h !== g) h.setAttribute("opacity", v ? .25 : 1); };
+    let anyP = false;
+    c.pts.forEach((q, i) => { const last = i === c.pts.length - 1, P = par(q); anyP = anyP || P;
+      if (last) g.appendChild(el("circle", {cx: X(q.x), cy: cl(q.y), r: o.small ? 3 : 4.5, fill: "var(--low)", stroke: col, "stroke-width": 2}));
+      else if (P) g.appendChild(el("circle", {cx: X(q.x), cy: cl(q.y), r: o.small ? 2.2 : 3, fill: col}));
+      const h = el("circle", {cx: X(q.x), cy: cl(q.y), r: 7, fill: "transparent"}); g.appendChild(h); h.addEventListener("mouseenter", () => on(true)); h.addEventListener("mouseleave", () => on(false));
+      hover(h, `<b>${S.name}</b> · ${S.step(q)}<br>${q.y.toFixed(o.dec ?? 2)}${q.lo != null && !o.small ? ` (${q.lo.toFixed(2)}–${q.hi.toFixed(2)})` : ""} · ${fmt$(q.x)} per task<br>mean of ${q.n} run${q.n > 1 ? "s" : ""}${q.live != null && q.live < q.n ? ` (${q.live} still going)` : ""} · ${Math.round(q.min)} min`); });
+    const e = c.pts[c.pts.length - 1]; boxes.push([X(e.x) - 6, cl(e.y) - 6, X(e.x) + 6, cl(e.y) + 6]);
+    if (anyP || ["relay", "open"].includes(c.a) || CVS.length <= 6) ends.push([X(e.x) + 9, cl(e.y) + 4, S.name]); }
   if (!o.small) { ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
     for (const [x, y, t] of ends) { svg.appendChild(el("text", {x, y, class: "b"}, t)); boxes.push([x, y - 11, x + t.length * 6.6, y + 3]); } }
   const hit = (b, c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3];
@@ -147,7 +157,7 @@ const UNIT = {heilbronn: ["heilbronn", "smallest triangle, × random-search refe
 const KEY = ["single", "restart3", "restart6", "restart12", "sub-orch", "iso3"];
 for (const t of Object.keys(UNIT)) { const P = D.ptask[t] || []; if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${UNIT[t][0]} <span class="note" style="font-weight:400">· ${UNIT[t][1]}</span></h3><svg id="pA-${t}" role="img" aria-label="${t}: cost against result"></svg>`; $("pA").appendChild(d);
   const ys = P.map(p => p.y), s = UNIT[t][2], lo = Math.floor((Math.min(...ys) - s * .4) / s) * s, hi = Math.ceil((Math.max(...ys) + s * .4) / s) * s;
-  const Q = P.filter(p => !/^(restart|long|relay|open|plan-open|swarm3-open|orch-open)/.test(p.a) && p.a !== "single");
+  const GP = D.curves.proto, Q = P.filter(p => !/^(restart|long|relay|open)/.test(p.a) && !/-open$/.test(p.a) && !(GP && GP.methods && GP.methods[baseOf(p.a)]));
   scatter("pA-" + t, Q.map(p => ({...p, lo: Math.max(lo, p.lo), hi: Math.min(hi, p.hi)})), {small: true, short: true, W: 320, H: 300, label: ["sub-orch", "iso3", "swarm3"], step: s, dec: UNIT[t][3], y0: lo, y1: hi, curves: curvesOf(D.curves.proto, t)}); }
 /* all eight tasks in their own units + the judge, one run per dot; setting switch */
 const TU = {lpack: "packed value / area", berth: "× better than greedy", polyharvest: "tournament Elo", alqblitz: "tournament Elo", apfree: "× greedy reference", heilbronn: "× random-search reference", zarank: "× greedy reference", logpress: "× better than xz"};
@@ -156,9 +166,10 @@ let setting = 0;
 function nice(lo, hi) { const span = (hi - lo) || 1, raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw); return [st, Math.floor((lo - span * .08) / st) * st, Math.ceil((hi + span * .08) / st) * st, st >= 1 ? 0 : st >= .1 ? 1 : st >= .01 ? 2 : 3]; }
 function drawB() {
   const host = $("pB"); host.innerHTML = ""; const [m, e] = SETTINGS[setting], C = D.cells.filter(c => c.m === m && c.e === e);
-  const key = m + "|" + e, G = D.curves[key], SKIP = /^(restart|long|relay|open|plan-open|swarm3-open|orch-open)/;
-  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => p.a !== "single"), {curves: curvesOf(G), dec: 2, ylabel: `cost per task at list price · outcome: mean over ${G ? G.tasks.length : 8} tasks of the normal-fit score (0–1)`});
-  const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t && !SKIP.test(c.a) && c.a !== "single").map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"})), curvesOf(G, t)]);
+  const key = m + "|" + e, G = D.curves[key], SKIP = /^(restart|long|relay|open)|-open$/;
+  const has = a => G && G.methods && G.methods[baseOf(a)];
+  scatter("cU", ((D.curves.dots || {})[key] || []).filter(p => !has(p.a)), {curves: curvesOf(G), dec: 2, ylabel: `cost per task at list price · outcome: mean over ${G ? G.tasks.length : 8} tasks of the normal-fit score (0–1)`});
+  const panels = Object.keys(TU).map(t => [t, TU[t], C.filter(c => c.t === t && !SKIP.test(c.a) && !(G && G.methods && G.methods[baseOf(c.a)] && (G.methods[baseOf(c.a)].per_task[t] || []).length)).map(c => ({a: c.a, x: c.x, y: c.u, n: 1, min: "–"})), curvesOf(G, t)]);
   const by = {}; for (const c of C) if (c.j != null) (by[c.a] ||= []).push(c);
   panels.push(["judge", "blind judge, mean of 8 tasks (0–1)", Object.entries(by).filter(([a, v]) => v.length >= 8).map(([a, v]) => ({a, x: v.reduce((s, c) => s + c.x, 0) / v.length, y: v.reduce((s, c) => s + c.j, 0) / v.length, n: v.length, min: "–"}))]);
   for (const [t, unit, P, cvt] of panels) { if (!P.length) continue; const d = document.createElement("div"); d.className = "fig"; d.innerHTML = `<h3>${t} <span class="note" style="font-weight:400">· ${unit}</span></h3><svg id="pB-${t}" role="img" aria-label="${t}: cost against result"></svg>`; host.appendChild(d);

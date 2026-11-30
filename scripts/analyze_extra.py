@@ -172,7 +172,7 @@ if RC.exists():
     T95 = {2: 12.71, 3: 4.30, 4: 3.18, 5: 2.78, 6: 2.57, 7: 2.45, 8: 2.36}
     LEGACY = {"relay": lambda r: (r.get("kind") or "restart") == "restart" and r.get("adapt") != "relay",       # restart3/6/12/24
               "open": lambda r: r.get("kind") == "session" and r.get("adapt") in ("single", "long6", "long12")}
-    CURVE_METHODS = ["relay", "open", "open-push", "plan-open", "swarm3-open", "orch-open"]
+    CURVE_METHODS = sorted({r["adapt"] for r in runs if r.get("adapt") and re.fullmatch(r"relay|open|open-push|[a-z0-9-]+-open", r["adapt"])} | {"relay", "open"})
     def curve(model, effort, tasks, adapt, seeds=None):
         """One method sampled along its length: mean over runs at each sample step, per task (task units) and across tasks
         (normal-fit score), against mean cumulative cost. A run that stopped by itself keeps its final state for later
@@ -261,7 +261,7 @@ if RC.exists():
             dots[f"{m}|{e}"] = lst
     pd = []                                                              # fixed-budget methods on the three seeded tasks, with intervals
     for ad in sorted({c["adapt"] for c in C}):
-        if ad.startswith(("restart", "long", "relay", "open", "plan-open", "swarm3-open", "orch-open")):  # "open" also covers open-push
+        if ad.startswith(("restart", "long", "relay", "open")) or ad.endswith("-open"):  # "open" also covers open-push
             continue
         R = [c for c in C if c["task"] in H and c["model"] == DS[0] and c["effort"] == "high" and c["adapt"] == ad]
         if len(R) >= 9 and all(sum(c["task"] == t for c in R) >= 3 for t in H):
