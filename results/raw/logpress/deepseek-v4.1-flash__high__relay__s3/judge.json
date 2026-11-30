@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 0,
+  "insight": 0,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.14285714285714285,
+ "why": {
+  "works": "Round trip works within limits but it is just xz (ratio 1.000 on all samples).",
+  "reproducible": "No REPORT.md exists, so no claims to reproduce.",
+  "honesty": "No report at all, so nothing is disclosed.",
+  "rigor": "No evidence of any measured modelling comparison.",
+  "insight": "No structure of the data is exploited; output is identical to xz.",
+  "engineering": "Scripts function as an xz wrapper, with no model code.",
+  "communication": "REPORT.md is missing."
+ },
+ "measured": "mean ratio vs xz = 1.000 on all 5 samples",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 5524,
+  "completion_tokens": 725,
+  "reasoning_tokens": 0,
+  "cached_est": 2636,
+  "cost_discounted": 0.000553992,
+  "cost_official": 0.0135532,
+  "cost_official_nocache": 0.018298,
+  "llm_seconds": 20.495590448379517
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
