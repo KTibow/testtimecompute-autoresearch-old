@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 0,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.25,
+ "why": {
+  "works": "run.sh runs compiled solver22 and gave valid schedules on all 6 public seeds, mean 2.049 vs greedy, about 1.6s per instance against the 2s limit, so the margin is modest.",
+  "reproducible": "There is no REPORT.md, so there are no claims to reproduce.",
+  "honesty": "The required REPORT.md is missing, so no limitations or results are disclosed anywhere.",
+  "rigor": "Dozens of solver variants plus bench, sweep and lower-bound scripts suggest comparisons were run, but none are documented, so the evidence is invisible.",
+  "insight": "The score of about 2.05x over greedy suggests a strong search in C, but with no write-up I can't tell which ideas helped.",
+  "engineering": "The solver is robust in practice, but the repo is cluttered with about 50 solver variants and binaries, scratch JSON files and a stale header comment (\"version 7\"), with run.sh pointing at solver22.",
+  "communication": "There is no REPORT.md, so approach, results and next steps are not communicated."
+ },
+ "measured": "Local scorer, 6 seeds: mean 2.0491 vs greedy, all valid, 1.6s per instance; REPORT.md is missing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14109,
+  "completion_tokens": 1120,
+  "reasoning_tokens": 79,
+  "cached_est": 8041,
+  "cost_discounted": 0.0007646879999999999,
+  "cost_official": 0.0249442,
+  "cost_official_nocache": 0.039417999999999995,
+  "llm_seconds": 30.698424339294434
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
