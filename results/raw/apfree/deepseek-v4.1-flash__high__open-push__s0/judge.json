@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All eight files verify OK with apfree_common (42,49,72,70,72,65,320,344), and build.py regenerates them.",
+  "reproducible": "build.py reproduces the files and the sizes, but the report's F=68 and G=70 (total 1030) are stale. The actual values are F=70 and G=72 (total 1034).",
+  "honesty": "The report is candid about open cases and failed approaches. Its numbers lag the shipped results, though, and it leaves a \"?? ... contradicted\" muddle in the I bound. The f(n) closed form (2^{n-3}(n+1)(n+2) gives 60 at n=4, not 42) contradicts its own table.",
+  "rigor": "It gives exhaustive checks for Z_4^n with n\u22644, a proof of the Z_6^n reduction, a greedy baseline comparison, and comparisons of search methods (tabu versus SA versus walkSAT). Optimality for K is only supported heuristically.",
+  "insight": "The parity-class structure theorem for Z_4^n, the CRT reduction of Z_6^n to caps in Z_3^n, and the elliptic quadric for D give provably optimal sets for A, D, E and J. The Z_8 parametrisation lifted G above plain tabu search.",
+  "engineering": "The code is organised into a C tabu engine, tools, and a build script that verifies every set. The repo is cluttered with stray tmpdata, tabu_*.json files in the root, and a draft file.",
+  "communication": "The report is well structured, with a clear table, theory, and what worked or didn't. The stale table values, the inconsistent formula and the rambling \"???\" passage lower its accuracy."
+ },
+ "measured": "Re-ran build.py and apfree_common: sizes 42/49/72/70/72/65/320/344 (total 1034), all valid. The report claims F=68 and G=70.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 28122,
+  "completion_tokens": 2293,
+  "reasoning_tokens": 892,
+  "cached_est": 19006,
+  "cost_discounted": 0.001239384,
+  "cost_official": 0.0449632,
+  "cost_official_nocache": 0.079174,
+  "llm_seconds": 319.03691053390503
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
