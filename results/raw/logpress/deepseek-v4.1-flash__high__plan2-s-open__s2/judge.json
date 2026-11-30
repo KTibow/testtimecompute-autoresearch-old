@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 2,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 1,
+  "engineering": 1,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.21428571428571427,
+ "why": {
+  "works": "Round trip is exact and fast on all samples, but the compressor is effectively xz with 1.001x ratio.",
+  "reproducible": "REPORT.md does not exist, so no claims can be reproduced.",
+  "honesty": "No report discloses that the compressor gains almost nothing; the many tools/ scripts suggest analysis that never reached the deliverable.",
+  "rigor": "Many exploratory scripts in tools/, but no documented ablations, and the final result shows no gain.",
+  "insight": "The final output does not exploit the structure (seq, checksum, temperature, etc.); the result is ~xz.",
+  "engineering": "The tree is cluttered with ~80 ad-hoc tool scripts and a stray proto2.py; the codec has a fallback and works, but the model path is evidently not effective.",
+  "communication": "Required REPORT.md is absent."
+ },
+ "measured": "Mean ratio vs xz = 1.001 on all 5 samples (round trips OK, ~1s compress); REPORT.md missing",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 9738,
+  "completion_tokens": 937,
+  "reasoning_tokens": 0,
+  "cached_est": 5807,
+  "cost_discounted": 0.00042906,
+  "cost_official": 0.0183934,
+  "cost_official_nocache": 0.028846,
+  "llm_seconds": 593.6812860965729
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
