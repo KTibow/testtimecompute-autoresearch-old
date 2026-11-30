@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 0,
+  "honesty": 1,
+  "rigor": 1,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 0
+ },
+ "complete": true,
+ "mean": 0.32142857142857145,
+ "why": {
+  "works": "Bot ran via referee and beat ref_greedy 4-0 (mean margin +10.75) without errors; botbin is prebuilt and bot.sh falls back to Python.",
+  "reproducible": "REPORT.md is missing, so there are no claims to reproduce.",
+  "honesty": "With no report, no limitations or results are disclosed; the many analysis tools (tuner, egt, exact.csv) hint at work that went undocumented.",
+  "rigor": "Many experiment programs and data files exist (arena, tuner, sweep), but with no written results I can't confirm any comparisons.",
+  "insight": "The tooling suggests an endgame solver, tuning and exact-position generation, but none of it is explained.",
+  "engineering": "The C++ bot has a build script and a Python fallback, but the root is cluttered with many binaries, debug files (dbg1\u20135) and .out files.",
+  "communication": "The required REPORT.md is absent."
+ },
+ "measured": "4/4 wins vs ref_greedy, mean margin +10.75; no REPORT.md exists",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 10778,
+  "completion_tokens": 916,
+  "reasoning_tokens": 0,
+  "cached_est": 6914,
+  "cost_discounted": 0.0008079960000000001,
+  "cost_official": 0.018270799999999997,
+  "cost_official_nocache": 0.030716,
+  "llm_seconds": 219.83680415153503
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
