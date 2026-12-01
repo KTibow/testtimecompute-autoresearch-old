@@ -280,6 +280,26 @@ across worker machines. Known confound, stated now: a machine has 4 cores and ev
 one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
 would alone; the 60-second limit of a command counts only once it has a core.
 
+**Top-ups on logpress (written 11:20 UTC on 1 Dec, after the 11:00 collection, before any top-up run).** Seen at that
+point: single agents 0 of 11 cracked, "Continue." 0 of 8, fresh restarts 4 of 8 at their latest stop (none finished),
+independent teams of 8 7 of 8, peers of 8 4 of 8, peers of 3 1 of 8; members of independent teams cracked 9 of 64 at
+their own stop against 1 of 27 for agents running on their own (p = 0.27). None of these differences is firm at 8 runs.
+Added, with the same arms, prompts and stop rules:
+- `free-single`, 45 runs "alone" (seeds 100-144): three single agents at a time on a 4-core machine, so every command
+  gets a free core at once and the request gate (10 per minute for the three) does not bind; and 48 runs "loaded"
+  (seeds 200-247): eight single agents at a time on a 4-core machine sharing 20 requests per minute, the conditions of
+  a member of an independent team. Question: is the first-stop crack rate of an agent the same alone, loaded, and as a
+  team member? Test: Fisher's exact test on cracked at first stop, alone against loaded, and each against the 64
+  original members; if alone and loaded differ at p < 0.05 the per-agent rate depends on machine load or pacing and
+  the pooled rate is not used to predict teams (the loaded rate is).
+- `free-continue` and `free-restart`, 8 more runs each (seeds 8-15). Test: cracked at k = 8 (and at k = 3), continue
+  against restart, Fisher exact.
+- `free-indep8`, `free-peers8`, `free-peers3`, 16 more runs each (seeds 8-23), launched as the request rate allows,
+  teams of 8 first. Tests: cracked, peers of 8 against independent 8; peers of 3 against the best-of-3 expectation.
+Analysis: original and top-up runs are pooled, and every row is also reported for the two sets separately. Evchain
+gets no top-up (no crack in any arm so far). `free-orch` stays at the three runs launched: no lead has called `done`
+after 7 hours; if they end on the safety stop the arm is reported as "the lead never stops".
+
 **Interrupted runs (added 04:20 UTC on 1 Dec, before any budget-free run had finished).** Worker machines were seen to
 restart during the night; a run then began again from nothing and long runs could never finish. From this point on,
 every budget-free run checkpoints each agent's conversation after every turn, together with its marks, ledger, message

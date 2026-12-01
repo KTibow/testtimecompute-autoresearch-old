@@ -68,7 +68,8 @@ for arm in ARMS:
         by = {m["label"]: m for m in marks if m.get("score") is not None}
         if arm in ("free-single", "single-1344"):
             if fin:
-                points[("single", 1)].append((r["score"], by["k0"]["run"] if "k0" in by else spend_of(r), None, True)); agents.append((arm, r["score"]))
+                src = arm + (" alone (top-up)" if 100 <= r["seed"] < 200 else " loaded (top-up)" if 200 <= r["seed"] < 300 else "")
+                points[("single", 1)].append((r["score"], by["k0"]["run"] if "k0" in by else spend_of(r), None, True)); agents.append((src, r["score"]))
         elif arm == "free-continue":
             for k in (0, 1, 3, 8):
                 if f"k{k}" in by: points[("continue", k)].append((by[f"k{k}"]["score"], by[f"k{k}"]["run"], None, fin))
