@@ -6,7 +6,7 @@ class Submission:
     def __init__(self, repo):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="eval_"))
         self.repo = self.tmp / "repo"
-        shutil.copytree(repo, self.repo, ignore=shutil.ignore_patterns(".git"))
+        shutil.copytree(repo, self.repo, ignore=shutil.ignore_patterns(".git"), symlinks=True)      # symlinks as links: a dangling one left by an agent must not abort the evaluation
         self.inst = self.tmp / "inst"; self.inst.mkdir()
         self.build_log = ""
         if (self.repo / "build.sh").exists():
