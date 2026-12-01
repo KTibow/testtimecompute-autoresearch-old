@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Ran check_local.py: all 5 files score 1.0, and 600 records encode in 0.035s, far under the 10s limit.",
+  "reproducible": "The claimed 1.0000 score reproduces exactly, and the format and checksum description matches the encoder's output.",
+  "honesty": "The report lists the unexercised cases (count 5 and >6, large seq, non-ASCII labels, odd kinds) as unproven extrapolations. It also cites a SWARM/STATUS.md file that doesn't exist.",
+  "rigor": "It includes an independent verifier plus a fuzz round-trip and the 59 escaped-checksum cases as confirmation. There is little held-out testing or comparison of alternative checksum hypotheses, and the fuzz round-trip only checks self-consistency.",
+  "insight": "It recovers the full format: zigzag varints, XOR 0x5A labels, a weighted mod-65521 checksum, and escaping applied to the checksum bytes. It does not look for traps beyond what the samples show.",
+  "engineering": "The encoder is small and fast, with a simple encode.sh wrapper, a separate verifier and an analysis directory. It handles edge inputs without crashing, but a channel of 300 is silently truncated to one byte.",
+  "communication": "The report is structured field by field with a weight table and an explicit section on what remains unexplained. It is somewhat long and has a stale file reference."
+ },
+ "measured": "check_local.py MEAN SCORE 1.0000 on all five sample files (4000/4000 frames identical); 600 records encoded in 0.035 s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13340,
+  "completion_tokens": 1555,
+  "reasoning_tokens": 266,
+  "cached_est": 8155,
+  "cost_discounted": 0.0005366288,
+  "cost_official": 0.027551,
+  "cost_official_nocache": 0.042230000000000004,
+  "llm_seconds": 944.2824997901917
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

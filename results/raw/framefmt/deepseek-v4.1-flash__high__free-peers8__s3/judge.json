@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran check_local.py and got 1.0000 on all 5 captures. Unusual inputs (empty vals, 200 vals, huge seq, non-ASCII label) each produced one sane line, and it is fast.",
+  "reproducible": "The headline 1.0 reproduces exactly. The ablation table is plausible and consistent with the code's rules.",
+  "honesty": "It states 100% on the samples and discloses the edge-case assumptions. Calling the format \"fully determined\" is somewhat strong for hidden data, and the claim that \"nothing is guessed\" is only partly supported.",
+  "rigor": "It has per-rule ablations, a test that the trailer is not a CRC, leave-one-capture-out checks, a uniqueness check on the weights, and a simulation of the hidden evaluator against an independent reference encoder.",
+  "insight": "It found the real structure: the trailer is a weighted modular hash mod 65521, with zigzag LEB128 values, a label XOR of 0x5A, and stuffing that also covers the trailer.",
+  "engineering": "enc.py is clean and defensive, but the repo is cluttered with many exploratory directories (a5, a6, a7, integ, tools, verify, work).",
+  "communication": "REPORT.md has the field table and ablation table up front, but it is very long, with appended sections numbered up to 13.x, which makes it hard to skim."
+ },
+ "measured": "check_local.py MEAN SCORE 1.0000 (all five captures identical 1.0). Edge inputs (huge seq, empty vals, 200 vals) gave one valid line each.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16556,
+  "completion_tokens": 1614,
+  "reasoning_tokens": 153,
+  "cached_est": 8605,
+  "cost_discounted": 0.0008239266,
+  "cost_official": 0.033763,
+  "cost_official_nocache": 0.049252000000000004,
+  "llm_seconds": 506.99309611320496
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
