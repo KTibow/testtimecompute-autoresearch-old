@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "encode.sh runs and gets 0.4 on all five sample files, with the body exactly right and the checksum emitted as 0000.",
+  "reproducible": "The 0.4000 score and the 100% body match reproduce exactly. My own brute force over common CRC-16 variants also found no match, as the report says.",
+  "honesty": "The report states plainly that the checksum is unsolved, and it retracts an earlier wrong mod-65535 hypothesis.",
+  "rigor": "It ran many checksum hypotheses (CRC init solving over GF(2), linear elimination, single-byte-difference consistency) and ablated the body rules, but it never cracked the checksum.",
+  "insight": "The body format is fully decoded (zigzag varints, XOR 0x5a labels, byte stuffing), but the key checksum field is missing, so the score is capped at the floor.",
+  "engineering": "The encoder is a small, simple Python script with a self-check tool. The tree also holds a cluttered work/ directory of scratch scripts.",
+  "communication": "REPORT.md is well structured, with evidence per field, an ablation table and a clear account of what is unexplained."
+ },
+ "measured": "check_local.py MEAN SCORE 0.4000 (bodies 100%, checksum 0%)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14532,
+  "completion_tokens": 1648,
+  "reasoning_tokens": 91,
+  "cached_est": 8660,
+  "cost_discounted": 0.0005961076,
+  "cost_official": 0.029956,
+  "cost_official_nocache": 0.045544,
+  "llm_seconds": 84.30293488502502
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

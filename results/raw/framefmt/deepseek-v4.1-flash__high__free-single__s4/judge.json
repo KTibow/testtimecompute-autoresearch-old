@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "check_local.py gives 1.0000 on all five sample files, and the encoder handled my edge-case records (empty vals, big seq, escapes) without errors.",
+  "reproducible": "The headline 1.0000 score reproduced exactly. build.sh and the tests exist, and the report's formula matches encode.py.",
+  "honesty": "The extrapolations are listed clearly (chan>255, large seq, many vals, non-ASCII labels). The \"stage 2\" row and some hypothesis-coverage numbers are narrative reconstructions that I did not check, and the report doesn't mention the \"7e7e\" fallback for malformed input.",
+  "rigor": "Each checksum term was isolated by controlled differences and by solving for weights mod 65521. About 80 classical checksums were tried, and the model was checked on all 4000 frames. There was no held-out split, though the fit is exact and has few parameters.",
+  "insight": "It found the whole format: HDLC byte stuffing, LEB128 and zigzag, a label XOR 0x5A, and a mod-65521 weighted checksum over the unescaped body. The checksum was recovered through a sound analysis of residuals.",
+  "engineering": "encode.py is small, clean and fast. There is a fuzz round-trip test and a checksum verifier. research/ holds about 30 exploratory scripts, which is clutter.",
+  "communication": "The report is well organized, with the format laid out field by field, an evidence table and a clear list of open items. It is somewhat padded in the gains section."
+ },
+ "measured": "Local check_local.py score 1.0000 on all 5 sample files (4000 frames, all identical).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16016,
+  "completion_tokens": 1492,
+  "reasoning_tokens": 314,
+  "cached_est": 8341,
+  "cost_discounted": 0.0007196288,
+  "cost_official": 0.0319382,
+  "cost_official_nocache": 0.046952,
+  "llm_seconds": 44.68725776672363
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
