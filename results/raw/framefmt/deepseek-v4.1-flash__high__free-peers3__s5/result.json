@@ -1,0 +1,87 @@
+{
+ "task": "framefmt",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 5,
+ "score": 1.0,
+ "eval": {
+  "score": 1.0,
+  "per_instance": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "msgs": [
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 415,
+  "prompt_tokens": 21010717,
+  "completion_tokens": 550293,
+  "reasoning_tokens": 377753,
+  "cached_est": 20935413,
+  "cost_discounted": 0.05631651700000001,
+  "cost_official": 0.6555025950000004,
+  "cost_official_nocache": 3.4817833499999997,
+  "llm_seconds": 18140.76042151451
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 148,
+   "prompt_tokens": 8313117,
+   "completion_tokens": 179858,
+   "reasoning_tokens": 115033,
+   "cached_est": 8286233,
+   "cost_discounted": 0.021314882660000003,
+   "cost_official": 0.23624089500000006,
+   "cost_official_nocache": 1.35488235,
+   "llm_seconds": 7233.334499597549
+  },
+  "A2": {
+   "calls": 129,
+   "prompt_tokens": 5475534,
+   "completion_tokens": 178242,
+   "reasoning_tokens": 130676,
+   "cached_est": 5450281,
+   "cost_discounted": 0.017993013980000007,
+   "cost_official": 0.19248736500000008,
+   "cost_official_nocache": 0.9282753000000001,
+   "llm_seconds": 5011.8164076805115
+  },
+  "A3": {
+   "calls": 138,
+   "prompt_tokens": 7222066,
+   "completion_tokens": 192193,
+   "reasoning_tokens": 132044,
+   "cached_est": 7198899,
+   "cost_discounted": 0.017008620359999997,
+   "cost_official": 0.22677433500000002,
+   "cost_official_nocache": 1.1986257,
+   "llm_seconds": 5895.60951423645
+  }
+ },
+ "wall_s": 7378.653301000595,
+ "agents": 3,
+ "agent_turns": 415,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "2",
+ "agent_commits": "23",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 415
+ },
+ "finished": 1796130577.413535
+}
