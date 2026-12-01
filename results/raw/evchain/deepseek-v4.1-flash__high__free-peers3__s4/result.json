@@ -1,0 +1,87 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 4,
+ "score": 0.42056878306878304,
+ "eval": {
+  "score": 0.42056878306878304,
+  "per_instance": [
+   0.375,
+   0.2375,
+   0.45555555555555555,
+   0.6428571428571429,
+   0.425,
+   0.3875
+  ],
+  "msgs": [
+   "exact 0.3750",
+   "exact 0.2375",
+   "exact 0.4556",
+   "exact 0.6429",
+   "exact 0.4250",
+   "exact 0.3875"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 864,
+  "prompt_tokens": 82578002,
+  "completion_tokens": 1952930,
+  "reasoning_tokens": 1572365,
+  "cached_est": 80450453,
+  "cost_discounted": 0.22624920074000007,
+  "cost_official": 2.697647144999999,
+  "cost_official_nocache": 13.558458300000014,
+  "llm_seconds": 65877.83686685562
+ },
+ "usage_by_role": {
+  "A2": {
+   "calls": 297,
+   "prompt_tokens": 29031975,
+   "completion_tokens": 691655,
+   "reasoning_tokens": 558288,
+   "cached_est": 28320448,
+   "cost_discounted": 0.08623073901999997,
+   "cost_official": 0.9465287699999996,
+   "cost_official_nocache": 4.769789249999998,
+   "llm_seconds": 23336.28928923607
+  },
+  "A1": {
+   "calls": 317,
+   "prompt_tokens": 32436509,
+   "completion_tokens": 625931,
+   "reasoning_tokens": 484790,
+   "cached_est": 31373711,
+   "cost_discounted": 0.08469822424000001,
+   "cost_official": 1.0055839649999996,
+   "cost_official_nocache": 5.241034949999999,
+   "llm_seconds": 21821.347839832306
+  },
+  "A3": {
+   "calls": 250,
+   "prompt_tokens": 21109518,
+   "completion_tokens": 635344,
+   "reasoning_tokens": 529287,
+   "cached_est": 20756294,
+   "cost_discounted": 0.055320237479999985,
+   "cost_official": 0.7455344100000002,
+   "cost_official_nocache": 3.5476341,
+   "llm_seconds": 20720.199737787247
+  }
+ },
+ "wall_s": 23751.813977479935,
+ "agents": 3,
+ "agent_turns": 864,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "22",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 864
+ },
+ "finished": 1796122071.0132604
+}

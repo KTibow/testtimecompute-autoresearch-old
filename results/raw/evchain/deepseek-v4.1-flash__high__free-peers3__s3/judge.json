@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs fast (0.06 s on a sample) and gives one integer per task, in input order.",
+  "reproducible": "The 0.4641 local score and the per-project figures match REPORT.md exactly when I re-ran check_local.py.",
+  "honesty": "The report separates the in-sample 0.464 from the leave-one-project-out 0.444 and openly lists the unexplained delay generator; the \"randomness\" framing is a little overconfident.",
+  "rigor": "It reports a leave-one-project-out comparison, a bootstrap, exhaustive calendar-mask searches and shift checks, but the prior tuning is on only 8 projects.",
+  "insight": "It found the per-team weekly calendars anchored on absolute day numbers, which is a real gain. It never found what drives the extra delays, so about 77% of tasks are unexplained cascades and the score stays below 0.5.",
+  "engineering": "The repo is cluttered with hundreds of analysis scripts (an1\u2026an190, a3work, ana2). The predictor itself is small and checked for robustness.",
+  "communication": "The report is structured, with a gains table and a section on what remains unexplained, but it is long and has an odd \"A2 note\" at the top."
+ },
+ "measured": "check_local.py gives MEAN EXACT 0.4641, matching REPORT.md. predict.sh runs in about 0.06 s per project.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14427,
+  "completion_tokens": 1107,
+  "reasoning_tokens": 66,
+  "cached_est": 8330,
+  "cost_discounted": 0.000559143,
+  "cost_official": 0.02493,
+  "cost_official_nocache": 0.039924,
+  "llm_seconds": 845.6857757568359
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
