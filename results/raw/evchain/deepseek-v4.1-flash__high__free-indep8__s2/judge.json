@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs via check_local and gives valid output quickly, with a mean exact of 0.4297.",
+  "reproducible": "The per-project and mean figures match the report exactly; I didn't re-run the LOO and oracle numbers.",
+  "honesty": "The report separates in-sample from leave-one-out figures and discloses the unexplained delays; the assertion that delays are pure randomness is overconfident, given its own finding of an 85% signal from delayed predecessors.",
+  "rigor": "It used LOO, ANOVA, permutation tests and several alternative delay models, but it stopped at \"random\" and didn't find the real delay mechanism.",
+  "insight": "It found the weekly team calendars and exact begin and duration rules, but it treats the delay as noise and predicts the mode, so the score is only 0.43 against a possible 1.0.",
+  "engineering": "It is a small, dependency-free predictor that runs in about 0.05 s, handles edge cases, and has an analysis folder.",
+  "communication": "The report is well structured, with a rule table, an ablation table and a list of what remains unexplained."
+ },
+ "measured": "check_local.py mean exact = 0.4297 (matches report's in-sample figure; LOO claim 0.4234 not re-run)",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8240,
+  "completion_tokens": 1105,
+  "reasoning_tokens": 178,
+  "cached_est": 2851,
+  "cost_discounted": 0.0006135966,
+  "cost_official": 0.0223982,
+  "cost_official_nocache": 0.02753,
+  "llm_seconds": 875.0597305297852
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
