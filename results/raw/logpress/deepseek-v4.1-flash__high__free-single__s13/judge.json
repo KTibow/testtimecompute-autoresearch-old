@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Local scorer round-trips all 5 samples and gives a mean ratio of 3.03 at about 0.2 s. Empty, tiny, truncated and corrupted inputs also round-trip, with an xz fallback.",
+  "reproducible": "The reported per-file sizes and the 3.03 mean match my run exactly.",
+  "honesty": "It discloses that chk is unmodeled and costs about half the output, and it admits two earlier bugs. It cites 23 714 bytes in one place and 23 684 in another, a minor inconsistency.",
+  "rigor": "It has an ablation table, a \u03c7\u00b2 uniformity check on timestamp jitter, an exhaustive CRC-16 search for chk, and synthetic fleets for generalization testing. It does not do held-out validation across samples.",
+  "insight": "It found the AR(1) temperature model with per-state set points, the F and load derivations from C, the per-device Markov state chain, the periodic merge of timestamps, and fully determined seq. It coded about 96% of the estimated entropy floor; the 16-bit chk is incompressible.",
+  "engineering": "The code is modular (codec, models, rc, logfmt) and has robustness tests and a generator tool. It falls back to xz on input that doesn't match the model. The 0.2 s runtime leaves a wide safety margin.",
+  "communication": "The report is well structured, with a results table, evidence per field, an ablation table, and a section on what remains unexplained. It is somewhat long."
+ },
+ "measured": "Mean ratio 3.032 vs xz -9e on the 5 samples. All round trips exact. About 0.2 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14068,
+  "completion_tokens": 1361,
+  "reasoning_tokens": 0,
+  "cached_est": 7298,
+  "cost_discounted": 0.0006741414,
+  "cost_official": 0.0286096,
+  "cost_official_nocache": 0.041746,
+  "llm_seconds": 663.8957149982452
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
