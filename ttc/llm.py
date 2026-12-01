@@ -1,5 +1,5 @@
 """Thin InferHub chat client: pinned routes, strict reasoning tiers, streaming, full token ledger."""
-import os, json, time, random, threading, urllib.request, urllib.error, uuid
+import os, json, time, random, threading, urllib.request, urllib.error, uuid, pathlib
 from .config import MODELS, CACHE_READ_RATIO, key
 
 URL = "https://api.inferhub.dev/v1/chat/completions"
@@ -54,6 +54,54 @@ def _gate():
     if t > now:
         time.sleep(t - now)
 
+# Spend cap: TTC_USD_PER_HOUR is this process's share of the hourly cap on ACTUAL charges (the `cost` the API reports per
+# call). A rolling 60-minute window of charges is kept, shared through a file with any other process of the same worker and
+# kept across a worker restart. When the window (plus an allowance for calls in flight) reaches the share, new calls wait.
+_USD_H = float(os.environ.get("TTC_USD_PER_HOUR") or 0)
+_SPEND_FILE = os.environ.get("TTC_SPEND_FILE") or str(pathlib.Path(__file__).resolve().parents[1] / "runs" / "spend_window.jsonl")
+_spend_lock, _spend, _inflight, _spend_read = threading.Lock(), [], [0], [0.0]
+def _spend_reload(now):
+    try:
+        rows = [json.loads(l) for l in open(_SPEND_FILE) if l.strip()]
+        _spend[:] = [r for r in rows if now - r[0] < 3600]
+    except FileNotFoundError:
+        if not _spend_read[0] and now - _T0 > 300:      # restarted worker with no record of the last hour: assume the share was used
+            _spend[:] = [[now, _USD_H]]
+    except Exception:
+        pass
+    _spend_read[0] = now
+def _spend_gate():
+    """Block until this process may spend again. Returns the seconds waited."""
+    if not _USD_H:
+        return 0.0
+    waited, told = 0.0, False
+    while True:
+        with _spend_lock:
+            now = time.time()
+            if now - _spend_read[0] > 20:
+                _spend_reload(now)
+            _spend[:] = [r for r in _spend if now - r[0] < 3600]
+            used = sum(r[1] for r in _spend); per_call = max(used / len(_spend), 0.0001) if _spend else 0.0005
+            if used + _inflight[0] * per_call < _USD_H:
+                _inflight[0] += 1; return waited
+            w = min(60.0, max(5.0, (_spend[0][0] + 3600 - now) if _spend else 5.0))
+        if not told:
+            print(f"[spend] hourly share of ${_USD_H:.3f} reached (${used:.4f} in the last 60 min, {_inflight[0]} calls in flight); waiting", flush=True); told = True
+        time.sleep(w); waited += w
+def _spend_done(cost=None):
+    if not _USD_H:
+        return
+    with _spend_lock:
+        _inflight[0] = max(0, _inflight[0] - 1)
+        if cost is not None:
+            row = [time.time(), float(cost or 0)]; _spend.append(row)
+            try:
+                os.makedirs(os.path.dirname(_SPEND_FILE), exist_ok=True)
+                with open(_SPEND_FILE, "a") as f:
+                    f.write(json.dumps(row) + "\n")
+            except Exception:
+                pass
+
 class Session:
     """One conversation thread: keeps a session id for cache affinity and estimates the cacheable prefix."""
     def __init__(self, model, effort, meter, role="main"):
@@ -79,10 +127,14 @@ class Session:
             attempt += 1
             route = routes[ri % len(routes)]
             body["model"] = route
-            _tg = time.time(); _gate(); gate_s = locals().get("gate_s", 0.0) + time.time() - _tg
+            _tg = time.time(); _spend_gate(); _gate(); gate_s = locals().get("gate_s", 0.0) + time.time() - _tg
             try:
                 _ts = time.time()
-                msg, usage, served = _stream(body, self.sid, timeout)
+                try:
+                    msg, usage, served = _stream(body, self.sid, timeout)
+                except Exception:
+                    _spend_done(); raise
+                _spend_done(usage.get("cost", 0) or 0)
                 stream_s = time.time() - _ts
                 if not msg.get("content") and not msg.get("tool_calls"):
                     empties = locals().get("empties", 0) + 1
