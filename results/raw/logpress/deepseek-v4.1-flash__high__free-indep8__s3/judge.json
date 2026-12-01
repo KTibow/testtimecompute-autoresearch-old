@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 3,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All 5 samples round-trip in about 0.3 s. Empty and garbage input also round-trip. One valid-grammar edge file did not round-trip.",
+  "reproducible": "check_local reproduced the report: total ratio 4.59, worst 4.40, and every per-file size matched.",
+  "honesty": "The report lists unexplained items in detail, including the chk formula, temperature residual and timestamp jitter. It claims 50/50 robustness tests passed, but I found a failing input.",
+  "rigor": "It tried many alternatives, including CRC and GF(2) tests for chk and predictor comparisons. It also built synthetic hidden-like files with different device counts. It did not show a held-out evaluation.",
+  "insight": "It found the per-device timestamp schedule, device prediction by due time, and the affine structure of chk. The result is 4.6\u00d7 better than xz.",
+  "engineering": "The code is modular, with an arithmetic coder, a model and a RAW fallback. However, the fallback only re-renders the parsed records and never runs the decoder. In my test (sample1's first 3000 lines with all device ids rewritten to n99) it emitted FLT8 and decompressed wrongly at byte 95. That is a silent corruption path.",
+  "communication": "The report is well structured, with a results table, evidence sections and an open-questions list. It is long but clear."
+ },
+ "measured": "Total ratio vs xz -9e is 4.590 on the 5 samples (worst 4.40). An adversarial single-device file failed its round trip.",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 41527,
+  "completion_tokens": 2829,
+  "reasoning_tokens": 770,
+  "cached_est": 35222,
+  "cost_discounted": 0.0016060734,
+  "cost_official": 0.047944400000000005,
+  "cost_official_nocache": 0.111344,
+  "llm_seconds": 1218.502053976059
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
