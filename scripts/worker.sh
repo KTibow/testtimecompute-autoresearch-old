@@ -5,6 +5,21 @@ cd "$(dirname "$0")/.."
 which bwrap >/dev/null || (apt-get update -qq && apt-get install -y -qq bubblewrap)
 python3 -c "import scipy,networkx,sympy,pandas" 2>/dev/null || pip install -q numpy scipy sympy networkx pandas
 mkdir -p runs
+# A checkout made with a blob size limit leaves large files out (seen: the logpress samples were absent, so agents got a
+# task without data). Restore every missing file the runs need, record the outcome on the branch, and stop if one stays missing.
+RESTORED=0
+for f in $(git ls-files tasks ttc scripts); do
+  [ -e "$f" ] && continue
+  mkdir -p "$(dirname "$f")"; if git show "HEAD:$f" > "$f" 2>>runs/worker.log; then RESTORED=$((RESTORED+1)); else rm -f "$f"; fi
+done
+MISSING=$(for f in $(git ls-files tasks ttc scripts); do [ -e "$f" ] || echo "$f"; done | wc -l)
+mkdir -p results/raw/_workers
+echo "$(basename "$1" .txt) started $(date -u +%FT%TZ) head=$(git rev-parse --short HEAD) par=${2:-6} rpm=${TTC_RPM:-default} ramp=${TTC_RPM_RAMP:-none} task_files_restored=$RESTORED task_files_missing=$MISSING logpress_samples=$(ls tasks/logpress/public/samples 2>/dev/null | wc -l)" > "results/raw/_workers/$(basename "$1" .txt).txt"
+if [ -n "$3" ]; then
+  git add "results/raw/_workers/$(basename "$1" .txt).txt" >/dev/null 2>&1; git commit -qm "worker start: $(basename "$1")" >/dev/null 2>&1
+  for i in 1 2 3 4; do git push -q -u origin "HEAD:$3" 2>>runs/worker.log && break; sleep $((i*5)); done
+fi
+if [ "$MISSING" != 0 ]; then echo "[worker] ERROR: $MISSING task files missing from the checkout; not starting"; exit 1; fi
 case "$1" in *g2[0-9][0-9].txt) export TTC_RPM=14;; esac   # late helper shards run at a lower request rate
 python3 -u -m ttc.runner --cells "$1" --par "${2:-6}" >> runs/worker.log 2>&1 &
 RUNNER=$!
