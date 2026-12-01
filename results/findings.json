@@ -1,7 +1,7 @@
 {
- "kicker": "Case study · DeepSeek V4.1 Flash · 1,061 runs",
- "title": "Let it run. Nothing else added a detectable gain",
- "lede": "Sixteen ways to spend more compute on one cheap research agent. Each ran with no stated budget and was re-scored along the way, but a hidden 336-turn ceiling cut off nearly every run, so these are 336-turn results, not uncapped ones. Removing a 40-turn cap was worth about 27 points out of 100. Beyond that, idea tournaments, subagents and swarms moved the result by less than run-to-run noise, and restarting with fresh memory looked worse. A follow-up shows the restart and swarm deficits came from hiding the budget from the agents; see the corrections below.",
+ "kicker": "Case study · DeepSeek V4.1 Flash · interim",
+ "title": "Left alone, one agent stops early. A fresh start finds what “Continue.” never does",
+ "lede": "No budgets: every agent works until it says it is done. On a task with a hidden insight, single agents stopped after about 460 turns and none of 11 found it. Answering “done” with “Continue.” eight times found it in none of 7 runs. Starting a fresh session in the same repository found it in 4 of 8, and eight independent agents in 7 of 8, at eight times the cost. One task so far; the earlier 336-turn study follows below with its corrections.",
  "hA": "",
  "nA": "",
  "hB": "Cost against outcome",
@@ -60,5 +60,7 @@
  "links": "Code, tasks, evaluators, transcripts and every final repository: <a href=\"https://github.com/KTibow/testtimecompute-autoresearch\">github.com/KTibow/testtimecompute-autoresearch</a>",
  "hT": "Inside the ×12 runs: little happens after session six",
  "nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory.",
- "nU": "Lines: mean over six tasks of a 0–1 score (a normal fit per task), re-scored along each run; rings mark the end of the run. Dot: one agent capped at 40 turns. Hover a line for its method. Lines use the long runs whose snapshots were kept (about three in four); the table below uses all of them."
+ "nU": "Lines: mean over six tasks of a 0–1 score (a normal fit per task), re-scored along each run; rings mark the end of the run. Dot: one agent capped at 40 turns. Hover a line for its method. Lines use the long runs whose snapshots were kept (about three in four); the table below uses all of them.",
+ "hF": "No budgets: who finds the hidden insight, and at what cost",
+ "nF": "Compressor task, DeepSeek V4.1 Flash. No agent is given a budget; each works until it says it is done, and cost is measured afterwards. Y: share of runs whose compressor uses the log format's hidden checksum (score above 4× xz). Whiskers: exact 95% intervals. Points on the independent-agents curve are expectations over subsets of 8 teams. The restart curve is still running. Interim: 8 runs per method."
 }

@@ -20,7 +20,8 @@ ptask = {t: [dict(a=p["a"], n=p["n"], y=r3(p["y"]), lo=r3(p["lo"]), hi=r3(p["hi"
 cells = [dict(m=c["model"], e=c["effort"], a=c["adapt"], t=c["task"], u=r3(c.get("unit")), x=r3(c["cost"]), j=r3(c["judge"]))
          for c in S["cells"] if c.get("seed", 0) == 0 and c["model"] in ("deepseek-v4.1-flash", "glm-5.3") and c["effort"] in ("low", "high") and not c["adapt"].startswith("mix")
          and c["adapt"] not in ("iso3", "iso3-relay", "iso3-lanes", "lanes3", "relay3x2", "pull3", "long6", "long12") and c.get("unit") is not None]
-DATA = dict(curves=X.get("curves", {}), cells=cells, traj=traj, ptask=ptask, cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
+FREE = json.loads((ROOT / "results" / "free_wave_chart.json").read_text()) if (ROOT / "results" / "free_wave_chart.json").exists() else {}
+DATA = dict(free=FREE, curves=X.get("curves", {}), cells=cells, traj=traj, ptask=ptask, cfg=cfg, proto=proto, effects=effects, tasks=sorted({c["task"] for c in S["cells"]}), F=F)
 
 BODY = r"""<title>Test-Time Compute Frontier</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -72,6 +73,7 @@ a{color:var(--primary)}details summary{cursor:pointer;font-weight:600}details{bo
 </style>
 <div class="wrap">
 <header><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="lede" id="lede"></p></header>
+<section id="freeS"><h2 id="hF"></h2><div class="fig"><div class="legend" id="lgF"></div><svg id="cF" role="img" aria-label="Measured cost against share of runs that found the hidden checksum, one curve per method"></svg></div><p class="note" id="nF"></p></section>
 <section><div class="row"><h2 id="hB"></h2><div class="seg" id="setting" role="group" aria-label="Model and effort"></div></div>
  <div class="fig"><div class="legend" id="lg"></div><svg id="cU" role="img" aria-label="Cost per task against outcome, one dot per method, with the restart curve"></svg></div><p class="note" id="nU"></p>
  <div class="tri" id="pB"></div><p class="note" id="nB"></p></section>
@@ -104,6 +106,34 @@ const nm = a => NAME[a] || a, fmt$ = v => v == null ? "–" : v >= 1 ? "$" + v.t
 const tip = $("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX + 14, y = ev.clientY + 14; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px"; }
 function hover(n, html) { n.addEventListener("mousemove", e => showTip(e, html)); n.addEventListener("mouseleave", () => { tip.hidden = true; }); n.addEventListener("click", e => showTip(e, html)); }
+/* budget-free wave: measured cost (x, log) against share of runs that found the insight (y), one curve per method */
+(function () {
+  const T = (D.free || {}).logpress; if (!T || !T.points || !T.points.length) { $("freeS").style.display = "none"; return; }
+  $("hF").innerHTML = F.hF || ""; $("nF").innerHTML = F.nF || "";
+  const M = {single: ["one agent", COL.single, ""], continue: ["one agent + “Continue.”", COL.single, "5 4"], restart: ["fresh session after each “done”", COL.plan, ""], indep: ["independent agents, best kept", COL.swarm, ""], peers: ["peers with message board", COL.subagents, ""]};
+  const key = m => m.startsWith("peers") ? "peers" : m;
+  const P = T.points.filter(p => M[key(p.method)] && p.cost > 0).map(p => ({...p, g: key(p.method), N: p.method.startsWith("peers") && p.method.length > 5 ? +p.method.slice(5) : p.point}));
+  $("lgF").innerHTML = Object.keys(M).filter(g => P.some(p => p.g === g)).map(g => `<span><i class="sw" style="background:${M[g][1]}${M[g][2] ? ";opacity:.5" : ""}"></i>${M[g][0]}</span>`).join("");
+  const svg = $("cF"), W = 840, H = 420, L = 44, R = 150, T0 = 14, B = 40; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const lx = P.map(p => Math.log10(p.cost)), x0 = Math.min(...lx) - .08, x1 = Math.max(...lx) + .08;
+  const X = v => L + (Math.log10(v) - x0) / (x1 - x0) * (W - L - R), Y = v => T0 + (1 - v) * (H - T0 - B);
+  for (const t of [1, 2, 5, 10, 20]) if (Math.log10(t) > x0 && Math.log10(t) < x1) { svg.appendChild(el("line", {x1: X(t), x2: X(t), y1: T0, y2: H - B, stroke: "var(--container)"})); svg.appendChild(el("text", {x: X(t), y: H - B + 16, "text-anchor": "middle"}, "$" + t)); }
+  for (const t of [0, .25, .5, .75, 1]) { svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--container)"})); svg.appendChild(el("text", {x: L - 7, y: Y(t) + 4, "text-anchor": "end"}, Math.round(t * 100) + "%")); }
+  svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle"}, "measured cost per run at list price (no budget was set)"));
+  const ends = [];
+  for (const g of Object.keys(M)) { const pts = P.filter(p => p.g === g).sort((a, b) => a.cost - b.cost); if (!pts.length) continue; const col = M[g][1];
+    if (pts.length > 1) svg.appendChild(el("polyline", {points: pts.map(p => `${X(p.cost)},${Y(p.cracked_rate)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-opacity": .75, ...(M[g][2] ? {"stroke-dasharray": M[g][2]} : {})}));
+    for (const p of pts) { const x = X(p.cost), y = Y(p.cracked_rate);
+      if (p.cracked_lo != null && p.cracked_hi != null) svg.appendChild(el("line", {x1: x, x2: x, y1: Y(p.cracked_hi), y2: Y(p.cracked_lo), stroke: col, "stroke-width": 1.5, "stroke-opacity": .3, "stroke-linecap": "round"}));
+      svg.appendChild(el("circle", {cx: x, cy: y, r: 4.5, fill: col, stroke: "var(--low)", "stroke-width": 1.5}));
+      const lab = g === "indep" ? `best of ${p.N}` : g === "peers" ? `${p.N} peers` : g === "restart" ? `${p.N} session${p.N > 1 ? "s" : ""}` : g === "continue" ? `${p.N} × “Continue.”` : "one agent";
+      const h = el("circle", {cx: x, cy: y, r: 11, fill: "transparent"}); svg.appendChild(h);
+      hover(h, `<b>${M[g][0]}</b> · ${lab}<br>found it: ${Math.round(p.cracked_rate * 100)}%${p.cracked_lo != null ? ` (${Math.round(p.cracked_lo * 100)}–${Math.round(p.cracked_hi * 100)}%)` : ""} · score ${p.score.toFixed(2)}× xz<br>$${p.cost.toFixed(2)} per run · ${Math.round(p.calls)} turns · n = ${p.n}${p.n_finished_runs < p.n ? ` (${p.n - p.n_finished_runs} still running)` : ""}`); }
+    const e = pts[pts.length - 1]; ends.push([X(e.cost) + 10, Y(e.cracked_rate) + 4, g === "indep" ? "8 independent" : g === "peers" ? `${e.N} peers` : g === "restart" ? `restart ×${e.N}` : g === "continue" ? `“Continue.” ×${e.N}` : ""]); }
+  ends.sort((a, b) => a[1] - b[1]); for (let i = 1; i < ends.length; i++) if (ends[i][1] - ends[i - 1][1] < 15) ends[i][1] = ends[i - 1][1] + 15;
+  for (const [x, y, t] of ends) if (t) svg.appendChild(el("text", {x, y, class: "b"}, t));
+  const one = P.find(p => p.g === "single"); if (one) svg.appendChild(el("text", {x: X(one.cost), y: Y(0) - 12, class: "b", "text-anchor": "middle"}, "one agent"));
+})();
 for (const k of ["kicker","title","lede","hA","nA","hB","nU","nB","hD","links"]) $(k).innerHTML = F[k] || "";
 if (!F.hA) $("hA").parentElement.style.display = "none";
 for (const [a, b] of F.find || []) { const li = document.createElement("li"); li.innerHTML = `<div>${a}</div><span>${b}</span>`; $("find").appendChild(li); }
