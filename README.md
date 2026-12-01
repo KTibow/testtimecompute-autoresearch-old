@@ -280,6 +280,19 @@ across worker machines. Known confound, stated now: a machine has 4 cores and ev
 one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
 would alone; the 60-second limit of a command counts only once it has a core.
 
+**Interrupted runs (added 04:45 UTC on 1 Dec, before any budget-free run had finished).** Worker machines were seen to
+restart during the night; a run then began again from nothing and long runs could never finish. From this point on,
+every budget-free run checkpoints each agent's conversation after every turn, together with its marks, ledger, message
+board and working trees, and a restarted worker continues the run: finished agents are not rerun, an unfinished agent
+goes on from its last completed turn (a turn that was in flight is repeated; its lost model call stays in the cost),
+and a lead whose delegations were in flight repeats that turn with new subagents while the interrupted subagents'
+files stay in the tree. Every resume is recorded (`resumes` in `result.json`, `resume` and `agent_resume` events).
+Rule, fixed now: resumed runs are kept, and every table is also reported without them. Wall-clock of a resumed run
+includes the time the machine was down. Limits: the checkpoint lives on the worker's disk (machine restarts seen so
+far kept the disk); a machine that comes back with an empty disk still loses its runs. Workers started before this
+change (logpress `g700`-`g714`, `g717`; evchain `g780`-`g785`) do not have it: if one restarts, its shard is launched
+again on a new worker and the interrupted attempt is discarded.
+
 **Budgeted work retired (04:15 UTC on 1 Dec).** All remaining workers of waves 2 and 3 were stopped and none of their
 cells is rerun: the stated-budget and hidden-ceiling arms are diagnostics of the harness, and they were holding the
 session slots and request rate the budget-free wave needs. Arms left incomplete (finished of planned): logpress

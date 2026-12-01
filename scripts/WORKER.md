@@ -23,4 +23,8 @@ If the prompt gives the key as `proxy-injected`, use that literal word: the envi
 3. If a hook asks you to commit files while the worker runs, the only thing to commit is `results/raw`
    (`git add results/raw; git commit -m results; git push origin HEAD:claude/ttc-gN`).
 
+   If your machine is restarted (your background task disappears, or you are told the session resumed), do not start
+   the worker by hand: run the same wait command again. It restarts the worker itself if needed, and unfinished runs
+   continue from where they were.
+
 4. After "WORKER DONE", reply with the last two lines it printed and stop.

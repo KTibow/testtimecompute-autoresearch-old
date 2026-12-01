@@ -1,5 +1,5 @@
 """Generic tool-using agent loop (bash / write_file / done + pluggable extra tools)."""
-import json, time, threading, pathlib
+import json, time, threading, pathlib, os
 from .llm import Session
 from . import jail
 
@@ -60,6 +60,24 @@ class Agent:
         with ctx.lock:
             ctx.agent_count += 1
         self.log = open(ctx.logdir / f"agent_{name}.jsonl", "a")
+        # checkpointing (budget-free arms): the conversation is saved after every turn, so a run interrupted by a machine
+        # restart continues at the turn it had reached. loop_results holds the loop() calls that had already returned.
+        self.loops_started, self.loop_results, self._calls, self._idle = 0, [], 0, 0
+        self.ckpt = ctx.logdir / f"ckpt_{name}.json"
+        if getattr(ctx, "resume", False) and self.ckpt.exists():
+            d = json.loads(self.ckpt.read_text())
+            self.msgs, self.turns, self.max_turns, self._idle = d["msgs"], d["turns"], d["max_turns"], d["idle"]
+            self.loops_started, self.loop_results = d["loops_started"], d["loop_results"]
+            self.sess.sid, self.sess.prev_total, self.sess.last_prompt_tokens = d["sid"], d["prev_total"], d["last_prompt_tokens"]
+            if self.loop_results:
+                self.stop_reason, self.summary = self.loop_results[-1]["stop"], self.loop_results[-1]["summary"]
+
+    def _save(self):
+        if not getattr(self.ctx, "checkpoint", False):
+            return
+        d = dict(msgs=self.msgs, turns=self.turns, max_turns=self.max_turns, idle=self._idle, loops_started=self.loops_started, loop_results=self.loop_results,
+                 sid=self.sess.sid, prev_total=self.sess.prev_total, last_prompt_tokens=self.sess.last_prompt_tokens, ts=time.time())
+        tmp = self.ckpt.with_suffix(".tmp"); tmp.write_text(json.dumps(d)); os.replace(tmp, self.ckpt)
 
     def _log(self, m):
         self.log.write(json.dumps(m) + "\n"); self.log.flush()
@@ -100,14 +118,26 @@ class Agent:
             self.sess.prev_total = int(self.sess.last_prompt_tokens * size(self.msgs[:first]) / max(1, size(self.msgs)))
 
     def loop(self, prompt):
-        self.msgs.append({"role": "user", "content": prompt})
+        idx = self._calls; self._calls += 1
+        if idx < len(self.loop_results):         # resumed run: this call had already returned before the interruption
+            r = self.loop_results[idx]; self.stop_reason, self.summary = r["stop"], r["summary"]
+            if not self.log.closed:
+                self.log.close()
+            return r["out"]
         if self.log.closed:                      # a later loop() call on the same agent (continue / next round)
             self.log = open(self.ctx.logdir / f"agent_{self.name}.jsonl", "a")
-        if len(self.msgs) == 2:
-            self._log(self.msgs[0]); self._log(self.msgs[1])
+        if idx < self.loops_started:             # resumed run: this call was in progress; go on from the last completed turn
+            self.stop_reason = None
+            self.ctx.event(kind="agent_resume", agent=self.name, turns=self.turns)
+            self._log({"role": "harness", "content": f"[resumed after an interruption at turn {self.turns}]"})
         else:
-            self._log(self.msgs[-1])
-        idle = 0
+            self.msgs.append({"role": "user", "content": prompt})
+            self.loops_started += 1; self._idle = 0
+            if len(self.msgs) == 2:
+                self._log(self.msgs[0]); self._log(self.msgs[1])
+            else:
+                self._log(self.msgs[-1])
+            self._save()
         while True:
             if self.turns >= self.max_turns:
                 self.stop_reason = "max_turns"; break
@@ -130,12 +160,13 @@ class Agent:
             self.msgs.append(msg); self._log(msg)
             calls = msg.get("tool_calls") or []
             if not calls:
-                idle += 1
-                if idle >= 2:
+                self._idle += 1
+                if self._idle >= 2:
                     self.stop_reason = "no_tool_calls"; self.summary = msg.get("content"); break
                 self.msgs.append({"role": "user", "content": "[harness] Continue using the tools; when the work is finished and committed, call the done tool."})
+                self._save()
                 continue
-            idle = 0
+            self._idle = 0
             parsed = []
             for tc in calls:
                 try:
@@ -187,10 +218,13 @@ class Agent:
                 self.msgs[-1]["content"] += "\n\n" + "\n".join(note)
             for m in self.msgs[-len(parsed):]:
                 self._log(m)
+            self._save()
             if self.ctx.snap_every and self.turns % self.ctx.snap_every == 0:
                 self.ctx.snapshot(f"{self.name}_t{self.turns:03d}", self.name, self.turns)
         if self.ctx.snap_every:
             self.ctx.snapshot(f"{self.name}_end", self.name, self.turns)
         self.ctx.event(kind="agent_end", agent=self.name, turns=self.turns, stop=self.stop_reason)
         self.log.close()
-        return self.summary or f"[agent stopped: {self.stop_reason}; no summary]"
+        out = self.summary or f"[agent stopped: {self.stop_reason}; no summary]"
+        self.loop_results.append(dict(stop=self.stop_reason, summary=self.summary, out=out, turns=self.turns)); self._save()
+        return out

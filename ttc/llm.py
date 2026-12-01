@@ -11,6 +11,10 @@ class Meter:
     """Accumulates every LLM call of one run. Thread-safe."""
     def __init__(self, path=None):
         self.calls, self.lock, self.path = [], threading.Lock(), path
+    def load(self):
+        """Resumed run: take over the ledger written before the interruption."""
+        if self.path and os.path.exists(self.path):
+            self.calls = [json.loads(l) for l in open(self.path) if l.strip()]
     def add(self, rec):
         with self.lock:
             self.calls.append(rec)
@@ -32,11 +36,11 @@ def summarize(calls):
 
 # Process-wide pacing: the InferHub account allows 1000 requests per minute across everything that uses it, and failed
 # requests count too. Every worker process keeps itself under TTC_RPM so that many workers together stay below the limit.
-_RPM = float(os.environ.get("TTC_RPM", "20"))
+_RPM = float(os.environ.get("TTC_RPM") or "20")
 # Optional ramp, for workers launched while older ones are still using the account: TTC_RPM_RAMP="45:12,150:24" raises the
 # rate to 12 requests/min 45 minutes after this process started and to 24 after 150 minutes.
-_RAMP = sorted((float(a), float(b)) for a, b in (x.split(":") for x in os.environ.get("TTC_RPM_RAMP", "").split(",") if x.strip()))
-_T0 = time.time()
+_RAMP = sorted((float(a), float(b)) for a, b in (x.split(":") for x in (os.environ.get("TTC_RPM_RAMP") or "").split(",") if x.strip()))
+_T0 = float(os.environ.get("TTC_T0") or time.time())      # a restarted worker keeps its place on the ramp
 def _rpm():
     r, age = _RPM, (time.time() - _T0) / 60
     for after, rate in _RAMP:

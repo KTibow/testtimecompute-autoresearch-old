@@ -147,7 +147,7 @@ def subagents(ctx, spec):
     level, turns, sub_turns = spec.get("level", "available"), spec.get("turns", 40), spec.get("sub_turns", 30)
     if spec.get("pool"):       # equal-total-turn design: lead and subagents draw from one pool; the last `reserve` turns are the lead's
         ctx.pool = dict(left=spec["pool"], lead="lead", reserve=spec.get("reserve", 0))
-    n = {"k": 0}
+    n = {"k": len(list(ctx.logdir.glob("agent_sub*.jsonl"))) if getattr(ctx, "resume", False) else 0}      # resumed run: new subagents get new names
     def delegate(args, agent):
         with ctx.lock:
             n["k"] += 1; k = n["k"]
@@ -214,7 +214,13 @@ COORD_NOTALK = """You have NO communication channel with your peers: no message 
 def swarm(ctx, spec):
     n, turns, talk = spec.get("n", 3), spec.get("turns", 40), spec.get("talk", True)
     board, cursors, block = [], {}, threading.Lock()
-    if talk:
+    live = ctx.logdir / "board_live.json"                  # board and read positions, kept on disk so a resumed run has them
+    if getattr(ctx, "resume", False) and live.exists():
+        d = json.loads(live.read_text()); board, cursors = d["board"], d["cursors"]
+    def keep():
+        if getattr(ctx, "checkpoint", False):
+            tmp = live.with_suffix(".tmp"); tmp.write_text(json.dumps(dict(board=board, cursors=cursors))); tmp.replace(live)
+    if talk and not (getattr(ctx, "resume", False) and (ctx.workdir / "SWARM" / "STATUS.md").exists()):
         (ctx.workdir / "SWARM").mkdir(exist_ok=True)
         (ctx.workdir / "SWARM" / "STATUS.md").write_text("# STATUS (shared wiki page - read first, keep current)\n\n## Best deliverable so far\n(none yet)\n\n## Lanes and owners\n\n## CONFIRMED (with evidence)\n\n## DEAD ENDS\n\n## NEXT ideas\n\n## Handoffs\n")
     TAGS = ["CLAIM", "RESULT", "WRONG", "DEAD_END", "PROPOSE", "NOTE"]
@@ -224,12 +230,12 @@ def swarm(ctx, spec):
             if tag not in TAGS:
                 return f"rejected: tag must be one of {TAGS}"
             with block:
-                board.append(dict(t=time.time(), by=name, tag=tag, text=str(args.get("text", ""))[:600]))
+                board.append(dict(t=time.time(), by=name, tag=tag, text=str(args.get("text", ""))[:600])); keep()
             ctx.event(kind="board", by=name, tag=tag, text=str(args.get("text", ""))[:600])
             return "posted"
         def unread():
             with block:
-                c = cursors.get(name, 0); new = [b for b in board[c:] if b["by"] != name]; cursors[name] = len(board)
+                c = cursors.get(name, 0); new = [b for b in board[c:] if b["by"] != name]; cursors[name] = len(board); keep()
             if not new:
                 return None
             return "[board - new posts]\n" + "\n".join(f"{b['by']} {b['tag']}: {b['text']}" for b in new[-30:])
@@ -238,7 +244,7 @@ def swarm(ctx, spec):
         return ({"board_post": (tool, post)}, unread) if talk else ({}, None)
     def go(i):
         name = f"A{i + 1}"
-        time.sleep(i * spec.get("stagger", 12))
+        time.sleep(0 if getattr(ctx, "resume", False) else i * spec.get("stagger", 12))
         extra, unread = mk(name)
         sys = SWARM_SYS.format(name=name, n=n, turns=turns, coord=COORD_TALK if talk else COORD_NOTALK)
         if spec.get("open"):
@@ -246,7 +252,9 @@ def swarm(ctx, spec):
         a = Agent(ctx, name, sys, max_turns=turns, extra_tools=extra, pre_turn=unread); a.loop(task_prompt(ctx))
         if spec.get("free"):
             with order:
-                seq.append(name); mark(ctx, f"p{len(seq)}", a)        # the shared tree as it stood when this peer stopped
+                had = marks(ctx)
+                if not any(m["agent"] == name for m in had):
+                    mark(ctx, f"p{len(had) + 1}", a)        # the shared tree as it stood when this peer stopped
     seq, order = [], threading.Lock()
     if spec.get("free"):
         _run_all(go, n)
@@ -551,11 +559,15 @@ def notalk(ctx, spec):
     n, turns = spec.get("n", 8), spec.get("turns", 168)
     dirs = []
     for i in range(n):
-        d = ctx.workdir.parent / f"member{i + 1}"
-        shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
+        d = ctx.workdir.parent / f"member{i + 1}"; dirs.append(d)
+        if getattr(ctx, "resume", False) and (d / ".git").exists():
+            continue                                         # resumed run: the member's private copy is as it left it
+        if d.exists():
+            shutil.rmtree(d)
+        shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d)
     agents, ended = [None] * n, [None] * n
     def go(i):
-        time.sleep(0 if spec.get("sequential") else i * 6)
+        time.sleep(0 if spec.get("sequential") or getattr(ctx, "resume", False) else i * 6)
         sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
         agents[i] = Agent(sub, f"M{i + 1}", _core(spec, turns), max_turns=turns); agents[i].loop(task_prompt(ctx))
         ended[i] = time.time()
@@ -601,9 +613,15 @@ def spend(ctx, role=None):
                 prompt_tokens=sum(c["prompt_tokens"] for c in cs), completion_tokens=sum(c["completion_tokens"] for c in cs),
                 model_s=sum(c.get("model_seconds", 0.0) for c in cs), gate_s=sum(c.get("gate_seconds", 0.0) for c in cs))
 
+def marks(ctx):
+    f = ctx.logdir / "dones.jsonl"
+    return [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+
 def mark(ctx, label, agent, score=None, own=False):
     """An agent has stopped: snapshot the tree, score it with the hidden grader (for the record only, never shown to any agent)
     and log the spend up to this moment. own=True: the spend is that agent's alone (independent members)."""
+    if any(m["label"] == label for m in marks(ctx)):       # resumed run: this stop was already recorded
+        return
     rec = dict(label=label, agent=agent.name, stop=agent.stop_reason, agent_turns=agent.turns, ts=time.time(), wall_s=time.time() - ctx.t0)
     try:
         if score is None:

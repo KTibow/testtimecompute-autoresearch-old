@@ -127,17 +127,30 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     out = cell_dir(tid, model, effort, adapt, seed)
     if (out / "result.json").exists() and not force:
         return json.loads((out / "result.json").read_text())
-    if out.exists():
-        shutil.rmtree(out)
     repo, logs = out / "repo", out / "logs"
-    logs.mkdir(parents=True)
-    tdir, text = load_task(tid)
-    shutil.copytree(tdir / "public", repo)
-    jail.git_init(repo)
-    meter = Meter(logs / "llm_calls.jsonl")
     strat, spec = ADAPTS[adapt]
+    state_f = logs / "run_state.json"
+    resumable = "free-" in adapt          # budget-free arms checkpoint every agent turn and continue after an interruption
+    resume = resumable and not force and state_f.exists() and (repo / ".git").exists()
+    tdir, text = load_task(tid)
+    if not resume:
+        if out.exists():
+            shutil.rmtree(out)
+        logs.mkdir(parents=True)
+        shutil.copytree(tdir / "public", repo)
+        jail.git_init(repo)
+    meter = Meter(logs / "llm_calls.jsonl")
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
-    ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
+    state = json.loads(state_f.read_text()) if resume else dict(t0=time.time(), resumes=[])
+    if resume:
+        meter.load(); state["resumes"].append(dict(ts=time.time(), calls=len(meter.calls)))
+    ctx = Ctx(repo, meter, model, effort, logs, state["t0"] + wall, text)
+    ctx.t0, ctx.checkpoint, ctx.resume = state["t0"], resumable, resume
+    if resumable:
+        state_f.write_text(json.dumps(state))
+    if resume:
+        ctx.events = [json.loads(l) for l in (logs / "events.jsonl").read_text().splitlines() if l.strip()] if (logs / "events.jsonl").exists() else []
+        ctx.event(kind="resume", n=len(state["resumes"]), calls=len(meter.calls))
     if adapt.startswith("smoke-free"):        # harness test: a trivial task, so that agents call `done` within a few turns (the score is then 0)
         ctx.task_text = ("This is a test of the harness, not a real task. Create the file hello.txt containing one line, commit it, and call `done` at once. "
                          "If you are later asked to go on, or if hello.txt already exists, append one line to it, commit, and call `done` at once. "
@@ -145,11 +158,11 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))
     ctx.force_countdown = bool(spec.get("countdown"))
     ctx.budget_every = int(spec.get("budget_every", 0))    # runs without a stated budget get no "N turns left" warnings from any agent
-    t0, err = time.time(), None
+    t0, err = state["t0"], None      # wall_s of a resumed run includes the time it was down
     stop_snaps = threading.Event()
     if spec.get("tsnap"):                 # clock-driven snapshots of the shared working tree, for methods with several agents
         def ticker():
-            k = 0
+            k = sum(1 for e in ctx.events if e.get("kind") == "snap" and e.get("agent") == "wall")
             while not stop_snaps.wait(spec["tsnap"]):
                 k += 1; ctx.snapshot(f"w_{k:04d}", "wall", len(meter.calls))
         threading.Thread(target=ticker, daemon=True).start()
@@ -175,7 +188,7 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     res = dict(task=tid, model=model, effort=effort, adapt=adapt, seed=seed, score=ev.get("score", 0.0), eval=ev,
                usage=meter.totals(), usage_by_role={k: summarize(v) for k, v in by_role.items()}, wall_s=wall,
                agents=len({e["agent"] for e in ends}), agent_turns=sum({e["agent"]: e["turns"] for e in ends}.values()), stops=collections.Counter(e["stop"].split(":")[0] for e in ends),
-               uncommitted_files_at_end=dirty, agent_commits=ncommits, error=err,
+               uncommitted_files_at_end=dirty, agent_commits=ncommits, error=err, resumes=len(state["resumes"]), resume_log=state["resumes"],
                routes=collections.Counter(c["route"] for c in meter.calls), finished=time.time())
     (out / "result.json").write_text(json.dumps(res, indent=1))
     return res

@@ -3,6 +3,10 @@
 # usage: scripts/wait_and_push.sh <branch>
 cd "$(dirname "$0")/.."
 [ "$(git branch --show-current)" = "$1" ] || git checkout -q -B "$1"   # pushes only succeed from a local branch with this name
+# the machine was restarted under the worker: start it again as it was; budget-free runs continue from their checkpoints
+if ! grep -q "FINISHED" runs_worker.out 2>/dev/null && ! pgrep -f scripts/worker.sh >/dev/null && [ -f runs/worker.cmd ]; then
+  echo "[wait] worker not running and not finished: restarting it" | tee -a runs_worker.out; bash runs/worker.cmd; sleep 20
+fi
 for k in $(seq 1 27); do
   if grep -q "FINISHED" runs_worker.out 2>/dev/null || ! pgrep -f scripts/worker.sh >/dev/null; then break; fi
   sleep 240
