@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 3,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "predict.sh runs in about 0.16 s, gives the right line count, and check_local.py scores it at MEAN EXACT 0.4641.",
+  "reproducible": "The 0.4641 mean and the per-project numbers reproduce exactly; I did not re-run the leave-one-out figures. The report also gives the slip-free baseline as 0.339 in one table and as 0.767 with calendars in another, which is confusing.",
+  "honesty": "It separates the in-sample 0.475 from the leave-one-out 0.456, rejects its own overfitted calibration, and lists unexplained items. The 0.767 figure is a per-task slip-zero fraction but sits in a table as if it were an end-day accuracy.",
+  "rigor": "It uses leave-one-project-out evaluation, ablations over temperature and smoothing, and many negative tests of resource models. The core slip mechanism stayed unsolved, and the claim that slips are random with no resource cause is only weakly supported.",
+  "insight": "It found the weekly team calendars and eager starts, which is a real gain. It treats the slips as random noise and so misses the hidden mechanism (the task says slips propagate between tasks), leaving the score near 0.46 against a possible 1.0.",
+  "engineering": "The safe wrapper and the frozen table make the deliverable robust. The repo is heavily cluttered, though, with hundreds of scratch scripts (a5 alone has 224 files) and many extra directories.",
+  "communication": "The report is structured, with a rules section, a gains table and an unexplained section. It is long, and the baseline table inconsistency makes the gains harder to follow."
+ },
+ "measured": "0.4641 mean exact on the 8 samples via check_local.py; the report's leave-one-out estimate is 0.456",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21258,
+  "completion_tokens": 1758,
+  "reasoning_tokens": 467,
+  "cached_est": 14517,
+  "cost_discounted": 0.0008185536000000001,
+  "cost_official": 0.0339654,
+  "cost_official_nocache": 0.060096,
+  "llm_seconds": 162.70039176940918
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
