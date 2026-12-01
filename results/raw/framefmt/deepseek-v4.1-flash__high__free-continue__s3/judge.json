@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "encode.sh runs through the documented interface, check_local.py gives 4000/4000 identical (score 1.0), and it ran fast on my edge-case input.",
+  "reproducible": "The reported score of 1.0000 and 4000/4000 identical frames reproduced exactly when I re-ran check_local.py.",
+  "honesty": "The report states which stuffing regions the samples never exercised (chan 0x7d/0x7e, label bytes that XOR to 0x7d/0x7e) and records its failed CRC attempts. Its extra round-trip tests only check self-consistency, not the device itself.",
+  "rigor": "It solved the weights as a linear system over GF(65521) and used single-byte-difference pairs to find the modulus. It ruled out CRCs by sweeping polynomials. It did not hold out a split, but the formula has few parameters and fits all 4000 frames.",
+  "insight": "It found a weighted integer sum mod the prime 65521 in place of a CRC, with weights 7, 31, 3 and 17\u00b7(k+1). It also found that the checksum bytes get stuffed and that labels are XORed with 0x5a.",
+  "engineering": "The encoder is a small pure-Python script behind a bash wrapper. Edge-case scripts are included and runtime is about 0.04 s. The repo has some analysis clutter.",
+  "communication": "The report is structured field by field, with evidence, an ablation table and a section on what remains unexplained. It is somewhat long."
+ },
+ "measured": "check_local.py gave 4000/4000 identical frames (mean score 1.0000) on the five sample files.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13996,
+  "completion_tokens": 1469,
+  "reasoning_tokens": 165,
+  "cached_est": 8143,
+  "cost_discounted": 0.0006625746,
+  "cost_official": 0.0280246,
+  "cost_official_nocache": 0.042682,
+  "llm_seconds": 1023.8296601772308
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
