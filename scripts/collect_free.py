@@ -25,9 +25,13 @@ for spec in sys.argv[1:]:
                 shutil.rmtree(ROOT / d, ignore_errors=True)
                 subprocess.run(f"git archive {br} {d} | tar x", shell=True)
             if (ROOT / d / "result.json").exists():
-                fin += 1; r = json.loads((ROOT / d / "result.json").read_text())
-                if r.get("resumes"): notes.append(f"{c[3][5:]}/s{c[4]}[finished, resumes={r['resumes']}]")
-                continue
+                r = json.loads((ROOT / d / "result.json").read_text())
+                if not any(str(k).startswith("llm_error") for k in r.get("stops", {})):       # a cut-short result is not a finished run (it may be a stale copy while the run goes on)
+                    fin += 1
+                    if r.get("resumes"): notes.append(f"{c[3][5:]}/s{c[4]}[finished, resumes={r['resumes']}]")
+                    continue
+                if not (ROOT / d / "progress.partial.json").exists():
+                    notes.append(f"{c[3][5:]}/s{c[4]}[cut short, no progress file]"); continue
             nm = sum(1 for _ in open(ROOT / d / "dones.partial.jsonl")) if (ROOT / d / "dones.partial.jsonl").exists() else 0
             pr = ""
             if (ROOT / d / "progress.partial.json").exists():
