@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 5,
+ "score": 3.032718918681107,
+ "eval": {
+  "score": 3.032718918681107,
+  "per_instance": [
+   2.970054040876031,
+   3.068544761741662,
+   3.0339604202296604,
+   3.0583164518770745
+  ],
+  "msgs": [
+   "ok 24611 vs xz 73096",
+   "ok 23357 vs xz 71672",
+   "ok 24558 vs xz 74508",
+   "ok 23201 vs xz 70956"
+  ],
+  "build": "build ok\n"
+ },
+ "usage": {
+  "calls": 1021,
+  "prompt_tokens": 116985065,
+  "completion_tokens": 1308139,
+  "reasoning_tokens": 830231,
+  "cached_est": 115050183,
+  "cost_discounted": 0.17263982630000022,
+  "cost_official": 2.8008684450000025,
+  "cost_official_nocache": 18.33264315000001,
+  "llm_seconds": 47723.83886742592
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 346,
+   "prompt_tokens": 36610343,
+   "completion_tokens": 464656,
+   "reasoning_tokens": 320063,
+   "cached_est": 36145966,
+   "cost_discounted": 0.054757125780000006,
+   "cost_official": 0.8906396400000011,
+   "cost_official_nocache": 5.77034505,
+   "llm_seconds": 16132.410946369171
+  },
+  "A2": {
+   "calls": 368,
+   "prompt_tokens": 46400154,
+   "completion_tokens": 501120,
+   "reasoning_tokens": 327923,
+   "cached_est": 45596185,
+   "cost_discounted": 0.07286327694000003,
+   "cost_official": 1.1052101250000002,
+   "cost_official_nocache": 7.260695099999993,
+   "llm_seconds": 16448.48419904709
+  },
+  "A3": {
+   "calls": 307,
+   "prompt_tokens": 33974568,
+   "completion_tokens": 342363,
+   "reasoning_tokens": 182245,
+   "cached_est": 33308032,
+   "cost_discounted": 0.04501942358000003,
+   "cost_official": 0.8050186799999999,
+   "cost_official_nocache": 5.301603000000002,
+   "llm_seconds": 15142.943722009659
+  }
+ },
+ "wall_s": 18011.066960811615,
+ "agents": 3,
+ "agent_turns": 1021,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "33",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1021
+ },
+ "finished": 1796109344.9894607
+}
