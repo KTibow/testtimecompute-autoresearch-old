@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh ran, gave 80 values for proj1 in 0.08s, and check_local.py runs cleanly.",
+  "reproducible": "I re-ran check_local.py and got 0.4156, which matches the report's 0.416 and its per-project table.",
+  "honesty": "It says openly that the delay layer is unexplained and that 0.416 is far below 1.0. Calling the delays \"internal randomness\" is a stronger claim than the evidence supports, and it is tuned in-sample.",
+  "rigor": "It enumerated all 128 weekday subsets per team and tested several hypotheses for the delays (concurrency, team, planned, depth, position). The loss distribution was tuned on the same samples, and I saw no held-out check.",
+  "insight": "It found the weekly team calendars and the begin rule, which reproduce all 640 begins. It missed the delay mechanism, so about a quarter of tasks, and most of their downstream effects, are unexplained. Probably there is a hidden deterministic rule, for example a task taking 6 days against a planned 3.",
+  "engineering": "Code is small and fast, with tools for analysis and evaluation. The tree also has an exploration directory, which is some clutter.",
+  "communication": "The report is well structured, with tables, evidence per rule, and measured gains per step."
+ },
+ "measured": "check_local.py mean exact = 0.416 (the report claims 0.416); runtime about 0.08 s per project.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13565,
+  "completion_tokens": 1406,
+  "reasoning_tokens": 342,
+  "cached_est": 8184,
+  "cost_discounted": 0.0006012954,
+  "cost_official": 0.0264588,
+  "cost_official_nocache": 0.04119,
+  "llm_seconds": 300.02361369132996
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
