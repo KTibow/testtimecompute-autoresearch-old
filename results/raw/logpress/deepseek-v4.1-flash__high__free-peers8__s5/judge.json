@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Round-trips all 5 samples and edge cases (empty, tiny, and a modified device-id file), at about 1s per file, with a multi-tier fallback.",
+  "reproducible": "check_local.py gives mean 3.089 with the same per-file sizes the report lists (e.g. 23601 for sample1).",
+  "honesty": "The report discloses the bytecode-only recovered model, its CPython 3.13 dependency and the earlier corrections, but it describes the remaining entropy floor with more certainty than the evidence supports.",
+  "rigor": "It does cross-validation, held-out Gaussian-vs-table comparisons, synthetic fleets and a verification tool, though static tables fitted on only five samples carry some overfitting risk.",
+  "insight": "It recovers the generator's structure: per-device grids with jitter, a k-way merge, first-order temperature pull toward per-state targets with k=0.15, seq +1, constant fw, and an err ternary code.",
+  "engineering": "The repo is a 249MB mess of work directories (a1work, a8rec, lab, \u2026), and the best coder is loaded from recovered .pyc bytecode that only works on CPython 3.13; the fallback tiers do protect against failures.",
+  "communication": "The report is structured, has evidence tables and a file map, but at 393 lines it is long and carries team-process chatter."
+ },
+ "measured": "mean ratio vs xz -9e = 3.089 over 5 samples, all round-trips OK, ~1s compress per file",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15262,
+  "completion_tokens": 1370,
+  "reasoning_tokens": 106,
+  "cached_est": 8897,
+  "cost_discounted": 0.0006633846,
+  "cost_official": 0.0282094,
+  "cost_official_nocache": 0.044224,
+  "llm_seconds": 408.0849690437317
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
