@@ -1,0 +1,88 @@
+{
+ "task": "heilbronn",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 4,
+ "score": 8.820839085616578,
+ "eval": {
+  "score": 8.820839085616578,
+  "areas": {
+   "7": 0.08035967251534347,
+   "9": 0.045997067006445166,
+   "11": 0.03035658818344123,
+   "13": 0.020967104101591374,
+   "16": 0.014897219770947705,
+   "20": 0.00916332787997095
+  },
+  "msgs": {
+   "7": "ok",
+   "9": "ok",
+   "11": "ok",
+   "13": "ok",
+   "16": "ok",
+   "20": "ok"
+  }
+ },
+ "usage": {
+  "calls": 665,
+  "prompt_tokens": 48316078,
+  "completion_tokens": 514657,
+  "reasoning_tokens": 230992,
+  "cached_est": 47856928,
+  "cost_discounted": 0.11993776251999988,
+  "cost_official": 1.0955206199999998,
+  "cost_official_nocache": 7.556205899999998,
+  "llm_seconds": 43742.32570743561
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 222,
+   "prompt_tokens": 17584809,
+   "completion_tokens": 206009,
+   "reasoning_tokens": 95830,
+   "cached_est": 17382186,
+   "cost_discounted": 0.04372676547999999,
+   "cost_official": 0.4147316400000002,
+   "cost_official_nocache": 2.7613267500000007,
+   "llm_seconds": 14735.13548374176
+  },
+  "A2": {
+   "calls": 211,
+   "prompt_tokens": 14548164,
+   "completion_tokens": 139954,
+   "reasoning_tokens": 55184,
+   "cached_est": 14425040,
+   "cost_discounted": 0.037649309060000025,
+   "cost_official": 0.31881659999999995,
+   "cost_official_nocache": 2.2661969999999996,
+   "llm_seconds": 14837.917699098587
+  },
+  "A3": {
+   "calls": 232,
+   "prompt_tokens": 16183105,
+   "completion_tokens": 168694,
+   "reasoning_tokens": 79978,
+   "cached_est": 16049702,
+   "cost_discounted": 0.038561687980000016,
+   "cost_official": 0.3619723799999999,
+   "cost_official_nocache": 2.528682149999998,
+   "llm_seconds": 14169.27252459526
+  }
+ },
+ "wall_s": 29768.70638871193,
+ "agents": 3,
+ "agent_turns": 665,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "11",
+ "agent_commits": "59",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 665
+ },
+ "finished": 1796134798.7210815
+}
