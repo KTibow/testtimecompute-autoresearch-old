@@ -543,10 +543,15 @@ def notalk(ctx, spec):
         d = ctx.workdir.parent / f"member{i + 1}"
         shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
     def go(i):
-        time.sleep(i * 6)
+        time.sleep(0 if spec.get("sequential") else i * 6)
         sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
         Agent(sub, f"M{i + 1}", _core(spec, turns), max_turns=turns).loop(task_prompt(ctx))
-    _run_all(go, n)
+    if spec.get("sequential"):      # the same independent members one after another (a restarted agent whose sessions do NOT inherit files)
+        for i in range(n):
+            if time.time() < ctx.deadline:
+                go(i)
+    else:
+        _run_all(go, n)
     scores = []
     for d in dirs:
         jail.run(d, "git add -A && git commit -qm 'harness: end of member run' 2>/dev/null; true", author="harness")

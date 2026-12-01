@@ -71,6 +71,15 @@ ADAPTS = {
     "swarm8-b168":    ("swarm",     dict(n=8, turns=168, closer_turns=8, tsnap=150, wall=26 * 3600, countdown=True, budget_every=56)),
     "notalk8":        ("notalk",    dict(n=8, turns=168, wall=26 * 3600, countdown=True, budget_every=56)),                                        # team score = best member by the hidden grader, no selector
     "orch-b1344":     ("subagents", dict(level="orchestrator", turns=1344, sub_turns=168, max_subs=40, tsnap=150, pool=1344, pool_stated=True, reserve=134, wall=26 * 3600, countdown=True, budget_every=56)),
+    # wave 4: depth-floor and tries regimes, forced continuation, clean restarts (all stated budgets)
+    "notalk8-b42":    ("notalk",    dict(n=8, turns=42, wall=26 * 3600, countdown=True, budget_every=56)),
+    "swarm8-b42":     ("swarm",     dict(n=8, turns=42, closer_turns=8, tsnap=150, wall=26 * 3600, countdown=True, budget_every=56)),
+    "notalk3-b112":   ("notalk",    dict(n=3, turns=112, wall=26 * 3600, countdown=True, budget_every=56)),
+    "notalk3-b448":   ("notalk",    dict(n=3, turns=448, wall=26 * 3600, countdown=True, budget_every=56)),
+    "single-b1344-continue": ("single", dict(turns=1344, snap=10, push="continue", wall=26 * 3600, countdown=True, budget_every=56)),
+    "restart8-b1344-clean":  ("notalk", dict(n=8, turns=168, sequential=True, wall=26 * 3600, countdown=True, budget_every=56)),
+    "smoke-seq":      ("notalk",    dict(n=2, turns=5, sequential=True, wall=40 * 60, countdown=True, budget_every=2)),
+    "smoke-bcont":    ("single",    dict(turns=14, snap=10, push="continue", wall=40 * 60, countdown=True, budget_every=4)),
     "smoke-notalk":   ("notalk",    dict(n=3, turns=6, wall=40 * 60, countdown=True, budget_every=2)),
     "smoke-orchr":    ("subagents", dict(level="orchestrator", turns=45, sub_turns=8, max_subs=40, tsnap=150, wall=40 * 60, pool=45, pool_stated=True, reserve=12, countdown=True, budget_every=4)),
     # 20-turn smoke tests of the above (not analysed)

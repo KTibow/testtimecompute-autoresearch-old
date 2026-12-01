@@ -170,6 +170,41 @@ task's own frozen crack threshold. Because of the request budget the block is st
 and `framefmt` is already near the ceiling there, so `evchain` is the informative task at the larger budget; this
 is a choice of order, not of what is run.
 
+**Wave 4: is cracking a per-context lottery? (written about 01:00 UTC on 1 Dec, before any wave-4 run and before any
+`restart8-b1344`, `swarm6-b224`, `swarm3-b448` or `orch-b1344` result existed).** Interim wave 3: `swarm8-b168` and
+`notalk8` each cracked logpress in 5 of 8 runs; 7 of 64 no-talk members cracked; all 10 finished long single
+sessions called `done` at 225 to 597 turns without cracking. Reading to be tested: each independent, budget-aware
+context of at least about 100 turns cracks with a fixed probability p, nearly independent of its length; a team's
+advantage is its number of independent contexts; talking adds polish, not insight; below a depth floor per member
+nothing ships (the regime of Zanichelli and Leech's no-talk result).
+
+*Model, fixed now.* p is fitted on the independent, stated-budget contexts of at least 100 turns in waves 1 to 3 as
+they stand: `single-b336` 1 of 8, `notalk8` members 7 of 64, `single-b1344` 0 of 5, so p = 8/77 = 0.104
+(sensitivity: 0.074 if the 45 hidden-budget single sessions, 1 crack, are added). Prediction for an arm with k
+independent contexts: cracked rate 1 - (1 - p)^k. Observed rates are reported with exact binomial intervals.
+
+| Arm (logpress, stated, 8 runs unless noted) | What it is | k | Predicted cracked |
+|---|---|---|---|
+| `notalk8-b42`, `swarm8-b42` | 8 x 42 turns (total 336), best member / peers with board | below the depth floor | about 0, and real-codec rate (score > 1.05) below `single-b336` (7 of 8) |
+| `notalk3-b112` | 3 x 112, best member; no-talk partner of `swarm3-b112` (1 of 12 cracked) | 3 | 0.28 |
+| `notalk3-b448` | 3 x 448, best member; partner of `swarm3-b448` | 3 | 0.28 |
+| `single-b1344` topped up to 16 | one session | 1 | 0.10 |
+| `single-b1344-continue` | the same, every `done` before the budget is spent answered with "Continue." | 1 | 0.10 (same context, anchored) |
+| `restart8-b1344` (wave 3, no result yet) | 8 sessions of 168 that inherit the files | between 1 and 8 | between 0.10 and 0.58; if sessions anchor on inherited notes, near 0.10 |
+| `restart8-b1344-clean` | 8 sessions of 168, each from the task scaffold in a private copy; the harness keeps the best session's tree by the hidden grader (sequential no-talk) | 8 | 0.58, equal to `notalk8` |
+| `swarm6-b224`, `swarm3-b448`, `orch-b1344` (wave 3, no result yet) | talking teams / lead with about 8 subagent contexts | 6, 3, about 8 | 0.48, 0.28, about 0.58 if talking neither helps nor hurts insight |
+
+*What would falsify the model:* `single-b1344-continue` cracking at team rates (at least 4 of 8); `notalk3-b448`
+well above its prediction (at least 6 of 8) while `notalk3-b112` is not, which would mean depth matters, not only
+the number of contexts; talking teams above no-talk teams at equal k with p < 0.05; `restart8-b1344-clean` at or
+below the single rate (at most 1 of 8); or an 8 x 42 arm cracking in 3 or more of 8 runs (no depth floor at 42).
+Each prediction counts as met if the observed count lies inside the central 95% binomial range for the predicted
+rate at that n.
+
+*Second task.* The same blocks are run on `evchain` only if the 1,344-turn block already running there shows at
+least one crack; otherwise spending on `evchain` stops and that is reported. On `framefmt`, which is near its
+ceiling at 336 turns, only the 336-total block (`notalk8-b42`, `swarm8-b42`, `notalk3-b112`, 6 runs each) is run.
+
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
 layer that is derivable from the samples but not readable from any logged field. Their layers, the reference score
