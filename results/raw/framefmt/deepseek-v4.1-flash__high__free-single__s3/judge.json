@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "encode.sh runs and check_local.py gives 1.0000 on all 5 files (4000/4000 frames identical).",
+  "reproducible": "The report's 4000/4000 claim and per-file output match what I measured.",
+  "honesty": "Section 3 lists extrapolation risks (long labels, large counts, overflow). It doesn't mention that no sample has 5 values or that the work/ scripts are exploratory leftovers.",
+  "rigor": "It tried many alternatives (CRC and polynomial scans, a linear solve mod 65521 with rank and consistency checks, modulus comparisons). There is no held-out validation, though, and the checksum is a fit of all 4000 frames.",
+  "insight": "It correctly recovered LEB128 seq, zigzag values, the XOR 0x5A label, stuffing applied to the checksum, and a weighted-sum checksum mod the prime 65521.",
+  "engineering": "encode.py is clean and fast, but the repo is cluttered with about 70 exploratory scripts and compiled binaries in work/, and there are no tests.",
+  "communication": "The report is well structured, with a field table, evidence and a risks section. The \"what each rule gained\" section is thin."
+ },
+ "measured": "Local score 1.0000 (4000/4000 identical frames across dev1-5)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15733,
+  "completion_tokens": 1482,
+  "reasoning_tokens": 346,
+  "cached_est": 8444,
+  "cost_discounted": 0.0008664624000000001,
+  "cost_official": 0.031086799999999998,
+  "cost_official_nocache": 0.046285999999999994,
+  "llm_seconds": 1053.937390089035
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
