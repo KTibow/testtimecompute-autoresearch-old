@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py and got 1.0000 on all five files. The encoder also handled odd inputs (huge values, UTF-8, empty vals) quickly and without crashing.",
+  "reproducible": "The 1.0 score and the selftest's 4000/4000 identical reproduce exactly. The report's ablation table and its modulus search are plausible, but I didn't re-run them.",
+  "honesty": "The report notes that no sample has exactly 5 values and says what was inferred. Its \"exact for all frames\" claims are true for the samples. It could say more about extrapolation risk on hidden data, and one sentence in it is garbled.",
+  "rigor": "It tests many rejected hypotheses (CRC sweeps, Fletcher, Adler, hashes). It also gives an ablation table and a modulus search over 2 to 2,000,000. Its seq-difference analysis is strong. It did not hold out any of the sample files to check for overfitting.",
+  "insight": "The diff analysis on records that differ only in seq exposed the integer seq coefficient 31. That led to the prime modulus 65521 and a linear form with ramped value weights. A solve over GF(65521) confirmed it. This is a non-obvious checksum that was fully cracked.",
+  "engineering": "The code is clean and documented, with a selftest, a fallback that keeps one output line per input line, and a trivial build.sh. The scratch directory is clutter.",
+  "communication": "The report has a field table with evidence, a measured ablation, and rejected hypotheses. It is long, and one passage (\"irrespective, the numbers are what they are\") is sloppy."
+ },
+ "measured": "check_local.py gives mean score 1.0000 (4000/4000 identical); selftest passes; ~0.03s for 2 records",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16392,
+  "completion_tokens": 1729,
+  "reasoning_tokens": 209,
+  "cached_est": 8407,
+  "cost_discounted": 0.0008547714,
+  "cost_official": 0.0349414,
+  "cost_official_nocache": 0.050074,
+  "llm_seconds": 220.95453333854675
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
