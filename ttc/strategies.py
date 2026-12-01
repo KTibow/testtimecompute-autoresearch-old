@@ -191,7 +191,9 @@ def subagents(ctx, spec):
         if spec.get("reserve"):
             lsys += (f"\nThe last {spec['reserve']} turns of the budget are reserved for you: once only that many are left, running subagents are stopped, delegation closes, "
                      "and you receive `bash` and `write_file` to integrate, verify and commit the final deliverable yourself.")
-    Agent(ctx, "lead", lsys + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le).loop(task_prompt(ctx))
+    lead = Agent(ctx, "lead", lsys + DELEG[level], max_turns=turns, extra_tools=extra, base_tools=base, model=lm, effort=le); lead.loop(task_prompt(ctx))
+    if spec.get("free"):
+        mark(ctx, "lead", lead)
 
 SWARM_SYS = """You are agent {name}, one of {n} peer agents working CONCURRENTLY in one shared sandboxed repository at /work (no network; bash, Python 3.13 with numpy/scipy/sympy/networkx/pandas, gcc/g++, rust, go, node). There is no manager. The team's goal is the best possible final result on the task, delivered as a finished git repository: the deliverable follows the interface contract EXACTLY (a hidden evaluator runs it), REPORT.md states verified results, everything committed.
 {coord}
@@ -241,10 +243,19 @@ def swarm(ctx, spec):
         sys = SWARM_SYS.format(name=name, n=n, turns=turns, coord=COORD_TALK if talk else COORD_NOTALK)
         if spec.get("open"):
             sys = sys.replace(f"Budget: {turns} turns each. When your lane", "There is no turn budget. When your lane"); assert "no turn budget" in sys
-        Agent(ctx, name, sys, max_turns=turns, extra_tools=extra, pre_turn=unread).loop(task_prompt(ctx))
-    ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
-    [t.start() for t in ths]; [t.join() for t in ths]
+        a = Agent(ctx, name, sys, max_turns=turns, extra_tools=extra, pre_turn=unread); a.loop(task_prompt(ctx))
+        if spec.get("free"):
+            with order:
+                seq.append(name); mark(ctx, f"p{len(seq)}", a)        # the shared tree as it stood when this peer stopped
+    seq, order = [], threading.Lock()
+    if spec.get("free"):
+        _run_all(go, n)
+    else:
+        ths = [threading.Thread(target=go, args=(i,)) for i in range(n)]
+        [t.start() for t in ths]; [t.join() for t in ths]
     (ctx.logdir / "board.json").write_text(json.dumps(board, indent=1))
+    if spec.get("free"):       # budget-free peers: the run ends when the last peer has called `done`; there is no closer
+        return
     # closer: one fresh short session to make sure the shared repo is actually a finished deliverable
     sys = CORE.format(turns=spec.get("closer_turns", 12)) + f"\nA team of {n} agents has just finished working on this repository. You are the closer: do NOT start new research. Verify the deliverable obeys the interface contract and runs, pick the best-measured version if several exist, make REPORT.md accurate and complete, commit, call done."
     if time.time() < ctx.deadline:
@@ -542,10 +553,12 @@ def notalk(ctx, spec):
     for i in range(n):
         d = ctx.workdir.parent / f"member{i + 1}"
         shutil.copytree(ctx.workdir, d, ignore=shutil.ignore_patterns(".git")); jail.git_init(d); dirs.append(d)
+    agents, ended = [None] * n, [None] * n
     def go(i):
         time.sleep(0 if spec.get("sequential") else i * 6)
         sub = _As(ctx, ctx.model, ctx.effort); sub.workdir = dirs[i]
-        Agent(sub, f"M{i + 1}", _core(spec, turns), max_turns=turns).loop(task_prompt(ctx))
+        agents[i] = Agent(sub, f"M{i + 1}", _core(spec, turns), max_turns=turns); agents[i].loop(task_prompt(ctx))
+        ended[i] = time.time()
     if spec.get("sequential"):      # the same independent members one after another (a restarted agent whose sessions do NOT inherit files)
         for i in range(n):
             if time.time() < ctx.deadline:
@@ -560,8 +573,13 @@ def notalk(ctx, spec):
         except Exception:
             scores.append(0.0)
     best = max(range(n), key=lambda j: scores[j])
-    (ctx.logdir / "members.json").write_text(json.dumps(dict(hidden=scores, best=best + 1)))
+    per = [dict(agent=a.name, turns=a.turns, stop=a.stop_reason, ended=ended[i], **spend(ctx, a.name)) if a else None for i, a in enumerate(agents)]
+    (ctx.logdir / "members.json").write_text(json.dumps(dict(hidden=scores, best=best + 1, members=per)))
     ctx.event(kind="members", hidden=scores, best=best + 1)
+    if spec.get("free"):
+        for i, a in enumerate(agents):
+            if a:
+                mark(ctx, f"m{i + 1}", a, score=scores[i], own=True)
     for p in dirs[best].iterdir():
         if p.name == ".git":
             continue
@@ -571,4 +589,68 @@ def notalk(ctx, spec):
         shutil.copytree(p, dst, ignore=shutil.ignore_patterns("__pycache__", "target")) if p.is_dir() else shutil.copy(p, dst)
     jail.run(ctx.workdir, f"git add -A && git commit -qm 'harness: best member (M{best + 1}) by the hidden grader' 2>&1 | tail -1", author="harness")
 
-STRATEGIES = dict(notalk=notalk, islands=islands, swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)
+# ---------------------------------------------------------------- budget-free arms (wave 4)
+# No budget in any prompt, no countdown, no reminder, no per-agent or per-session cut: every agent runs until it calls `done`.
+# max_turns and the wall clock are safety stops far above observed behaviour; an agent that ends on one is reported as such.
+def spend(ctx, role=None):
+    """Cumulative spend of the run so far (or of one agent): turns, list-price cost with and without cache, weighted tokens, model seconds."""
+    with ctx.meter.lock:
+        cs = [c for c in ctx.meter.calls if role is None or c["role"] == role]
+    return dict(calls=len(cs), cost=sum(c["cost_official"] for c in cs), cost_nocache=sum(c["cost_official_nocache"] for c in cs),
+                wtok=sum(c["completion_tokens"] + 0.23 * (c["prompt_tokens"] - c["cached_est"]) + 0.02 * c["prompt_tokens"] for c in cs),
+                prompt_tokens=sum(c["prompt_tokens"] for c in cs), completion_tokens=sum(c["completion_tokens"] for c in cs),
+                model_s=sum(c.get("model_seconds", 0.0) for c in cs), gate_s=sum(c.get("gate_seconds", 0.0) for c in cs))
+
+def mark(ctx, label, agent, score=None, own=False):
+    """An agent has stopped: snapshot the tree, score it with the hidden grader (for the record only, never shown to any agent)
+    and log the spend up to this moment. own=True: the spend is that agent's alone (independent members)."""
+    rec = dict(label=label, agent=agent.name, stop=agent.stop_reason, agent_turns=agent.turns, ts=time.time(), wall_s=time.time() - ctx.t0)
+    try:
+        if score is None:
+            ctx.snapshot(f"done_{label}", agent.name, agent.turns)
+            from .runner import evaluate
+            ev = evaluate(ctx.logdir.parent.parent.name, ctx.workdir)
+            score = ev.get("score", 0.0); rec["msgs"] = str(ev.get("msgs", ev.get("error", "")))[:300]
+        rec["score"] = score
+    except Exception as e:
+        rec["score"] = None; rec["error"] = str(e)[:300]
+    rec["run"] = spend(ctx); rec["own"] = spend(ctx, agent.name)
+    with ctx.lock:
+        with open(ctx.logdir / "dones.jsonl", "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    ctx.event(kind="mark", label=label, agent=agent.name, stop=agent.stop_reason, score=rec["score"])
+    return rec
+
+STOPPED = ("done", "no_tool_calls")       # the agent ended by itself (a final message without a tool call, twice, counts as stopping)
+RESTART_LINE = "Earlier work on this task is already in this repository: look at what is there, then improve the result."
+
+def free_single(ctx, spec):
+    """One agent with the plain no-budget prompt until it calls `done` (mark k0). continues=K: every `done` is answered with
+    the single word "Continue.", up to K times (marks k1..kK); the same conversation goes on."""
+    cap = spec.get("turns", 2000); ctx.snap_every = spec.get("snap", 0)
+    a = Agent(ctx, "main", _core(dict(open=True), cap), max_turns=cap)
+    a.loop(task_prompt(ctx)); mark(ctx, "k0", a)
+    for j in range(1, spec.get("continues", 0) + 1):
+        if a.stop_reason not in STOPPED or time.time() > ctx.deadline:
+            break
+        ctx.event(kind="continue", agent="main", k=j, turns=a.turns)
+        a.max_turns = a.turns + cap             # the safety stop counts from the last `done`
+        a.loop("Continue."); mark(ctx, f"k{j}", a)
+
+def free_restart(ctx, spec):
+    """After every `done` a fresh session (no memory) starts in the same repository with the plain task prompt plus one line
+    saying that work exists and should be improved; up to k sessions (marks k1..kK). Session 1 is the plain single agent."""
+    cap = spec.get("turns", 2000); ctx.snap_every = spec.get("snap", 0)
+    for i in range(spec.get("k", 8)):
+        if time.time() > ctx.deadline:
+            break
+        prompt = task_prompt(ctx)
+        if i:
+            assert prompt.endswith("Begin."); prompt = prompt[:-len("Begin.")] + RESTART_LINE
+            ctx.event(kind="restart", session=i + 1)
+        a = Agent(ctx, f"s{i + 1}", _core(dict(open=True), cap), max_turns=cap)
+        a.loop(prompt); mark(ctx, f"k{i + 1}", a)
+        if a.stop_reason not in STOPPED:
+            break
+
+STRATEGIES = dict(free_single=free_single, free_restart=free_restart, notalk=notalk, islands=islands, swarm_iso=swarm_iso, swarm2=swarm2, preplan2=preplan2, plantool2=plantool2, single=single, restart=restart, preplan=preplan, plantool=plantool, subagents=subagents, swarm=swarm)

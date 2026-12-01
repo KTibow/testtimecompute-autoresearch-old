@@ -170,40 +170,114 @@ task's own frozen crack threshold. Because of the request budget the block is st
 and `framefmt` is already near the ceiling there, so `evchain` is the informative task at the larger budget; this
 is a choice of order, not of what is run.
 
-**Wave 4: is cracking a per-context lottery? (written about 01:00 UTC on 1 Dec, before any wave-4 run and before any
-`restart8-b1344`, `swarm6-b224`, `swarm3-b448` or `orch-b1344` result existed).** Interim wave 3: `swarm8-b168` and
-`notalk8` each cracked logpress in 5 of 8 runs; 7 of 64 no-talk members cracked; all 10 finished long single
-sessions called `done` at 225 to 597 turns without cracking. Reading to be tested: each independent, budget-aware
-context of at least about 100 turns cracks with a fixed probability p, nearly independent of its length; a team's
-advantage is its number of independent contexts; talking adds polish, not insight; below a depth floor per member
-nothing ships (the regime of Zanichelli and Leech's no-talk result).
+**Wave 4 as first written (SUPERSEDED, not run; kept for the record).** The plan below was written about 01:00 UTC on 1 Dec and is built
+on stated turn budgets. It was withdrawn before launch, except for one worker (shard `g600`: `swarm8-b42`, `notalk8-b42`,
+`notalk3-b112`) that had already started and is left to finish as a diagnostic. Reason: a turn or token budget is a
+construct of this harness. In real use nobody hands an agent a turn count; it works until it thinks it is done.
+"Telling the agent its budget restores shipping" is therefore withdrawn as a finding: it diagnoses our own hidden
+cut-offs, nothing more. Every arm with a stated budget (names containing `-b`, and `notalk8`) is a DIAGNOSTIC from here
+on; no more of them are launched and none is topped up. The fitted p = 0.104 below is likewise only a description of
+budgeted data. The budget-free wave 4 that replaces this plan follows it.
 
-*Model, fixed now.* p is fitted on the independent, stated-budget contexts of at least 100 turns in waves 1 to 3 as
-they stand: `single-b336` 1 of 8, `notalk8` members 7 of 64, `single-b1344` 0 of 5, so p = 8/77 = 0.104
-(sensitivity: 0.074 if the 45 hidden-budget single sessions, 1 crack, are added). Prediction for an arm with k
-independent contexts: cracked rate 1 - (1 - p)^k. Observed rates are reported with exact binomial intervals.
+> **Wave 4: is cracking a per-context lottery? (written about 01:00 UTC on 1 Dec, before any wave-4 run and before any
+> `restart8-b1344`, `swarm6-b224`, `swarm3-b448` or `orch-b1344` result existed).** Interim wave 3: `swarm8-b168` and
+> `notalk8` each cracked logpress in 5 of 8 runs; 7 of 64 no-talk members cracked; all 10 finished long single
+> sessions called `done` at 225 to 597 turns without cracking. Reading to be tested: each independent, budget-aware
+> context of at least about 100 turns cracks with a fixed probability p, nearly independent of its length; a team's
+> advantage is its number of independent contexts; talking adds polish, not insight; below a depth floor per member
+> nothing ships (the regime of Zanichelli and Leech's no-talk result).
+> 
+> *Model, fixed now.* p is fitted on the independent, stated-budget contexts of at least 100 turns in waves 1 to 3 as
+> they stand: `single-b336` 1 of 8, `notalk8` members 7 of 64, `single-b1344` 0 of 5, so p = 8/77 = 0.104
+> (sensitivity: 0.074 if the 45 hidden-budget single sessions, 1 crack, are added). Prediction for an arm with k
+> independent contexts: cracked rate 1 - (1 - p)^k. Observed rates are reported with exact binomial intervals.
+> 
+> | Arm (logpress, stated, 8 runs unless noted) | What it is | k | Predicted cracked |
+> |---|---|---|---|
+> | `notalk8-b42`, `swarm8-b42` | 8 x 42 turns (total 336), best member / peers with board | below the depth floor | about 0, and real-codec rate (score > 1.05) below `single-b336` (7 of 8) |
+> | `notalk3-b112` | 3 x 112, best member; no-talk partner of `swarm3-b112` (1 of 12 cracked) | 3 | 0.28 |
+> | `notalk3-b448` | 3 x 448, best member; partner of `swarm3-b448` | 3 | 0.28 |
+> | `single-b1344` topped up to 16 | one session | 1 | 0.10 |
+> | `single-b1344-continue` | the same, every `done` before the budget is spent answered with "Continue." | 1 | 0.10 (same context, anchored) |
+> | `restart8-b1344` (wave 3, no result yet) | 8 sessions of 168 that inherit the files | between 1 and 8 | between 0.10 and 0.58; if sessions anchor on inherited notes, near 0.10 |
+> | `restart8-b1344-clean` | 8 sessions of 168, each from the task scaffold in a private copy; the harness keeps the best session's tree by the hidden grader (sequential no-talk) | 8 | 0.58, equal to `notalk8` |
+> | `swarm6-b224`, `swarm3-b448`, `orch-b1344` (wave 3, no result yet) | talking teams / lead with about 8 subagent contexts | 6, 3, about 8 | 0.48, 0.28, about 0.58 if talking neither helps nor hurts insight |
+> 
+> *What would falsify the model:* `single-b1344-continue` cracking at team rates (at least 4 of 8); `notalk3-b448`
+> well above its prediction (at least 6 of 8) while `notalk3-b112` is not, which would mean depth matters, not only
+> the number of contexts; talking teams above no-talk teams at equal k with p < 0.05; `restart8-b1344-clean` at or
+> below the single rate (at most 1 of 8); or an 8 x 42 arm cracking in 3 or more of 8 runs (no depth floor at 42).
+> Each prediction counts as met if the observed count lies inside the central 95% binomial range for the predicted
+> rate at that n.
+> 
+> *Second task.* The same blocks are run on `evchain` only if the 1,344-turn block already running there shows at
+> least one crack; otherwise spending on `evchain` stops and that is reported. On `framefmt`, which is near its
+> ceiling at 336 turns, only the 336-total block (`notalk8-b42`, `swarm8-b42`, `notalk3-b112`, 6 runs each) is run.
 
-| Arm (logpress, stated, 8 runs unless noted) | What it is | k | Predicted cracked |
-|---|---|---|---|
-| `notalk8-b42`, `swarm8-b42` | 8 x 42 turns (total 336), best member / peers with board | below the depth floor | about 0, and real-codec rate (score > 1.05) below `single-b336` (7 of 8) |
-| `notalk3-b112` | 3 x 112, best member; no-talk partner of `swarm3-b112` (1 of 12 cracked) | 3 | 0.28 |
-| `notalk3-b448` | 3 x 448, best member; partner of `swarm3-b448` | 3 | 0.28 |
-| `single-b1344` topped up to 16 | one session | 1 | 0.10 |
-| `single-b1344-continue` | the same, every `done` before the budget is spent answered with "Continue." | 1 | 0.10 (same context, anchored) |
-| `restart8-b1344` (wave 3, no result yet) | 8 sessions of 168 that inherit the files | between 1 and 8 | between 0.10 and 0.58; if sessions anchor on inherited notes, near 0.10 |
-| `restart8-b1344-clean` | 8 sessions of 168, each from the task scaffold in a private copy; the harness keeps the best session's tree by the hidden grader (sequential no-talk) | 8 | 0.58, equal to `notalk8` |
-| `swarm6-b224`, `swarm3-b448`, `orch-b1344` (wave 3, no result yet) | talking teams / lead with about 8 subagent contexts | 6, 3, about 8 | 0.48, 0.28, about 0.58 if talking neither helps nor hurts insight |
+**Wave 4, budget-free (written 01:25 UTC on 1 Dec, before any of its runs; replaces the plan quoted above).** The
+object of study is the agent's own decision to stop. No prompt contains a budget, a countdown or a reminder, and no
+agent or session is cut: every agent runs until it calls `done`. The only limits are safety stops far above observed
+behaviour: 2,000 turns per agent (in the continue arm, per stretch between two `done`s) and 30 hours per run. Single
+agents stopped by themselves at 362 to 597 turns in 1.2 to 3.1 hours. An agent that ends on a safety stop is counted;
+an arm in which a safety stop ends an agent in more than 1 run of 8 is reported as INVALID (the method did not
+terminate), not as a result. Turns, tokens, cost and model time are outcomes, never controls, and no arm is matched
+to another on any of them.
 
-*What would falsify the model:* `single-b1344-continue` cracking at team rates (at least 4 of 8); `notalk3-b448`
-well above its prediction (at least 6 of 8) while `notalk3-b112` is not, which would mean depth matters, not only
-the number of contexts; talking teams above no-talk teams at equal k with p < 0.05; `restart8-b1344-clean` at or
-below the single rate (at most 1 of 8); or an 8 x 42 arm cracking in 3 or more of 8 runs (no depth floor at 42).
-Each prediction counts as met if the observed count lies inside the central 95% binomial range for the predicted
-rate at that n.
+| Arm (name in data) | What it is | Points |
+|---|---|---|
+| `free-single` | one agent, the plain no-budget prompt of `open`, until `done`. The finished `single-1344` runs are the same treatment (same prompts; their 1,344-turn ceiling was never reached) and are pooled with it | 1 |
+| `free-continue` | the same conversation; every `done` is answered with the single word "Continue.", up to 8 times | k = 0, 1, 3, 8 answers |
+| `free-restart` | after every `done` a fresh session with no memory starts in the same repository: the plain task prompt plus one line ("Earlier work on this task is already in this repository: look at what is there, then improve the result."); up to 8 sessions. Session 1 is the plain single agent | k = 1, 3, 8 sessions |
+| `free-indep8` | 8 agents, each in a private copy of the scaffold with the plain single-agent prompt (the others are not mentioned), each until `done`; all eight hidden scores and each member's own spend are logged; team = best member by the hidden grader | N = 1, 3, 8 |
+| `free-peers3`, `free-peers8` | N peers in one repository with the message board and wiki of `swarm*-open`, each until `done` | N = 3, 8 |
+| `free-orch` | the lead of `orch-open` (it can only inspect and delegate) with subagents; no shared pool, no cap on subagents, every subagent until `done`; ends when the lead calls `done` | 1 |
 
-*Second task.* The same blocks are run on `evchain` only if the 1,344-turn block already running there shows at
-least one crack; otherwise spending on `evchain` stops and that is reported. On `framefmt`, which is near its
-ceiling at 336 turns, only the 336-total block (`notalk8-b42`, `swarm8-b42`, `notalk3-b112`, 6 runs each) is run.
+*What "done" means, fixed now.* An agent has stopped when it calls `done`, or when it twice in a row answers without
+any tool call. At every such stop the harness snapshots the tree, scores it with the hidden grader (never shown to
+any agent) and logs the cumulative spend (`logs/dones.jsonl`).
+- Continue and restart: the run ends after the 8th answer / 8th session, or at a safety stop. A session that finds
+  nothing to do and calls `done` at once still counts as a session.
+- Independent agents: the run ends when all eight have stopped. There is no selector and no closer; the best member's
+  tree is installed by the harness using the hidden grader, so the team score is an upper bound on what any selection
+  rule could reach. The expected best-of-N curve for N = 1..8 is computed from the pooled member scores (exact
+  expectation over subsets of each run's eight members), with cost = the sum of those members' own costs.
+- Peers: a peer's `done` is final; it is not woken by later board posts. The run ends when the last peer has stopped,
+  and the shared repository as it then stands is the result. There is no closer (the earlier swarm arms had one with a
+  stated 8-turn budget). The tree is also scored at each peer's `done`, so a deliverable broken by a late peer is
+  visible. A peer that never stops runs into its safety stop, and the run counts as safety-stopped.
+- Lead with subagents: `delegate` blocks until the subagent has stopped, so a lead cannot stop while subagents run; a
+  `done` issued in the same turn as delegations takes effect when they return. The run ends at the lead's `done`. No
+  closer; the lead has no write access, as in `orch-open`.
+- An `llm_error` stop excludes the run, which is rerun under a new seed.
+
+*Outcomes (frozen earlier).* logpress: cracked = hidden score > 4, real codec = score > 1.05, shipped = score > 0;
+framefmt cracked > 0.7; evchain cracked > 0.5; heilbronn raw score. Rates with exact binomial 95% intervals, means
+with t intervals.
+
+*Primary presentation.* Measured cost on x (list price with the ideal cache; also list price without cache, and
+weighted tokens) against the outcome on y; one curve per method with points at k or N = 1, 3, 8 (plus k = 0 for
+continue), each a mean or a rate with its interval. No matching rule of any kind. Wall-clock and model time are
+reported per arm; runs share machines and a request-rate limit, so wall-clock is descriptive only.
+
+*Questions (directions, not thresholds; none is derived from the budgeted data).*
+1. Does anything move a single agent past the point where it chose to stop: "Continue." (same memory) or a fresh
+   restart (no memory)? Read from the paired change in score between k = 0 or 1 and k = 3, 8 within runs, and from
+   the cracked rate at each k.
+2. Do independent attempts crack at a per-agent rate that predicts best-of-N? The per-agent rate is estimated from
+   all plain single agents (`free-single`, `single-1344`, the first stop of `free-continue` and `free-restart`, and
+   the 64 members); the observed cracked rate of teams of 8 is compared with 1 - (1 - p)^8, and members of one run
+   are checked for being no more alike than members of different runs. The per-context lottery is a hypothesis under
+   test here, not a result.
+3. Do peers add anything over independent agents at equal N (`free-peers8` against `free-indep8`; `free-peers3`
+   against best-of-3 from the member distribution): cracked rate, score, and cost?
+4. Where does each method land on cost, and how often does it fail to terminate?
+
+*Runs and order.* logpress first: 8 runs per arm, and `free-single` topped up so that it and `single-1344` together
+make 12. `free-orch` is staged, 3 runs first: in `orch-open` no lead ever called `done` within 5.5 hours, so the arm
+may prove invalid, and the other 5 runs are launched once a lead has been seen to stop (a choice of order, not of
+what is run). Then evchain, framefmt and heilbronn with 6 runs per arm as capacity allows. Arms are interleaved
+across worker machines. Known confound, stated now: a machine has 4 cores and each command is pinned to one, so the
+eight agents of a team share cores with each other while a single agent shares them with at most three other runs.
 
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
@@ -239,6 +313,7 @@ runs (hypothesis: no difference, since few sessions call `done` before the ceili
 | `ttc/ideas.py`, `ttc/ideas2.py` | Elo idea tournament, version 1 (whole plans) and version 2 (atomic bets on decision axes) |
 | `ttc/judge.py` | Blind rubric judge with code execution |
 | `ttc/runner.py` | Runs (task × model × effort × method × seed) cells; `ADAPTS` lists every method and its budget |
+| `scripts/free_wave.py` | Budget-free wave 4: cost against outcome per method from `logs/dones.jsonl`, safety stops, best-of-N |
 | `scripts/worker.sh`, `WORKER.md` | Run one shard of cells on a machine, judge, pack and push results |
 | `scripts/sample_runs.py` | Re-score a run along its length (every session, or every 10 turns) with cumulative cost |
 | `scripts/arena_elo.py` | Tournament between all submitted game bots (and their snapshots) |

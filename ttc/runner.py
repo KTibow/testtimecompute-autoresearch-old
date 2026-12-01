@@ -78,6 +78,20 @@ ADAPTS = {
     "notalk3-b448":   ("notalk",    dict(n=3, turns=448, wall=26 * 3600, countdown=True, budget_every=56)),
     "single-b1344-continue": ("single", dict(turns=1344, snap=10, push="continue", wall=26 * 3600, countdown=True, budget_every=56)),
     "restart8-b1344-clean":  ("notalk", dict(n=8, turns=168, sequential=True, wall=26 * 3600, countdown=True, budget_every=56)),
+    # wave 4 as redirected: budget-free. No budget, countdown or reminder anywhere; every agent runs until it calls `done`.
+    # turns = safety stop per agent (per stretch between two `done`s in the continue arm), wall = safety stop of the run.
+    "free-single":   ("free_single",  dict(turns=2000, snap=10, open=True, wall=30 * 3600)),
+    "free-continue": ("free_single",  dict(turns=2000, snap=10, open=True, continues=8, wall=30 * 3600)),
+    "free-restart":  ("free_restart", dict(turns=2000, snap=10, open=True, k=8, wall=30 * 3600)),
+    "free-indep8":   ("notalk",       dict(n=8, turns=2000, open=True, free=True, wall=30 * 3600)),
+    "free-peers3":   ("swarm",        dict(n=3, turns=2000, open=True, free=True, tsnap=600, wall=30 * 3600)),
+    "free-peers8":   ("swarm",        dict(n=8, turns=2000, open=True, free=True, tsnap=600, wall=30 * 3600)),
+    "free-orch":     ("subagents",    dict(level="orchestrator", turns=2000, sub_turns=2000, max_subs=1000, open=True, free=True, tsnap=600, wall=30 * 3600)),
+    "smoke-free-continue": ("free_single",  dict(turns=2000, snap=10, open=True, continues=2, wall=40 * 60)),
+    "smoke-free-restart":  ("free_restart", dict(turns=2000, snap=10, open=True, k=3, wall=40 * 60)),
+    "smoke-free-indep3":   ("notalk",       dict(n=3, turns=2000, open=True, free=True, wall=40 * 60)),
+    "smoke-free-peers3":   ("swarm",        dict(n=3, turns=2000, open=True, free=True, tsnap=60, wall=40 * 60)),
+    "smoke-free-orch":     ("subagents",    dict(level="orchestrator", turns=2000, sub_turns=2000, max_subs=1000, open=True, free=True, tsnap=60, wall=40 * 60)),
     "smoke-seq":      ("notalk",    dict(n=2, turns=5, sequential=True, wall=40 * 60, countdown=True, budget_every=2)),
     "smoke-bcont":    ("single",    dict(turns=14, snap=10, push="continue", wall=40 * 60, countdown=True, budget_every=4)),
     "smoke-notalk":   ("notalk",    dict(n=3, turns=6, wall=40 * 60, countdown=True, budget_every=2)),
@@ -124,6 +138,10 @@ def run_cell(tid, model, effort, adapt, seed=0, force=False):
     strat, spec = ADAPTS[adapt]
     wall = float(os.environ.get("TTC_WALL") or spec.get("wall", WALL_CAP))   # TTC_WALL (seconds) truncates long sampled runs on slow models
     ctx = Ctx(repo, meter, model, effort, logs, time.time() + wall, text)
+    if adapt.startswith("smoke-free"):        # harness test: a trivial task, so that agents call `done` within a few turns (the score is then 0)
+        ctx.task_text = ("This is a test of the harness, not a real task. Create the file hello.txt containing one line, commit it, and call `done` at once. "
+                         "If you are later asked to go on, or if hello.txt already exists, append one line to it, commit, and call `done` at once. "
+                         "If you are a lead who can only delegate: delegate exactly this to two subagents, one after the other, then call `done`.")
     ctx.no_countdown = bool(spec.get("open") or spec.get("open_ended"))
     ctx.force_countdown = bool(spec.get("countdown"))
     ctx.budget_every = int(spec.get("budget_every", 0))    # runs without a stated budget get no "N turns left" warnings from any agent

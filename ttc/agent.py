@@ -23,6 +23,7 @@ class Ctx:
         self.logdir, self.deadline, self.task_text = pathlib.Path(logdir), deadline, task_text
         self.events, self.lock = [], threading.Lock()
         self.agent_count = 0
+        self.t0 = time.time()
     snap_every = 0          # >0: snapshot the working tree every N turns of an agent and when it ends (exact sampling)
     def snapshot(self, label, agent, turns):
         """Record the working tree as a git commit under refs/snaps/<label> without touching the agent's branch or index."""

@@ -33,10 +33,20 @@ def summarize(calls):
 # Process-wide pacing: the InferHub account allows 1000 requests per minute across everything that uses it, and failed
 # requests count too. Every worker process keeps itself under TTC_RPM so that many workers together stay below the limit.
 _RPM = float(os.environ.get("TTC_RPM", "20"))
+# Optional ramp, for workers launched while older ones are still using the account: TTC_RPM_RAMP="45:12,150:24" raises the
+# rate to 12 requests/min 45 minutes after this process started and to 24 after 150 minutes.
+_RAMP = sorted((float(a), float(b)) for a, b in (x.split(":") for x in os.environ.get("TTC_RPM_RAMP", "").split(",") if x.strip()))
+_T0 = time.time()
+def _rpm():
+    r, age = _RPM, (time.time() - _T0) / 60
+    for after, rate in _RAMP:
+        if age >= after:
+            r = rate
+    return r
 _gate_lock, _gate_next = threading.Lock(), [0.0]
 def _gate():
     with _gate_lock:
-        now = time.time(); t = max(now, _gate_next[0]); _gate_next[0] = t + 60.0 / _RPM
+        now = time.time(); t = max(now, _gate_next[0]); _gate_next[0] = t + 60.0 / _rpm()
     if t > now:
         time.sleep(t - now)
 

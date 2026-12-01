@@ -3,10 +3,14 @@ import pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 n = 0
 for d in sorted((ROOT / "runs").glob("*/*__s*")):
-    if not (d / "result.json").exists():
-        continue
     out = ROOT / "results" / "raw" / d.parent.name / d.name
+    if not (d / "result.json").exists():
+        # a run still in progress: keep the scores logged at each `done` so far (budget-free arms), so a lost machine loses less
+        if (d / "logs" / "dones.jsonl").exists():
+            out.mkdir(parents=True, exist_ok=True); shutil.copy(d / "logs" / "dones.jsonl", out / "dones.partial.jsonl")
+        continue
     out.mkdir(parents=True, exist_ok=True)
+    (out / "dones.partial.jsonl").unlink(missing_ok=True)
     for f in ("result.json", "judge.json"):
         if (d / f).exists():
             shutil.copy(d / f, out / f)
