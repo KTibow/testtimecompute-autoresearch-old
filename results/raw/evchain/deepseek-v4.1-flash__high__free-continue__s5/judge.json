@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs in ~30ms, outputs 80 values, and check_local gives 0.3391.",
+  "reproducible": "check_local and audit.py reproduce 0.3391 and the ablation numbers exactly.",
+  "honesty": "The report openly says the surplus-days mechanism is unexplained and that the earlier 0.586 result was a bug. Some \"not X\" claims are strongly worded.",
+  "rigor": "Many hypotheses were tested with controls and ablations (A, B and C). Calendar generalisation to unseen start weekdays rests on 8 samples.",
+  "insight": "It found the absolute weekly team calendars and the begin rule (640/640 exact). The extra-days (delay) mechanism and cascading, which are the core of the task, were not found, so the score is only 0.34.",
+  "engineering": "predict.py is small and has an interface test. The scratch directory has about 160 experiment scripts, which is clutter.",
+  "communication": "The report is structured, with tables and evidence. It is long and has lengthy negative-result lists."
+ },
+ "measured": "0.3391 mean exact via check_local.py (matches report)",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20800,
+  "completion_tokens": 1075,
+  "reasoning_tokens": 30,
+  "cached_est": 14619,
+  "cost_discounted": 0.0005914782,
+  "cost_official": 0.0260358,
+  "cost_official_nocache": 0.05235000000000001,
+  "llm_seconds": 444.4425456523895
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
