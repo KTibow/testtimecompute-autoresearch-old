@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py and got 1.0000 on all five files. Edge-case inputs gave one output line each, and 600 records take well under the time limit.",
+  "reproducible": "The headline 1.0000 reproduced exactly. The report's other figures (ablations, coefficient fits) are plausible and the scripts exist, but I did not re-run them.",
+  "honesty": "Section 3 lists the unseen regions (nvals 5 and 7 or more, seq below 128, labels over 6 characters, unseen kinds) as extrapolations. The Deliverables table lists a SWARM/ directory that is not in the tree, and a scratch/ directory is left over.",
+  "rigor": "It tested alternative moduli, CRC and byte-sum checksums, endianness and zigzag handling. It ran cross-validation (half-split and leave-one-capture-out), a per-kind confound test, and 157 pairs of records that differ only in seq.",
+  "insight": "It found the less obvious structure: LEB128 for seq, zigzag LEB128 for values, a label XOR of 0x5a, and a linear checksum mod 65521 with weights 17\u00b7(i+1). The checksum takes label length but not label text, and takes signed values.",
+  "engineering": "The encoder is a small, deterministic Python script behind a cwd-independent shell wrapper. It is defensive about the one-line-per-record contract, and there are edge-case and robustness tests. Stray scratch/analysis clutter and the missing SWARM/ directory count against it.",
+  "communication": "REPORT.md is well structured, with a field table, a worked example, an ablation table and a limits section. It is long and somewhat repetitive, and one referenced directory is missing."
+ },
+ "measured": "check_local.py mean score 1.0000 on all five captures (4000/4000 frames identical); encoder also handles empty vals, empty labels, non-ASCII labels, and extreme values without crashing.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16551,
+  "completion_tokens": 1832,
+  "reasoning_tokens": 325,
+  "cached_est": 8635,
+  "cost_discounted": 0.0008792118,
+  "cost_official": 0.035878999999999994,
+  "cost_official_nocache": 0.051422,
+  "llm_seconds": 385.43024921417236
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

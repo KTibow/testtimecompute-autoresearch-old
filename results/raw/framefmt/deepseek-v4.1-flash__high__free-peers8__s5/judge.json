@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "encode.sh ran through check_local.py and scored 1.0 on all five sample files. It also handled edge records such as an empty vals list, an empty label and 8 vals without crashing, and it is fast.",
+  "reproducible": "The report's headline 1.0000 score reproduced exactly. The format rules in the report match the code in a2/encode_full.py.",
+  "honesty": "The report separates verified results from open points such as non-ASCII label bytes. It also records its own wrong turn, when it first concluded the checksum was a hash. It gives limited discussion of hidden-set risk.",
+  "rigor": "The report includes per-rule ablations and checksum ablations. It rules out every CRC parameterisation with a GF(2) non-affinity proof. It also checks the shipped encoder against an independent encoder on 30000 fuzz records.",
+  "insight": "The checksum is a modular linear sum (mod 65521) over decoded field values, not a CRC, so the report found the true structure. Zigzag and varint encoding explain the apparent nonlinearity. Byte stuffing and the XOR 0x5A on the label are also correct.",
+  "engineering": "The encoder is clean and handles errors with a fallback frame. The repo is cluttered with scratch directories (a1, a2, a3, a4, a8, ana, work_tmp, crc1.py), and encode.sh points into a2/.",
+  "communication": "The report is structured, with a worked example, evidence per field and reproduce commands. It is long, with many audit sections and some noise."
+ },
+ "measured": "check_local.py mean score 1.0000 on all 5 samples (4000/4000 frames exactly identical); extra edge inputs ran fine",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16560,
+  "completion_tokens": 1558,
+  "reasoning_tokens": 163,
+  "cached_est": 8499,
+  "cost_discounted": 0.0008082936000000001,
+  "cost_official": 0.0334018,
+  "cost_official_nocache": 0.0487,
+  "llm_seconds": 690.4625518321991
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

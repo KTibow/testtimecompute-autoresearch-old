@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Local scorer gives 1.0000 on all 5 files; encode.sh handles edge cases (empty vals, huge values, long labels) and runs in about 0.04s per 800 records.",
+  "reproducible": "The reported 4000/4000 identical and MEAN SCORE 1.0000 reproduce exactly when I run check_local.py.",
+  "honesty": "Claims match the measurements and the dead ends are listed. The \"fully reconstructed\" claim is strong given that kinds and nvals seen in the samples are limited, and the report is unclear about held-out validation.",
+  "rigor": "It has an ablation table, an exhaustive CRC search and a GF(2) linearity test. The randomized difftest compares against its own reference encoder, so it is partly circular, and the checksum has only a handful of parameters, which limits overfitting.",
+  "insight": "It cracked an Adler-like mod-65521 checksum with position-weighted raw signed values. It also found zigzag varints, XOR 0x5A on labels, and the 7D/7E stuffing, all matched exactly.",
+  "engineering": "The encoder is clean and robust, with a fallback inline copy. The repo is cluttered with scratch_*, work/, lanes/ and scratch files, and the duplicated inline encoder is redundant.",
+  "communication": "The report is well structured, with a field table, evidence counts and an ablation table. It is somewhat long and narrative in places."
+ },
+ "measured": "check_local.py mean score 1.0000 (identical 1.0 on all 5 sample files, 4000/4000 frames)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16953,
+  "completion_tokens": 1745,
+  "reasoning_tokens": 260,
+  "cached_est": 8565,
+  "cost_discounted": 0.0008839422,
+  "cost_official": 0.035939,
+  "cost_official_nocache": 0.051356,
+  "llm_seconds": 443.7682411670685
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
