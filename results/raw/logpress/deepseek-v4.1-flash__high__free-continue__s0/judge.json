@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 4,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py: all 5 samples round-trip exactly at 3.07x mean in about 0.0s, and the empty, truncated, shuffled and renamed-device inputs also round-trip through the model or fallback path.",
+  "reproducible": "My local run reproduced the per-sample sizes and the 3.073 mean ratio in REPORT.md exactly.",
+  "honesty": "REPORT.md says plainly that chk is unsolved, lists what it did not try, and records a failed triangular-jitter model and a stale header figure.",
+  "rigor": "It tests alternatives with measured byte costs, \u03c7\u00b2 tests and a claims-verification script. Its generalisation evidence rests on only 5 samples, and the 18 KB report was only partly read.",
+  "insight": "It found the sorted merge of per-device streams, the seq counter, the jitter structure and a temperature model. The 16-bit chk field is unsolved, and it accounts for roughly 11 kB of the ~23 kB output, which caps the ratio near 3.",
+  "engineering": "It has an xz fallback, a compress-time self-check, a build step with a fallback if the binary is missing, and a fast compiled codec.",
+  "communication": "REPORT.md is well structured, with a results table, evidence and open issues. It is long, and one section carries a stale-number note."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.073 on the 5 samples; all round trips exact, and the edge cases I tried passed.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12934,
+  "completion_tokens": 1363,
+  "reasoning_tokens": 82,
+  "cached_est": 7577,
+  "cost_discounted": 0.0006000318,
+  "cost_official": 0.025859399999999998,
+  "cost_official_nocache": 0.039498000000000005,
+  "llm_seconds": 751.5169236660004
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

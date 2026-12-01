@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py: all 5 samples round-trip exactly, and my own stress inputs (empty file, random bytes, mutated lines, renamed devices, halved and reversed files) all round-trip via the fallback, well inside the time limits.",
+  "reproducible": "My run gave a mean of 3.054 and per-file sizes within 3 bytes of the REPORT table.",
+  "honesty": "The report says plainly that the 16-bit chk field (about 12 KB of the output) could not be reverse-engineered, and it discloses a bug it hit and fixed; I found no overstated claims.",
+  "rigor": "It checked a uniform jitter model against the empirical entropy, tested against synthetic generators with 36 files, and ran ablations. Held-out validation is still limited to synthetic data.",
+  "insight": "It found real structure: file order is a pure function of timestamps, jitter is uniform per device, seq wraps mod 10000, and the Tc/Tf fields are deterministic functions of the AR(1) temperature. The chk field stays unsolved, which caps the ratio near 3.",
+  "engineering": "A wall-clock guard falls back to a safe path, and the code handles edge cases and deviating input. The tree is cluttered with scratch/, lab/ and many tl*.py variants.",
+  "communication": "The report is structured, with evidence and a results table up front, but at roughly 22 KB it is long and dense."
+ },
+ "measured": "Mean ratio 3.054 vs xz -9e on the 5 samples; round trips exact, 0.6\u20130.8 s compress and 0.2 s decompress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12661,
+  "completion_tokens": 1480,
+  "reasoning_tokens": 132,
+  "cached_est": 7814,
+  "cost_discounted": 0.0006084234,
+  "cost_official": 0.026056799999999998,
+  "cost_official_nocache": 0.040122000000000005,
+  "llm_seconds": 311.6224789619446
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

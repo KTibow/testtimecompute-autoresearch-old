@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "check_local round-trips all five samples at about 2 s per file, and empty and garbage input also round-trip through the xz fallback.",
+  "reproducible": "I measured a mean ratio of 3.013 and a worst of 2.975, which match the report. The report's total of 119,092 B differs trivially from my 119,112 B.",
+  "honesty": "The report is candid about chk being unexplained, the dead ends, and F being independent of C. However, it references SWARM/STATUS.md, which is missing from the tree, and it never addresses overfitting to the samples.",
+  "rigor": "Three independent codec lanes were built and compared, with entropy-floor audits and negative results measured end to end. Held-out or other-fleet validation is limited, though the codecs adapt per file.",
+  "insight": "The work found the per-device merged-stream structure, exact seq and fw derivation, schedule-based device prediction, mean-reverting temperature, and the load formula with 7-value uniform dither. It also showed that F is not a function of the printed C, and it brought the cost within about 0.2 bits per line of the empirical entropy of every residual. chk is the one 16-bit random field it could not model.",
+  "engineering": "It has a self-verifying multi-codec container with an xz fallback. The repo is cluttered with three redundant codec lanes, many scratch scripts, and __pycache__, which is dead weight.",
+  "communication": "REPORT.md is structured, with evidence tables, per-field costs, and an unexplained section. It is long, and some file-table entries are duplicated or point to missing files."
+ },
+ "measured": "Mean ratio vs xz -9e of 3.013 across the 5 samples (worst 2.975), with every sample round-tripping exactly.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13782,
+  "completion_tokens": 1272,
+  "reasoning_tokens": 80,
+  "cached_est": 7173,
+  "cost_discounted": 0.0006309738,
+  "cost_official": 0.027372599999999997,
+  "cost_official_nocache": 0.040284,
+  "llm_seconds": 1168.489859342575
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

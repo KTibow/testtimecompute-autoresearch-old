@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 2,
+ "score": 6.300727501584352,
+ "eval": {
+  "score": 6.300727501584352,
+  "per_instance": [
+   6.055003313452618,
+   6.455192290371971,
+   6.258546829063419,
+   6.434167573449401
+  ],
+  "msgs": [
+   "ok 12072 vs xz 73096",
+   "ok 11103 vs xz 71672",
+   "ok 11905 vs xz 74508",
+   "ok 11028 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1107,
+  "prompt_tokens": 122671039,
+  "completion_tokens": 1344363,
+  "reasoning_tokens": 886878,
+  "cached_est": 120623971,
+  "cost_discounted": 0.1845964104199999,
+  "cost_official": 2.923037565,
+  "cost_official_nocache": 19.20727365000001,
+  "llm_seconds": 43809.45870089531
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 408,
+   "prompt_tokens": 44253798,
+   "completion_tokens": 548302,
+   "reasoning_tokens": 400130,
+   "cached_est": 43497281,
+   "cost_discounted": 0.06372435664000003,
+   "cost_official": 1.094917965,
+   "cost_official_nocache": 6.9670508999999985,
+   "llm_seconds": 14463.349569320679
+  },
+  "A2": {
+   "calls": 385,
+   "prompt_tokens": 46535030,
+   "completion_tokens": 457792,
+   "reasoning_tokens": 281222,
+   "cached_est": 45873237,
+   "cost_discounted": 0.06148610364,
+   "cost_official": 1.0620427050000008,
+   "cost_official_nocache": 7.254929700000002,
+   "llm_seconds": 14387.1708548069
+  },
+  "A3": {
+   "calls": 314,
+   "prompt_tokens": 31882211,
+   "completion_tokens": 338269,
+   "reasoning_tokens": 205526,
+   "cached_est": 31253453,
+   "cost_discounted": 0.05938595013999999,
+   "cost_official": 0.7660768949999998,
+   "cost_official_nocache": 4.98529305,
+   "llm_seconds": 14958.93827676773
+  }
+ },
+ "wall_s": 15638.590192317963,
+ "agents": 3,
+ "agent_turns": 1107,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "2",
+ "agent_commits": "43",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1107
+ },
+ "finished": 1796110041.5210369
+}

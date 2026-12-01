@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 4,
+ "score": 3.0746591769005196,
+ "eval": {
+  "score": 3.0746591769005196,
+  "per_instance": [
+   3.0124046981248713,
+   3.107257435185988,
+   3.078970205380388,
+   3.1000043689108305
+  ],
+  "msgs": [
+   "ok 24265 vs xz 73096",
+   "ok 23066 vs xz 71672",
+   "ok 24199 vs xz 74508",
+   "ok 22889 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1168,
+  "prompt_tokens": 137965108,
+  "completion_tokens": 1013196,
+  "reasoning_tokens": 526817,
+  "cached_est": 135824175,
+  "cost_discounted": 0.17378972816,
+  "cost_official": 2.966420175000005,
+  "cost_official_nocache": 21.302683799999997,
+  "llm_seconds": 45586.0440223217
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 308,
+   "prompt_tokens": 30255167,
+   "completion_tokens": 314827,
+   "reasoning_tokens": 192234,
+   "cached_est": 29861937,
+   "cost_discounted": 0.04294034929999999,
+   "cost_official": 0.6958097550000001,
+   "cost_official_nocache": 4.727171249999998,
+   "llm_seconds": 14284.714130163193
+  },
+  "A2": {
+   "calls": 450,
+   "prompt_tokens": 59635083,
+   "completion_tokens": 334933,
+   "reasoning_tokens": 140096,
+   "cached_est": 58792810,
+   "cost_discounted": 0.07064235113999999,
+   "cost_official": 1.2091928999999983,
+   "cost_official_nocache": 9.146222250000005,
+   "llm_seconds": 16274.833425283432
+  },
+  "A3": {
+   "calls": 410,
+   "prompt_tokens": 48074858,
+   "completion_tokens": 363436,
+   "reasoning_tokens": 194487,
+   "cached_est": 47169428,
+   "cost_discounted": 0.06020702771999999,
+   "cost_official": 1.06141752,
+   "cost_official_nocache": 7.429290300000005,
+   "llm_seconds": 15026.496466875076
+  }
+ },
+ "wall_s": 17534.989299297333,
+ "agents": 3,
+ "agent_turns": 1168,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "3",
+ "agent_commits": "44",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1168
+ },
+ "finished": 1796108896.0074463
+}

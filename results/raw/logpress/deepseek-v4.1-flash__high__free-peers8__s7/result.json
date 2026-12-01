@@ -1,0 +1,126 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers8",
+ "seed": 7,
+ "score": 0.0,
+ "eval": {
+  "score": 0.0,
+  "error": "Traceback (most recent call last):\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 168, in run_cell\n    ev = evaluate(tid, repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/runner.py\", line 121, in evaluate\n    return mod.evaluate(pathlib.Path(repo))\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/testtimecompute-autoresearch/tasks/logpress/hidden/evaluate.py\", line 11, in evaluate\n    sub = Submission(repo)\n  File \"/home/user/testtimecompute-autoresearch/ttc/evalkit.py\", line 9, in __init__\n    shutil.copytree(repo, self.repo, ignore=shutil.ignore_patterns(\".git\"))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/shutil.py\", line 593, in copytree\n    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,\n                     ignore=ignore, copy_function=copy_function,\n                     ignore_dangling_symlinks=ignore_dangling_symlinks,\n                     dirs_exist_ok=dirs_exist_ok)\n  File \"/usr/local/lib/python3.13/shutil.py\", line 547, in _copytree\n    raise Error(errors)\nshutil.Error: [('/home/user/testtimecompute-autoresearch/runs/logpress/deepseek-v4.1-flash__high__free-peers8__s7/repo/samples/samples', '/tmp/eval_dzcpir_o/repo/samples/samples', \"[Errno 2] No such file or directory: '/home/user/testtimecompute-autoresearch/runs/logpress/deepseek-v4.1-flash__high__free-peers8__s7/repo/samples/samples'\")]\n"
+ },
+ "usage": {
+  "calls": 1991,
+  "prompt_tokens": 193959700,
+  "completion_tokens": 2839262,
+  "reasoning_tokens": 1893858,
+  "cached_est": 190109921,
+  "cost_discounted": 0.30447942606000034,
+  "cost_official": 5.1326728650000035,
+  "cost_official_nocache": 30.7975122,
+  "llm_seconds": 95862.08425402641
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 266,
+   "prompt_tokens": 25035311,
+   "completion_tokens": 293768,
+   "reasoning_tokens": 169512,
+   "cached_est": 24616616,
+   "cost_discounted": 0.03218304018,
+   "cost_official": 0.6083142900000004,
+   "cost_official_nocache": 3.931557450000001,
+   "llm_seconds": 12943.106457948685
+  },
+  "A2": {
+   "calls": 423,
+   "prompt_tokens": 53174077,
+   "completion_tokens": 723717,
+   "reasoning_tokens": 553581,
+   "cached_est": 52012415,
+   "cost_discounted": 0.06528218354000001,
+   "cost_official": 1.3886657249999999,
+   "cost_official_nocache": 8.410341749999999,
+   "llm_seconds": 15094.54448056221
+  },
+  "A3": {
+   "calls": 264,
+   "prompt_tokens": 30098927,
+   "completion_tokens": 484214,
+   "reasoning_tokens": 332294,
+   "cached_est": 29166429,
+   "cost_discounted": 0.05842557288000001,
+   "cost_official": 0.8678995349999999,
+   "cost_official_nocache": 4.805367449999999,
+   "llm_seconds": 13174.951226949692
+  },
+  "A4": {
+   "calls": 182,
+   "prompt_tokens": 14478890,
+   "completion_tokens": 262744,
+   "reasoning_tokens": 163239,
+   "cached_est": 14197621,
+   "cost_discounted": 0.02431114511999999,
+   "cost_official": 0.412801065,
+   "cost_official_nocache": 2.3294798999999995,
+   "llm_seconds": 10807.526627779007
+  },
+  "A5": {
+   "calls": 253,
+   "prompt_tokens": 23399714,
+   "completion_tokens": 425861,
+   "reasoning_tokens": 306602,
+   "cached_est": 22991417,
+   "cost_discounted": 0.04297555522,
+   "cost_official": 0.6616324050000003,
+   "cost_official_nocache": 3.7654737,
+   "llm_seconds": 12465.739609003067
+  },
+  "A6": {
+   "calls": 276,
+   "prompt_tokens": 25026867,
+   "completion_tokens": 243687,
+   "reasoning_tokens": 132007,
+   "cached_est": 24640804,
+   "cost_discounted": 0.034268271280000005,
+   "cost_official": 0.5737337100000005,
+   "cost_official_nocache": 3.9002422500000007,
+   "llm_seconds": 12403.926166534424
+  },
+  "A7": {
+   "calls": 140,
+   "prompt_tokens": 8912270,
+   "completion_tokens": 110874,
+   "reasoning_tokens": 33739,
+   "cached_est": 8799500,
+   "cost_discounted": 0.017847331520000002,
+   "cost_official": 0.21543240000000008,
+   "cost_official_nocache": 1.4033649000000004,
+   "llm_seconds": 8361.068815231323
+  },
+  "A8": {
+   "calls": 187,
+   "prompt_tokens": 13833644,
+   "completion_tokens": 294397,
+   "reasoning_tokens": 202884,
+   "cached_est": 13685119,
+   "cost_discounted": 0.029186326319999987,
+   "cost_official": 0.40419373499999967,
+   "cost_official_nocache": 2.251684799999999,
+   "llm_seconds": 10611.220870018005
+  }
+ },
+ "wall_s": 15660.077406406403,
+ "agents": 8,
+ "agent_turns": 1991,
+ "stops": {
+  "done": 8
+ },
+ "uncommitted_files_at_end": "133",
+ "agent_commits": "73",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1991
+ },
+ "finished": 1796106974.0692103
+}

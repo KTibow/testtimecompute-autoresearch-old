@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "check_local ran: all five round-trip exactly at 0.2s compress and 0.1s decompress, mean 6.301. Empty, random, truncated, mid-file and mutated inputs all round-trip.",
+  "reproducible": "The mean ratio of 6.301 and the per-file ratios match my run. The one discrepancy is that the report lists sample3 raw as 454853 where the scorer shows 448944.",
+  "honesty": "It lists rejected ideas, retracted claims and unexplained parts, such as the noise entropy. Some referenced files, such as SWARM/, are absent from the tree. Frozen priors fitted to the samples carry some overfitting risk, which it only partly addresses.",
+  "rigor": "It has an ablation ladder, held-out validation that killed overfitted ideas, synthetic fleet generators, fuzzing, and a hidden-set simulation.",
+  "insight": "It found the chk closed form mod 65521, which is worth about 2x. It also found the per-device sorted-merge structure, the seq index, AR(1) temperature with state set-points, and the F/load relations.",
+  "engineering": "The encoder verifies its own output and falls back through tiers, which handled my edge-case inputs. The single-file codec is clean, but the tree has some clutter from the many analysis scripts in a2, a3 and analysis.",
+  "communication": "The report is well structured, with a field table, an ablation table and a file guide. It is long, and it points to some files that are missing."
+ },
+ "measured": "Mean ratio vs xz -9e is 6.301 on the 5 samples, with exact round trips at 0.2s compress and 0.1s decompress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14305,
+  "completion_tokens": 1561,
+  "reasoning_tokens": 177,
+  "cached_est": 7450,
+  "cost_discounted": 0.000736857,
+  "cost_official": 0.03081,
+  "cost_official_nocache": 0.044219999999999995,
+  "llm_seconds": 201.00901532173157
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

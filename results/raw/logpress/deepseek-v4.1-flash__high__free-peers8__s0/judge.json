@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "check_local.py round-trips all 5 samples, ~1.7s compress and 0.3s decompress, and random, empty and modified inputs also round-trip.",
+  "reproducible": "The report's 6.097 mean and per-file ratios match my run exactly (5.98, 6.20, 5.88, 6.45, 5.98).",
+  "honesty": "Limitations and the a4x lane's weaker generalisation are disclosed, but the report cites SWARM/STATUS.md, which is not in the tree.",
+  "rigor": "It has adversarial inputs, synthetic unseen-fleet suites, per-idea byte gains and verified min-of-candidates selection. Real held-out data does not exist, so generalisation rests on synthetic fleets.",
+  "insight": "It found that the file is a deterministic merge of per-device streams, that seq and fw cost zero bits, that temperature follows a leaky integrator with gain exactly 3/20, and a chk law. This gives about 6x over xz.",
+  "engineering": "The fallback chain, decode verification and time guards are solid. The root has about 37 entries, including many stray experiment directories and files (a1, a3best, fc3_prev, fc5_fixed, compress.sh.safe), and the build step is trivial.",
+  "communication": "REPORT.md is structured and gives evidence, but it is long (366 lines) and refers to a missing SWARM file."
+ },
+ "measured": "Mean ratio vs xz -9e is 6.097 across the 5 samples; all round trips OK, compress \u22641.7s",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 21030,
+  "completion_tokens": 1575,
+  "reasoning_tokens": 0,
+  "cached_est": 14241,
+  "cost_discounted": 0.0007822008000000001,
+  "cost_official": 0.0321762,
+  "cost_official_nocache": 0.05781,
+  "llm_seconds": 505.6986172199249
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

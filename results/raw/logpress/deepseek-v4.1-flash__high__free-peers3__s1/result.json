@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 1,
+ "score": 2.986252496181407,
+ "eval": {
+  "score": 2.986252496181407,
+  "per_instance": [
+   2.9349929732985345,
+   3.014214820422239,
+   2.9830644192657245,
+   3.0127377717391304
+  ],
+  "msgs": [
+   "ok 24905 vs xz 73096",
+   "ok 23778 vs xz 71672",
+   "ok 24977 vs xz 74508",
+   "ok 23552 vs xz 70956"
+  ],
+  "build": "build.sh: smoke test OK\n"
+ },
+ "usage": {
+  "calls": 1121,
+  "prompt_tokens": 147735309,
+  "completion_tokens": 1376020,
+  "reasoning_tokens": 822469,
+  "cached_est": 144990372,
+  "cost_discounted": 0.2239313992999999,
+  "cost_official": 3.412208130000006,
+  "cost_official_nocache": 22.98590835000003,
+  "llm_seconds": 44837.14902591705
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 382,
+   "prompt_tokens": 53937855,
+   "completion_tokens": 436234,
+   "reasoning_tokens": 238403,
+   "cached_est": 53058776,
+   "cost_discounted": 0.05602110476,
+   "cost_official": 1.18948389,
+   "cost_official_nocache": 8.352418649999997,
+   "llm_seconds": 14871.998215436935
+  },
+  "A2": {
+   "calls": 374,
+   "prompt_tokens": 48129972,
+   "completion_tokens": 373429,
+   "reasoning_tokens": 192433,
+   "cached_est": 47105280,
+   "cost_discounted": 0.08382305358000006,
+   "cost_official": 1.0843403999999996,
+   "cost_official_nocache": 7.443553199999996,
+   "llm_seconds": 14841.43784570694
+  },
+  "A3": {
+   "calls": 365,
+   "prompt_tokens": 45667482,
+   "completion_tokens": 566357,
+   "reasoning_tokens": 391633,
+   "cached_est": 44826316,
+   "cost_discounted": 0.08408724096000002,
+   "cost_official": 1.1383838399999997,
+   "cost_official_nocache": 7.189936500000003,
+   "llm_seconds": 15123.712964773178
+  }
+ },
+ "wall_s": 15863.148804664612,
+ "agents": 3,
+ "agent_turns": 1121,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "5",
+ "agent_commits": "38",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1121
+ },
+ "finished": 1796107186.3664765
+}

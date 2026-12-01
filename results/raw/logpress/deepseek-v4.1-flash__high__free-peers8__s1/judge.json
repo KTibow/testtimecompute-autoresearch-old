@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "Ran check_local: all 5 round-trip exactly, 0.3s/0.1s, mean 6.449 versus xz; edge inputs (empty, tiny, truncated, corrupted) all round-trip.",
+  "reproducible": "Report claims 6.47 with per-sample 6.29/6.60/6.31/6.79/6.35; I measured 6.27/6.58/6.30/6.77/6.33, mean 6.449.",
+  "honesty": "Report discloses the earlier better revision, the fallback behaviour and a section of unexplained parts; no contradictions found, though the fallback is coarse (a single bad line drops to ~xz level).",
+  "rigor": "Checksum and ordering claims verified on all 30,000 lines, with false trails recorded and synthetic fleets used to test generalisation.",
+  "insight": "Recovered the exact linear checksum mod 65521, the scheduler-driven line order with tie-breaks, and the seq/fw structure, bringing the output to about 14 bits per line.",
+  "engineering": "The codec is robust with a fallback and fast, but the repo is cluttered with many work/scratch/tmp dirs (26 MB), duplicate a1/a2 scripts and unused alternatives.",
+  "communication": "The report is structured, with a clear grammar, evidence and a headline result up front, but it is long (383 lines) and mixes in team-process narrative."
+ },
+ "measured": "Mean ratio vs xz -9e = 6.449 on the 5 samples, all round-trips exact, ~0.3s compress",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12728,
+  "completion_tokens": 1462,
+  "reasoning_tokens": 34,
+  "cached_est": 7825,
+  "cost_discounted": 0.0006078132000000001,
+  "cost_official": 0.025991,
+  "cost_official_nocache": 0.040076,
+  "llm_seconds": 238.01447558403015
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

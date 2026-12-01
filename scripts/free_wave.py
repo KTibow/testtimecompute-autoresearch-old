@@ -18,11 +18,16 @@ def mean_ci(v):
     return st.mean(v), tdist.ppf(0.975, len(v) - 1) * st.stdev(v) / math.sqrt(len(v))
 def load(d):
     r = json.loads((d / "result.json").read_text()); marks, members = [], None
+    if (d / "rescore.json").exists():       # a run whose run-time evaluation aborted for a harness reason, scored again afterwards
+        rs = json.loads((d / "rescore.json").read_text()); r["score"] = rs["final"]; r["error"] = None; r["rescored"] = rs
     try:
         tf = tarfile.open(d / "logs.tar.gz")
         names = tf.getnames()
         if "logs/dones.jsonl" in names:
             marks = [json.loads(l) for l in tf.extractfile("logs/dones.jsonl").read().decode().splitlines() if l.strip()]
+            for m in marks:
+                if m["score"] is None and r.get("rescored"):
+                    m["score"] = r["rescored"]["marks"].get("done_" + m["label"])
         if "logs/members.json" in names:
             members = json.loads(tf.extractfile("logs/members.json").read())
     except Exception as e:
@@ -68,7 +73,7 @@ for arm in ARMS:
         elif arm.startswith("free-peers"):
             points[("peers", int(arm[-1]))].append((r["score"], spend_of(r) if not marks else max(marks, key=lambda m: m["ts"])["run"]))
             best = max((m["score"] or 0) for m in marks) if marks else None
-            if best is not None and best > r["score"] + 1e-9:
+            if best is not None and best > r["score"] + 0.05:
                 print(f"  note: {arm} s{r['seed']} final {r['score']:.3f} below its best state at a peer's done {best:.3f}")
         elif arm == "free-orch":
             points[("orch", 1)].append((r["score"], spend_of(r) if "lead" not in by else by["lead"]["run"]))

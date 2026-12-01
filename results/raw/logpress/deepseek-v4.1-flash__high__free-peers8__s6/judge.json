@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All 5 samples round-trip in about 0.2 s. The truncated, mutated-state, garbage and empty inputs also round-trip, via the fallback.",
+  "reproducible": "I measured a mean of 6.122 against a claimed 6.133, and the per-file sizes are within about 20 bytes of the report's.",
+  "honesty": "The report has an explicit unexplained section and discusses generalisation risk and the two whole-file fallbacks seen in its own corpus. I did not check every claim in it.",
+  "rigor": "The report gives per-component entropy floors and fits on each file separately. It also describes a synthetic corpus for generalisation checks. I did not re-run the ablations.",
+  "insight": "The report recovers the per-device clocks with uniform jitter, the merge order (sorted by ts, then numeric device id), and the free seq counter. It also finds the damped random walk of t toward a per-state setpoint. That gives about 6x over xz.",
+  "engineering": "There is a two-layer fallback, and the codec is fast. The repo root is cluttered with many scratch directories (a1 to a8, v, v2, v3, vh, fin2, final, and a 54 MB scratch).",
+  "communication": "The report is structured, with evidence for each field. It is long at 23 KB, but the headline and verification command are up front."
+ },
+ "measured": "Mean ratio vs xz -9e is 6.122 on the 5 samples. The report claims 6.133. All five round-trip in about 0.2 s. Truncated, mutated, tiny and empty inputs also round-trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13486,
+  "completion_tokens": 1467,
+  "reasoning_tokens": 52,
+  "cached_est": 8172,
+  "cost_discounted": 0.0006342515999999999,
+  "cost_official": 0.026932400000000002,
+  "cost_official_nocache": 0.041642,
+  "llm_seconds": 739.8091809749603
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
