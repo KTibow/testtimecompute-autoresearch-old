@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All 5 samples round-trip at about 0.3 s each; random, truncated, empty and 1-byte inputs also round-trip through the fallback.",
+  "reproducible": "check_local.py gave a mean ratio of 3.082 with per-file sizes identical to the REPORT table.",
+  "honesty": "The report states plainly that the 16-bit chk field (about 52% of the output) is not cracked, and it lists the other unexplained parts; I found no overclaims.",
+  "rigor": "There is a measured step-by-step ablation table, about 20 candidate chk framings were tried, and the timestamp coding was compared against its entropy floor; generalisation to other fleets was only checked indirectly.",
+  "insight": "It found the sorted k-way merge of per-device streams, seq incrementing by 1 mod 10000, uniform timestamp jitter, and a temperature model with a state-dependent update; chk stays unsolved, so the ratio is capped at about 3.1.",
+  "engineering": "It is a stdlib-only Python arithmetic coder with an lzma fallback that handled every odd input I tried; the analysis/ folder is cluttered with many scratch scripts.",
+  "communication": "The report is well structured, with a results table, evidence for each finding, an ablation table and an unexplained-items section, but it is somewhat long."
+ },
+ "measured": "mean ratio vs xz -9e = 3.082 on the 5 samples; round trip exact; about 0.3 s per file",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 27310,
+  "completion_tokens": 2178,
+  "reasoning_tokens": 269,
+  "cached_est": 20414,
+  "cost_discounted": 0.001128708,
+  "cost_official": 0.0396548,
+  "cost_official_nocache": 0.0764,
+  "llm_seconds": 187.4775607585907
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
