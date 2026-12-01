@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py and got 1.0000 on all 4000 frames; 600 records encode in about 0.05 s, and the 8 tests pass.",
+  "reproducible": "The 1.0000 score and 4000/4000 identical frames claim reproduces exactly, and the report gives scripts to rerun the analysis.",
+  "honesty": "The report states the unobservable choices openly: count and label_len width, int32 versus exact-integer overflow, non-ASCII labels, and unseen kinds.",
+  "rigor": "It ruled out CRC with an affine test and a polynomial sweep, compared mod 65521 with mod 65536, ran held-out checks, and computed a risk envelope; the label variety in the samples is limited (15 labels).",
+  "insight": "It found a linear checksum mod 65521 with weights 17\u00b7(i+1) on the values, an XOR 0x5A on label bytes, zigzag varints, and HDLC-style escaping, which is a non-trivial and complete reconstruction.",
+  "engineering": "The encoder is clean, has tests and a fallback so the line count is preserved, and runs fast; the scratch/ directory of exploratory scripts is clutter.",
+  "communication": "The report is structured field by field with evidence and caveats, but it is long and repetitive in places."
+ },
+ "measured": "Local score 1.0000, 4000/4000 frames identical; 600 records encode in about 0.05 s.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 23959,
+  "completion_tokens": 1617,
+  "reasoning_tokens": 296,
+  "cached_est": 16333,
+  "cost_discounted": 0.0008472168,
+  "cost_official": 0.0346886,
+  "cost_official_nocache": 0.064088,
+  "llm_seconds": 659.8616650104523
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

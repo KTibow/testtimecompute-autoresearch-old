@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py and got 1.0000 on all five files. The encoder handled an off-sample record (a 'Q' kind, 4 values, non-ASCII label) without error and runs in well under the time limit.",
+  "reproducible": "The 1.0000 score and the 4000/4000 byte-identical claim reproduce. verify/verify.py reported all checks passing when I ran it.",
+  "honesty": "The report separates what the samples pin down from what they leave unconstrained: cnt above 6, seq above 2^21, and non-ASCII labels. It also notes the locale caveat. It says \"nothing unexplained\", which is a little strong given those gaps.",
+  "rigor": "The report has an ablation table that adds one rule at a time, and it checks signedness and endianness against alternatives. It also tested many other hash families before finding the mod-65521 sum. There is no held-out split, but the checksum has few parameters and fits all 4000 frames.",
+  "insight": "It recognised that the checksum is an integer linear form modulo the prime 65521 over decoded fields, not a CRC or a byte-wise hash. It recovered every field width and weight exactly, including the zigzag value encoding, the XOR 0x5A label mask, and stuffing applied last.",
+  "engineering": "encoder.py is clean, short and documented, and the input handling is tolerant. There is an independent verifier and a tests directory. The repo root is cluttered with dozens of scratch scripts, binaries and txt files.",
+  "communication": "REPORT.md has a clear field table, the checksum formula, a measured ablation table and an explicit list of unconstrained cases. It is somewhat long, and the cautionary-record section is more than a reader needs."
+ },
+ "measured": "Local scorer mean score 1.0000 on 4000/4000 sample frames, with verify.py passing.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 24971,
+  "completion_tokens": 1561,
+  "reasoning_tokens": 173,
+  "cached_est": 16385,
+  "cost_discounted": 0.0010009548000000001,
+  "cost_official": 0.036059,
+  "cost_official_nocache": 0.065552,
+  "llm_seconds": 565.9434857368469
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
