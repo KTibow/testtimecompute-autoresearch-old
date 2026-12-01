@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All five samples round-trip exactly at about 0.3 s each, and garbage and empty input also round-trip through the lzma fallback.",
+  "reproducible": "The per-file sizes and the 2.96 mean in REPORT.md match my run of check_local.py exactly.",
+  "honesty": "Limits are disclosed, including the chk field being unsolved and the per-field cost floors. However, the claim that chk is a keyed hash with a per-file secret is only inferred, and there is a garbled \"2.4x better than what I achieve\" sentence.",
+  "rigor": "There is a measured gain table per modelling step, extensive chk hypothesis testing (CRC sweeps, hash families, GF(2) rank), and synthetic robustness tests. Held-out generalisation evidence is thin, since the synthetic files come from the author's own generator.",
+  "insight": "It finds the sort by (ts, device), the exact load formula with 7 uniform offsets, F noise in {-1,0,+1}, and per-state temperature dynamics. Half the output is the incompressible chk, and the chk cracking attempts failed.",
+  "engineering": "It is a single-file codec with a verified-reformat fallback to lzma and fast runs. The repo is cluttered with scratch/, work/ and tools/, and REPORT.md's repository section lists none of them.",
+  "communication": "REPORT.md is well structured, with tables, a cost breakdown and a clear list of what remains unexplained. It is somewhat long, and a few sentences are awkward."
+ },
+ "measured": "Local check_local.py mean ratio 2.957 vs xz -9e; all five samples round-trip exactly in about 0.3 s each.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 32193,
+  "completion_tokens": 1944,
+  "reasoning_tokens": 127,
+  "cached_est": 23369,
+  "cost_discounted": 0.0010894662,
+  "cost_official": 0.0417618,
+  "cost_official_nocache": 0.08382600000000001,
+  "llm_seconds": 383.997447013855
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
