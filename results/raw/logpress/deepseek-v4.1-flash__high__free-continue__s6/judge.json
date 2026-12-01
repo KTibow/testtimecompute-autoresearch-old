@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip in under 0.5 s. Garbage, empty, mutated and truncated inputs also round-trip, and 61 devices were also reported to work.",
+  "reproducible": "My run gave a mean of 2.976 and per-file sizes within 1 byte of the report's table (24,535 vs 24,534 for sample1).",
+  "honesty": "The report lists the unexplained parts: chk (49% of the output), the temperature noise and the load tail. It also reports a tuning bug it found. The ratio comes from tuning on the scored samples, which it admits only partly.",
+  "rigor": "It has an ablation table, per-file checks, a fuzz tool and invariant tests. Tuning used the same 5 files, and I saw no leave-one-out or held-out validation.",
+  "insight": "It found seq +1, ts as min_gap plus uniform jitter, F derived from C, a state Markov chain, and device ordering by predicted time. The chk field stayed incompressible, which caps the ratio near 3.",
+  "engineering": "It is a modular codec with range coding and an xz fallback. The tools directory holds many exploratory scripts, which is clutter. It also has self-checks and a margin of about 20x on the time limit.",
+  "communication": "The report is structured, with a results table, evidence per field and a section on what is unexplained. At about 25 KB it is long."
+ },
+ "measured": "Mean ratio vs xz -9e = 2.976 on the 5 samples. All round-trip, about 0.4 s compress and 0.2 s decompress.",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 20259,
+  "completion_tokens": 1744,
+  "reasoning_tokens": 0,
+  "cached_est": 13677,
+  "cost_discounted": 0.000943758,
+  "cost_official": 0.033339400000000005,
+  "cost_official_nocache": 0.057957999999999996,
+  "llm_seconds": 665.2456469535828
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
