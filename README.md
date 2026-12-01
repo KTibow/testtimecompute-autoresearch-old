@@ -276,8 +276,9 @@ reported per arm; runs share machines and a request-rate limit, so wall-clock is
 make 12. `free-orch` is staged, 3 runs first: in `orch-open` no lead ever called `done` within 5.5 hours, so the arm
 may prove invalid, and the other 5 runs are launched once a lead has been seen to stop (a choice of order, not of
 what is run). Then evchain, framefmt and heilbronn with 6 runs per arm as capacity allows. Arms are interleaved
-across worker machines. Known confound, stated now: a machine has 4 cores and each command is pinned to one, so the
-eight agents of a team share cores with each other while a single agent shares them with at most three other runs.
+across worker machines. Known confound, stated now: a machine has 4 cores and every agent command waits for a free
+one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
+would alone; the 60-second limit of a command counts only once it has a core.
 
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
