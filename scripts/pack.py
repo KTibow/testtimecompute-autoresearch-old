@@ -47,4 +47,16 @@ for d in sorted((ROOT / "runs").glob("*/*__s*")):
         if (out / "repo.tar.gz").stat().st_size > 90_000_000:
             (out / "repo.tar.gz").unlink(); (out / "repo_too_large.txt").write_text("omitted")
     n += 1
+# the worker's own charge record, in 10-minute buckets: {bucket start: [requests, failed requests, API-reported cost]}
+import os, json, collections
+sf = ROOT / "runs" / "spend_window.jsonl"
+if sf.exists() and os.environ.get("TTC_SHARD"):
+    b = collections.defaultdict(lambda: [0, 0, 0.0])
+    for l in sf.read_text().splitlines():
+        try:
+            r = json.loads(l); k = str(int(r[0]) // 600 * 600); b[k][0] += 1; b[k][1] += int(r[2]) if len(r) > 2 else 0; b[k][2] += r[1]
+        except Exception:
+            pass
+    (ROOT / "results" / "raw" / "_workers").mkdir(parents=True, exist_ok=True)
+    (ROOT / "results" / "raw" / "_workers" / (os.environ["TTC_SHARD"] + ".spend.json")).write_text(json.dumps(b))
 print("packed", n)

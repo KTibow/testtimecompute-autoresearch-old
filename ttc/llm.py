@@ -73,6 +73,8 @@ def _spend_reload(now):
 def _spend_gate():
     """Block until this process may spend again. Returns the seconds waited."""
     if not _USD_H:
+        with _spend_lock:
+            _inflight[0] += 1
         return 0.0
     waited, told = 0.0, False
     while True:
@@ -89,18 +91,21 @@ def _spend_gate():
             print(f"[spend] hourly share of ${_USD_H:.3f} reached (${used:.4f} in the last 60 min, {_inflight[0]} calls in flight); waiting", flush=True); told = True
         time.sleep(w); waited += w
 def _spend_done(cost=None):
-    if not _USD_H:
-        return
+    """Record one request: its API-reported charge, or, for a failed request (cost None), a conservative default, since a
+    failed or interrupted request may still be charged. Every request is written to the worker's charge record, cap or no cap."""
     with _spend_lock:
         _inflight[0] = max(0, _inflight[0] - 1)
-        if cost is not None:
-            row = [time.time(), float(cost or 0)]; _spend.append(row)
-            try:
-                os.makedirs(os.path.dirname(_SPEND_FILE), exist_ok=True)
-                with open(_SPEND_FILE, "a") as f:
-                    f.write(json.dumps(row) + "\n")
-            except Exception:
-                pass
+        failed = cost is None
+        if failed:
+            recent = [r[1] for r in _spend[-50:] if len(r) < 3 or not r[2]]
+            cost = max(0.0004, max(recent) if recent else 0.0)
+        row = [time.time(), float(cost or 0), int(failed)]; _spend.append(row)
+        try:
+            os.makedirs(os.path.dirname(_SPEND_FILE), exist_ok=True)
+            with open(_SPEND_FILE, "a") as f:
+                f.write(json.dumps(row) + "\n")
+        except Exception:
+            pass
 
 class Session:
     """One conversation thread: keeps a session id for cache affinity and estimates the cacheable prefix."""

@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 which bwrap >/dev/null || (apt-get update -qq && apt-get install -y -qq bubblewrap)
 python3 -c "import scipy,networkx,sympy,pandas" 2>/dev/null || pip install -q numpy scipy sympy networkx pandas
 mkdir -p runs
+export TTC_SHARD=$(basename "$1" .txt)
 # A machine restart kills this script. Keep what is needed to start it again exactly as it was (scripts/wait_and_push.sh does
 # that), and the time of the first start so the request-rate ramp does not begin again. Only the placeholder key is written.
 [ -f runs/t0 ] || date +%s > runs/t0
