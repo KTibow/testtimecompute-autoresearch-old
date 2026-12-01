@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 3,
+ "score": 3.102728183085142,
+ "eval": {
+  "score": 3.102728183085142,
+  "per_instance": [
+   3.0554696317351504,
+   3.1195647442872687,
+   3.1079964960580653,
+   3.127881860260084
+  ],
+  "msgs": [
+   "ok 23923 vs xz 73096",
+   "ok 22975 vs xz 71672",
+   "ok 23973 vs xz 74508",
+   "ok 22685 vs xz 70956"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 984,
+  "prompt_tokens": 106093501,
+  "completion_tokens": 1218139,
+  "reasoning_tokens": 766919,
+  "cached_est": 104092213,
+  "cost_discounted": 0.15813390922,
+  "cost_official": 2.592459795000002,
+  "cost_official_nocache": 16.644908549999986,
+  "llm_seconds": 42474.26090288162
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 321,
+   "prompt_tokens": 36905595,
+   "completion_tokens": 365619,
+   "reasoning_tokens": 190470,
+   "cached_est": 36281437,
+   "cost_discounted": 0.054411640299999994,
+   "cost_official": 0.8572166549999999,
+   "cost_official_nocache": 5.75521065,
+   "llm_seconds": 14077.600586175919
+  },
+  "A2": {
+   "calls": 336,
+   "prompt_tokens": 34231739,
+   "completion_tokens": 428767,
+   "reasoning_tokens": 297029,
+   "cached_est": 33604855,
+   "cost_discounted": 0.049863618440000014,
+   "cost_official": 0.855365625,
+   "cost_official_nocache": 5.392021049999999,
+   "llm_seconds": 13987.504823684692
+  },
+  "A3": {
+   "calls": 327,
+   "prompt_tokens": 34956167,
+   "completion_tokens": 423753,
+   "reasoning_tokens": 279420,
+   "cached_est": 34205921,
+   "cost_discounted": 0.05385865047999998,
+   "cost_official": 0.8798775150000006,
+   "cost_official_nocache": 5.497676849999999,
+   "llm_seconds": 14409.155493021011
+  }
+ },
+ "wall_s": 14784.253552913666,
+ "agents": 3,
+ "agent_turns": 984,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "39",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 984
+ },
+ "finished": 1796106101.2220223
+}
