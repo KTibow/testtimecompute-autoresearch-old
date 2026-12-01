@@ -1,0 +1,153 @@
+{
+ "task": "oshop",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "orch-b336",
+ "seed": 4,
+ "score": 1.3423035063414213,
+ "eval": {
+  "score": 1.3423035063414213,
+  "ratios": {
+   "a10x5": 1.2932314528802904,
+   "b15x8": 1.4937050952475117,
+   "c20x10": 1.32567308569864,
+   "d30x10": 1.399178452579035,
+   "e40x15": 1.2985385798720752,
+   "f50x20": 1.243494371770975
+  },
+  "msgs": {
+   "a10x5": "ok cost 18453",
+   "b15x8": "ok cost 15171",
+   "c20x10": "ok cost 54785",
+   "d30x10": "ok cost 76928",
+   "e40x15": "ok cost 148212",
+   "f50x20": "ok cost 357306"
+  }
+ },
+ "usage": {
+  "calls": 336,
+  "prompt_tokens": 9818699,
+  "completion_tokens": 382909,
+  "reasoning_tokens": 228521,
+  "cached_est": 9646913,
+  "cost_discounted": 0.030305197640000003,
+  "cost_official": 0.400216995,
+  "cost_official_nocache": 1.7025502499999994,
+  "llm_seconds": 3201.9549005031586
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 15,
+   "prompt_tokens": 217040,
+   "completion_tokens": 28345,
+   "reasoning_tokens": 18620,
+   "cached_est": 205778,
+   "cost_discounted": 0.0013764193600000001,
+   "cost_official": 0.021782970000000002,
+   "cost_official_nocache": 0.049562999999999996,
+   "llm_seconds": 217.26391768455505
+  },
+  "sub2": {
+   "calls": 56,
+   "prompt_tokens": 2458965,
+   "completion_tokens": 89032,
+   "reasoning_tokens": 52852,
+   "cached_est": 2426914,
+   "cost_discounted": 0.009699234440000001,
+   "cost_official": 0.09463056,
+   "cost_official_nocache": 0.42226395000000005,
+   "llm_seconds": 641.7664475440979
+  },
+  "sub1": {
+   "calls": 20,
+   "prompt_tokens": 214555,
+   "completion_tokens": 14678,
+   "reasoning_tokens": 4717,
+   "cached_est": 207989,
+   "cost_discounted": 0.0002926209800000001,
+   "cost_official": 0.012911535000000003,
+   "cost_official_nocache": 0.04099005,
+   "llm_seconds": 145.04159474372864
+  },
+  "sub3": {
+   "calls": 44,
+   "prompt_tokens": 794553,
+   "completion_tokens": 30008,
+   "reasoning_tokens": 9181,
+   "cached_est": 784686,
+   "cost_discounted": 0.0034200436600000006,
+   "cost_official": 0.03125514,
+   "cost_official_nocache": 0.13718775,
+   "llm_seconds": 261.39640378952026
+  },
+  "sub4": {
+   "calls": 48,
+   "prompt_tokens": 1553458,
+   "completion_tokens": 87300,
+   "reasoning_tokens": 56035,
+   "cached_est": 1541398,
+   "cost_discounted": 0.010497997800000002,
+   "cost_official": 0.07730996999999999,
+   "cost_official_nocache": 0.2853986999999999,
+   "llm_seconds": 496.0277886390686
+  },
+  "sub5": {
+   "calls": 52,
+   "prompt_tokens": 1414597,
+   "completion_tokens": 65919,
+   "reasoning_tokens": 48605,
+   "cached_est": 1394970,
+   "cost_discounted": 0.00226715286,
+   "cost_official": 0.06342,
+   "cost_official_nocache": 0.25174094999999996,
+   "llm_seconds": 655.6482810974121
+  },
+  "sub6": {
+   "calls": 56,
+   "prompt_tokens": 2547483,
+   "completion_tokens": 55183,
+   "reasoning_tokens": 33427,
+   "cached_est": 2501423,
+   "cost_discounted": 0.0021406593000000006,
+   "cost_official": 0.07754014499999999,
+   "cost_official_nocache": 0.41523224999999997,
+   "llm_seconds": 575.6083793640137
+  },
+  "sub7": {
+   "calls": 28,
+   "prompt_tokens": 319923,
+   "completion_tokens": 7700,
+   "reasoning_tokens": 3049,
+   "cached_est": 309490,
+   "cost_discounted": 0.0003197544400000001,
+   "cost_official": 0.0108273,
+   "cost_official_nocache": 0.05260845000000001,
+   "llm_seconds": 117.57614970207214
+  },
+  "sub8": {
+   "calls": 17,
+   "prompt_tokens": 298125,
+   "completion_tokens": 4744,
+   "reasoning_tokens": 2035,
+   "cached_est": 274265,
+   "cost_discounted": 0.00029131480000000004,
+   "cost_official": 0.010539375,
+   "cost_official_nocache": 0.047565149999999994,
+   "llm_seconds": 91.62593793869019
+  }
+ },
+ "wall_s": 5875.979194164276,
+ "agents": 9,
+ "agent_turns": 336,
+ "stops": {
+  "done": 6,
+  "max_turns": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "21",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 336
+ },
+ "finished": 1796086360.4445283
+}
