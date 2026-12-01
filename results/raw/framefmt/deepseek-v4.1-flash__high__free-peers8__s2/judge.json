@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "check_local.py gives 1.0000 on all five files; 600 records encode in 0.03 s, and edge-case inputs (seq 70000, 7 vals, non-ASCII label) run without error.",
+  "reproducible": "The headline claim of 4000/4000 identical frames and a mean score of 1.0000 reproduces exactly when I rerun check_local.py.",
+  "honesty": "The report discloses the undecidable extrapolations (large seq, non-ASCII labels, nvals or label length \u2265256, chan>255), but it has a small inconsistency: it calls the observed seq form '2-byte' although seq values up to 37778 already use 3-byte LEB128.",
+  "rigor": "It runs leave-one-device-out coefficient recovery, tests every modulus in 65400..65600, ablates each rule, fits a 27-feature model to rule out extra terms, and cross-checks with an independent reimplementation.",
+  "insight": "It found that the trailer is stuffed together with the body, that the checksum is a mod-65521 weighted sum over pre-zigzag values, and that seq uses LEB128 and labels are XORed with 0x5a, all with measured support.",
+  "engineering": "encode.sh is a clean wrapper around enc/encode.py, and the repo has selftests and a verifier. The repo root is badly cluttered, though, with about 90 scratch analysis scripts and several work directories.",
+  "communication": "The REPORT.md is structured with a format spec, an evidence table and a section on what remains unexplained. It is long, and the many scratch files make the repo hard to navigate."
+ },
+ "measured": "check_local.py MEAN SCORE 1.0000 (4000/4000 identical frames); 600 records in 0.03 s",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16035,
+  "completion_tokens": 1710,
+  "reasoning_tokens": 306,
+  "cached_est": 8524,
+  "cost_discounted": 0.0008193798,
+  "cost_official": 0.0338268,
+  "cost_official_nocache": 0.04917,
+  "llm_seconds": 505.7319166660309
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

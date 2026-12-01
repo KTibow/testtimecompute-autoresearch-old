@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py. All 4000 frames were identical, and 3000 unusual records (unicode labels, 7 values, large and negative values) encoded in 0.1 s with one line per record.",
+  "reproducible": "The report's headline claim of MEAN SCORE 1.0000 reproduced exactly, and the formulas in the report match the code in encode.py.",
+  "honesty": "The report is candid about how the checksum was found. It claims byte-exact reproduction, which I confirmed. I did not find a clear \"what remains unexplained\" section, and its \"team\" narrative is slightly dramatised.",
+  "rigor": "It tested alternative moduli, byte orders and CRC families. It also ran a held-out extrapolation (fit on rows with nvals \u2264 3, then predict the 590 rows with nvals = 6) and mutation ablations.",
+  "insight": "It identified the mod-65521 weighted-sum checksum, the zigzag LEB128 values, the XOR 0x5A label bytes and escaping applied after the checksum. These are the non-obvious rules, and each was shown to be needed.",
+  "engineering": "encode.py is small, defensive and fast. The repository is cluttered with directories (a1\u2013a8, scratch, tmp_analysis, work) that look like leftover analysis lanes.",
+  "communication": "The field-by-field table and the ablation tables are clear and accurate. The report is long and has a lot of narrative about dead ends."
+ },
+ "measured": "check_local.py gives 1.0000 identical on all 5 files (4000 frames). 3000 edge-case records ran in 0.1 s.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16159,
+  "completion_tokens": 1364,
+  "reasoning_tokens": 170,
+  "cached_est": 8313,
+  "cost_discounted": 0.0007348428,
+  "cost_official": 0.030994599999999997,
+  "cost_official_nocache": 0.045958,
+  "llm_seconds": 852.7520499229431
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
