@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "I ran check_local.py. It scored 1.0 on all five files, and encode.sh handled an odd record (255 channel, huge seq, 8 values, non-ASCII label) without crashing.",
+  "reproducible": "The 1.0000 score and the 4000/4000 identical frames reproduced exactly. The report's formula for the format matches src/encode.py.",
+  "honesty": "The report openly lists what the samples can't tell apart: ULEB128 versus a single byte for the label length, more than 6 vals, and the constants being unexplained. It does lean on \"Status: complete\", and the samples can't back that for the out-of-range cases.",
+  "rigor": "It has ablations of each rule, a rank/identifiability analysis of the checksum, a cross-file check, and a check on floored versus truncating mod. The only hold-out was between sample files from the same device.",
+  "insight": "It recovered the whole format: ULEB128 seq, zigzag vals, label XOR 0x5A, byte stuffing applied to the checksum bytes, and a weighted checksum mod 65521 with weights 7, 31, 17\u00b7(k+1) and 3. It also showed that kind and the label characters carry zero weight.",
+  "engineering": "The encoder is clean, fast and defensive: bad lines fall back to a placeholder so the line count stays aligned. The repo is cluttered with extra directories (a2ev, enc, work) and many analysis scripts.",
+  "communication": "The report is well structured, with a field table, evidence, an ablation table and a section on unexplained points. It is long and somewhat repetitive."
+ },
+ "measured": "check_local.py gives 1.0000 on all 5 files (4000/4000 identical); an edge-case record also encodes without error.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16239,
+  "completion_tokens": 1433,
+  "reasoning_tokens": 238,
+  "cached_est": 8366,
+  "cost_discounted": 0.0007140452,
+  "cost_official": 0.0317492,
+  "cost_official_nocache": 0.046808,
+  "llm_seconds": 898.0841429233551
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
