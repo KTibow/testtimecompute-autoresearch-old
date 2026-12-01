@@ -6,11 +6,18 @@ for d in sorted((ROOT / "runs").glob("*/*__s*")):
     out = ROOT / "results" / "raw" / d.parent.name / d.name
     if not (d / "result.json").exists():
         # a run still in progress: keep the scores logged at each `done` so far (budget-free arms), so a lost machine loses less
+        try:        # liveness of a run in progress: model calls so far per agent and the time of the last one
+            import json, collections
+            cs = [json.loads(l) for l in (d / "logs" / "llm_calls.jsonl").read_text().splitlines() if l.strip()]
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "progress.partial.json").write_text(json.dumps(dict(calls=len(cs), by_agent=collections.Counter(c["role"] for c in cs), first=min(c["ts"] for c in cs), last=max(c["ts"] for c in cs), cost=sum(c["cost_official"] for c in cs))))
+        except Exception:
+            pass
         if (d / "logs" / "dones.jsonl").exists():
             out.mkdir(parents=True, exist_ok=True); shutil.copy(d / "logs" / "dones.jsonl", out / "dones.partial.jsonl")
         continue
     out.mkdir(parents=True, exist_ok=True)
-    (out / "dones.partial.jsonl").unlink(missing_ok=True)
+    (out / "dones.partial.jsonl").unlink(missing_ok=True); (out / "progress.partial.json").unlink(missing_ok=True)
     for f in ("result.json", "judge.json"):
         if (d / f).exists():
             shutil.copy(d / f, out / f)
