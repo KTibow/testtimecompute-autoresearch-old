@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "predict.sh ran in 0.17 s, gave 80 outputs, and check_local ran cleanly.",
+  "reproducible": "I measured 0.4203, which matches the report's 0.4203 in-sample figure exactly.",
+  "honesty": "The report presents the leave-one-out estimate (0.4047) as the honest figure and says plainly that the cause of \"trouble\" is unexplained.",
+  "rigor": "It gives an ablation table, leave-one-project-out evaluation, multiple seeds, and tests of alternatives such as capacity queues and DP.",
+  "insight": "It recovered team calendars and exact begin rules (640/640 begins) and found that surplus days sit at the front. It did not explain the delays, so the score stays near 0.42.",
+  "engineering": "The code is a small stdlib wrapper with robust parsing and a deterministic Monte-Carlo step. The analysis folder holds about 97 files, which is clutter.",
+  "communication": "The report is structured, with rule tables and a table of what each rule gained, but it is long."
+ },
+ "measured": "check_local mean exact 0.4203 (reproduced); the report also gives 0.4047 leave-one-project-out",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13063,
+  "completion_tokens": 958,
+  "reasoning_tokens": 0,
+  "cached_est": 8015,
+  "cost_discounted": 0.000456435,
+  "cost_official": 0.021279,
+  "cost_official_nocache": 0.035706,
+  "llm_seconds": 433.2702262401581
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "I ran check_local.py. predict.sh produced valid output on all 8 samples and ran well inside the time limit.",
+  "reproducible": "The reported 0.339 mean and the per-project fractions match my re-run exactly.",
+  "honesty": "The report states clearly that the slip component is unexplained. The claim that the rest is \"recovered exactly\" rests on in-sample fits, and the slip is probably a structured effect rather than random, so calling it random-looking is somewhat overconfident.",
+  "rigor": "It enumerated calendar subsets per team, compared absolute against project-relative weekdays, and tried about 10 hypotheses for the slips, including leave-one-project-out trees. It did not find the slip mechanism, so the ablations don't show what the missing rules would gain.",
+  "insight": "Absolute weekly team calendars and earliest-start begin are real findings. The main driver of the error, the slips, is unresolved, so the score stays low at 0.34 against a possible 1.0.",
+  "engineering": "The code is small and robust to odd input and runs fast. It has no build step and no tests beyond the local check.",
+  "communication": "The report is structured, with evidence tables and a list of rejected hypotheses, and it is easy to follow."
+ },
+ "measured": "check_local.py mean exact 0.339 (per project 0.30, 0.24, 0.21, 0.55, 0.20, 0.45, 0.65, 0.11), matching the report.",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7824,
+  "completion_tokens": 1015,
+  "reasoning_tokens": 108,
+  "cached_est": 2769,
+  "cost_discounted": 0.00043711920000000004,
+  "cost_official": 0.0208138,
+  "cost_official_nocache": 0.025798,
+  "llm_seconds": 38.617427349090576
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

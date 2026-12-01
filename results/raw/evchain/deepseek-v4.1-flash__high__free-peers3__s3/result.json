@@ -1,0 +1,87 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 3,
+ "score": 0.41455026455026456,
+ "eval": {
+  "score": 0.41455026455026456,
+  "per_instance": [
+   0.375,
+   0.25,
+   0.4444444444444444,
+   0.6428571428571429,
+   0.45,
+   0.325
+  ],
+  "msgs": [
+   "exact 0.3750",
+   "exact 0.2500",
+   "exact 0.4444",
+   "exact 0.6429",
+   "exact 0.4500",
+   "exact 0.3250"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1138,
+  "prompt_tokens": 121917472,
+  "completion_tokens": 2471356,
+  "reasoning_tokens": 2028699,
+  "cached_est": 117485726,
+  "cost_discounted": 0.3089996946799995,
+  "cost_official": 3.9098613900000023,
+  "cost_official_nocache": 19.770434399999992,
+  "llm_seconds": 68091.91652917862
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 379,
+   "prompt_tokens": 40222721,
+   "completion_tokens": 644513,
+   "reasoning_tokens": 500691,
+   "cached_est": 39219601,
+   "cost_discounted": 0.09706043302,
+   "cost_official": 1.125469815,
+   "cost_official_nocache": 6.4201159500000005,
+   "llm_seconds": 22577.283479452133
+  },
+  "A2": {
+   "calls": 387,
+   "prompt_tokens": 43035824,
+   "completion_tokens": 878394,
+   "reasoning_tokens": 727621,
+   "cached_est": 41648386,
+   "cost_discounted": 0.11099057063999994,
+   "cost_official": 1.35987789,
+   "cost_official_nocache": 6.9824100000000024,
+   "llm_seconds": 22448.967061281204
+  },
+  "A3": {
+   "calls": 372,
+   "prompt_tokens": 38658927,
+   "completion_tokens": 948449,
+   "reasoning_tokens": 800387,
+   "cached_est": 36617739,
+   "cost_discounted": 0.10094869101999995,
+   "cost_official": 1.4245136849999998,
+   "cost_official_nocache": 6.367908450000006,
+   "llm_seconds": 23065.665988445282
+  }
+ },
+ "wall_s": 23782.90054345131,
+ "agents": 3,
+ "agent_turns": 1138,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "7",
+ "agent_commits": "31",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1138
+ },
+ "finished": 1796122102.0433486
+}

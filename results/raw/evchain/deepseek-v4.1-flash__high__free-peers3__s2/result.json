@@ -1,0 +1,87 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 2,
+ "score": 0.40257936507936504,
+ "eval": {
+  "score": 0.40257936507936504,
+  "per_instance": [
+   0.425,
+   0.2625,
+   0.43333333333333335,
+   0.5571428571428572,
+   0.4375,
+   0.3
+  ],
+  "msgs": [
+   "exact 0.4250",
+   "exact 0.2625",
+   "exact 0.4333",
+   "exact 0.5571",
+   "exact 0.4375",
+   "exact 0.3000"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1099,
+  "prompt_tokens": 117867203,
+  "completion_tokens": 2151905,
+  "reasoning_tokens": 1735482,
+  "cached_est": 114810109,
+  "cost_discounted": 0.2886598354400001,
+  "cost_official": 3.4718587350000023,
+  "cost_official_nocache": 18.971223449999982,
+  "llm_seconds": 68095.33578467369
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 402,
+   "prompt_tokens": 44050557,
+   "completion_tokens": 779050,
+   "reasoning_tokens": 627247,
+   "cached_est": 42687522,
+   "cost_discounted": 0.10652648738,
+   "cost_official": 1.3121980799999995,
+   "cost_official_nocache": 7.075013549999998,
+   "llm_seconds": 23523.579376220703
+  },
+  "A2": {
+   "calls": 423,
+   "prompt_tokens": 49059711,
+   "completion_tokens": 808560,
+   "reasoning_tokens": 649231,
+   "cached_est": 48065871,
+   "cost_discounted": 0.11539399429999991,
+   "cost_official": 1.3552000650000011,
+   "cost_official_nocache": 7.844092649999999,
+   "llm_seconds": 24018.593787431717
+  },
+  "A3": {
+   "calls": 274,
+   "prompt_tokens": 24756935,
+   "completion_tokens": 564295,
+   "reasoning_tokens": 459004,
+   "cached_est": 24056716,
+   "cost_discounted": 0.06673935376000004,
+   "cost_official": 0.8044605900000004,
+   "cost_official_nocache": 4.0521172499999984,
+   "llm_seconds": 20553.16262102127
+  }
+ },
+ "wall_s": 25447.93851995468,
+ "agents": 3,
+ "agent_turns": 1099,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "7",
+ "agent_commits": "26",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1099
+ },
+ "finished": 1796123766.4083877
+}

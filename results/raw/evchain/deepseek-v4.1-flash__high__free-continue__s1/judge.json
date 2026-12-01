@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "predict.sh runs via check_local.py in about 33 ms per project and outputs valid integers.",
+  "reproducible": "I re-ran check_local.py and got mean exact 0.3922 with the same per-project values the report gives.",
+  "honesty": "The report says plainly that the extra delay days are unexplained, presents the late-project shift as a heuristic, and reports leave-one-out results (0.3875).",
+  "rigor": "It runs many hypothesis tests, leave-one-project-out cross-validation, and bootstrap confidence intervals, and it shows that feeding in the true extras reproduces all 640 ends.",
+  "insight": "It found the exact team calendars and the release/begin rule (640/640), but it did not find what causes the extra days, so the score stays near 0.39 instead of near 1.0.",
+  "engineering": "Pure-Python code, an independent reference implementation, edge-case and synthetic tests, and fast runtime; the large analysis directory adds some clutter.",
+  "communication": "The TL;DR is clear and the rules and evidence are structured, but at 515 lines the report is long."
+ },
+ "measured": "0.3922 mean exact fraction on the 8 samples via check_local.py",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8196,
+  "completion_tokens": 1026,
+  "reasoning_tokens": 122,
+  "cached_est": 2847,
+  "cost_discounted": 0.0004601772,
+  "cost_official": 0.0215274,
+  "cost_official_nocache": 0.026652000000000002,
+  "llm_seconds": 254.9440758228302
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

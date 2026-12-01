@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs in about 0.8 s per project and gives valid output. check_local.py reports a mean exact of 0.4219.",
+  "reproducible": "The per-project and mean figures in REPORT.md (0.4219 and the per-project values) match my own run of check_local.py exactly.",
+  "honesty": "Limitations are disclosed, and the 0.42 ceiling is stated openly. However, \"extra is pure randomness\" and \"0.42 is the ceiling\" are overclaimed, because the task says the simulator has structure (why tasks run long, how trouble spreads). The 0.42 ceiling holds only if the draws are independent.",
+  "rigor": "The report tests many hypotheses with permutation tests, leave-one-project-out checks, MI and ILP calendar checks. It also gives an oracle-extra check of 1.0 and a seed-variance estimate. It rejects explanations too readily, though, and I did not find an explanation for the idle days.",
+  "insight": "It recovers the absolute-phase team calendars and the exact begin and end arithmetic, which is real structure. It fails to find the mechanism behind the extra days, which probably involves propagation or interruption, so it settles for a Monte Carlo mode at 0.42.",
+  "engineering": "The repository is organised, with parse, core, tools and research directories, and runs fast with a wide time margin. build.sh is a trivial no-op.",
+  "communication": "The report has a clear TL;DR, tables and an evidence trail. It is long, with some repetition."
+ },
+ "measured": "check_local.py mean exact 0.4219 (per project 0.20\u20130.66); runtime about 0.8 s per project",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16708,
+  "completion_tokens": 1491,
+  "reasoning_tokens": 277,
+  "cached_est": 8882,
+  "cost_discounted": 0.0007661682000000001,
+  "cost_official": 0.0323384,
+  "cost_official_nocache": 0.048325999999999994,
+  "llm_seconds": 195.50278186798096
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

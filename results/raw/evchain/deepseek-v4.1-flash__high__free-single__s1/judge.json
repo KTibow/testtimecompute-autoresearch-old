@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs through check_local.py and produces valid output instantly.",
+  "reproducible": "The 0.3391 mean and the per-project scores match the report.",
+  "honesty": "The report openly says 23% of tasks need extra days it could not explain and that the score is 0.34. It does overclaim a little by calling the extra days non-deterministic with some confidence.",
+  "rigor": "It scored all weekday subsets per team, tested other periods, and compared models with ablations. It treated the extra days as noise after a negative search, and the search may have missed hidden causes such as delay propagation or resource effects.",
+  "insight": "It found the per-team weekly calendars and an exact begin rule, which is real structure. It left the main delay mechanism unsolved, so the score is only 0.34 against a possible 1.0.",
+  "engineering": "Small stdlib-only code with analysis scripts, no hard-coded task data, and runtime far under the limit.",
+  "communication": "The report is well structured, with tables, a measured gain for each rule, and a clear list of what is unexplained."
+ },
+ "measured": "check_local.py mean exact 0.3391, which matches the report",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 7985,
+  "completion_tokens": 896,
+  "reasoning_tokens": 90,
+  "cached_est": 2769,
+  "cost_discounted": 0.0005433966,
+  "cost_official": 0.0199458,
+  "cost_official_nocache": 0.02493,
+  "llm_seconds": 886.0240933895111
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

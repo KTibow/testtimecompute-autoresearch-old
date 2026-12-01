@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7142857142857143,
+ "why": {
+  "works": "predict.sh outputs the right number of values in 0.04 s, and check_local.py runs cleanly.",
+  "reproducible": "The per-project and mean scores in the report (0.4313) match my run exactly.",
+  "honesty": "The report says plainly that the delays are unexplained and gives a CV estimate of about 0.42. It also corrects an earlier wrong claim. It does call a possibly deterministic mechanism \"random\".",
+  "rigor": "It tests many hypotheses (MC vs DP, chi-square homogeneity, nested CV, and an exhaustive calendar search), but the prediction weights are fixed and not fitted.",
+  "insight": "It correctly recovers the team calendars and the deterministic begin rule (640/640). It does not find the cause of the extra days, so the score stays near 0.43 and the true delay mechanism is likely missed.",
+  "engineering": "src/predict.py is small and fast. The analysis/ directory holds about 398 throw-away scripts, which is heavy clutter, and I saw no tests.",
+  "communication": "The report is structured with tables and evidence, but at over 300 lines with appended later findings it is long and repetitive."
+ },
+ "measured": "check_local mean exact = 0.4313 (matches report); predict.sh runs in 0.04 s",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 25738,
+  "completion_tokens": 1471,
+  "reasoning_tokens": 266,
+  "cached_est": 16802,
+  "cost_discounted": 0.0008702316,
+  "cost_official": 0.0359424,
+  "cost_official_nocache": 0.066186,
+  "llm_seconds": 593.6057155132294
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

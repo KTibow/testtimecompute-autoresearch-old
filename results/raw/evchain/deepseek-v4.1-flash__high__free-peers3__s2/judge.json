@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "`check_local.py` runs cleanly and `predict.sh` finishes a project in about 0.04 s with the right number of outputs.",
+  "reproducible": "I measured a mean exact fraction of 0.4391, with per-project values matching the report's table.",
+  "honesty": "The report says plainly that `extra` is unexplained and that 0.4391 is an in-sample figure with a leave-one-project-out check beside it. Its claim that the cause is \"not capacity\" is stated more firmly than the evidence supports.",
+  "rigor": "It has ablations, a leave-one-project-out check, a parameter-grid sensitivity test and an oracle ceiling, and several hypotheses for `extra` were tested and rejected.",
+  "insight": "It found the exact begin rule and the per-team weekly calendars, then handled the unexplained `extra` delays with a probabilistic MAP. The score is only 0.44 because the delay mechanism, which probably comes from the simulator's task interactions, was never found.",
+  "engineering": "The predictor is fast and has no dependencies. The repo is cluttered with `dev/an*.py`, `x`, `laneA3` and `backupA1`.",
+  "communication": "The report is structured, with tables and a clear split between rules, gains and unknowns. It is long and somewhat repetitive, with sections 3 and 3b overlapping."
+ },
+ "measured": "0.4391 mean exact fraction on the 8 samples (local check)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15973,
+  "completion_tokens": 1250,
+  "reasoning_tokens": 139,
+  "cached_est": 8387,
+  "cost_discounted": 0.0006803136000000001,
+  "cost_official": 0.029349399999999998,
+  "cost_official_nocache": 0.044446,
+  "llm_seconds": 354.2569749355316
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

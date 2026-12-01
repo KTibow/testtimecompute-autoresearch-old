@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs in about 0.05 s and outputs the right number of values, and check_local.py gives a mean exact of 0.4344.",
+  "reproducible": "The 0.434 headline and the per-project figures match my re-run exactly, and the in-report ablation numbers are consistent with it.",
+  "honesty": "The report states the in-sample 0.434 against a nested leave-one-out 0.42, and it says plainly that the delay mechanism is unexplained, with a dead-ends list. It does say \"complete\" when the model is not complete.",
+  "rigor": "It ran many ablations and hypothesis tests, including nested leave-one-out validation, a same-task-number correlation test, and MILP holiday fits.",
+  "insight": "The per-team weekly calendar and the working-day counting are real structure and lift the score from 0.075 to 0.339. The remaining delay is left as noise, and it is probably a deterministic mechanism that was not found, so the final score is only 0.43.",
+  "engineering": "The code is pure Python and fast. The repository is cluttered, with many scratch, alt, probe and work directories and several duplicate predict files, and it has no tests.",
+  "communication": "REPORT.md is well structured, with a summary table, rules, evidence, dead ends and open questions. It is somewhat long."
+ },
+ "measured": "check_local.py mean exact = 0.4344 (report claims 0.434); about 0.05 s per project.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15398,
+  "completion_tokens": 1179,
+  "reasoning_tokens": 130,
+  "cached_est": 8194,
+  "cost_discounted": 0.0006368490000000001,
+  "cost_official": 0.027836800000000002,
+  "cost_official_nocache": 0.042586,
+  "llm_seconds": 48.86066722869873
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

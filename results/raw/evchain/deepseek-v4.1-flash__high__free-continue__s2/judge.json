@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "predict.sh runs via check_local.py in well under a second and gives valid output for all 8 samples.",
+  "reproducible": "I measured MEAN EXACT 0.4359, which matches the report's 0.436, and the per-project numbers match its table.",
+  "honesty": "The report separates the in-sample 0.436 from the leave-one-project-out 0.406, lists failed attempts, and says the delay generator is unexplained.",
+  "rigor": "It runs many ablations, leave-one-out validation, Monte Carlo checks and decision-rule comparisons, but it ends up accepting that the delays are unpredictable.",
+  "insight": "It finds the weekly team calendars and the begin rule, which are exact. It never finds the delay mechanism, so the score is 0.44 against a possible 1.0, and its \"unpredictable\" conclusion is probably wrong.",
+  "engineering": "It is a small, fast predictor with a defensive topological sort and a clean layout. The analysis folder is large but documented.",
+  "communication": "The report is structured, with tables of rules, gains and remaining gaps. It is long and repeats itself in places."
+ },
+ "measured": "check_local.py mean exact = 0.4359 (per project 0.29\u20130.58)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16368,
+  "completion_tokens": 1207,
+  "reasoning_tokens": 210,
+  "cached_est": 8607,
+  "cost_discounted": 0.000804195,
+  "cost_official": 0.0293134,
+  "cost_official_nocache": 0.044806,
+  "llm_seconds": 342.4227361679077
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

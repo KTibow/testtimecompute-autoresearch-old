@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs and the local scorer completes quickly, with valid output well inside the time limit.",
+  "reproducible": "The 0.4125 mean and the per-project table match my re-run exactly. The sampling is seeded.",
+  "honesty": "The report is candid that the delay source is unexplained and that the 0.41 figure uses leave-one-out and in-sample checks. The claim that about 0.44\u20130.48 is near the achievable ceiling is speculative, since the delays may be deterministic.",
+  "rigor": "It compared many alternatives, ran permutation tests and leave-one-project-out checks, and examined sampling-budget noise. It concluded the delays are random without finding a deterministic mechanism, such as team-capacity or cascade effects, and the table was tuned on the samples.",
+  "insight": "It recovered the weekly team calendars and the exact begin rule, which is real structure. It then treated the delays as random noise and predicts with a Monte-Carlo mode, so the score stays at 0.41 and the real delay mechanism was likely missed.",
+  "engineering": "predict.py is compact and fast. The an/ directory is cluttered with hundreds of ad-hoc scripts, and the model is stochastic.",
+  "communication": "REPORT.md is structured, with rules, evidence tables, ablations and open questions. It is long and somewhat repetitive."
+ },
+ "measured": "check_local MEAN EXACT 0.4125 (reproduced; runs ~0.2s/project)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16162,
+  "completion_tokens": 1273,
+  "reasoning_tokens": 147,
+  "cached_est": 8728,
+  "cost_discounted": 0.0006821010000000001,
+  "cost_official": 0.029343599999999997,
+  "cost_official_nocache": 0.045054,
+  "llm_seconds": 384.70991468429565
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

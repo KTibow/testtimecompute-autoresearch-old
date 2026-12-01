@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs via check_local.py, producing valid output quickly (~40 ms per project).",
+  "reproducible": "I re-ran the scorer and got per-project and mean results identical to the report (0.4516).",
+  "honesty": "The report clearly states that the slack rule is unexplained and that the predictor treats it as noise. It also reports a half-split generalisation check of 0.443. It says slack is \"deterministic\" and independent of contention, but its own tables show same-team concurrency thresholds reaching 0.767 given true begins.",
+  "rigor": "It compares many alternatives (ILP feasibility checks, capacity simulators, PRNG hypotheses, leave-one-out and split validation) with measurements.",
+  "insight": "It finds the exact team calendars and the begin rule (0 mismatches in 640 tasks). It does not find the slack mechanism, which is the main hidden rule. Its concurrency-threshold finding (0.767 with true begins) hints at the mechanism but is dismissed, so the final score stays at 0.45.",
+  "engineering": "The code is a small, dependency-free predict.py that runs fast. The analysis/ folder holds many exploratory scripts, which is somewhat cluttered, and there are no tests.",
+  "communication": "REPORT.md is well structured, with tables of rules, evidence, ablations and what remains unexplained. It is somewhat long."
+ },
+ "measured": "check_local.py mean exact = 0.4516 (reported 0.452)",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15438,
+  "completion_tokens": 1174,
+  "reasoning_tokens": 70,
+  "cached_est": 8182,
+  "cost_discounted": 0.000637173,
+  "cost_official": 0.0278884,
+  "cost_official_nocache": 0.042616,
+  "llm_seconds": 658.5257019996643
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

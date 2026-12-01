@@ -1,0 +1,87 @@
+{
+ "task": "framefmt",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 1,
+ "score": 1.0,
+ "eval": {
+  "score": 1.0,
+  "per_instance": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "msgs": [
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 523,
+  "prompt_tokens": 32954652,
+  "completion_tokens": 762340,
+  "reasoning_tokens": 529688,
+  "cached_est": 32592901,
+  "cost_discounted": 0.10658275655999998,
+  "cost_official": 1.0005601650000004,
+  "cost_official_nocache": 5.4006018,
+  "llm_seconds": 22085.518959760666
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 172,
+   "prompt_tokens": 10830446,
+   "completion_tokens": 253003,
+   "reasoning_tokens": 167159,
+   "cached_est": 10693736,
+   "cost_discounted": 0.03828370917999999,
+   "cost_official": 0.33271433999999994,
+   "cost_official_nocache": 1.7763687000000001,
+   "llm_seconds": 7935.243055820465
+  },
+  "A2": {
+   "calls": 160,
+   "prompt_tokens": 9878670,
+   "completion_tokens": 260241,
+   "reasoning_tokens": 196049,
+   "cached_est": 9772581,
+   "cost_discounted": 0.03436831151999999,
+   "cost_official": 0.3186466649999999,
+   "cost_official_nocache": 1.6379450999999998,
+   "llm_seconds": 7116.895899057388
+  },
+  "A3": {
+   "calls": 191,
+   "prompt_tokens": 12245536,
+   "completion_tokens": 249096,
+   "reasoning_tokens": 166480,
+   "cached_est": 12126584,
+   "cost_discounted": 0.033930735860000005,
+   "cost_official": 0.34919916000000006,
+   "cost_official_nocache": 1.9862879999999994,
+   "llm_seconds": 7033.3800048828125
+  }
+ },
+ "wall_s": 8310.54068493843,
+ "agents": 3,
+ "agent_turns": 523,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "1",
+ "agent_commits": "22",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 523
+ },
+ "finished": 1796131541.8826814
+}
