@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "Ran check_local.py: all 5 samples round-trip exactly in about 0.0s each, and my edge-case inputs (empty, random bytes, truncated mid-line, bad seq) also round-trip through the fallback.",
+  "reproducible": "The report's ~5.7\u20136.3 per-file ratios and the 5.89 mean match my run exactly.",
+  "honesty": "The report admits the C noise and load digit are unexplained and treats them as irreducible. The claim that nothing further is possible without the PRNG seed is somewhat overconfident, and generalization to hidden fleets is only tested with synthetic files.",
+  "rigor": "It has a stepwise ablation table, entropy checks against the model, and many probe scripts that tested alternatives. The evidence for hidden-set generalization is limited to synthetic variants and the 5 samples.",
+  "insight": "It found the exact mod-65521 checksum, the AR(1) temperature model with state targets, the derived F and load relations, and the merged per-device schedule used to predict the device id. These findings drive a strong 5.9x.",
+  "engineering": "The codec is a C range coder that verifies itself in-process and falls back to an order-1 coder, and the wrappers fall back to xz. The repo has a build script and tests, but the tree also contains clutter (probe/, proto/, work/).",
+  "communication": "The REPORT is well structured, with evidence, a per-field bit budget, a gains table and a list of what remains unexplained. It is slightly long and dense."
+ },
+ "measured": "check_local.py mean ratio 5.892 vs xz -9e (per-file 5.70\u20136.26), roundtrips OK, ~0.0s per file; fallback round-trips on garbage, empty, truncated and perturbed inputs",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14311,
+  "completion_tokens": 1491,
+  "reasoning_tokens": 99,
+  "cached_est": 7393,
+  "cost_discounted": 0.0007170174,
+  "cost_official": 0.030224599999999997,
+  "cost_official_nocache": 0.043532,
+  "llm_seconds": 488.7733361721039
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
