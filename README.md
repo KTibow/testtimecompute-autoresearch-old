@@ -280,7 +280,7 @@ across worker machines. Known confound, stated now: a machine has 4 cores and ev
 one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
 would alone; the 60-second limit of a command counts only once it has a core.
 
-**Top-ups on logpress (written 11:20 UTC on 1 Dec, after the 11:00 collection, before any top-up run).** Seen at that
+**Top-ups on logpress (written 11:10 UTC on 1 Dec, after the 11:00 collection, before any top-up run).** Seen at that
 point: single agents 0 of 11 cracked, "Continue." 0 of 8, fresh restarts 4 of 8 at their latest stop (none finished),
 independent teams of 8 7 of 8, peers of 8 4 of 8, peers of 3 1 of 8; members of independent teams cracked 9 of 64 at
 their own stop against 1 of 27 for agents running on their own (p = 0.27). None of these differences is firm at 8 runs.
