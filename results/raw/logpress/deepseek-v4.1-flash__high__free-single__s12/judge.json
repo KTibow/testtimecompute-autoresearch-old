@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All five samples round-trip exactly in about 0.2 s, and empty, random, truncated, shuffled and altered inputs also round-trip via the fallback.",
+  "reproducible": "check_local.py gives a mean of 3.113 with per-file sizes that match the REPORT table exactly.",
+  "honesty": "The report is candid about the chk field being incompressible and about the 1.5% gap to its entropy floor, but its \"floor\" is only the floor of its own model, and the unexplained chk is not a firm negative.",
+  "rigor": "It has a measured ablation ladder, per-component entropies, an exhaustive CRC search, and failed ideas listed; held-out generalisation across fleets is only partly tested.",
+  "insight": "It finds per-device stream decomposition, seq and ts structure, AR(1) temperature with state targets, F derived from C, load linear in C, and a Markov chain over states, which brings it close to the entropy of its model.",
+  "engineering": "The code is modular with verify and fallback paths and works with a large time margin, but the repo is cluttered with about 60 scratch scripts in tmp/ and a __pycache__ directory.",
+  "communication": "REPORT.md is well structured, with a results table, evidence per field, an ablation table, and robustness notes, though it is long."
+ },
+ "measured": "Mean ratio 3.113 vs xz -9e on 5 samples, all round trips exact in ~0.1-0.2 s; fallbacks OK on empty, random, truncated, shuffled and modified input.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14357,
+  "completion_tokens": 1419,
+  "reasoning_tokens": 73,
+  "cached_est": 7396,
+  "cost_discounted": 0.0007031232,
+  "cost_official": 0.029591199999999998,
+  "cost_official_nocache": 0.042904,
+  "llm_seconds": 128.5098705291748
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
