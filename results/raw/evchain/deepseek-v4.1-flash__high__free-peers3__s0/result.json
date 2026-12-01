@@ -1,0 +1,87 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 0,
+ "score": 0.4119708994708995,
+ "eval": {
+  "score": 0.4119708994708995,
+  "per_instance": [
+   0.45,
+   0.25,
+   0.4111111111111111,
+   0.5857142857142857,
+   0.425,
+   0.35
+  ],
+  "msgs": [
+   "exact 0.4500",
+   "exact 0.2500",
+   "exact 0.4111",
+   "exact 0.5857",
+   "exact 0.4250",
+   "exact 0.3500"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 977,
+  "prompt_tokens": 96303035,
+  "completion_tokens": 2289911,
+  "reasoning_tokens": 1895610,
+  "cached_est": 92778884,
+  "cost_discounted": 0.28186896616000023,
+  "cost_official": 3.294252509999998,
+  "cost_official_nocache": 15.819401849999995,
+  "llm_seconds": 67084.38668322563
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 330,
+   "prompt_tokens": 32747606,
+   "completion_tokens": 791157,
+   "reasoning_tokens": 661091,
+   "cached_est": 31337486,
+   "cost_discounted": 0.08934540304,
+   "cost_official": 1.1562744900000002,
+   "cost_official_nocache": 5.3868351000000025,
+   "llm_seconds": 22170.57547736168
+  },
+  "A2": {
+   "calls": 334,
+   "prompt_tokens": 32955601,
+   "completion_tokens": 758063,
+   "reasoning_tokens": 619273,
+   "cached_est": 32160629,
+   "cost_discounted": 0.09381812821999991,
+   "cost_official": 1.0564930350000006,
+   "cost_official_nocache": 5.3981779499999965,
+   "llm_seconds": 22190.32134127617
+  },
+  "A3": {
+   "calls": 313,
+   "prompt_tokens": 30599828,
+   "completion_tokens": 740691,
+   "reasoning_tokens": 615246,
+   "cached_est": 29280769,
+   "cost_discounted": 0.09870543489999996,
+   "cost_official": 1.081484985000001,
+   "cost_official_nocache": 5.0343888,
+   "llm_seconds": 22723.489864587784
+  }
+ },
+ "wall_s": 23202.585849285126,
+ "agents": 3,
+ "agent_turns": 977,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "34",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 977
+ },
+ "finished": 1796121521.622708
+}
