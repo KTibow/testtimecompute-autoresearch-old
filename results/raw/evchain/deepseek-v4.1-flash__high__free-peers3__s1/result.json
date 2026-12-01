@@ -1,0 +1,87 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 1,
+ "score": 0.38310185185185186,
+ "eval": {
+  "score": 0.38310185185185186,
+  "per_instance": [
+   0.425,
+   0.2625,
+   0.4111111111111111,
+   0.5,
+   0.375,
+   0.325
+  ],
+  "msgs": [
+   "exact 0.4250",
+   "exact 0.2625",
+   "exact 0.4111",
+   "exact 0.5000",
+   "exact 0.3750",
+   "exact 0.3250"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1152,
+  "prompt_tokens": 119763436,
+  "completion_tokens": 2450842,
+  "reasoning_tokens": 2033215,
+  "cached_est": 114740175,
+  "cost_discounted": 0.32508122495999975,
+  "cost_official": 3.9450969750000064,
+  "cost_official_nocache": 19.4350206,
+  "llm_seconds": 69480.34115958214
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 407,
+   "prompt_tokens": 44481392,
+   "completion_tokens": 721017,
+   "reasoning_tokens": 575383,
+   "cached_est": 42722349,
+   "cost_discounted": 0.1124599447800001,
+   "cost_official": 1.337301885,
+   "cost_official_nocache": 7.1048190000000035,
+   "llm_seconds": 22897.95993423462
+  },
+  "A2": {
+   "calls": 365,
+   "prompt_tokens": 36535480,
+   "completion_tokens": 806053,
+   "reasoning_tokens": 682773,
+   "cached_est": 34598741,
+   "cost_discounted": 0.09328759762000002,
+   "cost_official": 1.2931237649999983,
+   "cost_official_nocache": 5.963953799999999,
+   "llm_seconds": 23100.38788461685
+  },
+  "A3": {
+   "calls": 380,
+   "prompt_tokens": 38746564,
+   "completion_tokens": 923772,
+   "reasoning_tokens": 775059,
+   "cached_est": 37419085,
+   "cost_discounted": 0.11933368256000002,
+   "cost_official": 1.3146713249999982,
+   "cost_official_nocache": 6.366247800000004,
+   "llm_seconds": 23481.993340730667
+  }
+ },
+ "wall_s": 24232.855048894882,
+ "agents": 3,
+ "agent_turns": 1152,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "202",
+ "agent_commits": "17",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1152
+ },
+ "finished": 1796122554.2294502
+}
