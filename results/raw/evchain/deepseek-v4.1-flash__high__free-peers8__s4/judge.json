@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh ran, output 80 values in 0.15 s, and check_local gave a mean of 0.4391.",
+  "reproducible": "The per-project and mean scores match the REPORT table exactly.",
+  "honesty": "The report states in-sample optimism, LOO estimates of 0.41\u20130.44, and that the delays are treated as noise; the real mechanism was not recovered.",
+  "rigor": "It uses leave-one-out and repeated holdouts, paired tests, MC versus DP comparisons, and rejects candidate rules that do not generalise.",
+  "insight": "It finds team calendars and a modal-end probabilistic DP, but the delay process is left as irreducible noise, so the score stays well below 1.0.",
+  "engineering": "The predictor is robust and has adversarial tests, but the repo root holds about 170 scattered scratch scripts and data files.",
+  "communication": "The report is structured, with tables and negative results, but it is long and somewhat cluttered with peer-agent history."
+ },
+ "measured": "check_local mean exact = 0.4391 (reproduced); predict.sh runs in ~0.15s per project",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15555,
+  "completion_tokens": 1033,
+  "reasoning_tokens": 87,
+  "cached_est": 8620,
+  "cost_discounted": 0.0005843772,
+  "cost_official": 0.025924000000000003,
+  "cost_official_nocache": 0.041440000000000005,
+  "llm_seconds": 223.47418022155762
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
