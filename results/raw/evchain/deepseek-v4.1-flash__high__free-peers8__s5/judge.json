@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs through the local scorer and gives valid output at about 0.1 s per project.",
+  "reproducible": "I re-ran check_local.py and got MEAN EXACT 0.4406, exactly the reported figure, with per-project values in the 0.31\u20130.60 range.",
+  "honesty": "The report openly says the extra-days (wex) mechanism is unexplained and that its 0.44 is a probabilistic ceiling. It still calls wex \"intrinsic\" and \"definitively closed\", although it also measures contagion along same-team predecessors (0.854 vs 0.182), which suggests that conclusion is overstated.",
+  "rigor": "It ran many hypothesis tests, cross-validated the distribution parameters across projects, and ran a paired bootstrap. The rate parameters were tuned on only 8 projects, and the contagion lead was dropped without being fully exploited.",
+  "insight": "It found the team weekly calendars anchored to the absolute day number, which reproduces begin exactly, and it chose the per-task marginal mode. It did not find the cause of the delays, which are the dominant error, so the score is only 0.44.",
+  "engineering": "The deliverable itself is a small, fast script. The repo is cluttered with many scratch directories (A4, A6, a3, a5, a8) and dozens of tuning scripts.",
+  "communication": "REPORT.md is structured with rules, evidence, an ablation table and open issues. It is long and repetitive, and it includes agent-process anecdotes."
+ },
+ "measured": "check_local.py MEAN EXACT 0.4406, matching the report",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16711,
+  "completion_tokens": 1337,
+  "reasoning_tokens": 197,
+  "cached_est": 8766,
+  "cost_discounted": 0.0008556786,
+  "cost_official": 0.031013199999999998,
+  "cost_official_nocache": 0.046792,
+  "llm_seconds": 310.5162100791931
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
