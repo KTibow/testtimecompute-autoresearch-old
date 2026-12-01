@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "The local scorer round-trips all 5 samples exactly in under 1 s. Empty, random, edited and shuffled inputs also round-trip, so the fallback works.",
+  "reproducible": "My run gives a mean ratio of 3.051, and the per-file sizes match the report's table to within 1 byte.",
+  "honesty": "The report states that the 16-bit chk field is stored raw and caps the ratio. It lists the CRC, hash, LFSR and MT hypotheses it ruled out, and it has an explicit section on what remains unexplained.",
+  "rigor": "The report backs its claims with entropy measurements, rank distributions, null-permutation mutual-information tests and many explored hypotheses. The explore/ directory holds the experiments. I did not check generalisation to unseen fleets, since the only data is the five samples.",
+  "insight": "It found the per-device periodic timestamps with uniform jitter, the merge-order model, the seq counter and the AR(1) temperature process. That brings it to about 3x, with the remaining cost being incompressible chk entropy.",
+  "engineering": "It is pure Python with a symlink-safe launcher, a fallback for non-matching input, and about 30x time margin. The large explore/ directory is clutter.",
+  "communication": "The report has a results table up front and a structured evidence section, plus a \"what remains unexplained\" section. At about 29 KB it is long."
+ },
+ "measured": "Mean ratio 3.051 vs xz -9e on the 5 samples; all round trips exact, about 0.4 s per file.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12932,
+  "completion_tokens": 1384,
+  "reasoning_tokens": 27,
+  "cached_est": 7581,
+  "cost_discounted": 0.0006077808,
+  "cost_official": 0.0260582,
+  "cost_official_nocache": 0.039704,
+  "llm_seconds": 444.58610463142395
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
