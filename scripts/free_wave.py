@@ -52,18 +52,27 @@ def spend_of(r):
 points = collections.defaultdict(list)      # (method, point) -> [(score, spend, cracked prob or None, finished?)]
 agents, teams = [], []                      # plain single agents at their first stop: (source, score); finished indep teams
 safety, excluded, nrun, nres, running = collections.Counter(), [], collections.Counter(), collections.Counter(), collections.Counter()
+censored, cens_members = collections.Counter(), [0]
 for arm in ARMS:
     for d in sorted((ROOT / "results" / "raw" / TASK).glob(f"deepseek-v4.1-flash__high__{arm}__s*")):
         r, marks, members = load(d)
         fin = r is not None
         if fin and (any(str(k).startswith("llm_error") for k in r.get("stops", {})) or r.get("error")):
-            excluded.append((arm, r["seed"], str(r.get("error"))[-100:], dict(r.get("stops", {})))); continue
+            # cut short by a model-API failure (the account ran out of balance at 15:39 UTC on 1 Dec): the run is censored, not
+            # finished. Stops it reached by itself before the failure are kept as in-progress observations; nothing else is used.
+            censored[arm] += 1
+            if arm == "free-indep8" and members and members.get("members"):
+                agents += [(arm + " member (team cut short)", sc) for sc, m in zip(members["hidden"], members["members"]) if m and m["stop"] in ("done", "no_tool_calls")]
+                cens_members[0] += sum(1 for m in members["members"] if m and m["stop"] not in ("done", "no_tool_calls"))
+            if arm not in ("free-continue", "free-restart"):
+                continue
+            marks = [m for m in marks if m.get("stop") in ("done", "no_tool_calls")]; r = None; fin = False
         if fin and NO_RESUMED and r.get("resumes"):
             continue
         if fin:
             nrun[arm] += 1; nres[arm] += bool(r.get("resumes"))
             if any(k in SAFETY for k in r.get("stops", {})): safety[arm] += 1
-        else:
+        elif not censored[arm] or r is not None:
             running[arm] += 1
         by = {m["label"]: m for m in marks if m.get("score") is not None}
         if arm in ("free-single", "single-1344"):
@@ -118,7 +127,7 @@ for (m, k), v in points.items():
     out[f"{m}|{k}"] = row; chart.append(row); print(line)
 print("== runs: finished, still running, safety-stopped (an arm with more than 1 safety-stopped run in 8 is INVALID), resumed")
 for a in ARMS:
-    if nrun[a] or running[a]: print(f"{a:14s} finished {nrun[a]:2d}  running {running[a]:2d}  safety-stopped {safety[a]}  resumed {nres[a]}" + ("  INVALID" if nrun[a] and safety[a] / nrun[a] > 0.125 else ""))
+    if nrun[a] or running[a] or censored[a]: print(f"{a:14s} finished {nrun[a]:2d}  running {running[a]:2d}  cut short by API failure {censored[a]:2d}  safety-stopped {safety[a]}  resumed {nres[a]}" + ("  INVALID" if nrun[a] and safety[a] / nrun[a] > 0.125 else ""))
 if CRACK and agents:
     c = sum(s > CRACK for _, s in agents); lo, hi = ci(c, len(agents)); p = c / len(agents)
     print(f"== plain single agents at their first stop, all sources: cracked {c}/{len(agents)} = {p:.3f} [{lo:.3f}, {hi:.3f}]; predicted best-of-8 = {1 - (1 - p) ** 8:.2f} [{1 - (1 - lo) ** 8:.2f}, {1 - (1 - hi) ** 8:.2f}], best-of-3 = {1 - (1 - p) ** 3:.2f}")

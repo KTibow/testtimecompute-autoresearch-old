@@ -1,0 +1,63 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-continue",
+ "seed": 10,
+ "score": 5.386759971097131,
+ "eval": {
+  "score": 5.386759971097131,
+  "per_instance": [
+   5.194059546649613,
+   5.498427311085539,
+   5.36260256225709,
+   5.491950464396285
+  ],
+  "msgs": [
+   "ok 14073 vs xz 73096",
+   "ok 13035 vs xz 71672",
+   "ok 13894 vs xz 74508",
+   "ok 12920 vs xz 70956"
+  ],
+  "build": "20 |     write_header(m, out);\n      |     ^~~~~~~~~~~~\nsrc/tlc.c:660:13: note: declared here\n  660 | static void write_header(const Model *m, RCEnc *e, Streams *S) {\n      |             ^~~~~~~~~~~~\n"
+ },
+ "usage": {
+  "calls": 319,
+  "prompt_tokens": 30413286,
+  "completion_tokens": 528094,
+  "reasoning_tokens": 385006,
+  "cached_est": 29746850,
+  "cost_discounted": 0.08900241042000002,
+  "cost_official": 0.86302455,
+  "cost_official_nocache": 4.878849299999999,
+  "llm_seconds": 14407.746463537216
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 319,
+   "prompt_tokens": 30413286,
+   "completion_tokens": 528094,
+   "reasoning_tokens": 385006,
+   "cached_est": 29746850,
+   "cost_discounted": 0.08900241042000002,
+   "cost_official": 0.86302455,
+   "cost_official_nocache": 4.878849299999999,
+   "llm_seconds": 14407.746463537216
+  }
+ },
+ "wall_s": 16238.19169831276,
+ "agents": 1,
+ "agent_turns": 319,
+ "stops": {
+  "llm_error": 1
+ },
+ "uncommitted_files_at_end": "1",
+ "agent_commits": "5",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 319
+ },
+ "finished": 1796139813.0972486
+}

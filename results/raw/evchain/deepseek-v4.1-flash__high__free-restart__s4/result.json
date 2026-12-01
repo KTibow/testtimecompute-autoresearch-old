@@ -1,0 +1,88 @@
+{
+ "task": "evchain",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-restart",
+ "seed": 4,
+ "score": 0.3683201058201058,
+ "eval": {
+  "score": 0.3683201058201058,
+  "per_instance": [
+   0.4,
+   0.275,
+   0.37777777777777777,
+   0.45714285714285713,
+   0.3875,
+   0.3125
+  ],
+  "msgs": [
+   "exact 0.4000",
+   "exact 0.2750",
+   "exact 0.3778",
+   "exact 0.4571",
+   "exact 0.3875",
+   "exact 0.3125"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 1054,
+  "prompt_tokens": 109122869,
+  "completion_tokens": 1542032,
+  "reasoning_tokens": 1146556,
+  "cached_est": 107408450,
+  "cost_discounted": 0.26708480750000035,
+  "cost_official": 2.793508799999996,
+  "cost_official_nocache": 17.29364954999999,
+  "llm_seconds": 37782.4177942276
+ },
+ "usage_by_role": {
+  "s1": {
+   "calls": 370,
+   "prompt_tokens": 41494606,
+   "completion_tokens": 593346,
+   "reasoning_tokens": 436706,
+   "cached_est": 40702363,
+   "cost_discounted": 0.09568698892,
+   "cost_official": 1.0853794950000006,
+   "cost_official_nocache": 6.580198499999998,
+   "llm_seconds": 20799.205188274384
+  },
+  "s2": {
+   "calls": 491,
+   "prompt_tokens": 53549262,
+   "completion_tokens": 572474,
+   "reasoning_tokens": 422253,
+   "cached_est": 52812629,
+   "cost_discounted": 0.12576963388000004,
+   "cost_official": 1.2461687850000005,
+   "cost_official_nocache": 8.375873700000005,
+   "llm_seconds": 11499.383960723877
+  },
+  "s3": {
+   "calls": 193,
+   "prompt_tokens": 14079001,
+   "completion_tokens": 376212,
+   "reasoning_tokens": 287597,
+   "cached_est": 13893458,
+   "cost_discounted": 0.04562818469999998,
+   "cost_official": 0.46196052000000004,
+   "cost_official_nocache": 2.33757735,
+   "llm_seconds": 5483.82864522934
+  }
+ },
+ "wall_s": 41383.45790362358,
+ "agents": 3,
+ "agent_turns": 1054,
+ "stops": {
+  "done": 2,
+  "llm_error": 1
+ },
+ "uncommitted_files_at_end": "19",
+ "agent_commits": "24",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1054
+ },
+ "finished": 1796139701.7766664
+}

@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "predict.sh runs, gives valid output in about 0.03 s, and check_local.py gives a mean exact of 0.3391.",
+  "reproducible": "The reported 0.3391 matches my re-run exactly.",
+  "honesty": "The report says plainly that the extra-day (delay) rule is unexplained and that contended tasks are predicted as uncontended. It also states that failed capacity variants scored worse.",
+  "rigor": "It runs exhaustive calendar searches, per-project vs global fits, and capacity-model ablations, and it gives oracle upper bounds. It has no held-out validation, though, and the delay rule was never found.",
+  "insight": "It finds per-team weekly rest calendars on absolute days and shows that the model form scores 1.0 once the true extra days are known. It does not recover the delay or contention rule, which is where most of the score is lost.",
+  "engineering": "predict.py is compact and tolerant of malformed input. The repo also carries about 270 exploratory scripts in research/, which is clutter.",
+  "communication": "The report is structured, has evidence tables and a clear unexplained section, but at 326 lines it is long."
+ },
+ "measured": "0.3391 mean exact on the 8 local samples (re-run myself)",
+ "usage": {
+  "calls": 2,
+  "prompt_tokens": 8235,
+  "completion_tokens": 1001,
+  "reasoning_tokens": 89,
+  "cached_est": 2843,
+  "cost_discounted": 0.0005852466,
+  "cost_official": 0.0213626,
+  "cost_official_nocache": 0.02648,
+  "llm_seconds": 32.646069288253784
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

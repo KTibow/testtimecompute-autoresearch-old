@@ -1,0 +1,87 @@
+{
+ "task": "framefmt",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 0,
+ "score": 1.0,
+ "eval": {
+  "score": 1.0,
+  "per_instance": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "msgs": [
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000"
+  ],
+  "build": ""
+ },
+ "usage": {
+  "calls": 578,
+  "prompt_tokens": 37516542,
+  "completion_tokens": 915351,
+  "reasoning_tokens": 672914,
+  "cached_est": 37075316,
+  "cost_discounted": 0.12046836917999994,
+  "cost_official": 1.17152424,
+  "cost_official_nocache": 6.176691899999997,
+  "llm_seconds": 29730.72631263733
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 200,
+   "prompt_tokens": 13078259,
+   "completion_tokens": 315762,
+   "reasoning_tokens": 236018,
+   "cached_est": 12966866,
+   "cost_discounted": 0.03823673302,
+   "cost_official": 0.4006691399999999,
+   "cost_official_nocache": 2.151196049999999,
+   "llm_seconds": 9814.577883720398
+  },
+  "A2": {
+   "calls": 194,
+   "prompt_tokens": 13251839,
+   "completion_tokens": 329993,
+   "reasoning_tokens": 234801,
+   "cached_est": 13031654,
+   "cost_discounted": 0.04392931606000001,
+   "cost_official": 0.42649835999999985,
+   "cost_official_nocache": 2.1857716499999995,
+   "llm_seconds": 9899.134380102158
+  },
+  "A3": {
+   "calls": 184,
+   "prompt_tokens": 11186444,
+   "completion_tokens": 269596,
+   "reasoning_tokens": 202095,
+   "cached_est": 11076796,
+   "cost_discounted": 0.0383023201,
+   "cost_official": 0.34435674000000005,
+   "cost_official_nocache": 1.8397241999999998,
+   "llm_seconds": 10017.014048814774
+  }
+ },
+ "wall_s": 10247.179528951645,
+ "agents": 3,
+ "agent_turns": 578,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "21",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 578
+ },
+ "finished": 1796133473.5709162
+}

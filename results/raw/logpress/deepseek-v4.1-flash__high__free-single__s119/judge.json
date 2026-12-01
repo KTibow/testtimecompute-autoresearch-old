@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All five samples round-trip at 3.03x in under 0.5 s, and my empty, random, truncated and mutated inputs also round-trip, using the xz fallback where needed.",
+  "reproducible": "The per-file ratios and the 3.034 mean in REPORT.md match my run of check_local.py exactly.",
+  "honesty": "The report discloses the irreducible chk field, that the fallback triggers only on a byte mismatch rather than on a poor model, and what remains unexplained.",
+  "rigor": "It reports conditional-entropy tests with bias correction, a step-by-step gain table and a chi-square check on the jitter. I did not check generalisation to unseen fleets beyond the five samples.",
+  "insight": "It finds the AR(1) temperature with 0.15 gain and per-state targets, the exact seq counter, per-device period and jitter, the first-order state chain, and the F/load residual structure, and it shows chk is uniform random.",
+  "engineering": "The code is split into a range coder, models and codec with a safe xz fallback and a fast runtime. The analysis scripts add some clutter, and fallback is chosen by mismatch rather than by size.",
+  "communication": "REPORT.md is structured, with a field table, evidence and an ablation table, though at 279 lines it is long."
+ },
+ "measured": "check_local mean ratio 3.034 vs xz, all 5 round-trips OK, ~0.3s each; edge cases (empty, random, truncated, modified) round-trip OK",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11465,
+  "completion_tokens": 1329,
+  "reasoning_tokens": 93,
+  "cached_est": 5974,
+  "cost_discounted": 0.0007094250000000001,
+  "cost_official": 0.0254668,
+  "cost_official_nocache": 0.03622,
+  "llm_seconds": 34.909297704696655
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

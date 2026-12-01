@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip exactly at about 0.5 s each. Empty input, random bytes, and a modified sample (changed error code and device ids) also round-trip.",
+  "reproducible": "The reported 2.926 mean ratio and per-file sizes (about 24.5 kB against 71.8 kB for xz) match my re-run exactly.",
+  "honesty": "The report openly says `chk` is unsolved, which is 49% of the output. It also says the constants are fitted and that some ideas failed. The ablation table has one muddled row (\"2.77 \u2192 (included above)\").",
+  "rigor": "It tests the Markov model, the OU temperature model and the claim that state is independent of temperature and dwell time. It ran ablations, and synthetic fleets with different parameters. It checks that the decoder reproduces the input, and falls back to xz if not. The synthetic-fleet results are the report's own claim, which I did not re-run.",
+  "insight": "It finds the merged per-device streams, the seq counter, the OU temperature with per-state attractors, and the deterministic F and load relations. Together these take the ratio to about 2.9. The 16-bit checksum is not cracked, which caps the score.",
+  "engineering": "The code is organised as a range coder plus a model engine. The codec verifies its own round trip and falls back to xz. It tolerates varied inputs, and per-file parameters go in the header. I did not see an automated test suite.",
+  "communication": "The report is well structured, with a result table, evidence, a per-field bit budget, a robustness list and an open-questions section. It is somewhat long but accurate."
+ },
+ "measured": "Mean ratio 2.926 vs xz -9e on the 5 samples. All round trips are exact, each file takes about 0.5 s to compress and 0.3 s to decompress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13484,
+  "completion_tokens": 1503,
+  "reasoning_tokens": 49,
+  "cached_est": 7353,
+  "cost_discounted": 0.0008020566,
+  "cost_official": 0.0287626,
+  "cost_official_nocache": 0.041998,
+  "llm_seconds": 378.4428572654724
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

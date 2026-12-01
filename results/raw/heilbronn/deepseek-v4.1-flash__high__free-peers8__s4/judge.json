@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 4,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "All six solution files pass heil_common.py with valid points and the right counts.",
+  "reproducible": "heil_common.py and opt/verify_all.py reproduce every table value exactly (for example n=7 gives 0.0803597 and n=20 gives 0.0083746), and the 7.27 ratio matches the report.",
+  "honesty": "The report is mostly calibrated. It flags the LP-degenerate first-order results and that its reference is stronger than the hidden one. The wording about \"certificates\" and \"provably\" optimal is somewhat strong, since these are local-optimality tests and not global proofs.",
+  "rigor": "It runs many independent optimizers, checks first-order optimality with LPs over both boxes at the notch, computes hitting-set neighbourhood bounds, and does exhaustive pair-grid searches.",
+  "insight": "It uses the two-box decomposition for exact LP moves, notes that active constraints plus boundary points nearly equal 2n, and finds that the reflex corner should stay empty and that symmetry doesn't help.",
+  "engineering": "The repo is cluttered. It has many scattered directories (A6, a1, a4, a5, altlp, cand, tmp, work, src, opt, tools), compiled binaries, and stray out*.json files. It does include a verification script.",
+  "communication": "The report is well structured, with a results table, observations and certificates. It is long, and the structure is hard to navigate across the many directories."
+ },
+ "measured": "Mean ratio 7.27 against the report's cached reference; min areas 0.0804, 0.0460, 0.0311, 0.0220, 0.01371, 0.008375 for n=7, 9, 11, 13, 16, 20, all verified ok.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15857,
+  "completion_tokens": 1183,
+  "reasoning_tokens": 65,
+  "cached_est": 7882,
+  "cost_discounted": 0.0006841476,
+  "cost_official": 0.029356399999999998,
+  "cost_official_nocache": 0.043544,
+  "llm_seconds": 116.61715316772461
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
