@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 4,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "Local scorer round-trips all five samples at about 0.5 s per file, and my own edge cases (empty, random bytes, truncated, extra lines, injected garbage) all round-trip via the xz fallback.",
+  "reproducible": "I re-ran check_local.py and got a mean ratio of 3.074 with per-file sizes identical to the REPORT table.",
+  "honesty": "The REPORT says plainly that chk (51% of the output) is unexplained, lists dropped ideas, and admits that the period offset and the noise constants are only empirical.",
+  "rigor": "It has a stepwise ablation table, an entropy-versus-achieved comparison, tuning sweeps and 30 random synthetic stress files. Generalisation to hidden fleets is argued rather than tested on held-out real data.",
+  "insight": "It found the AR(1) temperature model with gain 0.85, the state transition table, the seq counter, the per-device period search and the F and load derivations. The chk field is left as raw 16 bits, so the ratio is capped near 3.",
+  "engineering": "The encoder and decoder share one generator, compress verifies its own output before emitting it, it falls back to xz, and the tools directory has a stress test. Runtime is far under the limit.",
+  "communication": "The REPORT is well structured, with a results table, evidence per field, an ablation, a bytes-per-stream breakdown and a list of what remains unexplained. It is somewhat long."
+ },
+ "measured": "Mean ratio vs xz -9e = 3.074 on the 5 samples (22.5\u201323.9 KB per file); all round trips exact.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13726,
+  "completion_tokens": 1333,
+  "reasoning_tokens": 38,
+  "cached_est": 7402,
+  "cost_discounted": 0.0006402402,
+  "cost_official": 0.0274584,
+  "cost_official_nocache": 0.040782,
+  "llm_seconds": 231.70812702178955
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

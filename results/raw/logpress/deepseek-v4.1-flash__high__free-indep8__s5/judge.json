@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "check_local round-trips all 5 samples at 0.2-0.4s each, and my empty, random, truncated, CRLF, shuffled and no-newline inputs all round-trip.",
+  "reproducible": "I measured mean 5.924 and per-file sizes (12526, 11847, ...) that match the REPORT table exactly.",
+  "honesty": "The report discloses the unexplained chk rule, the hard-coded set points and the drop to 2.25-3x on synthetic files with other parameters; it quotes 5.86x in one place against 5.92x elsewhere.",
+  "rigor": "It gives an ablation ladder, entropy-versus-coded cost checks, a sensitivity test on the set points, and 54 synthetic and 54 adversarial cases. It does not report held-out validation across samples.",
+  "insight": "It recovers the per-record 0.15 relaxation to per-status set points, the random-walk timestamp jitter, the periodic-merge device ordering, and the F and load derivations from the hidden third decimal of C. Together these give about 5.9x over xz.",
+  "engineering": "It is a clean modular codec with a verified-decode fallback to LZMA and generic device-name coding. The set points are hard-coded, so files with different settings compress much worse.",
+  "communication": "The report is well structured with evidence, tables, an ablation list and a section on what remains unexplained. It is somewhat long and has a small number inconsistency."
+ },
+ "measured": "Mean ratio vs xz -9e = 5.924 on the 5 samples (5.72-6.31), all round trips exact, 0.4s compress / 0.3s decompress.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14007,
+  "completion_tokens": 1467,
+  "reasoning_tokens": 80,
+  "cached_est": 7387,
+  "cost_discounted": 0.0006963084,
+  "cost_official": 0.0293874,
+  "cost_official_nocache": 0.042684,
+  "llm_seconds": 209.58281993865967
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
