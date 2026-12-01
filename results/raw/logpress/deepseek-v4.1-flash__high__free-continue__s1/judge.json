@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip exactly in \u22641.5 s, and garbage, empty and mutated inputs also round-trip through the fallback.",
+  "reproducible": "The mean ratio of 3.005 and every per-file size in the REPORT table match my run exactly.",
+  "honesty": "The report says plainly that chk (about 50% of output) is unexplained and gives per-field floors. It is long and somewhat self-congratulatory about \"at floor\" claims. My quick checks of CRC, Adler and MD5 variants on chk found no match, which agrees with its claim.",
+  "rigor": "It has an ablation table, per-field entropy floors, synthetic fleets with varied device counts and setpoints, and boundary audits. Only the five samples were available as real data, and I did not check how the held-out generalisation was measured.",
+  "insight": "It found the per-device merge of periodic streams, seq redundancy, the state Markov chain, the exact k=0.15 mean-reverting temperature walk, F derived from C, and device identity predicted by rank. This took it to 3x, but the chk field stays uncracked and caps the score.",
+  "engineering": "It is a modular pure-Python codec with a verified fallback to lzma, bounded runtime, a build.sh that warms the cache, and tools for verification and synthetic data. Pure Python runs well inside the 10 s limit.",
+  "communication": "The report is structured with a results table, gain table, bit budget and a section on what is unexplained. At about 21 kB it is longer than it needs to be."
+ },
+ "measured": "Local check_local.py mean ratio 3.005 vs xz -9e (samples 2.97\u20133.04), all round trips exact, 0.9\u20131.5 s compress and 0.4 s decompress per file.",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 26008,
+  "completion_tokens": 2010,
+  "reasoning_tokens": 78,
+  "cached_est": 19783,
+  "cost_discounted": 0.0009166176,
+  "cost_official": 0.0365066,
+  "cost_official_nocache": 0.072116,
+  "llm_seconds": 156.62283492088318
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
