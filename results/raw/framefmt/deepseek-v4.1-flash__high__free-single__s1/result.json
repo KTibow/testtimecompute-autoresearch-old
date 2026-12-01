@@ -1,0 +1,65 @@
+{
+ "task": "framefmt",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-single",
+ "seed": 1,
+ "score": 1.0,
+ "eval": {
+  "score": 1.0,
+  "per_instance": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "msgs": [
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000",
+   "body 1.000 full 1.000"
+  ],
+  "build": "build.sh: nothing to compile (pure Python encoder)\n"
+ },
+ "usage": {
+  "calls": 355,
+  "prompt_tokens": 32998760,
+  "completion_tokens": 557002,
+  "reasoning_tokens": 428863,
+  "cached_est": 32258656,
+  "cost_discounted": 0.08767120906000005,
+  "cost_official": 0.9290966399999998,
+  "cost_official_nocache": 5.284015200000003,
+  "llm_seconds": 14091.459789991379
+ },
+ "usage_by_role": {
+  "main": {
+   "calls": 355,
+   "prompt_tokens": 32998760,
+   "completion_tokens": 557002,
+   "reasoning_tokens": 428863,
+   "cached_est": 32258656,
+   "cost_discounted": 0.08767120906000005,
+   "cost_official": 0.9290966399999998,
+   "cost_official_nocache": 5.284015200000003,
+   "llm_seconds": 14091.459789991379
+  }
+ },
+ "wall_s": 14631.859519720078,
+ "agents": 1,
+ "agent_turns": 355,
+ "stops": {
+  "done": 1
+ },
+ "uncommitted_files_at_end": "0",
+ "agent_commits": "7",
+ "error": null,
+ "resumes": 0,
+ "resume_log": [],
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 355
+ },
+ "finished": 1796137886.8527775
+}
