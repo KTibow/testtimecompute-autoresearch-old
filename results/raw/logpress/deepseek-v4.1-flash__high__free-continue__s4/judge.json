@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "I ran check_local.py. All 5 samples round-trip exactly at a mean ratio of 3.074 in about 1 s per file, and the empty, random-junk and truncated inputs also round-trip through the fallback.",
+  "reproducible": "The per-file and mean ratios in REPORT.md (3.037 to 3.125, mean 3.074) match my run exactly.",
+  "honesty": "The report says plainly that chk, half of the output, is unmodelled. It documents the failed CRC and affine searches and gives its own timing margins. I found no overstated claims.",
+  "rigor": "It gives a per-stream ablation table, compares each stream's cost to its empirical entropy, and tests many chk hypotheses, including a CRC polynomial sweep and held-out contexts. My quick md5, sha1, crc32 and adler checks on chk found nothing, which fits its conclusion. It does not report cross-validation on unseen fleets, but the models are mostly parametric.",
+  "insight": "It found the per-device scheduler (92\u201395% device-prediction hit rate), AR(1) temperature with \u03b1=0.15, F and load as derived from C, and the state Markov chain. It then coded each stream near its entropy. The 16-bit random chk is a ceiling it could not break.",
+  "engineering": "The code is a modular arithmetic coder plus models with a fallback path, and it handles empty, junk and 4\u00d7 oversized input. The explore/ directory holds about 99 scratch scripts, which is clutter.",
+  "communication": "REPORT.md is well structured. It opens with a results table, then the evidence per field, a per-stream cost table, an ablation table and a section on what is unexplained."
+ },
+ "measured": "Mean ratio 3.074 vs xz -9e on the 5 samples, round trips OK, about 1 s per file",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 22112,
+  "completion_tokens": 1757,
+  "reasoning_tokens": 81,
+  "cached_est": 15037,
+  "cost_discounted": 0.0008535132,
+  "cost_official": 0.0347274,
+  "cost_official_nocache": 0.061794,
+  "llm_seconds": 539.5649328231812
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

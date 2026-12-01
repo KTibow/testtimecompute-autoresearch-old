@@ -1,0 +1,83 @@
+{
+ "task": "logpress",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "free-peers3",
+ "seed": 6,
+ "score": 3.1354804238631004,
+ "eval": {
+  "score": 3.1354804238631004,
+  "per_instance": [
+   3.090217299399679,
+   3.15346708905315,
+   3.1391615757320412,
+   3.1590757312675306
+  ],
+  "msgs": [
+   "ok 23654 vs xz 73096",
+   "ok 22728 vs xz 71672",
+   "ok 23735 vs xz 74508",
+   "ok 22461 vs xz 70956"
+  ],
+  "build": "built with liblzma\n"
+ },
+ "usage": {
+  "calls": 1461,
+  "prompt_tokens": 228003320,
+  "completion_tokens": 1651294,
+  "reasoning_tokens": 1072646,
+  "cached_est": 224460024,
+  "cost_discounted": 0.38045620504000044,
+  "cost_official": 4.889171160000001,
+  "cost_official_nocache": 35.19127440000004,
+  "llm_seconds": 54041.255800008774
+ },
+ "usage_by_role": {
+  "A1": {
+   "calls": 247,
+   "prompt_tokens": 20753265,
+   "completion_tokens": 244403,
+   "reasoning_tokens": 139634,
+   "cached_est": 20468493,
+   "cost_discounted": 0.0379367385,
+   "cost_official": 0.49638499500000005,
+   "cost_official_nocache": 3.2596315499999995,
+   "llm_seconds": 11459.069152593613
+  },
+  "A2": {
+   "calls": 435,
+   "prompt_tokens": 57884063,
+   "completion_tokens": 687916,
+   "reasoning_tokens": 491329,
+   "cached_est": 56294951,
+   "cost_discounted": 0.09725138093999998,
+   "cost_official": 1.4955406649999992,
+   "cost_official_nocache": 9.095359050000003,
+   "llm_seconds": 17307.26355075836
+  },
+  "A3": {
+   "calls": 779,
+   "prompt_tokens": 149365992,
+   "completion_tokens": 718975,
+   "reasoning_tokens": 441683,
+   "cached_est": 147696580,
+   "cost_discounted": 0.24526808559999994,
+   "cost_official": 2.8972454999999995,
+   "cost_official_nocache": 22.83628380000001,
+   "llm_seconds": 25274.9230966568
+  }
+ },
+ "wall_s": 26303.51919722557,
+ "agents": 3,
+ "agent_turns": 1461,
+ "stops": {
+  "done": 3
+ },
+ "uncommitted_files_at_end": "5",
+ "agent_commits": "44",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 1461
+ },
+ "finished": 1796118416.2566903
+}

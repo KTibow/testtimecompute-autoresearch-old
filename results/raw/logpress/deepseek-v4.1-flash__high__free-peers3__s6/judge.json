@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 2,
+  "communication": 2
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "All 5 samples round-trip exactly in about 0.3 s, and empty, short and modified inputs also round-trip. A modified 3000-line input compressed to 29.7 KB against 37.1 KB for xz.",
+  "reproducible": "Re-running check_local.py gave a mean ratio of 3.116 and per-file sizes matching the REPORT's headline table.",
+  "honesty": "The report discloses what remains unexplained, the fallback levels and an information budget. It does mix older figures (3.05x) with the current 3.116, and it has a stale REVERT.md.",
+  "rigor": "It fitted on samples 1\u20132 and evaluated on 3\u20135, ran fuzz and robustness audits, and compared several alternatives. Generalisation to other fleets and settings is only partly shown.",
+  "insight": "It recovered the generator in detail. Device order is a timestamp merge with ties broken by device id. Sequence numbers are fully predictable. Temperature follows an AR update toward per-state setpoints. Load and the Fahrenheit value are derived from temperature. Only the checksum and the sensor noise remain as real entropy.",
+  "engineering": "It has an LZMA fallback and a fuzz script, but the repo is cluttered with dozens of a3/an*.py scratch scripts, an unused alternative implementation, a REVERT.md and several top-level directories.",
+  "communication": "The REPORT is detailed and has a clear results table, but at about 21 KB it is long and its sections are out of order (2.2 after 3, then 4, then 8). It also has inconsistent figures and leftover multi-agent notes."
+ },
+ "measured": "check_local.py mean ratio 3.116 (per-file 3.083\u20133.157), round trip exact, about 0.3 s per file. Edited and empty inputs also round-trip.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12992,
+  "completion_tokens": 1476,
+  "reasoning_tokens": 121,
+  "cached_est": 7573,
+  "cost_discounted": 0.0007545906000000001,
+  "cost_official": 0.0271126,
+  "cost_official_nocache": 0.040744,
+  "llm_seconds": 179.76027035713196
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

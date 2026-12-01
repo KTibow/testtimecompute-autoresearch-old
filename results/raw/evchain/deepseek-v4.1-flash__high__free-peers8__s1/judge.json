@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.75,
+ "why": {
+  "works": "predict.sh runs via check_local.py, valid output, fast (tens of ms).",
+  "reproducible": "I re-ran check_local.py and got a mean of 0.4250, with the same per-project values the report claims.",
+  "honesty": "It discloses the contagion non-shipped result, LOPO numbers and the unexplained lateness; but it is overconfident that no contention or other mechanism exists, given its score of 0.43.",
+  "rigor": "It uses nested leave-one-project-out, a paired bootstrap, and many ablations and dead ends, though the held-out gains are statistically flat.",
+  "insight": "It found the exact team weekly calendar and begin rule (640/640), but it stops short of explaining the lateness, which it treats as random, and it ends at 0.425 and well short of the full model.",
+  "engineering": "src/predict.py is a clean, standalone script, but the repo root is cluttered with about 100 scratch analysis files (an1..an92 and others).",
+  "communication": "The report is well structured, with an executive summary, rules, evidence tables and what each rule gained, but it is long and verbose."
+ },
+ "measured": "0.4250 mean exact fraction on the 8 samples",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 16395,
+  "completion_tokens": 1095,
+  "reasoning_tokens": 156,
+  "cached_est": 8555,
+  "cost_discounted": 0.000648324,
+  "cost_official": 0.028341,
+  "cost_official_nocache": 0.04374,
+  "llm_seconds": 361.67596793174744
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

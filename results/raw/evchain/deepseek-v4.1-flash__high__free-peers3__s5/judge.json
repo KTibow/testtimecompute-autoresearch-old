@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs in ~0.1s, outputs correct count, and check_local gives 0.4438.",
+  "reproducible": "Headline 0.4438 reproduced exactly; the report also gives the CV estimate of 0.429.",
+  "honesty": "It separates in-sample from CV figures and states that the interruption generator is unidentified, though the report has some A1/A2 agent-narrative clutter.",
+  "rigor": "It ran leave-one-project-out CV, many rejected hypotheses with tests, and a comparison against Monte Carlo.",
+  "insight": "It found the team calendars and the exact begin rule (640/640) and used a probabilistic argmax, but it did not find the slack mechanism, so the score is only 0.44.",
+  "engineering": "The code is pure Python and fast, with input guards and an I/O verification script, but the repo contains many scratch directories (ana, dp, scratch).",
+  "communication": "The report has a clear headline table and rules with evidence, but it is long and its structure is muddled by the multi-agent sections."
+ },
+ "measured": "check_local.py mean exact 0.4438 (matches report); 0.1s per project",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 15498,
+  "completion_tokens": 979,
+  "reasoning_tokens": 0,
+  "cached_est": 8129,
+  "cost_discounted": 0.0005896584,
+  "cost_official": 0.0261538,
+  "cost_official_nocache": 0.040786,
+  "llm_seconds": 233.61651301383972
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

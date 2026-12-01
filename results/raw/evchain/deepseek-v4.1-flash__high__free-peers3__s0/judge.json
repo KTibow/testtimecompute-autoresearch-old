@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh ran correctly via check_local, outputting 80 values in about 0.05 s per project.",
+  "reproducible": "I re-ran both. check_local gave 0.4391 and final_check gave LOO 0.4062 and in-sample 0.4109, matching the report.",
+  "honesty": "The report is open that extra is treated as random noise. But it calls the .75/.15/.05/.05 calibration \"not overfitting\" while that distribution was tuned on all 8 samples, and the LOO comparison table does not re-tune per fold. It also asserts that extra is not a function of the task description, which was not proven.",
+  "rigor": "There are many tools, ablations, an oracle test (640/640 with true extras), and leave-one-out and leave-two-out checks. The calibrated 0.4391 is still tuned in-sample.",
+  "insight": "It correctly found the absolute-day team calendars, the no-contention begin rule, and the working-day end rule, all verified at 640/640. It did not find what determines the delays, so it plateaus at 0.44 instead of near 1.0. Treating the delays as an i.i.d. distribution is probably wrong, since the simulator is likely deterministic.",
+  "engineering": "The model is a small stdlib-only script with fuzz and adversarial tests and a fix for an underflow crash. The repo carries about 180 experiment scripts, which is clutter.",
+  "communication": "The report is structured with rules, evidence, a gain table and a section on what is unexplained. It is long and has lane/commit chatter, but it is accurate."
+ },
+ "measured": "check_local mean exact 0.4391; final_check LOO 0.4062 for raw distribution; 0.05s per project",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 19208,
+  "completion_tokens": 1441,
+  "reasoning_tokens": 129,
+  "cached_est": 12064,
+  "cost_discounted": 0.0007328286,
+  "cost_official": 0.0311108,
+  "cost_official_nocache": 0.052826,
+  "llm_seconds": 144.87911105155945
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

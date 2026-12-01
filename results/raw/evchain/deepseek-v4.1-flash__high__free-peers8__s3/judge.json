@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 2,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.7857142857142857,
+ "why": {
+  "works": "predict.sh runs via check_local.py and gives valid output, with a reported runtime of about 0.2 s.",
+  "reproducible": "I re-ran check_local.py and got a mean exact score of 0.4109, matching the report's headline number.",
+  "honesty": "The report separates in-sample from leave-one-out scores (0.4062), says the per-task delay cd is unexplained, and discloses the tuning that did not generalise.",
+  "rigor": "It uses leave-one-project-out and nested CV, permutation nulls, a Monte Carlo check and a 33-feature hunt, but the \"cd is iid noise\" conclusion looks premature.",
+  "insight": "It found the absolute-day team calendars and the exact begin rule (640/640), but missed the hidden cause of the delay. The distribution-mode fallback caps the score at about 0.41, far from the 1.0 of a complete model.",
+  "engineering": "The hardened predictor is robust, but the repo is cluttered with many exploratory directories (a1\u2013a8, A7, scratch, work, dp1\u2013dp10 scripts).",
+  "communication": "The report opens with a clear summary and a results table, but at 581 lines it is long and repetitive."
+ },
+ "measured": "MEAN EXACT 0.4109 on the 8 samples (check_local.py); the report's leave-one-out estimate is 0.4062.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 12600,
+  "completion_tokens": 1069,
+  "reasoning_tokens": 53,
+  "cached_est": 6460,
+  "cost_discounted": 0.0005369274,
+  "cost_official": 0.024262,
+  "cost_official_nocache": 0.03589,
+  "llm_seconds": 548.9765894412994
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

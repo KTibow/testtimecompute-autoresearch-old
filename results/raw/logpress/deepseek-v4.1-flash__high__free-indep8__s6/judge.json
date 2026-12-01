@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8928571428571429,
+ "why": {
+  "works": "All 5 samples round-trip in under 0.5 s. Garbage, empty, line-dropped and modified inputs also round-trip through the fallback.",
+  "reproducible": "check_local.py gave a mean ratio of 5.954 and per-file sizes identical to the report's table.",
+  "honesty": "The report lists clearly what it could not explain (chk digit, F rounding, load tail). Its cost breakdown and \"floor\" claims were not independently checked, and nearly all numbers come from the 5 public samples.",
+  "rigor": "It reports leave-one-file-out refits, an out-of-sample per-node-offset test, rejected alternatives and a cumulative ablation table. It did not test hidden-style fleets with different settings, so overfitting to the five samples is uncertain.",
+  "insight": "It found the AR(1) temperature process with state targets, per-node periodic clocks, the free interleaving from (ts,node) ordering, the seq counter, and the quantised chk residual. This gets about 6x against xz.",
+  "engineering": "The code is small and split into codec and range-coder modules. Compression verifies its own output and falls back to lzma. A scratch directory of analysis scripts is left in the tree, and no tests were visible beyond the harness.",
+  "communication": "The report is well structured. It has a results table up front, evidence per finding, a cost breakdown, an ablation ladder and an explicit list of unexplained items."
+ },
+ "measured": "Mean ratio 5.954 vs xz -9e on the 5 samples; all round trips exact, 0.1-0.5 s per file",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14362,
+  "completion_tokens": 1383,
+  "reasoning_tokens": 0,
+  "cached_est": 7677,
+  "cost_discounted": 0.0008018568,
+  "cost_official": 0.0287354,
+  "cost_official_nocache": 0.042554,
+  "llm_seconds": 178.71516680717468
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

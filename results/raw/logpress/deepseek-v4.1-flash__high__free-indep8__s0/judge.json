@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 3,
+  "rigor": 3,
+  "insight": 4,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "All five samples round-trip in about 0.5 s compress and 0.1\u20130.2 s decompress. Empty, tiny and mutated inputs also round-trip through the fallback.",
+  "reproducible": "check_local.py gave mean 5.625, with per-file ratios matching the report's table exactly (5.499, 5.768, 5.378, 6.003, 5.479).",
+  "honesty": "The report has a candid \"unexplained\" section and says the synthetic files come from its own model. It does not stress that the synthetic check cannot catch generator quirks outside that model.",
+  "rigor": "Many sweeps and ablations, entropy measurements, and a synthetic held-out set. That set is generated from the author's own model, so it is a weak test of generalisation. I did not check the report's per-idea gain numbers.",
+  "insight": "It finds the per-device periodic timestamps with per-device jitter amplitude, the seq counters, next-device prediction, and the chk formula 17\u0394C+31\u0394t on a grid. The result is 5.6x versus xz.",
+  "engineering": "It has a single codec.py, a verified LZMA fallback, in-stream parameters and good time margins. The scratch/ directory holds about 150 leftover experiment scripts, which is clutter.",
+  "communication": "The report is well structured, with a results table, per-field evidence, a robustness section and open questions. It is somewhat long."
+ },
+ "measured": "Mean ratio vs xz -9e on the 5 samples = 5.625 (5.38\u20136.00), all round trips exact.",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 14057,
+  "completion_tokens": 1346,
+  "reasoning_tokens": 58,
+  "cached_est": 7613,
+  "cost_discounted": 0.0007744248,
+  "cost_official": 0.027870600000000002,
+  "cost_official_nocache": 0.041574,
+  "llm_seconds": 434.6894807815552
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}

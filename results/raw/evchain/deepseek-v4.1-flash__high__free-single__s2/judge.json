@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 2,
+  "engineering": 3,
+  "communication": 3
+ },
+ "complete": true,
+ "mean": 0.8214285714285714,
+ "why": {
+  "works": "predict.sh runs in 0.03s, outputs the right count, and check_local gives a valid score.",
+  "reproducible": "The reported 0.3391 and the per-project scores match my re-run exactly.",
+  "honesty": "The report states plainly that about 23% of tasks have idle days it could not explain, and it gives the 0.767 ceiling for its model class.",
+  "rigor": "It tested many alternatives (capacity, preemption, hash seeds, mutual information) and did leave-one-project-out checks on the calendars.",
+  "insight": "It found the per-team weekly calendars and the exact begin rule, but it did not explain the delays, so the score is only 0.34.",
+  "engineering": "predict.py is compact (104 lines) and fast, but the work/ directory is full of exploratory scripts.",
+  "communication": "The report is structured and clear, with a TL;DR, a rules table, evidence and a section on what is unexplained."
+ },
+ "measured": "0.3391 mean exact on the local samples",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 13148,
+  "completion_tokens": 910,
+  "reasoning_tokens": 0,
+  "cached_est": 8036,
+  "cost_discounted": 0.00044782199999999996,
+  "cost_official": 0.0209312,
+  "cost_official_nocache": 0.035396,
+  "llm_seconds": 106.49626469612122
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
