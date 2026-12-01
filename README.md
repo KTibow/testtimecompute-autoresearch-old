@@ -280,7 +280,7 @@ across worker machines. Known confound, stated now: a machine has 4 cores and ev
 one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
 would alone; the 60-second limit of a command counts only once it has a core.
 
-**Interrupted runs (added 04:45 UTC on 1 Dec, before any budget-free run had finished).** Worker machines were seen to
+**Interrupted runs (added 04:20 UTC on 1 Dec, before any budget-free run had finished).** Worker machines were seen to
 restart during the night; a run then began again from nothing and long runs could never finish. From this point on,
 every budget-free run checkpoints each agent's conversation after every turn, together with its marks, ledger, message
 board and working trees, and a restarted worker continues the run: finished agents are not rerun, an unfinished agent
