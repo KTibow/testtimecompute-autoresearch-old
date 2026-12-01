@@ -1,0 +1,153 @@
+{
+ "task": "oshop",
+ "model": "deepseek-v4.1-flash",
+ "effort": "high",
+ "adapt": "orch-336",
+ "seed": 1,
+ "score": 1.5646882807957327,
+ "eval": {
+  "score": 1.5646882807957327,
+  "ratios": {
+   "a10x5": 1.2885529157667386,
+   "b15x8": 1.685333928305816,
+   "c20x10": 1.5284102866282252,
+   "d30x10": 1.6021314915975768,
+   "e40x15": 1.6052429646187465,
+   "f50x20": 1.678458097857294
+  },
+  "msgs": {
+   "a10x5": "ok cost 18520",
+   "b15x8": "ok cost 13446",
+   "c20x10": "ok cost 47518",
+   "d30x10": "ok cost 67183",
+   "e40x15": "ok cost 119894",
+   "f50x20": "ok cost 264712"
+  }
+ },
+ "usage": {
+  "calls": 336,
+  "prompt_tokens": 9683652,
+  "completion_tokens": 413393,
+  "reasoning_tokens": 214984,
+  "cached_est": 9555331,
+  "cost_discounted": 0.012090921479999994,
+  "cost_official": 0.410613915,
+  "cost_official_nocache": 1.7005835999999999,
+  "llm_seconds": 6724.177704334259
+ },
+ "usage_by_role": {
+  "lead": {
+   "calls": 9,
+   "prompt_tokens": 78352,
+   "completion_tokens": 19864,
+   "reasoning_tokens": 10858,
+   "cached_est": 69833,
+   "cost_discounted": 0.00031546776000000005,
+   "cost_official": 0.014243745000000002,
+   "cost_official_nocache": 0.023671199999999996,
+   "llm_seconds": 163.65266251564026
+  },
+  "sub1": {
+   "calls": 15,
+   "prompt_tokens": 92668,
+   "completion_tokens": 5233,
+   "reasoning_tokens": 1171,
+   "cached_est": 88203,
+   "cost_discounted": 0.00016593024,
+   "cost_official": 0.005132595,
+   "cost_official_nocache": 0.01704,
+   "llm_seconds": 256.4220721721649
+  },
+  "sub2": {
+   "calls": 56,
+   "prompt_tokens": 1773349,
+   "completion_tokens": 56704,
+   "reasoning_tokens": 25651,
+   "cached_est": 1752477,
+   "cost_discounted": 0.0014166897599999994,
+   "cost_official": 0.06344035499999999,
+   "cost_official_nocache": 0.30002475,
+   "llm_seconds": 1941.6938982009888
+  },
+  "sub4": {
+   "calls": 56,
+   "prompt_tokens": 1891780,
+   "completion_tokens": 77686,
+   "reasoning_tokens": 36551,
+   "cached_est": 1879410,
+   "cost_discounted": 0.0016509406199999997,
+   "cost_official": 0.07665825,
+   "cost_official_nocache": 0.33037859999999997,
+   "llm_seconds": 874.529905796051
+  },
+  "sub3": {
+   "calls": 56,
+   "prompt_tokens": 2044646,
+   "completion_tokens": 71954,
+   "reasoning_tokens": 34644,
+   "cached_est": 2027520,
+   "cost_discounted": 0.00146855704,
+   "cost_official": 0.0761541,
+   "cost_official_nocache": 0.34986929999999994,
+   "llm_seconds": 1011.3540267944336
+  },
+  "sub5": {
+   "calls": 56,
+   "prompt_tokens": 1797508,
+   "completion_tokens": 81836,
+   "reasoning_tokens": 49004,
+   "cached_est": 1783402,
+   "cost_discounted": 0.00307936406,
+   "cost_official": 0.07796853,
+   "cost_official_nocache": 0.3187278000000001,
+   "llm_seconds": 1033.9603927135468
+  },
+  "sub6": {
+   "calls": 21,
+   "prompt_tokens": 386107,
+   "completion_tokens": 23705,
+   "reasoning_tokens": 16423,
+   "cached_est": 370051,
+   "cost_discounted": 0.0015341755599999997,
+   "cost_official": 0.022182164999999997,
+   "cost_official_nocache": 0.07213905000000001,
+   "llm_seconds": 440.73132824897766
+  },
+  "sub7": {
+   "calls": 28,
+   "prompt_tokens": 624543,
+   "completion_tokens": 47615,
+   "reasoning_tokens": 30181,
+   "cached_est": 607395,
+   "cost_discounted": 0.0011121810800000002,
+   "cost_official": 0.04025212499999999,
+   "cost_official_nocache": 0.12225045000000002,
+   "llm_seconds": 503.1810519695282
+  },
+  "sub8": {
+   "calls": 39,
+   "prompt_tokens": 994699,
+   "completion_tokens": 28796,
+   "reasoning_tokens": 10501,
+   "cached_est": 977040,
+   "cost_discounted": 0.0013476153600000002,
+   "cost_official": 0.034582049999999996,
+   "cost_official_nocache": 0.16648244999999998,
+   "llm_seconds": 498.65236592292786
+  }
+ },
+ "wall_s": 4797.175557851791,
+ "agents": 9,
+ "agent_turns": 336,
+ "stops": {
+  "done": 2,
+  "max_turns": 7
+ },
+ "uncommitted_files_at_end": "5",
+ "agent_commits": "4",
+ "error": null,
+ "routes": {
+  "mv/deepseek-v4-1-flash-1017": 336
+ },
+ "finished": 1796076238.5743964
+}

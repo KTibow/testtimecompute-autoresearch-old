@@ -161,6 +161,15 @@ Power, stated plainly: with 8 runs per arm the exact test detects roughly 0.1 ag
 such as 0.25 against 0.75 has power about 0.4 and will come out inconclusive, to be settled by a top-up of the two
 arms concerned, decided before looking at anything but the cracked counts.
 
+**Wave 3, second block (written 00:40 UTC on 1 Dec, before any of its runs; at that point the interim wave-2 counts for
+these tasks at 336 turns had been seen: `evchain` 0 cracked in every arm, `framefmt` 2 of 6 to 7 of 8 cracked
+depending on the arm).** The same stated 1,344-turn arms, 6 runs each, hypotheses H1 to H5 unchanged with the
+task's own frozen crack threshold. Because of the request budget the block is staged: `evchain` first with
+`single-b1344`, `restart8-b1344`, `swarm8-b168` and `notalk8`; then `swarm6-b224`, `swarm3-b448`, `orch-b1344` on
+`evchain`; then all seven arms on `framefmt`. The order was chosen because `evchain` is at the floor at 336 turns
+and `framefmt` is already near the ceiling there, so `evchain` is the informative task at the larger budget; this
+is a choice of order, not of what is run.
+
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
 layer that is derivable from the samples but not readable from any logged field. Their layers, the reference score
