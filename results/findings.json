@@ -1,7 +1,7 @@
 {
  "kicker": "Case study · DeepSeek V4.1 Flash · interim",
  "title": "Left alone, one agent stops early. A fresh start finds what “Continue.” never does",
- "lede": "No budgets: every agent works until it says it is done. On a task with a hidden insight, single agents stopped after about 460 turns and none of 11 found it. Answering “done” with “Continue.” eight times found it in 0 of 8 runs. Starting a fresh session in the same repository has found it in 6 of 8 so far, and eight independent agents in 7 of 8 at about four times the cost. One task; on a second insight task nothing found it by any method. The earlier 336-turn study follows below with its corrections.",
+ "lede": "No budgets: every agent works until it says it is done. On a task with a hidden insight, single agents stopped after about 420 turns and none of 21 found it. Answering “done” with “Continue.” eight times found it in 0 of 8 runs. Starting a fresh session in the same repository found it in 6 of 8, and eight independent agents in 7 of 8 at about three times the cost. One task; on a second insight task nothing found it by any method. The runs were cut short when the account balance ran out, so the restart chains stop at 3 to 7 sessions. The earlier 336-turn study follows below with its corrections.",
  "hA": "",
  "nA": "",
  "hB": "Cost against outcome",
@@ -62,5 +62,5 @@
  "nT": "Hidden score of each ×12 run, re-evaluated at the end of every session. The one late jump is a run that had no working compressor until session 10. Still running: one long session with the same total turns, to separate extra turns from fresh memory.",
  "nU": "Lines: mean over six tasks of a 0–1 score (a normal fit per task), re-scored along each run; rings mark the end of the run. Dot: one agent capped at 40 turns. Hover a line for its method. Lines use the long runs whose snapshots were kept (about three in four); the table below uses all of them.",
  "hF": "No budgets: who finds the hidden insight, and at what cost",
- "nF": "Compressor task, DeepSeek V4.1 Flash. No agent is given a budget; each works until it says it is done, and cost is measured afterwards. Y: share of runs whose compressor uses the log format's hidden checksum (score above 4× xz). Whiskers: exact 95% intervals. Points on the independent-agents curve are expectations over subsets of 8 teams. The restart chains are still running (at session 2 to 5; 6 of 8 have found it at their latest stop, and the curve shows only the stops every run has reached). Interim: 8 runs per method."
+ "nF": "Compressor task, DeepSeek V4.1 Flash. No agent is given a budget; each works until it says it is done, and cost is measured afterwards. Y: share of runs whose compressor uses the log format's hidden checksum (score above 4× xz). Whiskers: exact 95% intervals. Points on the independent-agents curve are expectations over subsets of 8 teams. Restart chains were cut short at 3 to 7 sessions; 6 of 8 had found it at their last completed session, and the curve shows only the stops enough runs reached. 8 runs per method, 21 single agents."
 }
