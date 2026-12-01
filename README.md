@@ -300,6 +300,23 @@ Analysis: original and top-up runs are pooled, and every row is also reported fo
 gets no top-up (no crack in any arm so far). `free-orch` stays at the three runs launched: no lead has called `done`
 after 7 hours; if they end on the safety stop the arm is reported as "the lead never stops".
 
+**After the balance outage (written 17:55 UTC on 1 Dec, before any of these runs resumed).** The account ran out of
+balance at 15:39 UTC and every running agent stopped on an API error. What is done about it, fixed now:
+- Runs with checkpoints (singles, continue and restart top-ups) are put back from their packed logs and repository and
+  resumed at their last completed turn (`scripts/restore_runs.py`); cells that had not taken a turn start from
+  nothing. These runs carry `resumes` >= 1 and every table is also given without them. Alone and loaded keep their
+  meaning (three, respectively eight, agents at a time on a machine).
+- The eight original restart chains had no checkpoints. Their completed sessions stand; each chain is continued with
+  fresh sessions up to eight completed sessions. Deviation: the partial edits of the session that was interrupted
+  stay in the tree the next session finds, and the interrupted session's spend stays in the cost. Exception, seed 5:
+  the interrupted session left a broken deliverable (1.19), so its next session starts from the snapshot taken at the
+  end of the last completed session (6.47).
+- Team top-ups are rerun from nothing under the pre-registered seeds, teams of 8 first, as far as the money allows.
+  Heilbronn, framefmt, evchain and `free-orch` are not rerun; their cut-short runs are reported as cut short.
+- Money: a hard cap on actual charges in the client (`TTC_USD_PER_HOUR` per worker, rolling 60 minutes, shares summing
+  to at most 3 dollars per hour) and about 25 dollars in all. Waits at the cap are logged as pacing, not model time;
+  they slow agents down but do not change what an agent is told. The blind judge no longer runs on workers.
+
 **Interrupted runs (added 04:20 UTC on 1 Dec, before any budget-free run had finished).** Worker machines were seen to
 restart during the night; a run then began again from nothing and long runs could never finish. From this point on,
 every budget-free run checkpoints each agent's conversation after every turn, together with its marks, ledger, message

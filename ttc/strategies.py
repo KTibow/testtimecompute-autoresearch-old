@@ -659,7 +659,11 @@ def free_restart(ctx, spec):
     """After every `done` a fresh session (no memory) starts in the same repository with the plain task prompt plus one line
     saying that work exists and should be improved; up to k sessions (marks k1..kK). Session 1 is the plain single agent."""
     cap = spec.get("turns", 2000); ctx.snap_every = spec.get("snap", 0)
+    rf = ctx.logdir / "restart_from.json"        # a chain cut short before checkpoints existed: its completed sessions stand, fresh sessions follow
+    skip = json.loads(rf.read_text())["done_sessions"] if rf.exists() else 0
     for i in range(spec.get("k", 8)):
+        if i < skip:
+            continue
         if time.time() > ctx.deadline:
             break
         prompt = task_prompt(ctx)

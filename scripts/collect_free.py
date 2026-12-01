@@ -20,7 +20,8 @@ for spec in sys.argv[1:]:
             d = f"results/raw/{c[0]}/{c[1]}__{c[2]}__{c[3]}__s{c[4]}"
             if sh("git", "cat-file", "-e", f"{br}:{d}").returncode:
                 notes.append(f"{c[3][5:]}/s{c[4]}[not started]"); continue
-            if not (ROOT / d / "result.json").exists() or not (ROOT / d / "logs.tar.gz").exists():
+            same = (ROOT / d / "result.json").exists() and sh("git", "rev-parse", f"{br}:{d}/result.json").stdout.strip() == sh("git", "hash-object", str(ROOT / d / "result.json")).stdout.strip()
+            if not same or not (ROOT / d / "logs.tar.gz").exists():       # also replaces a cut-short result by the resumed run's
                 shutil.rmtree(ROOT / d, ignore_errors=True)
                 subprocess.run(f"git archive {br} {d} | tar x", shell=True)
             if (ROOT / d / "result.json").exists():

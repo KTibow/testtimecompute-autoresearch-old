@@ -23,6 +23,12 @@ for d in sorted((ROOT / "runs").glob("*/*__s*")):
             shutil.copy(d / f, out / f)
     if not (out / "logs.tar.gz").exists():
         subprocess.run(["tar", "czf", str(out / "logs.tar.gz"), "-C", str(d), "logs"] + (["logs_judge"] if (d / "logs_judge").exists() else []), check=False)
+    if not (out / "members.tar.gz").exists() and list(d.glob("member[0-9]*")):
+        # independent teams: every member's private tree (git history included, large files and build output left out)
+        mb = sorted(p.name for p in d.glob("member[0-9]*"))
+        subprocess.run(["tar", "czf", str(out / "members.tar.gz"), "-C", str(d), "--exclude", "target", "--exclude", "__pycache__", "--exclude", "samples"] + mb, check=False)
+        if (out / "members.tar.gz").stat().st_size > 60_000_000:
+            (out / "members.tar.gz").unlink(); (out / "members_too_large.txt").write_text("omitted")
     if not (out / "repo.tar.gz").exists():
         # final repository incl. git history; skip working-tree files > 1 MB (not git objects) and build junk
         big = subprocess.run(f"cd {d}/repo && find . -path ./.git -prune -o -type f -size +1M -print", shell=True, capture_output=True, text=True).stdout.split()

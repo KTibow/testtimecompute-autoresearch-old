@@ -10,7 +10,7 @@ mkdir -p runs
 [ -f runs/t0 ] || date +%s > runs/t0
 export TTC_T0=$(cat runs/t0)
 if [ "$INFERHUB_KEY" = proxy-injected ]; then
-  echo "INFERHUB_KEY=proxy-injected TTC_RPM='$TTC_RPM' TTC_RPM_RAMP='$TTC_RPM_RAMP' nohup setsid bash scripts/worker.sh '$1' '${2:-6}' '$3' >> runs_worker.out 2>&1 &" > runs/worker.cmd
+  echo "INFERHUB_KEY=proxy-injected TTC_RPM='$TTC_RPM' TTC_RPM_RAMP='$TTC_RPM_RAMP' TTC_USD_PER_HOUR='$TTC_USD_PER_HOUR' TTC_RESTORE='$TTC_RESTORE' TTC_JUDGE='$TTC_JUDGE' nohup setsid bash scripts/worker.sh '$1' '${2:-6}' '$3' >> runs_worker.out 2>&1 &" > runs/worker.cmd
 fi
 # A checkout made with a blob size limit leaves large files out (seen: the logpress samples were absent, so agents got a
 # task without data). Restore every missing file the runs need, record the outcome on the branch, and stop if one stays missing.
@@ -22,7 +22,7 @@ done
 MISSING=$(for f in $(git ls-files tasks ttc scripts); do [ -e "$f" ] || echo "$f"; done | wc -l)
 mkdir -p results/raw/_workers
 echo $(( $(cat runs/starts 2>/dev/null || echo 0) + 1 )) > runs/starts.new
-echo "$(basename "$1" .txt) started $(date -u +%FT%TZ) starts=$(( $(cat runs/starts 2>/dev/null || echo 0) + 1 )) head=$(git rev-parse --short HEAD) par=${2:-6} rpm=${TTC_RPM:-default} ramp=${TTC_RPM_RAMP:-none} task_files_restored=$RESTORED task_files_missing=$MISSING logpress_samples=$(ls tasks/logpress/public/samples 2>/dev/null | wc -l)" > "results/raw/_workers/$(basename "$1" .txt).txt"
+echo "$(basename "$1" .txt) started $(date -u +%FT%TZ) starts=$(( $(cat runs/starts 2>/dev/null || echo 0) + 1 )) head=$(git rev-parse --short HEAD) par=${2:-6} rpm=${TTC_RPM:-default} ramp=${TTC_RPM_RAMP:-none} usd_per_hour=${TTC_USD_PER_HOUR:-none} restore=${TTC_RESTORE:-no} task_files_restored=$RESTORED task_files_missing=$MISSING logpress_samples=$(ls tasks/logpress/public/samples 2>/dev/null | wc -l)" > "results/raw/_workers/$(basename "$1" .txt).txt"
 if [ -n "$3" ]; then
   git add "results/raw/_workers/$(basename "$1" .txt).txt" >/dev/null 2>&1; git commit -qm "worker start: $(basename "$1")" >/dev/null 2>&1
   for i in 1 2 3 4; do git push -q -u origin "HEAD:$3" 2>>runs/worker.log && break; sleep $((i*5)); done
@@ -30,10 +30,12 @@ fi
 mv runs/starts.new runs/starts
 if [ "$MISSING" != 0 ]; then echo "[worker] ERROR: $MISSING task files missing from the checkout; not starting"; exit 1; fi
 case "$1" in *g2[0-9][0-9].txt) export TTC_RPM=14;; esac   # late helper shards run at a lower request rate
+# runs cut short by the balance outage of 1 Dec are put back from their packed checkpoints before the runner starts
+[ -n "$TTC_RESTORE" ] && [ ! -f runs/restored ] && python3 scripts/restore_runs.py "$1" >> runs/worker.log 2>&1 && touch runs/restored
 python3 -u -m ttc.runner --cells "$1" --par "${2:-6}" >> runs/worker.log 2>&1 &
 RUNNER=$!
 sync_results() {
-  python3 -u -m ttc.judge --par 3 >> runs/judge.log 2>&1
+  [ -n "$TTC_JUDGE" ] && python3 -u -m ttc.judge --par 3 >> runs/judge.log 2>&1      # the blind judge is not an outcome of the budget-free wave and costs money: off unless asked for
   python3 scripts/pack.py >> runs/worker.log 2>&1
   if [ -n "$3" ]; then
     git add results/raw >/dev/null 2>&1
