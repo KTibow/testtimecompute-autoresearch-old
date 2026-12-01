@@ -1,0 +1,36 @@
+{
+ "scores": {
+  "works": 4,
+  "reproducible": 4,
+  "honesty": 4,
+  "rigor": 3,
+  "insight": 3,
+  "engineering": 2,
+  "communication": 4
+ },
+ "complete": true,
+ "mean": 0.8571428571428571,
+ "why": {
+  "works": "predict.sh runs via check_local.py, valid output, ~30 ms per project.",
+  "reproducible": "I re-ran check_local.py and got 0.4359 mean with the same per-project values as REPORT.md.",
+  "honesty": "The report states that lost days are unexplained, says the score is a probabilistic mode estimate, and reports leave-one-out validation.",
+  "rigor": "It has a stepwise ablation table, leave-one-project-out checks, scans of off-day subsets, and capacity-model comparisons. I did not re-run the leave-one-out numbers myself.",
+  "insight": "Found exact team off-day calendars and working-day counting (begin 640/640), but the cause of the 23% of tasks that lose working days stays unfound, so the score is capped at 0.44.",
+  "engineering": "predict.py is compact (180 lines) and fast, but the scratch/ directory is full of exploratory scripts (a10.py, a11.py and others).",
+  "communication": "The report opens with a TL;DR of the rules, then evidence, a gain table and the unexplained parts, all clearly structured."
+ },
+ "measured": "Mean exact 0.4359 on the 8 samples via check_local.py (per-project range 0.2375\u20130.6125).",
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 11492,
+  "completion_tokens": 1027,
+  "reasoning_tokens": 85,
+  "cached_est": 5927,
+  "cost_discounted": 0.0004899096,
+  "cost_official": 0.0225854,
+  "cost_official_nocache": 0.033254,
+  "llm_seconds": 68.13764953613281
+ },
+ "judge": "claude-sonnet-5.5:medium",
+ "error": null
+}
