@@ -280,6 +280,17 @@ across worker machines. Known confound, stated now: a machine has 4 cores and ev
 one, so agents on a busy machine (a team of 8 next to two or three other runs) wait longer between turns than they
 would alone; the 60-second limit of a command counts only once it has a core.
 
+**Budgeted work retired (04:15 UTC on 1 Dec).** All remaining workers of waves 2 and 3 were stopped and none of their
+cells is rerun: the stated-budget and hidden-ceiling arms are diagnostics of the harness, and they were holding the
+session slots and request rate the budget-free wave needs. Arms left incomplete (finished of planned): logpress
+`orch-b1344` 0/8, `restart8-b1344` 0/8, `swarm3-b448` 1/8, `swarm6-b224` 4/8, `single-b1344` 7/8, `single-1344` 5/6;
+evchain `restart8-b1344` 0/6, `notalk8` 1/6, `swarm8-b168` 1/6, `single-b1344` 2/6, `single-b336` 7/8; heilbronn
+`open-continue` 4/8, `open-push` 1/8; oshop `open` 5/8, `restart8` 5/8, `single-b336` 5/8, `orch-b336` 7/8. Hypotheses H1
+to H5 of wave 3 that need the missing arms are therefore not evaluated. Which cells finished was decided by machine
+restarts and queue order, not by their scores, but long runs were more likely to be lost. Because `single-1344` ended
+at 5 runs, one more `free-single` (seed 16) is run so that the pooled single arm still has 12. Deviation in wave 4:
+the worker for shard `g715` never started; its three runs were moved unchanged to `g717`, about two hours later.
+
 **Planted-structure candidates (added after `qsched` failed admission: its four pilots all scored 1.000).** Two more
 tasks from the same seeded title order, `framefmt` (Comma code) and `evchain` (Event chain diagram), each with a deep
 layer that is derivable from the samples but not readable from any logged field. Their layers, the reference score
